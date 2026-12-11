@@ -1,0 +1,1663 @@
+{
+  "schema": "dot-local-cross-subsystem-pair-policy/v1",
+  "baseline": "c376b90064efc0c0d5f8986eab89380c0badf4b4",
+  "status": "design-proposal-not-a-runtime-policy",
+  "defaultDisposition": "No curated semantic recommendation beyond explicit context; generic technical admissibility is not a recommendation.",
+  "selectorSemantics": "Every selector property is conjunctive; values within a property are alternatives. An explicit pairs array overrides source/target selectors and is never expanded as a Cartesian product. symmetricCandidate explicitly permits the reversed candidate pair; only correspondence rules use it, without transitivity or identity inference. excludeTypes rejects the listed canonical types after other selector criteria; it never broadens a source-language endpoint contract.",
+  "candidateNotTruth": "A matching rule nominates a conditional relationship for review; it does not assert the relation, prove its meaning, create edges or execute a workflow.",
+  "rules": [
+    {
+      "id": "BR01",
+      "label": "Work implements a modeled design target",
+      "predicate": "work-intent:implements",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:work_item"
+        ]
+      },
+      "target": {
+        "systems": [
+          "archimate4",
+          "bpmn",
+          "dfd",
+          "safe"
+        ],
+        "families": [
+          "asset",
+          "behavior",
+          "information",
+          "requirement",
+          "delivery-intent",
+          "connector"
+        ]
+      },
+      "when": "The work outcome deliberately implements or changes this exact design object. Extend the existing canonical work-intent target contract; do not add a competing editable implementation fact.",
+      "instanceChecks": [
+        "C14",
+        "C15"
+      ],
+      "specialTargetPolicy": "Explicit scope selection only for connectors/reference objects; excluded from automatic implementation-gap denominators."
+    },
+    {
+      "id": "BR02",
+      "label": "Work investigates a design uncertainty",
+      "predicate": "work-intent:investigates",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:work_item"
+        ]
+      },
+      "target": {
+        "systems": [
+          "archimate4",
+          "bpmn",
+          "dfd",
+          "safe",
+          "wbs"
+        ],
+        "families": [
+          "asset",
+          "behavior",
+          "information",
+          "requirement",
+          "assessment",
+          "decision",
+          "connector",
+          "scope",
+          "group"
+        ]
+      },
+      "when": "The work is an investigation about the selected design concept, not a declaration that the concept is implemented.",
+      "instanceChecks": [
+        "C14",
+        "C15"
+      ],
+      "specialTargetPolicy": "Explicit scope selection only for connectors/reference objects; excluded from automatic implementation-gap denominators."
+    },
+    {
+      "id": "BR03",
+      "label": "Work verifies a modeled design target",
+      "predicate": "work-intent:verifies",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:work_item"
+        ]
+      },
+      "target": {
+        "systems": [
+          "archimate4",
+          "bpmn",
+          "dfd",
+          "safe"
+        ],
+        "families": [
+          "asset",
+          "behavior",
+          "information",
+          "requirement",
+          "delivery-intent",
+          "connector"
+        ]
+      },
+      "when": "Verification work names the target and a measurable criterion. Extend existing intent targeting and retain separate observations.",
+      "instanceChecks": [
+        "C14",
+        "C15",
+        "C18"
+      ],
+      "specialTargetPolicy": "Explicit scope selection only for connectors/reference objects; excluded from automatic implementation-gap denominators."
+    },
+    {
+      "id": "BR04",
+      "label": "Work implements a connector or native relation",
+      "predicate": "work-intent:implements",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:work_item"
+        ]
+      },
+      "target": {
+        "types": [
+          "derived:universal:relation"
+        ]
+      },
+      "when": "The desired change concerns the interaction or relation itself, such as implementing an interface connection.",
+      "instanceChecks": [
+        "C07",
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR05",
+      "label": "Work verifies a connector or native relation",
+      "predicate": "work-intent:verifies",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:work_item"
+        ]
+      },
+      "target": {
+        "types": [
+          "derived:universal:relation"
+        ]
+      },
+      "when": "The expected result constrains the actual interaction/relation, not merely its two endpoints.",
+      "instanceChecks": [
+        "C07",
+        "C14",
+        "C15",
+        "C18"
+      ]
+    },
+    {
+      "id": "BR06",
+      "label": "Work fulfills a declared delivery package",
+      "predicate": "work-intent:implements",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:work_item"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:wbs:work-package",
+          "node:wbs:deliverable",
+          "node:archimate4:workPackage",
+          "node:archimate4:deliverable"
+        ]
+      },
+      "when": "The package/deliverable has a defined scope and the work item explicitly covers a slice of it. Prefer this authoritative work intent over a second inverse fulfillment source.",
+      "instanceChecks": [
+        "C14",
+        "C15",
+        "C17"
+      ]
+    },
+    {
+      "id": "BR07",
+      "label": "Detailed process refines architecture behavior",
+      "predicate": "bridge:refines",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:bpmn:process",
+          "node:bpmn:sub-process",
+          "node:bpmn:call-activity",
+          "node:dfd:process"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:archimate4:process",
+          "node:archimate4:function"
+        ]
+      },
+      "when": "The detailed process describes part or all of the higher-level behavior with compatible scope and architecture state.",
+      "instanceChecks": [
+        "C09",
+        "C13",
+        "C15",
+        "C20"
+      ]
+    },
+    {
+      "id": "BR08",
+      "label": "BPMN service activity uses architecture service",
+      "predicate": "bridge:uses-service",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:bpmn:task",
+          "node:bpmn:call-activity"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:archimate4:service"
+        ]
+      },
+      "when": "The activity really invokes the service; inspect taskKind and process scope. A matching activity label is insufficient.",
+      "instanceChecks": [
+        "C09",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR09",
+      "label": "Logical information has a cross-notation representation",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:bpmn:data-object",
+          "node:bpmn:data-store",
+          "node:bpmn:message",
+          "node:dfd:data-store"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:archimate4:businessObject",
+          "node:archimate4:dataObject",
+          "native:entity"
+        ]
+      },
+      "when": "The endpoints describe the same information concern at declared granularities. Preserve the difference between content, store, payload and implementation.",
+      "instanceChecks": [
+        "C15",
+        "C20"
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR10",
+      "label": "Native interface specifies a modeled interface",
+      "predicate": "bridge:specifies",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:interface"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:archimate4:applicationInterface",
+          "node:archimate4:businessInterface",
+          "node:archimate4:technologyInterface",
+          "node:safe:systemInterface"
+        ]
+      },
+      "when": "The native interface record specifies the selected modeled interface at the same scope and version.",
+      "instanceChecks": [
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR11",
+      "label": "Native entity specifies modeled information",
+      "predicate": "bridge:specifies",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:entity"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:archimate4:dataObject",
+          "node:archimate4:businessObject",
+          "node:bpmn:data-object",
+          "node:bpmn:message",
+          "node:dfd:data-store"
+        ]
+      },
+      "when": "The entity schema/definition intentionally describes this payload or stored information; content and storage identity remain distinct.",
+      "instanceChecks": [
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR12",
+      "label": "Contract constrains an interaction",
+      "predicate": "bridge:constrains",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:contract",
+          "native:interface"
+        ]
+      },
+      "target": {
+        "types": [
+          "derived:universal:relation"
+        ]
+      },
+      "when": "The contract constrains this exact interface/data/message relation, particularly when several distinct flows have the same endpoints.",
+      "instanceChecks": [
+        "C07",
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR13",
+      "label": "Requirement specifies modeled design",
+      "predicate": "bridge:specifies",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:prr",
+          "native:scenario_acceptance_criteria"
+        ]
+      },
+      "target": {
+        "systems": [
+          "archimate4",
+          "bpmn",
+          "dfd",
+          "safe"
+        ],
+        "families": [
+          "asset",
+          "behavior",
+          "information",
+          "connector"
+        ]
+      },
+      "when": "An explicit requirement or criterion prescribes an observable property of this design target.",
+      "instanceChecks": [
+        "C14",
+        "C15",
+        "C18"
+      ],
+      "specialTargetPolicy": "Explicit scope selection only for connectors/reference objects; excluded from automatic implementation-gap denominators."
+    },
+    {
+      "id": "BR14",
+      "label": "Design is governed by a native decision",
+      "predicate": "bridge:governed-by",
+      "status": "proposed-candidate-only",
+      "source": {
+        "systems": [
+          "archimate4",
+          "bpmn",
+          "dfd",
+          "wbs",
+          "safe"
+        ],
+        "families": [
+          "asset",
+          "behavior",
+          "information",
+          "scope",
+          "connector",
+          "delivery-intent"
+        ]
+      },
+      "target": {
+        "types": [
+          "native:adr"
+        ]
+      },
+      "when": "The decision applies to this exact design object and state; retain the ADR status and rationale.",
+      "instanceChecks": [
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR15",
+      "label": "Relation is governed by a native decision",
+      "predicate": "bridge:governed-by",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "derived:universal:relation"
+        ]
+      },
+      "target": {
+        "types": [
+          "native:adr"
+        ]
+      },
+      "when": "The decision selects or constrains this interaction rather than every relation touching its endpoints.",
+      "instanceChecks": [
+        "C07",
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR16",
+      "label": "Estimation sizes canonical delivery work",
+      "predicate": "bridge:estimates",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:estimation:task",
+          "node:estimation:estimate"
+        ]
+      },
+      "target": {
+        "types": [
+          "native:work_item",
+          "native:feature",
+          "native:scenario",
+          "native:safe_capability"
+        ]
+      },
+      "when": "The sizing item/contribution names the estimated work scope and scenario. It does not create an execution task or change the estimate tree.",
+      "instanceChecks": [
+        "C11",
+        "C15",
+        "C19"
+      ]
+    },
+    {
+      "id": "BR17",
+      "label": "Estimation sizes a design change",
+      "predicate": "bridge:estimates",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:estimation:task",
+          "node:estimation:estimate"
+        ]
+      },
+      "target": {
+        "systems": [
+          "archimate4",
+          "bpmn",
+          "dfd",
+          "wbs",
+          "safe"
+        ],
+        "families": [
+          "asset",
+          "behavior",
+          "information",
+          "scope",
+          "delivery-intent",
+          "connector"
+        ]
+      },
+      "when": "The estimate concerns creating/changing the target under an explicit scope; it is not an intrinsic numerical property of the object.",
+      "instanceChecks": [
+        "C11",
+        "C15",
+        "C17",
+        "C19"
+      ],
+      "specialTargetPolicy": "Explicit scope selection only for connectors/reference objects; excluded from automatic implementation-gap denominators."
+    },
+    {
+      "id": "BR18",
+      "label": "Estimation sizes an interaction change",
+      "predicate": "bridge:estimates",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:estimation:task",
+          "node:estimation:estimate"
+        ]
+      },
+      "target": {
+        "types": [
+          "derived:universal:relation"
+        ]
+      },
+      "when": "The change scope concerns the backed relation, with contribution identity counted once.",
+      "instanceChecks": [
+        "C07",
+        "C11",
+        "C15",
+        "C19"
+      ]
+    },
+    {
+      "id": "BR19",
+      "label": "WBS phase corresponds to schedule phase",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:wbs:phase"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:planning:phase"
+        ]
+      },
+      "when": "The scope phase and calendar grouping intentionally describe aligned phases; neither hierarchy or date owner is overwritten.",
+      "instanceChecks": [
+        "C10",
+        "C12",
+        "C15",
+        "C20"
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR20",
+      "label": "WBS and architecture packages correspond",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:wbs:work-package",
+          "node:wbs:planning-package"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:archimate4:workPackage"
+        ]
+      },
+      "when": "The authored work scope and planning horizon justify correspondence. A future planning package is not executable task detail.",
+      "instanceChecks": [
+        "C12",
+        "C15",
+        "C20"
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR21",
+      "label": "WBS and architecture deliverables correspond",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:wbs:deliverable"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:archimate4:deliverable"
+        ]
+      },
+      "when": "Both concepts describe the same intended result in the reviewed scope, while retaining independent notation contracts.",
+      "instanceChecks": [
+        "C12",
+        "C15",
+        "C20"
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR22",
+      "label": "Dependency sketch maps to executable work",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:dependencies:task"
+        ]
+      },
+      "target": {
+        "types": [
+          "native:work_item"
+        ]
+      },
+      "when": "A reviewed sketch item has an exact canonical execution-work counterpart; use reuse/promotion review and never copy status automatically.",
+      "instanceChecks": [
+        "C14",
+        "C15",
+        "C20"
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR23",
+      "label": "Dependency sketch milestone maps to schedule milestone",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:dependencies:milestone"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:planning:milestone"
+        ]
+      },
+      "when": "The sketch and calendar marker deliberately refer to the same coordination point. Dependency direction and lag still need explicit selection.",
+      "instanceChecks": [
+        "C10",
+        "C15",
+        "C20"
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR24",
+      "label": "Topic is refined into a typed record",
+      "predicate": "bridge:refines",
+      "status": "proposed-candidate-only",
+      "source": {
+        "families": [
+          "delivery-intent",
+          "requirement",
+          "decision"
+        ],
+        "systems": [
+          "structree",
+          "archimate4",
+          "safe"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:mindmap:topic",
+          "node:universal:concept"
+        ]
+      },
+      "when": "The typed record is a reviewed refinement of this retained discovery topic; keep provenance and use an explicit promotion workflow.",
+      "instanceChecks": [
+        "C14",
+        "C15",
+        "C20"
+      ]
+    },
+    {
+      "id": "BR25",
+      "label": "Risk concerns an architecture object or relation",
+      "predicate": "bridge:concerns",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:safe_risk",
+          "node:safe:risk",
+          "node:safe:aiRisk"
+        ]
+      },
+      "target": {
+        "systems": [
+          "archimate4",
+          "bpmn",
+          "dfd",
+          "universal"
+        ],
+        "families": [
+          "asset",
+          "behavior",
+          "information",
+          "connector",
+          "relation-reference"
+        ]
+      },
+      "when": "The risk statement identifies this exact exposure; native mitigation work and authored risk disposition stay with the risk owner.",
+      "instanceChecks": [
+        "C15"
+      ],
+      "specialTargetPolicy": "Explicit scope selection only for connectors/reference objects; excluded from automatic implementation-gap denominators."
+    },
+    {
+      "id": "BR26",
+      "label": "Test specification covers a modeled target",
+      "predicate": "bridge:verifies-specification",
+      "status": "proposed-candidate-only",
+      "source": {
+        "families": [
+          "test-specification"
+        ],
+        "sourceKinds": [
+          "dot-local"
+        ]
+      },
+      "target": {
+        "systems": [
+          "archimate4",
+          "bpmn",
+          "dfd"
+        ],
+        "families": [
+          "asset",
+          "behavior",
+          "information",
+          "connector"
+        ]
+      },
+      "when": "The test specification describes verification of the target. An execution observation is separate and revision-bound.",
+      "instanceChecks": [
+        "C14",
+        "C15",
+        "C18"
+      ],
+      "specialTargetPolicy": "Explicit scope selection only for connectors/reference objects; excluded from automatic implementation-gap denominators."
+    },
+    {
+      "id": "BR27",
+      "label": "Test specification covers an interaction",
+      "predicate": "bridge:verifies-specification",
+      "status": "proposed-candidate-only",
+      "source": {
+        "families": [
+          "test-specification"
+        ],
+        "sourceKinds": [
+          "dot-local"
+        ]
+      },
+      "target": {
+        "types": [
+          "derived:universal:relation"
+        ]
+      },
+      "when": "The test specification exercises a property of the backed interaction.",
+      "instanceChecks": [
+        "C07",
+        "C14",
+        "C15",
+        "C18"
+      ]
+    },
+    {
+      "id": "BR28",
+      "label": "Object uses a typed view as context",
+      "predicate": "bridge:uses-view",
+      "status": "proposed-candidate-only",
+      "source": {},
+      "target": {
+        "types": [
+          "node:universal:view"
+        ]
+      },
+      "when": "The target view is intentionally the navigation/read-only embedded explanation of this source. This link does not assert work coverage of its members.",
+      "instanceChecks": [
+        "C06",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "specialTargetPolicy": "Explicit scope selection only for connectors/reference objects; excluded from automatic implementation-gap denominators."
+    },
+    {
+      "id": "BR29",
+      "label": "Native planning interval contextualizes schedule scope",
+      "predicate": "bridge:planning-context",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:safe_pi",
+          "native:safe_iteration"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:planning:scope",
+          "node:planning:phase"
+        ]
+      },
+      "when": "The schedule scope intentionally falls within this planning interval. Resolve disagreements without silently copying dates or ownership.",
+      "instanceChecks": [
+        "C10",
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR30",
+      "label": "Native delivery concept has a retained modeled correspondence",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {},
+      "target": {},
+      "when": "Both records intentionally persist for different purposes; prefer rendering/reusing the native source before adding a modeled twin. Exact current instance qualifications decide the correspondence.",
+      "instanceChecks": [
+        "C14",
+        "C15",
+        "C20"
+      ],
+      "pairs": [
+        [
+          "native:safe_portfolio",
+          "node:safe:portfolio"
+        ],
+        [
+          "native:safe_art",
+          "node:safe:art"
+        ],
+        [
+          "native:safe_team",
+          "node:safe:agileTeam"
+        ],
+        [
+          "native:safe_pi",
+          "node:safe:pi"
+        ],
+        [
+          "native:safe_iteration",
+          "node:safe:iteration"
+        ],
+        [
+          "native:safe_capability",
+          "node:safe:capability"
+        ],
+        [
+          "native:safe_risk",
+          "node:safe:risk"
+        ],
+        [
+          "native:safe_value_stream",
+          "node:safe:developmentValueStream"
+        ],
+        [
+          "native:safe_value_stream",
+          "node:safe:operationalValueStream"
+        ],
+        [
+          "native:safe_objective",
+          "node:safe:piObjective"
+        ],
+        [
+          "native:safe_objective",
+          "node:safe:keyResult"
+        ],
+        [
+          "native:safe_objective",
+          "node:safe:portfolioOutcome"
+        ],
+        [
+          "native:safe_objective",
+          "node:safe:artOutcome"
+        ],
+        [
+          "native:safe_objective",
+          "node:safe:piOutcome"
+        ],
+        [
+          "native:safe_objective",
+          "node:safe:teamOutcome"
+        ],
+        [
+          "native:feature",
+          "node:safe:feature"
+        ],
+        [
+          "native:work_item",
+          "node:safe:story"
+        ],
+        [
+          "native:work_item",
+          "node:safe:enabler"
+        ],
+        [
+          "native:work_item",
+          "node:safe:defect"
+        ]
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR31",
+      "label": "Delivery scope enables an architecture capability",
+      "predicate": "bridge:enables",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:work_item",
+          "native:safe_capability",
+          "node:safe:capability"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:archimate4:capability"
+        ]
+      },
+      "when": "The delivery work/capability contributes the change needed for this organizational or system ability. The two capability meanings remain different and enabled does not mean measured as achieved.",
+      "instanceChecks": [
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR32",
+      "label": "Planning scope plans delivery of explicit scope",
+      "predicate": "bridge:plans-delivery-of",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:planning:scope",
+          "node:planning:phase"
+        ]
+      },
+      "target": {
+        "types": [
+          "native:project",
+          "native:feature",
+          "node:wbs:project",
+          "node:wbs:phase",
+          "node:wbs:deliverable",
+          "node:wbs:work-package",
+          "node:wbs:planning-package",
+          "node:archimate4:workPackage",
+          "node:archimate4:deliverable",
+          "node:archimate4:plateau",
+          "node:archimate4:grouping",
+          "node:safe:epic",
+          "node:safe:capability",
+          "node:safe:feature",
+          "node:safe:release"
+        ]
+      },
+      "when": "This schedule grouping intentionally plans a reviewed delivery scope or transition. Bind exact members/revisions where scope is dynamic; only canonical queued tasks receive actual planning schedules.",
+      "instanceChecks": [
+        "C10",
+        "C14",
+        "C15",
+        "C17",
+        "C22"
+      ]
+    },
+    {
+      "id": "BR33",
+      "label": "Estimation root or section defines the estimated scope",
+      "predicate": "bridge:estimates",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:estimation:root",
+          "node:estimation:section"
+        ]
+      },
+      "target": {
+        "types": [
+          "native:project",
+          "native:feature",
+          "native:scenario",
+          "native:work_item",
+          "native:safe_capability",
+          "node:wbs:project",
+          "node:wbs:phase",
+          "node:wbs:deliverable",
+          "node:wbs:work-package",
+          "node:wbs:planning-package",
+          "node:archimate4:workPackage",
+          "node:archimate4:deliverable",
+          "node:archimate4:applicationComponent",
+          "node:planning:scope"
+        ]
+      },
+      "when": "The root/section defines the scope of its estimate subtree. This scope link contributes no points; only canonical estimate descendants count, once per declared rollup scope.",
+      "instanceChecks": [
+        "C11",
+        "C15",
+        "C17",
+        "C19"
+      ]
+    },
+    {
+      "id": "BR34",
+      "label": "BPMN behavior corresponds to a data transformation",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "node:bpmn:process",
+          "node:bpmn:task",
+          "node:bpmn:sub-process",
+          "node:bpmn:call-activity"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:dfd:process"
+        ]
+      },
+      "when": "The BPMN activity/process and DFD transformation describe related behavioral aspects at declared boundaries. Control, message and data-flow edges are not equated.",
+      "instanceChecks": [
+        "C09",
+        "C13",
+        "C15",
+        "C20"
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR35",
+      "label": "Native requirement or goal corresponds to architecture intent",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {},
+      "target": {},
+      "when": "The native record and architecture concept describe comparable intent in a declared scope/state. Preserve agreement status, normative text and independent source ownership.",
+      "instanceChecks": [
+        "C14",
+        "C15",
+        "C20"
+      ],
+      "pairs": [
+        [
+          "native:prr",
+          "node:archimate4:requirement"
+        ],
+        [
+          "native:project_goal",
+          "node:archimate4:goal"
+        ]
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR36",
+      "label": "Participant or boundary entity corresponds to architecture responsibility",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {},
+      "target": {},
+      "when": "Review whether the endpoint means an actual actor, a responsibility role, a collaboration or an external application at the selected boundary. Similar names and lane placement alone do not establish correspondence.",
+      "instanceChecks": [
+        "C09",
+        "C13",
+        "C15",
+        "C20"
+      ],
+      "pairs": [
+        [
+          "node:bpmn:participant",
+          "node:archimate4:businessActor"
+        ],
+        [
+          "node:bpmn:participant",
+          "node:archimate4:role"
+        ],
+        [
+          "node:bpmn:lane",
+          "node:archimate4:role"
+        ],
+        [
+          "node:dfd:external-entity",
+          "node:archimate4:businessActor"
+        ],
+        [
+          "node:dfd:external-entity",
+          "node:archimate4:applicationComponent"
+        ],
+        [
+          "native:safe_team",
+          "node:archimate4:collaboration"
+        ]
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR37",
+      "label": "Delivery objective or outcome corresponds to architecture intent",
+      "predicate": "bridge:corresponds-to",
+      "status": "proposed-candidate-only",
+      "source": {},
+      "target": {},
+      "when": "The authored objective kind, scope and measurement semantics justify this correspondence. An objective target, outcome observation and achieved architecture state remain different facts.",
+      "instanceChecks": [
+        "C14",
+        "C15",
+        "C20"
+      ],
+      "pairs": [
+        [
+          "native:safe_objective",
+          "node:archimate4:goal"
+        ],
+        [
+          "native:safe_objective",
+          "node:archimate4:outcome"
+        ],
+        [
+          "node:safe:objective",
+          "node:archimate4:goal"
+        ],
+        [
+          "node:safe:piObjective",
+          "node:archimate4:goal"
+        ],
+        [
+          "node:safe:portfolioOutcome",
+          "node:archimate4:outcome"
+        ],
+        [
+          "node:safe:artOutcome",
+          "node:archimate4:outcome"
+        ],
+        [
+          "node:safe:piOutcome",
+          "node:archimate4:outcome"
+        ],
+        [
+          "node:safe:teamOutcome",
+          "node:archimate4:outcome"
+        ]
+      ],
+      "symmetricCandidate": true
+    },
+    {
+      "id": "BR38",
+      "label": "Delivery item contributes to a stated outcome",
+      "predicate": "bridge:contributes-to",
+      "status": "proposed-candidate-only",
+      "source": {
+        "types": [
+          "native:work_item",
+          "native:feature",
+          "native:safe_capability",
+          "node:safe:feature",
+          "node:safe:capability",
+          "node:safe:enabler",
+          "node:safe:story"
+        ]
+      },
+      "target": {
+        "types": [
+          "native:safe_objective",
+          "node:archimate4:goal",
+          "node:archimate4:outcome",
+          "node:safe:objective",
+          "node:safe:piObjective",
+          "node:safe:portfolioOutcome",
+          "node:safe:artOutcome",
+          "node:safe:piOutcome",
+          "node:safe:teamOutcome"
+        ]
+      },
+      "when": "Prefer the existing native objective/goal/assignment relation where it owns this meaning and expose the inverse for navigation. Add a bridge only for otherwise unsupported targets; contribution is not proof of achieved business value.",
+      "instanceChecks": [
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "BR39",
+      "label": "BPMN scope is readable from child to its pool or container",
+      "predicate": "member-of",
+      "status": "proposed-candidate-only",
+      "source": {},
+      "target": {},
+      "when": "Offer a normalized child-to-container read for actual process, participant and lane scope. Retain the source field or bounded resolver path, scope axis and direct/inherited/inferred status; inverse contains is a read of the same fact. Source fields and scope resolution exist today; this normalized projection and grouping UX are proposed.",
+      "instanceChecks": [
+        "C09",
+        "C16",
+        "C22",
+        "C24",
+        "C25"
+      ],
+      "pairs": [
+        [
+          "node:bpmn:lane",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:lane",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:lane",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:start-event",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:start-event",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:start-event",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:start-event",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:intermediate-catch-event",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:intermediate-catch-event",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:intermediate-catch-event",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:intermediate-catch-event",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:intermediate-throw-event",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:intermediate-throw-event",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:intermediate-throw-event",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:intermediate-throw-event",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:boundary-event",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:boundary-event",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:boundary-event",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:boundary-event",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:end-event",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:end-event",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:end-event",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:end-event",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:task",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:task",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:task",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:task",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:sub-process",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:sub-process",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:sub-process",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:sub-process",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:call-activity",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:call-activity",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:call-activity",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:call-activity",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:exclusive-gateway",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:exclusive-gateway",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:exclusive-gateway",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:exclusive-gateway",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:inclusive-gateway",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:inclusive-gateway",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:inclusive-gateway",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:inclusive-gateway",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:parallel-gateway",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:parallel-gateway",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:parallel-gateway",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:parallel-gateway",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:event-based-gateway",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:event-based-gateway",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:event-based-gateway",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:event-based-gateway",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:complex-gateway",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:complex-gateway",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:complex-gateway",
+          "node:bpmn:participant"
+        ],
+        [
+          "node:bpmn:complex-gateway",
+          "node:bpmn:lane"
+        ],
+        [
+          "node:bpmn:data-object",
+          "node:bpmn:process"
+        ],
+        [
+          "node:bpmn:data-object",
+          "node:bpmn:sub-process"
+        ],
+        [
+          "node:bpmn:data-object",
+          "node:bpmn:participant"
+        ]
+      ],
+      "mechanism": "derived-owner-backed-membership",
+      "membershipKind": "bpmn-scope",
+      "inverseRead": "contains",
+      "writePolicy": "Patch the authoritative BPMN fields with scope-aware Add/Remove/Move; never author a competing member-of edge."
+    },
+    {
+      "id": "BR40",
+      "label": "Explicit collection groups selected reusable objects",
+      "predicate": "member-of",
+      "status": "proposed-candidate-only",
+      "source": {},
+      "target": {
+        "types": [
+          "node:archimate4:grouping",
+          "node:bpmn:group"
+        ]
+      },
+      "when": "The user deliberately adds the source to a non-owning reading/analysis collection. When an existing domain relation owns this exact meaning, project it with provenance; otherwise author one canonical collection membership. Do not equate every ArchiMate composition/aggregation or BPMN group overlap with this collection meaning.",
+      "instanceChecks": [
+        "C15",
+        "C16",
+        "C22",
+        "C26"
+      ],
+      "mechanism": "owner-projection-or-single-canonical-collection-relation",
+      "membershipKind": "non-owning-collection",
+      "inverseRead": "contains",
+      "writePolicy": "One explicit Add/Remove/Move or highlighted drop action; preserve domain grouping semantics and do not duplicate authoritative membership."
+    },
+    {
+      "id": "BR41",
+      "label": "Non-participating context is deliberately grouped with a pool",
+      "predicate": "context-member-of",
+      "status": "proposed-candidate-only",
+      "source": {
+        "excludeTypes": [
+          "node:bpmn:boundary-event",
+          "node:bpmn:call-activity",
+          "node:bpmn:complex-gateway",
+          "node:bpmn:data-object",
+          "node:bpmn:end-event",
+          "node:bpmn:event-based-gateway",
+          "node:bpmn:exclusive-gateway",
+          "node:bpmn:inclusive-gateway",
+          "node:bpmn:intermediate-catch-event",
+          "node:bpmn:intermediate-throw-event",
+          "node:bpmn:lane",
+          "node:bpmn:parallel-gateway",
+          "node:bpmn:start-event",
+          "node:bpmn:sub-process",
+          "node:bpmn:task",
+          "node:bpmn:participant"
+        ]
+      },
+      "target": {
+        "types": [
+          "node:bpmn:participant"
+        ]
+      },
+      "when": "A foreign work item, view/relation reference or other explicitly non-participating context is intentionally grouped with this pool. This is context collection membership, not BPMN execution/process scope. For a represented BPMN process prefer the existing participant.processId reference; scope-capable BPMN elements use owner-backed scope membership instead.",
+      "instanceChecks": [
+        "C09",
+        "C15",
+        "C16",
+        "C22",
+        "C24",
+        "C26"
+      ],
+      "mechanism": "single-canonical-context-membership",
+      "membershipKind": "context-only",
+      "inverseRead": "contains",
+      "writePolicy": "Author one context relation and preserve its kind in shared membership reads; never add BPMN scope properties to a foreign node."
+    }
+  ],
+  "instanceChecks": {
+    "C01": "Resolve canonical source identity, workspace/model scope, source availability and the actually mounted profile/version. Type-pair availability does not prove an endpoint instance is available.",
+    "C02": "Validate the full owner schema, relationship properties and guards. Reject stale source/model checksums; use the existing owner writer and receipt recovery path.",
+    "C03": "Evaluate self-link/parallel-link limits, incoming/outgoing cardinality, topology and scope rules for the chosen relationship against the actual objects. A type diagonal is not a self-link.",
+    "C04": "An informational universal link has no implicit lifecycle, queue, scheduling, estimation-rollup, ownership, approval or verification effect. Custom requires its authored verb.",
+    "C05": "An is-the-same assertion requires distinct endpoints and a deliberate same-thing judgment; do not infer it from labels, family, visual overlap or a correspondence. Merge is a separate guarded operation.",
+    "C06": "Resolve a view reference by modelId+viewId, including target availability and actual current view type/profile; preserve its immutable canonical address and avoid implicit membership propagation.",
+    "C07": "Resolve a relation pointer to its existing backing edge/native slot and owner. No independent pointer source mutation; retain missing-source diagnostics and bound reference traversal.",
+    "C08": "ArchiMate junctions retain incident-type consistency and effective endpoint checks. Generic bridges do not turn junctions into cross-language Boolean operators or establish formal ArchiMate conformance.",
+    "C09": "For BPMN validate process/participant/lane scope, event/gateway/sequence/message-flow constraints and exact instance properties. Bridges do not turn BPMN control flow into task or calendar dependencies.",
+    "C10": "For Planning validate complete queued work-item identity, one canonical date window, dates/lag, acyclic constraints and evidence-bound readiness. Generic bridges do not schedule other node types.",
+    "C11": "For Estimation validate one-parent acyclic parent-of structure, O<=M<=P and units; only explicit estimate contributions roll up. Cross-links never add points.",
+    "C12": "For WBS validate permitted decomposition pairs, one parent and acyclic hierarchy. Scope decomposition does not imply temporal dependency or native task parentage.",
+    "C13": "For DFD validate the process endpoint rule and required payload label. A data-flow arrow is not execution or control order.",
+    "C14": "For native records use the owner relation/intent/task workflow with its role/target, checksum, claim, queue and lifecycle guards. A projection is not a new writer.",
+    "C15": "For a curated bridge confirm the exact authored purpose, granularity, scope/state, direction and target revision. Similar types only nominate a candidate; no automatic equivalence or truth inference.",
+    "C16": "For grouping, view embedding and intersecting shapes keep geometry, display order and occurrences separate from authoritative membership and ownership.",
+    "C17": "A whole design scope/view commitment needs explicit members or a versioned scope snapshot/live-scope policy. Display/query changes produce reviewable drift rather than silent commitment expansion.",
+    "C18": "Verification links identify planned/specification coverage. Passing observations need the exact criterion/target revision, procedure, evidence and limits; completion is not acceptance.",
+    "C19": "Estimation correspondence must declare change scope, distinct contribution IDs and unknown coverage. SP, hours, currency, WSJF and calendar duration are separate quantities.",
+    "C20": "Representation correspondence is symmetric only by declared policy and never transitively inferred; preserve independent owners and use existing native display before creating modeled twins.",
+    "C21": "Native knowledgeGraph relation strings and structured memory assertions remain authored extension mechanisms; predicate spelling alone does not declare a catalog rule or operational behavior.",
+    "C22": "Disambiguate a visual group from organization, semantic collection, decomposition and query result. No linking, collapsing, intersection or containment geometry implicitly connects every member.",
+    "C23": "Junctions, gateways, annotations, grouping and reference objects are excluded from a default implementation-gap denominator. An explicit selected scope may opt into work about their behavior or meaning; a family rule never creates such work automatically.",
+    "C24": "BPMN property references exist only on owners declaring that exact field and resolve to eligible current-version BPMN entities in the model context. Participant processId allows only top-level process; validate event message kinds and boundary attachment. calledProcessId, activityId and messageId are invocation, attachment and payload references, not containment. A message-flow payload belongs to the backing relationship, not its derived pointer.",
+    "C25": "Derive member-of from the authoritative BPMN scope field or an explicit bounded resolver path, with direct/inherited/inferred status and source provenance. Reject cycles/conflicts and preserve multi-pool ambiguity. Do not materialize a second editable membership edge, flatten a subprocess, infer boundary-event lane membership, or reparent an attached boundary event independently. Add/Remove/Move must prepare a consistent domain-field edit and revalidate affected flows; removing one field may leave inherited membership.",
+    "C26": "Explicit collection/context membership has one authoritative relation where no owner slot owns that meaning, with a declared membership kind and derived inverse only. Foreign context grouped with a pool never acquires BPMN process membership; do not write participantId on a foreign type. For Add/Remove/Move or highlighted drop, preserve identity, reject self/cyclic grouping per policy, and require an explicit grouping action. Ordinary links and geometry overlap only affect rendering, never membership."
+  },
+  "identityPolicies": {
+    "sameType": "Reuse the same canonical source instance across views; distinct instances of this type remain distinct. Equality of type/name is not equivalence.",
+    "crossType": "Keep both canonical source types/owners. A correspondence/refinement is considered only when an explicit rule and instance evidence justify it; never infer equivalence.",
+    "pointer": "Reuse by the exact target address/backing relationship identity. A view/relation pointer is not a clone of its target and cannot be arbitrarily retargeted."
+  },
+  "existingUniversalPolicy": {
+    "context": [
+      "universal:relates",
+      "universal:custom"
+    ],
+    "prerequisite": "universal:depends-on is technically available for composed endpoints but requires an authored prerequisite meaning; no workflow/schedule side effect.",
+    "identity": "universal:is-the-same is technically available only as an explicit identity assertion between distinct instances; it is not contextual linking and is never proposed by a family rule.",
+    "annotation": "universal:annotates source must be universal:annotation; targets can be any composed node type, including special references.",
+    "sourceFiles": [
+      "src/subsystems/base/universal.ts",
+      "src/diagrams/packs/universal.ts",
+      "src/diagrams/composition.ts"
+    ]
+  },
+  "extensions": {
+    "nativeKnowledgeGraph": "Native knowledgeGraph.relations supports owner-validated authored relationType strings; not a fixed typed predicate inventory.",
+    "structuredMemory": "Structured memory assertions can reference canonical objects with authored predicates and evidence; they do not create a runtime vocabulary rule."
+  },
+  "existingBpmnPropertyReferencePolicy": {
+    "inventory": "vocabulary-inventory.json#bpmnPropertyReferences",
+    "nodeColumn": "existing_domain_property_reference_paths",
+    "backingRelationshipColumn": "existing_backing_relationship_reference_paths",
+    "meaning": "These fields already exist, but their normalized graph/query projections are proposed. Backing-relationship entries apply only when the derived pointer resolves to that exact relationship type; they do not make the pointer writable."
+  },
+  "ownerFieldSemantics": {
+    "meaning": "owner, source_owner and target_owner classify the logical vocabulary or native registry. They are not a universal filesystem directory, public API selection or write-authority map.",
+    "routing": "Resolve the actual canonical source and its current writer through domainSourceOwner or the native source service; retain checksum, workflow and receipt guards. A rendered occurrence never owns its source.",
+    "sourceFiles": [
+      "src/subsystems/domain-objects/storage.ts",
+      "src/app/structree-object-service.ts"
+    ],
+    "exceptions": [
+      {
+        "inventoryId": "node:universal:annotation",
+        "logicalOwner": "universal",
+        "currentDomainOwner": "annotations",
+        "note": "Special annotation routing takes precedence over its universal vocabulary classification."
+      },
+      {
+        "inventoryId": "node:universal:concept",
+        "logicalOwner": "universal",
+        "currentDomainOwner": "objects",
+        "note": "Universal concept falls back to the shared object owner."
+      },
+      {
+        "inventoryId": "native:work_item",
+        "logicalOwner": "progress",
+        "publicSubsystem": "tasks",
+        "note": "Managed work uses the task source service/layout; graph and native registry classification retain progress. Resolve the actual source rather than deriving a path from owner."
+      }
+    ]
+  },
+  "membershipInterface": {
+    "status": "proposed-shared-read-and-guarded-grouping-UX;not-current-runtime-predicates",
+    "direction": "child/member -> group/pool/container; inverse contains is derived from the same authoritative fact",
+    "preservedFields": [
+      "memberReference",
+      "containerReference",
+      "membershipKind",
+      "scopeAxis",
+      "directInheritedOrInferred",
+      "sourceOwner",
+      "sourceReference",
+      "sourcePathOrBoundedDerivation",
+      "sourceRevision",
+      "editRoute"
+    ],
+    "membershipKinds": [
+      "bpmn-scope",
+      "non-owning-collection",
+      "context-only"
+    ],
+    "poolBehavior": "Pool/participant occurrences behave as group backgrounds; linked intersecting nodes paint above them. Ordinary relations and overlap do not create any membership kind.",
+    "edits": "Common Add/Remove/Move controls or an explicit highlighted drop route BPMN membership to its authoritative source fields. For a collection/context without such an owner slot, write one canonical relation. Derived membership and inverse contains are never independent writers.",
+    "inheritance": "Show the reason for inherited scope before editing. A remove action cannot simply delete a nonexistent direct field, and a move cannot silently flatten a subprocess or detach/reparent a boundary event.",
+    "nonMembershipReferences": [
+      "participant.processId represents its top-level process",
+      "boundary-event.activityId attaches to an activity",
+      "call-activity.calledProcessId invokes a process",
+      "event/message-flow.messageId identifies payload"
+    ]
+  },
+  "analysisCounts": {
+    "types": 250,
+    "orderedPairs": 62500,
+    "typeDiagonalPairs": 250,
+    "pairsWithExistingDomainRelation": 3070,
+    "pairsWithExistingDomainPropertyReference": 66,
+    "pairsWithBackingRelationshipReference": 1,
+    "pairsWithNativeDescriptorRelation": 80,
+    "pairsWithOwnerReferences": 15,
+    "pairsWithProposedBridge": 2248,
+    "pairsWithNoCuratedBridge": 60252,
+    "domainRelationTriples": 5121,
+    "domainPropertyReferenceTriples": 68,
+    "backingRelationshipReferenceTriples": 1,
+    "nativeDescriptorTriples": 98,
+    "ownerReferenceTriples": 39,
+    "annotationAdmissiblePairs": 250,
+    "ruleMatchCounts": {
+      "BR01": 95,
+      "BR02": 117,
+      "BR03": 95,
+      "BR04": 1,
+      "BR05": 1,
+      "BR06": 4,
+      "BR07": 8,
+      "BR08": 2,
+      "BR09": 24,
+      "BR10": 4,
+      "BR11": 5,
+      "BR12": 2,
+      "BR13": 154,
+      "BR14": 109,
+      "BR15": 1,
+      "BR16": 8,
+      "BR17": 218,
+      "BR18": 2,
+      "BR19": 2,
+      "BR20": 4,
+      "BR21": 2,
+      "BR22": 2,
+      "BR23": 2,
+      "BR24": 50,
+      "BR25": 144,
+      "BR26": 141,
+      "BR27": 3,
+      "BR28": 250,
+      "BR29": 4,
+      "BR30": 38,
+      "BR31": 3,
+      "BR32": 30,
+      "BR33": 28,
+      "BR34": 8,
+      "BR35": 4,
+      "BR36": 12,
+      "BR37": 16,
+      "BR38": 63,
+      "BR39": 58,
+      "BR40": 500,
+      "BR41": 234
+    },
+    "csvBytes": 22185484,
+    "gzipBytes": 941168,
+    "csvSha256": "1d910ba59654d2eb6158f5d5f1438fe363d46d57a92ab511264657acc597e907",
+    "gzipSha256": "969ec5fad53500649d6e9ceaa6f54e8ba5c0d8b151422db9b974b2554b071fc3"
+  }
+}

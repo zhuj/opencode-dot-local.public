@@ -1,0 +1,2887 @@
+{
+  "schemaVersion": 1,
+  "title": "Bounded Schematic compaction and incremental routing: Stage 2",
+  "method": {
+    "runtime": {
+      "bun": "1.4.5",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "execution": "Fresh disposable Bun process for every sample; all measured processes run serially in the same workspace.",
+    "reference": "Unmodified 8fe637e engine, the previously published Auto channel implementation.",
+    "candidate": "Immutable 98825a5 checkout plus the listed algorithm/test/harness overlays; ongoing backend changes were excluded.",
+    "timingBoundaries": {
+      "planner": "planSchematicLayout call only.",
+      "subprocess": "Child startup, imports, planning, optional private plan output, result flush and exit.",
+      "timeouts": "20,000 ms child-process deadlines; no completed plan returned. They are censored subprocess observations, not measured planner runtimes or product timeouts."
+    },
+    "repetitions": "Three fresh samples per completed arrangement and candidate incremental scenario; one bounded sample for each costly incremental reference.",
+    "speedupRule": "Only compare the reference subprocess deadline against candidate median subprocess time for a lower bound. Planner medians are reported separately.",
+    "inputControl": "Each reference/candidate pair reads identical model/profile files and effective layout options. The six edit fixtures are constructed from one previously applied reference Auto plan, structurally and semantically validated, then never mutated by planning.",
+    "auditControl": "Every final candidate plan hash matches a full independent applied-geometry audit. All three samples also have identical operation geometry hashes. Audits reconstruct physical anchors and port sides from the applied document and use the original semantic-sharing predicate.",
+    "privacy": "Only aggregate counts, timings, dimensions, options and hashes are included. Graph contents, identifiers, paths and raw warnings remain outside the repository."
+  },
+  "sources": {
+    "reference": {
+      "gitHead": "8fe637ea0ccbb2d62cb692e879f3c70b96d41ce4",
+      "sourceSha256": "175e7478ba7be8d42478fba38824994568c9b681f19fc647b33193070aaab4b5",
+      "sourceFiles": 812,
+      "libavoidWasmSha256": "d17aa83a84896e65b15f4453913dac00953f4f698c7c271d43c5e93ea9ac16ac"
+    },
+    "candidate": {
+      "gitHead": "98825a59a23a0e02074cd405df59945f246bf1d9",
+      "sourceSha256": "7b4fe48c0b30434af9c487e52ba6274d617fc36fa6b2792974f7fecd99b90d0a",
+      "sourceFiles": 819,
+      "libavoidWasmSha256": "d17aa83a84896e65b15f4453913dac00953f4f698c7c271d43c5e93ea9ac16ac"
+    },
+    "overlayFiles": {
+      "src/diagrams/schematic-channels.ts": "61ce0c7532a10e589d7f6eaae4edb9ae960fce24893c3719d1165e3daac4b7ed",
+      "src/diagrams/schematic-compaction.ts": "9e90326543a34a97c72f574dea80292e18e2a3528fe29abdd532070106136d2e",
+      "src/diagrams/schematic-route-validation.ts": "1c9915ba93c1d8da327d4e7f89a1afc52318c2630ebfda9134860af2e3b1ec08",
+      "src/diagrams/schematic-work-budget.ts": "4f6fc10e152c0248935bfd93d080a2e1e6984a63088cd136fea78a11b026732c",
+      "src/diagrams/schematic-routing.ts": "d1699cc4998773700e255e147dc8779264423e2bba30fdb66b21a67d73cb8434",
+      "src/diagrams/schematic-layout.ts": "416a5dfbc32de6cc6a42d6404bc11503096fe94aa37516a064bfe205e7dd160c",
+      "src/diagrams/__tests__/schematic-channels.test.ts": "5252dda393ea949d409c3444e135434436a83e1ac1db4c2d7e5b359896140b13",
+      "src/diagrams/__tests__/schematic-compaction.test.ts": "c940215856a7d3ba6f892f8ddce5745e3106b13f16480a99c5d42cebe753bf27",
+      "src/diagrams/__tests__/schematic-reuse.test.ts": "df89bb1869620f435d2b7a81971dfc58c861881f7c1ea5566aa74db0a09c0c28",
+      "scripts/prepare-schematic-incremental.ts": "59196a7a608dacb3c13e5663fd97fe928d5c29317892f18a8fb54844ea5b8bf4",
+      "scripts/benchmark-schematic.ts": "ceecf020311b5bb382e106601f75a31f3166fac4a63f872b5664f40deec71b9c"
+    },
+    "benchmarkHarnessSha256": "ceecf020311b5bb382e106601f75a31f3166fac4a63f872b5664f40deec71b9c",
+    "fixturePreparerSha256": "59196a7a608dacb3c13e5663fd97fe928d5c29317892f18a8fb54844ea5b8bf4"
+  },
+  "fixtureManifest": {
+    "originalModelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+    "originalProfileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+    "seedPlanSha256": "d7df51402ed09a15b441b803d74b3a7d10c7b708bfbe7ebdb81712c7776f82cb",
+    "baseModelSha256": "0b217e27f6302c70b29e19253df9e7bed4a87239edb1a0d380d530cfe7fd491a",
+    "selectedNodeIncidentEdges": 3,
+    "sharedFamilySize": 2,
+    "skipped": {},
+    "scenarios": {
+      "unchanged": {
+        "description": "Previously applied complete layout; no edit.",
+        "modelSha256": "0b217e27f6302c70b29e19253df9e7bed4a87239edb1a0d380d530cfe7fd491a",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 0,
+        "changedEdges": 0
+      },
+      "move-node": {
+        "description": "One connected node moved 24 units across the hierarchy axis.",
+        "modelSha256": "8d9a9ee740bf86ec718568b60c8d895f39dfe37a6f3afec0b1bd7675de65d566",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 1,
+        "changedEdges": 0
+      },
+      "edge-title": {
+        "description": "One edge receives a different authored title; a shared endpoint family is preferred.",
+        "modelSha256": "f7f74d5bd59d1d39c99183fec303f32ef45e8124c55dcfa3ca36b867e4bec0d7",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 0,
+        "changedEdges": 1
+      },
+      "edge-type": {
+        "description": "One edge changes to a compatible cloned type; its endpoint schema allowlists admit that type.",
+        "modelSha256": "dc74c8c3c1842d8f6fd4ace95bf4c463c340c1b9e7af2c8053405ec36ca55942",
+        "profileSha256": "7880b92d8b7b2378d1fca018d08750149485ebfc6befddca51a70acb5cb7e2f1",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 0,
+        "changedEdges": 1
+      },
+      "port-label": {
+        "description": "One source slot name and envelope change; still valid routes may be reused.",
+        "modelSha256": "65de496ceb56915b1676958524f662086c9c39bda413ab458bb977d766114303",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 1,
+        "changedEdges": 0
+      },
+      "new-obstacle": {
+        "description": "One isolated node occupies an existing route corridor without overlapping any prior node envelope.",
+        "modelSha256": "58ada7bb928f981d28b918f2cb2bfb4587121fefeb1165f191c467daf0248ec6",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 470,
+        "edges": 1253,
+        "changedNodes": 1,
+        "changedEdges": 0
+      }
+    }
+  },
+  "arrangement": [
+    {
+      "direction": "right",
+      "options": {
+        "operation": "arrange-route",
+        "arrangement": "staggered",
+        "direction": "right",
+        "spacing": 72,
+        "routingSpace": "auto",
+        "inducedNodes": null
+      },
+      "reference": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 30000,
+        "plannerSamplesMs": [
+          1127.072054,
+          1091.1298849999998,
+          1147.3924590000001
+        ],
+        "plannerMedianMs": 1127.072054,
+        "processSamplesMs": [
+          1232.064302,
+          1201.5489639999998,
+          1258.9568449999997
+        ],
+        "processMedianMs": 1232.064302,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 1127.072054,
+            "cpuMs": {
+              "user": 2384.598,
+              "system": 140.938
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9151159999999976
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 23.182541999999998
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 680.973899
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1114.364482
+              }
+            ],
+            "progressEvents": 2513,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "elkUsed": true,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "channelRoutingAttempts": 1,
+              "channelRoutedEdges": 1253,
+              "channelFailedEdges": 0,
+              "channelGroups": 1372,
+              "channelRouting": true,
+              "layoutWidth": 20702,
+              "layoutHeight": 103562
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "2068f924454e45c3dde0bbb109366ab05f5635ffe870157312bba3a4d2b92d87",
+            "planSha256": "d7df51402ed09a15b441b803d74b3a7d10c7b708bfbe7ebdb81712c7776f82cb",
+            "processElapsedMs": 1232.064302
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 1091.1298849999998,
+            "cpuMs": {
+              "user": 2246.203,
+              "system": 180.013
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 1.0994330000000048
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 32.762399
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 685.886979
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1076.802638
+              }
+            ],
+            "progressEvents": 2513,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "elkUsed": true,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "channelRoutingAttempts": 1,
+              "channelRoutedEdges": 1253,
+              "channelFailedEdges": 0,
+              "channelGroups": 1372,
+              "channelRouting": true,
+              "layoutWidth": 20702,
+              "layoutHeight": 103562
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "2068f924454e45c3dde0bbb109366ab05f5635ffe870157312bba3a4d2b92d87",
+            "planSha256": "d7df51402ed09a15b441b803d74b3a7d10c7b708bfbe7ebdb81712c7776f82cb",
+            "processElapsedMs": 1201.5489639999998
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 1147.3924590000001,
+            "cpuMs": {
+              "user": 2156.962,
+              "system": 236.74
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9718510000000009
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 22.064336999999995
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 623.8146499999999
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1135.2543130000001
+              }
+            ],
+            "progressEvents": 2513,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "elkUsed": true,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "channelRoutingAttempts": 1,
+              "channelRoutedEdges": 1253,
+              "channelFailedEdges": 0,
+              "channelGroups": 1372,
+              "channelRouting": true,
+              "layoutWidth": 20702,
+              "layoutHeight": 103562
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "2068f924454e45c3dde0bbb109366ab05f5635ffe870157312bba3a4d2b92d87",
+            "planSha256": "d7df51402ed09a15b441b803d74b3a7d10c7b708bfbe7ebdb81712c7776f82cb",
+            "processElapsedMs": 1258.9568449999997
+          }
+        ]
+      },
+      "candidate": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 30000,
+        "plannerSamplesMs": [
+          1925.042852,
+          1603.9209130000002,
+          1605.847834
+        ],
+        "plannerMedianMs": 1605.847834,
+        "processSamplesMs": [
+          2107.422772,
+          1743.828118,
+          1720.9889939999998
+        ],
+        "processMedianMs": 1743.828118,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 1925.042852,
+            "cpuMs": {
+              "user": 3084.818,
+              "system": 796.394
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 1.0770189999999786
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 23.89924499999998
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 774.980327
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1295.848822
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 1364.538868
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1915.951035
+              }
+            ],
+            "progressEvents": 5023,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 0,
+              "invalidatedRoutes": 0,
+              "elkUsed": true,
+              "routingAttempts": 2,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "compactionAttempts": 1,
+              "compactionMode": "packed",
+              "compactionWorkUnits": 109925648,
+              "compactionWorkLimit": 200000000,
+              "compactionBudgetExhausted": false,
+              "expandedLayoutWidth": 20702,
+              "expandedLayoutHeight": 103562,
+              "channelRoutingAttempts": 2,
+              "channelRoutedEdges": 2506,
+              "channelFailedEdges": 0,
+              "channelGroups": 1432,
+              "channelRouting": true,
+              "channelTracks": 555,
+              "layoutWidth": 9008,
+              "layoutHeight": 47338
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "03fe5a917721d3af479335713109920d4cb6981d1a86670ab3ebf5a1d7b65444",
+            "planSha256": "48ca568c18d8e80c0c96b5829a66809a9e75a80a52cb854be1d580f6123d8647",
+            "processElapsedMs": 2107.422772
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 1603.9209130000002,
+            "cpuMs": {
+              "user": 2916.393,
+              "system": 239.587
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8796520000000072
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 23.389279000000002
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 669.0604129999999
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1085.6760040000001
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 1142.61194
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1594.209315
+              }
+            ],
+            "progressEvents": 5023,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 0,
+              "invalidatedRoutes": 0,
+              "elkUsed": true,
+              "routingAttempts": 2,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "compactionAttempts": 1,
+              "compactionMode": "packed",
+              "compactionWorkUnits": 109925648,
+              "compactionWorkLimit": 200000000,
+              "compactionBudgetExhausted": false,
+              "expandedLayoutWidth": 20702,
+              "expandedLayoutHeight": 103562,
+              "channelRoutingAttempts": 2,
+              "channelRoutedEdges": 2506,
+              "channelFailedEdges": 0,
+              "channelGroups": 1432,
+              "channelRouting": true,
+              "channelTracks": 555,
+              "layoutWidth": 9008,
+              "layoutHeight": 47338
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "03fe5a917721d3af479335713109920d4cb6981d1a86670ab3ebf5a1d7b65444",
+            "planSha256": "48ca568c18d8e80c0c96b5829a66809a9e75a80a52cb854be1d580f6123d8647",
+            "processElapsedMs": 1743.828118
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 1605.847834,
+            "cpuMs": {
+              "user": 2891.391,
+              "system": 249.392
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9061020000000042
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 26.191812
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 707.2009390000001
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1103.0051959999998
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 1155.286073
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1593.069217
+              }
+            ],
+            "progressEvents": 5023,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 0,
+              "invalidatedRoutes": 0,
+              "elkUsed": true,
+              "routingAttempts": 2,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "compactionAttempts": 1,
+              "compactionMode": "packed",
+              "compactionWorkUnits": 109925648,
+              "compactionWorkLimit": 200000000,
+              "compactionBudgetExhausted": false,
+              "expandedLayoutWidth": 20702,
+              "expandedLayoutHeight": 103562,
+              "channelRoutingAttempts": 2,
+              "channelRoutedEdges": 2506,
+              "channelFailedEdges": 0,
+              "channelGroups": 1432,
+              "channelRouting": true,
+              "channelTracks": 555,
+              "layoutWidth": 9008,
+              "layoutHeight": 47338
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "03fe5a917721d3af479335713109920d4cb6981d1a86670ab3ebf5a1d7b65444",
+            "planSha256": "48ca568c18d8e80c0c96b5829a66809a9e75a80a52cb854be1d580f6123d8647",
+            "processElapsedMs": 1720.9889939999998
+          }
+        ]
+      },
+      "inputFileHashesMatched": true,
+      "beforeExtent": {
+        "width": 20702,
+        "height": 103562
+      },
+      "afterExtent": {
+        "width": 9008,
+        "height": 47338
+      },
+      "widthReductionPercent": 56.48729591343832,
+      "heightReductionPercent": 54.29018365809852,
+      "areaReductionPercent": 80.1104228766376,
+      "plannerAddedMs": 478.77577999999994,
+      "audit": {
+        "planSha256": "48ca568c18d8e80c0c96b5829a66809a9e75a80a52cb854be1d580f6123d8647",
+        "geometrySha256": "03fe5a917721d3af479335713109920d4cb6981d1a86670ab3ebf5a1d7b65444",
+        "auditedRoutes": 1253,
+        "segments": 7518,
+        "maxBends": 5,
+        "overlapViolations": 0,
+        "obstacleViolations": 0,
+        "nonOrthogonalCore": 0,
+        "invalidCoordinates": 0,
+        "notRounded": 0,
+        "nearParallelRoutes": 0,
+        "nodeOverlapPairs": 0,
+        "anchorMismatches": 0,
+        "slotDirectionMismatches": 0,
+        "inputUnchanged": true,
+        "profileUnchanged": true,
+        "movedNodes": 469,
+        "changedSemanticRankCoordinates": 0,
+        "peerRankGroups": 10,
+        "brokenPeerRanks": 0,
+        "extent": {
+          "originalNodes": {
+            "width": 42810.908,
+            "height": 34145.081
+          },
+          "finalNodes": {
+            "width": 5492,
+            "height": 47214
+          },
+          "finalEnvelopes": {
+            "width": 5640,
+            "height": 47220
+          },
+          "finalGraph": {
+            "width": 9008,
+            "height": 47338
+          }
+        },
+        "stats": {
+          "selectedNodes": 469,
+          "movedNodes": 469,
+          "routedEdges": 1253,
+          "preservedManualEdges": 0,
+          "failedEdges": 0,
+          "reusedRoutes": 0,
+          "invalidatedRoutes": 0,
+          "elkUsed": true,
+          "routingAttempts": 2,
+          "libavoidUsed": false,
+          "fastPathCandidates": 0,
+          "nativeFallbackEdges": 0,
+          "repairAttempts": 0,
+          "compactionAttempts": 1,
+          "compactionMode": "packed",
+          "compactionWorkUnits": 109925648,
+          "compactionWorkLimit": 200000000,
+          "compactionBudgetExhausted": false,
+          "expandedLayoutWidth": 20702,
+          "expandedLayoutHeight": 103562,
+          "channelRoutingAttempts": 2,
+          "channelRoutedEdges": 2506,
+          "channelFailedEdges": 0,
+          "channelGroups": 1432,
+          "channelRouting": true,
+          "channelTracks": 555,
+          "layoutWidth": 9008,
+          "layoutHeight": 47338
+        },
+        "warningCount": 0
+      },
+      "repeatAfterApply": {
+        "operations": 0,
+        "changedNodes": 0,
+        "changedEdges": 0,
+        "inputAndProfileUnchanged": true
+      }
+    },
+    {
+      "direction": "down",
+      "options": {
+        "operation": "arrange-route",
+        "arrangement": "staggered",
+        "direction": "down",
+        "spacing": 72,
+        "routingSpace": "auto",
+        "inducedNodes": null
+      },
+      "reference": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 30000,
+        "plannerSamplesMs": [
+          1228.489707,
+          1212.0438139999999,
+          1283.041249
+        ],
+        "plannerMedianMs": 1228.489707,
+        "processSamplesMs": [
+          1319.917217,
+          1312.4405169999998,
+          1377.005357
+        ],
+        "processMedianMs": 1319.917217,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 1228.489707,
+            "cpuMs": {
+              "user": 2374.738,
+              "system": 134.71
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9576699999999931
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 21.422854
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 628.544252
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1208.463573
+              }
+            ],
+            "progressEvents": 2513,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "elkUsed": true,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "channelRoutingAttempts": 1,
+              "channelRoutedEdges": 1253,
+              "channelFailedEdges": 0,
+              "channelGroups": 1363,
+              "channelRouting": true,
+              "layoutWidth": 240732,
+              "layoutHeight": 9684
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "9958987439558b185287a0bb690409178d6ddf4eed5204a20b951bb2a21a1c5a",
+            "planSha256": "2b62005c1c51461690fedd822b47f4d2221fa24c035924be8983afedd408edca",
+            "processElapsedMs": 1319.917217
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 1212.0438139999999,
+            "cpuMs": {
+              "user": 2360.713,
+              "system": 199.365
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8976600000000019
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 22.601034
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 623.40201
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1194.6836779999999
+              }
+            ],
+            "progressEvents": 2513,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "elkUsed": true,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "channelRoutingAttempts": 1,
+              "channelRoutedEdges": 1253,
+              "channelFailedEdges": 0,
+              "channelGroups": 1363,
+              "channelRouting": true,
+              "layoutWidth": 240732,
+              "layoutHeight": 9684
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "9958987439558b185287a0bb690409178d6ddf4eed5204a20b951bb2a21a1c5a",
+            "planSha256": "2b62005c1c51461690fedd822b47f4d2221fa24c035924be8983afedd408edca",
+            "processElapsedMs": 1312.4405169999998
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 1283.041249,
+            "cpuMs": {
+              "user": 2313.061,
+              "system": 175.564
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9007140000000078
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 20.408724000000007
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 584.370083
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1269.181534
+              }
+            ],
+            "progressEvents": 2513,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "elkUsed": true,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "channelRoutingAttempts": 1,
+              "channelRoutedEdges": 1253,
+              "channelFailedEdges": 0,
+              "channelGroups": 1363,
+              "channelRouting": true,
+              "layoutWidth": 240732,
+              "layoutHeight": 9684
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "9958987439558b185287a0bb690409178d6ddf4eed5204a20b951bb2a21a1c5a",
+            "planSha256": "2b62005c1c51461690fedd822b47f4d2221fa24c035924be8983afedd408edca",
+            "processElapsedMs": 1377.005357
+          }
+        ]
+      },
+      "candidate": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 30000,
+        "plannerSamplesMs": [
+          1980.98538,
+          1844.282923,
+          1876.108302
+        ],
+        "plannerMedianMs": 1876.108302,
+        "processSamplesMs": [
+          2089.796021,
+          1956.24078,
+          1985.3505720000003
+        ],
+        "processMedianMs": 1985.3505720000003,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 1980.98538,
+            "cpuMs": {
+              "user": 3198.288,
+              "system": 358.563
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8586910000000074
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 21.768201000000005
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 597.328662
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1314.066562
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 1384.103615
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1965.974006
+              }
+            ],
+            "progressEvents": 5023,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 0,
+              "invalidatedRoutes": 0,
+              "elkUsed": true,
+              "routingAttempts": 2,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "compactionAttempts": 1,
+              "compactionMode": "packed",
+              "compactionWorkUnits": 110048761,
+              "compactionWorkLimit": 200000000,
+              "compactionBudgetExhausted": false,
+              "expandedLayoutWidth": 240732,
+              "expandedLayoutHeight": 9684,
+              "channelRoutingAttempts": 2,
+              "channelRoutedEdges": 2506,
+              "channelFailedEdges": 0,
+              "channelGroups": 1363,
+              "channelRouting": true,
+              "channelTracks": 543,
+              "layoutWidth": 109228,
+              "layoutHeight": 5430
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "ea22e3816b2f1ac0c48c2dec2878afdf90bddead3cdfc6698efa81d6884ac30b",
+            "planSha256": "92f0f0b50128ec7edeafc31a0460fc7e95688004b6505dc3d8b698057d91572b",
+            "processElapsedMs": 2089.796021
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 1844.282923,
+            "cpuMs": {
+              "user": 3133.419,
+              "system": 289.21
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.960733999999988
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 25.54584899999999
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 614.521902
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1203.246525
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 1259.7203749999999
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1832.895947
+              }
+            ],
+            "progressEvents": 5023,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 0,
+              "invalidatedRoutes": 0,
+              "elkUsed": true,
+              "routingAttempts": 2,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "compactionAttempts": 1,
+              "compactionMode": "packed",
+              "compactionWorkUnits": 110048761,
+              "compactionWorkLimit": 200000000,
+              "compactionBudgetExhausted": false,
+              "expandedLayoutWidth": 240732,
+              "expandedLayoutHeight": 9684,
+              "channelRoutingAttempts": 2,
+              "channelRoutedEdges": 2506,
+              "channelFailedEdges": 0,
+              "channelGroups": 1363,
+              "channelRouting": true,
+              "channelTracks": 543,
+              "layoutWidth": 109228,
+              "layoutHeight": 5430
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "ea22e3816b2f1ac0c48c2dec2878afdf90bddead3cdfc6698efa81d6884ac30b",
+            "planSha256": "92f0f0b50128ec7edeafc31a0460fc7e95688004b6505dc3d8b698057d91572b",
+            "processElapsedMs": 1956.24078
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 1876.108302,
+            "cpuMs": {
+              "user": 3340.371,
+              "system": 246.534
+            },
+            "modelSha256": "9c59513c136d9095f3734590150279d7da0672ef3af522bf703c1bc76211c401",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9506890000000112
+              },
+              {
+                "stage": "arranging",
+                "elapsedMs": 21.16795900000001
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 608.525558
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1203.368674
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 1259.7436460000001
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 1861.045585
+              }
+            ],
+            "progressEvents": 5023,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 469,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 0,
+              "invalidatedRoutes": 0,
+              "elkUsed": true,
+              "routingAttempts": 2,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0,
+              "compactionAttempts": 1,
+              "compactionMode": "packed",
+              "compactionWorkUnits": 110048761,
+              "compactionWorkLimit": 200000000,
+              "compactionBudgetExhausted": false,
+              "expandedLayoutWidth": 240732,
+              "expandedLayoutHeight": 9684,
+              "channelRoutingAttempts": 2,
+              "channelRoutedEdges": 2506,
+              "channelFailedEdges": 0,
+              "channelGroups": 1363,
+              "channelRouting": true,
+              "channelTracks": 543,
+              "layoutWidth": 109228,
+              "layoutHeight": 5430
+            },
+            "updatedNodes": 469,
+            "updatedEdges": 1253,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "ea22e3816b2f1ac0c48c2dec2878afdf90bddead3cdfc6698efa81d6884ac30b",
+            "planSha256": "92f0f0b50128ec7edeafc31a0460fc7e95688004b6505dc3d8b698057d91572b",
+            "processElapsedMs": 1985.3505720000003
+          }
+        ]
+      },
+      "inputFileHashesMatched": true,
+      "beforeExtent": {
+        "width": 240732,
+        "height": 9684
+      },
+      "afterExtent": {
+        "width": 109228,
+        "height": 5430
+      },
+      "widthReductionPercent": 54.62672183174651,
+      "heightReductionPercent": 43.92812887236679,
+      "areaReductionPercent": 74.55835393911437,
+      "plannerAddedMs": 647.6185950000001,
+      "audit": {
+        "planSha256": "92f0f0b50128ec7edeafc31a0460fc7e95688004b6505dc3d8b698057d91572b",
+        "geometrySha256": "ea22e3816b2f1ac0c48c2dec2878afdf90bddead3cdfc6698efa81d6884ac30b",
+        "auditedRoutes": 1253,
+        "segments": 7518,
+        "maxBends": 5,
+        "overlapViolations": 0,
+        "obstacleViolations": 0,
+        "nonOrthogonalCore": 0,
+        "invalidCoordinates": 0,
+        "notRounded": 0,
+        "nearParallelRoutes": 0,
+        "nodeOverlapPairs": 0,
+        "anchorMismatches": 0,
+        "slotDirectionMismatches": 0,
+        "inputUnchanged": true,
+        "profileUnchanged": true,
+        "movedNodes": 469,
+        "changedSemanticRankCoordinates": 0,
+        "peerRankGroups": 10,
+        "brokenPeerRanks": 0,
+        "extent": {
+          "originalNodes": {
+            "width": 42810.908,
+            "height": 34145.081
+          },
+          "finalNodes": {
+            "width": 108992,
+            "height": 2123
+          },
+          "finalEnvelopes": {
+            "width": 109140,
+            "height": 2150
+          },
+          "finalGraph": {
+            "width": 109228,
+            "height": 5430
+          }
+        },
+        "stats": {
+          "selectedNodes": 469,
+          "movedNodes": 469,
+          "routedEdges": 1253,
+          "preservedManualEdges": 0,
+          "failedEdges": 0,
+          "reusedRoutes": 0,
+          "invalidatedRoutes": 0,
+          "elkUsed": true,
+          "routingAttempts": 2,
+          "libavoidUsed": false,
+          "fastPathCandidates": 0,
+          "nativeFallbackEdges": 0,
+          "repairAttempts": 0,
+          "compactionAttempts": 1,
+          "compactionMode": "packed",
+          "compactionWorkUnits": 110048761,
+          "compactionWorkLimit": 200000000,
+          "compactionBudgetExhausted": false,
+          "expandedLayoutWidth": 240732,
+          "expandedLayoutHeight": 9684,
+          "channelRoutingAttempts": 2,
+          "channelRoutedEdges": 2506,
+          "channelFailedEdges": 0,
+          "channelGroups": 1363,
+          "channelRouting": true,
+          "channelTracks": 543,
+          "layoutWidth": 109228,
+          "layoutHeight": 5430
+        },
+        "warningCount": 0
+      },
+      "repeatAfterApply": {
+        "operations": 0,
+        "changedNodes": 0,
+        "changedEdges": 0,
+        "inputAndProfileUnchanged": true
+      }
+    }
+  ],
+  "incremental": [
+    {
+      "name": "unchanged",
+      "fixture": {
+        "description": "Previously applied complete layout; no edit.",
+        "modelSha256": "0b217e27f6302c70b29e19253df9e7bed4a87239edb1a0d380d530cfe7fd491a",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 0,
+        "changedEdges": 0
+      },
+      "options": {
+        "operation": "route-only",
+        "arrangement": "staggered",
+        "direction": "right",
+        "spacing": 72,
+        "routingSpace": "auto",
+        "inducedNodes": null
+      },
+      "reference": {
+        "n": 1,
+        "statuses": [
+          "timeout"
+        ],
+        "deadlineMs": 20000,
+        "plannerSamplesMs": [],
+        "plannerMedianMs": null,
+        "processSamplesMs": [
+          20009.375530999998
+        ],
+        "processMedianMs": 20009.375530999998,
+        "observations": [
+          {
+            "status": "timeout",
+            "run": 1,
+            "deadlineMs": 20000,
+            "processElapsedMs": 20009.375530999998
+          }
+        ]
+      },
+      "candidate": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 15000,
+        "plannerSamplesMs": [
+          373.04953700000004,
+          367.92294000000004,
+          361.476895
+        ],
+        "plannerMedianMs": 367.92294000000004,
+        "processSamplesMs": [
+          460.11192700000004,
+          460.500259,
+          451.00619700000004
+        ],
+        "processMedianMs": 460.11192700000004,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 373.04953700000004,
+            "cpuMs": {
+              "user": 588.046,
+              "system": 49.053
+            },
+            "modelSha256": "0b217e27f6302c70b29e19253df9e7bed4a87239edb1a0d380d530cfe7fd491a",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.844971000000001
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 37.675084
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 316.67184000000003
+              }
+            ],
+            "progressEvents": 1259,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1253,
+              "invalidatedRoutes": 0,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 0,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "planSha256": "bdb21236bd64bbf6e3324deccb7009dd36de47d03b779d9a4dd31e084c6f7020",
+            "processElapsedMs": 460.11192700000004
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 367.92294000000004,
+            "cpuMs": {
+              "user": 595.476,
+              "system": 62.026
+            },
+            "modelSha256": "0b217e27f6302c70b29e19253df9e7bed4a87239edb1a0d380d530cfe7fd491a",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8970779999999934
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 39.02857899999999
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 309.41050900000005
+              }
+            ],
+            "progressEvents": 1259,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1253,
+              "invalidatedRoutes": 0,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 0,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "planSha256": "bdb21236bd64bbf6e3324deccb7009dd36de47d03b779d9a4dd31e084c6f7020",
+            "processElapsedMs": 460.500259
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 361.476895,
+            "cpuMs": {
+              "user": 559.037,
+              "system": 73.957
+            },
+            "modelSha256": "0b217e27f6302c70b29e19253df9e7bed4a87239edb1a0d380d530cfe7fd491a",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9908190000000019
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 41.661424999999994
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 313.337182
+              }
+            ],
+            "progressEvents": 1259,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1253,
+              "invalidatedRoutes": 0,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 0,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "planSha256": "bdb21236bd64bbf6e3324deccb7009dd36de47d03b779d9a4dd31e084c6f7020",
+            "processElapsedMs": 451.00619700000004
+          }
+        ]
+      },
+      "inputFileHashesMatched": true,
+      "subprocessSpeedupLowerBound": 43.467684331512665,
+      "audit": {
+        "planSha256": "bdb21236bd64bbf6e3324deccb7009dd36de47d03b779d9a4dd31e084c6f7020",
+        "geometrySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "auditedRoutes": 1253,
+        "segments": 5012,
+        "maxBends": 3,
+        "overlapViolations": 0,
+        "obstacleViolations": 0,
+        "nonOrthogonalCore": 0,
+        "invalidCoordinates": 0,
+        "notRounded": 0,
+        "nearParallelRoutes": 0,
+        "nodeOverlapPairs": 0,
+        "anchorMismatches": 0,
+        "slotDirectionMismatches": 0,
+        "inputUnchanged": true,
+        "profileUnchanged": true,
+        "movedNodes": 0,
+        "changedSemanticRankCoordinates": 0,
+        "peerRankGroups": 0,
+        "brokenPeerRanks": 0,
+        "extent": {
+          "originalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalEnvelopes": {
+            "width": 5640,
+            "height": 103562
+          },
+          "finalGraph": {
+            "width": 20702,
+            "height": 103562
+          }
+        },
+        "stats": {
+          "selectedNodes": 469,
+          "movedNodes": 0,
+          "routedEdges": 1253,
+          "preservedManualEdges": 0,
+          "failedEdges": 0,
+          "reusedRoutes": 1253,
+          "invalidatedRoutes": 0,
+          "elkUsed": false,
+          "routingAttempts": 1,
+          "libavoidUsed": false,
+          "fastPathCandidates": 0,
+          "nativeFallbackEdges": 0,
+          "repairAttempts": 0
+        },
+        "warningCount": 0
+      }
+    },
+    {
+      "name": "move-node",
+      "fixture": {
+        "description": "One connected node moved 24 units across the hierarchy axis.",
+        "modelSha256": "8d9a9ee740bf86ec718568b60c8d895f39dfe37a6f3afec0b1bd7675de65d566",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 1,
+        "changedEdges": 0
+      },
+      "options": {
+        "operation": "route-only",
+        "arrangement": "staggered",
+        "direction": "right",
+        "spacing": 72,
+        "routingSpace": "auto",
+        "inducedNodes": null
+      },
+      "reference": {
+        "n": 1,
+        "statuses": [
+          "timeout"
+        ],
+        "deadlineMs": 20000,
+        "plannerSamplesMs": [],
+        "plannerMedianMs": null,
+        "processSamplesMs": [
+          20009.619146
+        ],
+        "processMedianMs": 20009.619146,
+        "observations": [
+          {
+            "status": "timeout",
+            "run": 1,
+            "deadlineMs": 20000,
+            "processElapsedMs": 20009.619146
+          }
+        ]
+      },
+      "candidate": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 15000,
+        "plannerSamplesMs": [
+          405.077066,
+          374.97839700000003,
+          375.16587400000003
+        ],
+        "plannerMedianMs": 375.16587400000003,
+        "processSamplesMs": [
+          505.09058799999997,
+          477.69671399999993,
+          469.11273499999993
+        ],
+        "processMedianMs": 477.69671399999993,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 405.077066,
+            "cpuMs": {
+              "user": 637.201,
+              "system": 92.961
+            },
+            "modelSha256": "8d9a9ee740bf86ec718568b60c8d895f39dfe37a6f3afec0b1bd7675de65d566",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9432979999999986
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 42.226455
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 360.566988
+              }
+            ],
+            "progressEvents": 1266,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1250,
+              "invalidatedRoutes": 3,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 3,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 3,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "823961c33a6d6ab00d563878db7edf69ad196f5cf2d50dcd245c794661aaf436",
+            "planSha256": "70f376e9c4dc75d3890511d13ec3ddbe337fb6f1a5c29342c984cbdc12cc0714",
+            "processElapsedMs": 505.09058799999997
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 374.97839700000003,
+            "cpuMs": {
+              "user": 583.586,
+              "system": 118.137
+            },
+            "modelSha256": "8d9a9ee740bf86ec718568b60c8d895f39dfe37a6f3afec0b1bd7675de65d566",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8831569999999971
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 36.093464999999995
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 319.99124900000004
+              }
+            ],
+            "progressEvents": 1266,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1250,
+              "invalidatedRoutes": 3,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 3,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 3,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "823961c33a6d6ab00d563878db7edf69ad196f5cf2d50dcd245c794661aaf436",
+            "planSha256": "70f376e9c4dc75d3890511d13ec3ddbe337fb6f1a5c29342c984cbdc12cc0714",
+            "processElapsedMs": 477.69671399999993
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 375.16587400000003,
+            "cpuMs": {
+              "user": 604.672,
+              "system": 53.475
+            },
+            "modelSha256": "8d9a9ee740bf86ec718568b60c8d895f39dfe37a6f3afec0b1bd7675de65d566",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8690059999999988
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 33.22272100000001
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 332.22906
+              }
+            ],
+            "progressEvents": 1266,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1250,
+              "invalidatedRoutes": 3,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 3,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 3,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "823961c33a6d6ab00d563878db7edf69ad196f5cf2d50dcd245c794661aaf436",
+            "planSha256": "70f376e9c4dc75d3890511d13ec3ddbe337fb6f1a5c29342c984cbdc12cc0714",
+            "processElapsedMs": 469.11273499999993
+          }
+        ]
+      },
+      "inputFileHashesMatched": true,
+      "subprocessSpeedupLowerBound": 41.86756871850704,
+      "audit": {
+        "planSha256": "70f376e9c4dc75d3890511d13ec3ddbe337fb6f1a5c29342c984cbdc12cc0714",
+        "geometrySha256": "823961c33a6d6ab00d563878db7edf69ad196f5cf2d50dcd245c794661aaf436",
+        "auditedRoutes": 1253,
+        "segments": 5012,
+        "maxBends": 3,
+        "overlapViolations": 0,
+        "obstacleViolations": 0,
+        "nonOrthogonalCore": 0,
+        "invalidCoordinates": 0,
+        "notRounded": 0,
+        "nearParallelRoutes": 0,
+        "nodeOverlapPairs": 0,
+        "anchorMismatches": 0,
+        "slotDirectionMismatches": 0,
+        "inputUnchanged": true,
+        "profileUnchanged": true,
+        "movedNodes": 0,
+        "changedSemanticRankCoordinates": 0,
+        "peerRankGroups": 0,
+        "brokenPeerRanks": 0,
+        "extent": {
+          "originalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalEnvelopes": {
+            "width": 5640,
+            "height": 103562
+          },
+          "finalGraph": {
+            "width": 20702,
+            "height": 103562
+          }
+        },
+        "stats": {
+          "selectedNodes": 469,
+          "movedNodes": 0,
+          "routedEdges": 1253,
+          "preservedManualEdges": 0,
+          "failedEdges": 0,
+          "reusedRoutes": 1250,
+          "invalidatedRoutes": 3,
+          "elkUsed": false,
+          "routingAttempts": 1,
+          "libavoidUsed": false,
+          "fastPathCandidates": 3,
+          "nativeFallbackEdges": 0,
+          "repairAttempts": 0
+        },
+        "warningCount": 0
+      }
+    },
+    {
+      "name": "edge-title",
+      "fixture": {
+        "description": "One edge receives a different authored title; a shared endpoint family is preferred.",
+        "modelSha256": "f7f74d5bd59d1d39c99183fec303f32ef45e8124c55dcfa3ca36b867e4bec0d7",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 0,
+        "changedEdges": 1
+      },
+      "options": {
+        "operation": "route-only",
+        "arrangement": "staggered",
+        "direction": "right",
+        "spacing": 72,
+        "routingSpace": "auto",
+        "inducedNodes": null
+      },
+      "reference": {
+        "n": 1,
+        "statuses": [
+          "timeout"
+        ],
+        "deadlineMs": 20000,
+        "plannerSamplesMs": [],
+        "plannerMedianMs": null,
+        "processSamplesMs": [
+          20010.56108
+        ],
+        "processMedianMs": 20010.56108,
+        "observations": [
+          {
+            "status": "timeout",
+            "run": 1,
+            "deadlineMs": 20000,
+            "processElapsedMs": 20010.56108
+          }
+        ]
+      },
+      "candidate": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 15000,
+        "plannerSamplesMs": [
+          397.251017,
+          445.491918,
+          419.293661
+        ],
+        "plannerMedianMs": 419.293661,
+        "processSamplesMs": [
+          485.751562,
+          533.463257,
+          514.737729
+        ],
+        "processMedianMs": 514.737729,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 397.251017,
+            "cpuMs": {
+              "user": 665.251,
+              "system": 91.268
+            },
+            "modelSha256": "f7f74d5bd59d1d39c99183fec303f32ef45e8124c55dcfa3ca36b867e4bec0d7",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8648299999999978
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 36.747479999999996
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 352.52971099999996
+              }
+            ],
+            "progressEvents": 1260,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1252,
+              "invalidatedRoutes": 1,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": true,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 1,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 1,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "475549fab6ff85a8b11b4d69cd4fb732935ccfd8523e4715ddb4aa4a9a46076c",
+            "planSha256": "cc600af6fd67435a657896099069a118c9df351e90cfe30f6eab27041fa15f15",
+            "processElapsedMs": 485.751562
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 445.491918,
+            "cpuMs": {
+              "user": 712.319,
+              "system": 90.519
+            },
+            "modelSha256": "f7f74d5bd59d1d39c99183fec303f32ef45e8124c55dcfa3ca36b867e4bec0d7",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8518009999999947
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 37.46171199999999
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 366.692867
+              }
+            ],
+            "progressEvents": 1260,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1252,
+              "invalidatedRoutes": 1,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": true,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 1,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 1,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "475549fab6ff85a8b11b4d69cd4fb732935ccfd8523e4715ddb4aa4a9a46076c",
+            "planSha256": "cc600af6fd67435a657896099069a118c9df351e90cfe30f6eab27041fa15f15",
+            "processElapsedMs": 533.463257
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 419.293661,
+            "cpuMs": {
+              "user": 713.821,
+              "system": 77.062
+            },
+            "modelSha256": "f7f74d5bd59d1d39c99183fec303f32ef45e8124c55dcfa3ca36b867e4bec0d7",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8740140000000025
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 43.841042
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 373.909658
+              }
+            ],
+            "progressEvents": 1260,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1252,
+              "invalidatedRoutes": 1,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": true,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 1,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 1,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "475549fab6ff85a8b11b4d69cd4fb732935ccfd8523e4715ddb4aa4a9a46076c",
+            "planSha256": "cc600af6fd67435a657896099069a118c9df351e90cfe30f6eab27041fa15f15",
+            "processElapsedMs": 514.737729
+          }
+        ]
+      },
+      "inputFileHashesMatched": true,
+      "subprocessSpeedupLowerBound": 38.854738779018085,
+      "audit": {
+        "planSha256": "cc600af6fd67435a657896099069a118c9df351e90cfe30f6eab27041fa15f15",
+        "geometrySha256": "475549fab6ff85a8b11b4d69cd4fb732935ccfd8523e4715ddb4aa4a9a46076c",
+        "auditedRoutes": 1253,
+        "segments": 5012,
+        "maxBends": 3,
+        "overlapViolations": 0,
+        "obstacleViolations": 0,
+        "nonOrthogonalCore": 0,
+        "invalidCoordinates": 0,
+        "notRounded": 0,
+        "nearParallelRoutes": 0,
+        "nodeOverlapPairs": 0,
+        "anchorMismatches": 0,
+        "slotDirectionMismatches": 0,
+        "inputUnchanged": true,
+        "profileUnchanged": true,
+        "movedNodes": 0,
+        "changedSemanticRankCoordinates": 0,
+        "peerRankGroups": 0,
+        "brokenPeerRanks": 0,
+        "extent": {
+          "originalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalEnvelopes": {
+            "width": 5640,
+            "height": 103562
+          },
+          "finalGraph": {
+            "width": 20702,
+            "height": 103562
+          }
+        },
+        "stats": {
+          "selectedNodes": 469,
+          "movedNodes": 0,
+          "routedEdges": 1253,
+          "preservedManualEdges": 0,
+          "failedEdges": 0,
+          "reusedRoutes": 1252,
+          "invalidatedRoutes": 1,
+          "elkUsed": false,
+          "routingAttempts": 1,
+          "libavoidUsed": true,
+          "fastPathCandidates": 0,
+          "nativeFallbackEdges": 1,
+          "repairAttempts": 0
+        },
+        "warningCount": 0
+      }
+    },
+    {
+      "name": "edge-type",
+      "fixture": {
+        "description": "One edge changes to a compatible cloned type; its endpoint schema allowlists admit that type.",
+        "modelSha256": "dc74c8c3c1842d8f6fd4ace95bf4c463c340c1b9e7af2c8053405ec36ca55942",
+        "profileSha256": "7880b92d8b7b2378d1fca018d08750149485ebfc6befddca51a70acb5cb7e2f1",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 0,
+        "changedEdges": 1
+      },
+      "options": {
+        "operation": "route-only",
+        "arrangement": "staggered",
+        "direction": "right",
+        "spacing": 72,
+        "routingSpace": "auto",
+        "inducedNodes": null
+      },
+      "reference": {
+        "n": 1,
+        "statuses": [
+          "timeout"
+        ],
+        "deadlineMs": 20000,
+        "plannerSamplesMs": [],
+        "plannerMedianMs": null,
+        "processSamplesMs": [
+          20009.65341
+        ],
+        "processMedianMs": 20009.65341,
+        "observations": [
+          {
+            "status": "timeout",
+            "run": 1,
+            "deadlineMs": 20000,
+            "processElapsedMs": 20009.65341
+          }
+        ]
+      },
+      "candidate": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 15000,
+        "plannerSamplesMs": [
+          376.363238,
+          435.093683,
+          453.20813799999996
+        ],
+        "plannerMedianMs": 435.093683,
+        "processSamplesMs": [
+          485.352547,
+          528.678695,
+          540.987509
+        ],
+        "processMedianMs": 528.678695,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 376.363238,
+            "cpuMs": {
+              "user": 663.187,
+              "system": 84.542
+            },
+            "modelSha256": "dc74c8c3c1842d8f6fd4ace95bf4c463c340c1b9e7af2c8053405ec36ca55942",
+            "profileSha256": "7880b92d8b7b2378d1fca018d08750149485ebfc6befddca51a70acb5cb7e2f1",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8657010000000014
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 37.690427
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 329.75392
+              }
+            ],
+            "progressEvents": 1260,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1252,
+              "invalidatedRoutes": 1,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": true,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 1,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 1,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "4f6e2b98d7e764ffd6fdad86afa8e1ddc37c2fc6ed55369853c401bdb7932d41",
+            "planSha256": "e7c6a2e4b7a96fb2368d358797e964d847285d1d271ff0c87a46e337d9cd5739",
+            "processElapsedMs": 485.352547
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 435.093683,
+            "cpuMs": {
+              "user": 730.131,
+              "system": 74.097
+            },
+            "modelSha256": "dc74c8c3c1842d8f6fd4ace95bf4c463c340c1b9e7af2c8053405ec36ca55942",
+            "profileSha256": "7880b92d8b7b2378d1fca018d08750149485ebfc6befddca51a70acb5cb7e2f1",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9708800000000082
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 43.704176000000004
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 393.526388
+              }
+            ],
+            "progressEvents": 1260,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1252,
+              "invalidatedRoutes": 1,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": true,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 1,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 1,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "4f6e2b98d7e764ffd6fdad86afa8e1ddc37c2fc6ed55369853c401bdb7932d41",
+            "planSha256": "e7c6a2e4b7a96fb2368d358797e964d847285d1d271ff0c87a46e337d9cd5739",
+            "processElapsedMs": 528.678695
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 453.20813799999996,
+            "cpuMs": {
+              "user": 799.006,
+              "system": 100.128
+            },
+            "modelSha256": "dc74c8c3c1842d8f6fd4ace95bf4c463c340c1b9e7af2c8053405ec36ca55942",
+            "profileSha256": "7880b92d8b7b2378d1fca018d08750149485ebfc6befddca51a70acb5cb7e2f1",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9118410000000097
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 34.624489
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 405.85620800000004
+              }
+            ],
+            "progressEvents": 1260,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1252,
+              "invalidatedRoutes": 1,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": true,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 1,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 1,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "4f6e2b98d7e764ffd6fdad86afa8e1ddc37c2fc6ed55369853c401bdb7932d41",
+            "planSha256": "e7c6a2e4b7a96fb2368d358797e964d847285d1d271ff0c87a46e337d9cd5739",
+            "processElapsedMs": 540.987509
+          }
+        ]
+      },
+      "inputFileHashesMatched": true,
+      "subprocessSpeedupLowerBound": 37.830160717938526,
+      "audit": {
+        "planSha256": "e7c6a2e4b7a96fb2368d358797e964d847285d1d271ff0c87a46e337d9cd5739",
+        "geometrySha256": "4f6e2b98d7e764ffd6fdad86afa8e1ddc37c2fc6ed55369853c401bdb7932d41",
+        "auditedRoutes": 1253,
+        "segments": 5012,
+        "maxBends": 3,
+        "overlapViolations": 0,
+        "obstacleViolations": 0,
+        "nonOrthogonalCore": 0,
+        "invalidCoordinates": 0,
+        "notRounded": 0,
+        "nearParallelRoutes": 0,
+        "nodeOverlapPairs": 0,
+        "anchorMismatches": 0,
+        "slotDirectionMismatches": 0,
+        "inputUnchanged": true,
+        "profileUnchanged": true,
+        "movedNodes": 0,
+        "changedSemanticRankCoordinates": 0,
+        "peerRankGroups": 0,
+        "brokenPeerRanks": 0,
+        "extent": {
+          "originalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalEnvelopes": {
+            "width": 5640,
+            "height": 103562
+          },
+          "finalGraph": {
+            "width": 20702,
+            "height": 103562
+          }
+        },
+        "stats": {
+          "selectedNodes": 469,
+          "movedNodes": 0,
+          "routedEdges": 1253,
+          "preservedManualEdges": 0,
+          "failedEdges": 0,
+          "reusedRoutes": 1252,
+          "invalidatedRoutes": 1,
+          "elkUsed": false,
+          "routingAttempts": 1,
+          "libavoidUsed": true,
+          "fastPathCandidates": 0,
+          "nativeFallbackEdges": 1,
+          "repairAttempts": 0
+        },
+        "warningCount": 0
+      }
+    },
+    {
+      "name": "port-label",
+      "fixture": {
+        "description": "One source slot name and envelope change; still valid routes may be reused.",
+        "modelSha256": "65de496ceb56915b1676958524f662086c9c39bda413ab458bb977d766114303",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 469,
+        "edges": 1253,
+        "changedNodes": 1,
+        "changedEdges": 0
+      },
+      "options": {
+        "operation": "route-only",
+        "arrangement": "staggered",
+        "direction": "right",
+        "spacing": 72,
+        "routingSpace": "auto",
+        "inducedNodes": null
+      },
+      "reference": {
+        "n": 1,
+        "statuses": [
+          "timeout"
+        ],
+        "deadlineMs": 20000,
+        "plannerSamplesMs": [],
+        "plannerMedianMs": null,
+        "processSamplesMs": [
+          20010.028513999998
+        ],
+        "processMedianMs": 20010.028513999998,
+        "observations": [
+          {
+            "status": "timeout",
+            "run": 1,
+            "deadlineMs": 20000,
+            "processElapsedMs": 20010.028513999998
+          }
+        ]
+      },
+      "candidate": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 15000,
+        "plannerSamplesMs": [
+          388.41494900000004,
+          396.252357,
+          347.451588
+        ],
+        "plannerMedianMs": 388.41494900000004,
+        "processSamplesMs": [
+          474.44131000000004,
+          495.58338100000003,
+          442.2681930000001
+        ],
+        "processMedianMs": 474.44131000000004,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 388.41494900000004,
+            "cpuMs": {
+              "user": 601.642,
+              "system": 68.329
+            },
+            "modelSha256": "65de496ceb56915b1676958524f662086c9c39bda413ab458bb977d766114303",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8924719999999979
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 36.291292999999996
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 332.872587
+              }
+            ],
+            "progressEvents": 1259,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1253,
+              "invalidatedRoutes": 0,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 0,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "planSha256": "bdb21236bd64bbf6e3324deccb7009dd36de47d03b779d9a4dd31e084c6f7020",
+            "processElapsedMs": 474.44131000000004
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 396.252357,
+            "cpuMs": {
+              "user": 587.061,
+              "system": 95.564
+            },
+            "modelSha256": "65de496ceb56915b1676958524f662086c9c39bda413ab458bb977d766114303",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.8750849999999986
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 42.051648
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 340.908653
+              }
+            ],
+            "progressEvents": 1259,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1253,
+              "invalidatedRoutes": 0,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 0,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "planSha256": "bdb21236bd64bbf6e3324deccb7009dd36de47d03b779d9a4dd31e084c6f7020",
+            "processElapsedMs": 495.58338100000003
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 347.451588,
+            "cpuMs": {
+              "user": 538.487,
+              "system": 78.864
+            },
+            "modelSha256": "65de496ceb56915b1676958524f662086c9c39bda413ab458bb977d766114303",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 469,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9195229999999981
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 36.707989999999995
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 296.981331
+              }
+            ],
+            "progressEvents": 1259,
+            "stats": {
+              "selectedNodes": 469,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1253,
+              "invalidatedRoutes": 0,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 0,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 0,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "planSha256": "bdb21236bd64bbf6e3324deccb7009dd36de47d03b779d9a4dd31e084c6f7020",
+            "processElapsedMs": 442.2681930000001
+          }
+        ]
+      },
+      "inputFileHashesMatched": true,
+      "subprocessSpeedupLowerBound": 42.154845243134496,
+      "audit": {
+        "planSha256": "bdb21236bd64bbf6e3324deccb7009dd36de47d03b779d9a4dd31e084c6f7020",
+        "geometrySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "auditedRoutes": 1253,
+        "segments": 5012,
+        "maxBends": 3,
+        "overlapViolations": 0,
+        "obstacleViolations": 0,
+        "nonOrthogonalCore": 0,
+        "invalidCoordinates": 0,
+        "notRounded": 0,
+        "nearParallelRoutes": 0,
+        "nodeOverlapPairs": 0,
+        "anchorMismatches": 0,
+        "slotDirectionMismatches": 0,
+        "inputUnchanged": true,
+        "profileUnchanged": true,
+        "movedNodes": 0,
+        "changedSemanticRankCoordinates": 0,
+        "peerRankGroups": 0,
+        "brokenPeerRanks": 0,
+        "extent": {
+          "originalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalNodes": {
+            "width": 5492,
+            "height": 103556
+          },
+          "finalEnvelopes": {
+            "width": 5640,
+            "height": 103562
+          },
+          "finalGraph": {
+            "width": 20702,
+            "height": 103562
+          }
+        },
+        "stats": {
+          "selectedNodes": 469,
+          "movedNodes": 0,
+          "routedEdges": 1253,
+          "preservedManualEdges": 0,
+          "failedEdges": 0,
+          "reusedRoutes": 1253,
+          "invalidatedRoutes": 0,
+          "elkUsed": false,
+          "routingAttempts": 1,
+          "libavoidUsed": false,
+          "fastPathCandidates": 0,
+          "nativeFallbackEdges": 0,
+          "repairAttempts": 0
+        },
+        "warningCount": 0
+      }
+    },
+    {
+      "name": "new-obstacle",
+      "fixture": {
+        "description": "One isolated node occupies an existing route corridor without overlapping any prior node envelope.",
+        "modelSha256": "58ada7bb928f981d28b918f2cb2bfb4587121fefeb1165f191c467daf0248ec6",
+        "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+        "nodes": 470,
+        "edges": 1253,
+        "changedNodes": 1,
+        "changedEdges": 0
+      },
+      "options": {
+        "operation": "route-only",
+        "arrangement": "staggered",
+        "direction": "right",
+        "spacing": 72,
+        "routingSpace": "auto",
+        "inducedNodes": null
+      },
+      "reference": {
+        "n": 1,
+        "statuses": [
+          "timeout"
+        ],
+        "deadlineMs": 20000,
+        "plannerSamplesMs": [],
+        "plannerMedianMs": null,
+        "processSamplesMs": [
+          20009.231936
+        ],
+        "processMedianMs": 20009.231936,
+        "observations": [
+          {
+            "status": "timeout",
+            "run": 1,
+            "deadlineMs": 20000,
+            "processElapsedMs": 20009.231936
+          }
+        ]
+      },
+      "candidate": {
+        "n": 3,
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "deadlineMs": 15000,
+        "plannerSamplesMs": [
+          476.16675900000007,
+          348.714902,
+          371.915566
+        ],
+        "plannerMedianMs": 371.915566,
+        "processSamplesMs": [
+          568.788057,
+          430.76046399999996,
+          456.9687490000001
+        ],
+        "processMedianMs": 456.9687490000001,
+        "observations": [
+          {
+            "status": "completed",
+            "run": 1,
+            "elapsedMs": 476.16675900000007,
+            "cpuMs": {
+              "user": 741.152,
+              "system": 77.831
+            },
+            "modelSha256": "58ada7bb928f981d28b918f2cb2bfb4587121fefeb1165f191c467daf0248ec6",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 470,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9031470000000041
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 46.269363
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 427.301734
+              }
+            ],
+            "progressEvents": 1268,
+            "stats": {
+              "selectedNodes": 470,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1249,
+              "invalidatedRoutes": 4,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 4,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 4,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "7f3dbb24970d881b60671695fdeb366ba0f1c9c9976328bcc7849c462a663a4a",
+            "planSha256": "f591aec724baa8d6ff265131af4cec8e925a4721c9405789f05a62c863945769",
+            "processElapsedMs": 568.788057
+          },
+          {
+            "status": "completed",
+            "run": 2,
+            "elapsedMs": 348.714902,
+            "cpuMs": {
+              "user": 549.125,
+              "system": 81.48
+            },
+            "modelSha256": "58ada7bb928f981d28b918f2cb2bfb4587121fefeb1165f191c467daf0248ec6",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 470,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.9385309999999976
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 33.227898999999994
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 304.374529
+              }
+            ],
+            "progressEvents": 1268,
+            "stats": {
+              "selectedNodes": 470,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1249,
+              "invalidatedRoutes": 4,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 4,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 4,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "7f3dbb24970d881b60671695fdeb366ba0f1c9c9976328bcc7849c462a663a4a",
+            "planSha256": "f591aec724baa8d6ff265131af4cec8e925a4721c9405789f05a62c863945769",
+            "processElapsedMs": 430.76046399999996
+          },
+          {
+            "status": "completed",
+            "run": 3,
+            "elapsedMs": 371.915566,
+            "cpuMs": {
+              "user": 602.523,
+              "system": 82.22
+            },
+            "modelSha256": "58ada7bb928f981d28b918f2cb2bfb4587121fefeb1165f191c467daf0248ec6",
+            "profileSha256": "d65e6da11e9bfc52fdc2ecbca0ee4fc8c8fc348a818b3447ab2bff70073ab2ed",
+            "viewNodes": 470,
+            "viewEdges": 1253,
+            "stages": [
+              {
+                "stage": "preparing",
+                "elapsedMs": 0.853392999999997
+              },
+              {
+                "stage": "routing",
+                "elapsedMs": 34.474762999999996
+              },
+              {
+                "stage": "finalizing",
+                "elapsedMs": 320.896534
+              }
+            ],
+            "progressEvents": 1268,
+            "stats": {
+              "selectedNodes": 470,
+              "movedNodes": 0,
+              "routedEdges": 1253,
+              "preservedManualEdges": 0,
+              "failedEdges": 0,
+              "reusedRoutes": 1249,
+              "invalidatedRoutes": 4,
+              "elkUsed": false,
+              "routingAttempts": 1,
+              "libavoidUsed": false,
+              "fastPathCandidates": 4,
+              "nativeFallbackEdges": 0,
+              "repairAttempts": 0
+            },
+            "updatedNodes": 0,
+            "updatedEdges": 4,
+            "warningCount": 0,
+            "warningCategories": {},
+            "geometrySha256": "7f3dbb24970d881b60671695fdeb366ba0f1c9c9976328bcc7849c462a663a4a",
+            "planSha256": "f591aec724baa8d6ff265131af4cec8e925a4721c9405789f05a62c863945769",
+            "processElapsedMs": 456.9687490000001
+          }
+        ]
+      },
+      "inputFileHashesMatched": true,
+      "subprocessSpeedupLowerBound": 43.76666904195673,
+      "audit": {
+        "planSha256": "f591aec724baa8d6ff265131af4cec8e925a4721c9405789f05a62c863945769",
+        "geometrySha256": "7f3dbb24970d881b60671695fdeb366ba0f1c9c9976328bcc7849c462a663a4a",
+        "auditedRoutes": 1253,
+        "segments": 5012,
+        "maxBends": 3,
+        "overlapViolations": 0,
+        "obstacleViolations": 0,
+        "nonOrthogonalCore": 0,
+        "invalidCoordinates": 0,
+        "notRounded": 0,
+        "nearParallelRoutes": 0,
+        "nodeOverlapPairs": 0,
+        "anchorMismatches": 0,
+        "slotDirectionMismatches": 0,
+        "inputUnchanged": true,
+        "profileUnchanged": true,
+        "movedNodes": 0,
+        "changedSemanticRankCoordinates": 0,
+        "peerRankGroups": 0,
+        "brokenPeerRanks": 0,
+        "extent": {
+          "originalNodes": {
+            "width": 5633,
+            "height": 103556
+          },
+          "finalNodes": {
+            "width": 5633,
+            "height": 103556
+          },
+          "finalEnvelopes": {
+            "width": 5716,
+            "height": 103562
+          },
+          "finalGraph": {
+            "width": 20702,
+            "height": 103562
+          }
+        },
+        "stats": {
+          "selectedNodes": 470,
+          "movedNodes": 0,
+          "routedEdges": 1253,
+          "preservedManualEdges": 0,
+          "failedEdges": 0,
+          "reusedRoutes": 1249,
+          "invalidatedRoutes": 4,
+          "elkUsed": false,
+          "routingAttempts": 1,
+          "libavoidUsed": false,
+          "fastPathCandidates": 4,
+          "nativeFallbackEdges": 0,
+          "repairAttempts": 0
+        },
+        "warningCount": 0
+      }
+    }
+  ],
+  "diagnosticDefinitions": {
+    "routedEdges": "Final usable automatic routes, including freshly validated reused routes.",
+    "reusedRoutes": "Existing rounded automatic geometry revalidated against all fresh node/port obstacles and current semantic sharing; no route search performed.",
+    "invalidatedRoutes": "Stored auto candidates rejected by current geometry or sharing checks and routed again.",
+    "channelRoutedEdges": "Successful channel work across initial expanded and refinement attempts; may exceed final routedEdges.",
+    "compactionWorkUnits": "Deterministic comparison units: geometry precharges a conservative comparison envelope; track and caption lookups charge candidates. This is not a wall-clock upper bound.",
+    "compactionBudgetExhausted": "The optional candidate was discarded and the complete validated expanded plan retained.",
+    "nearParallelRoutes": "Independent additional diagnostic: later route has a positive gap below 3 and more than 24 units of projected parallel overlap after 48 arclength units trimmed at both ends. Exact shared trunks and crossings are excluded."
+  },
+  "verification": {
+    "focusedAlgorithmTestsPassed": 29,
+    "diagramTypecheckPassed": true,
+    "correctedFixtureCount": 6,
+    "allFinalCandidateAuditsPassed": true,
+    "sourceOverlayHashesUnchanged": true
+  },
+  "limitations": [
+    "Compaction reduces space but still produces a large drawing; it adds about half a second of planning work on this fixture because a valid expanded fallback is computed first.",
+    "The reference incremental cases were not allowed to run beyond 20 seconds, so their completed runtimes and route counts are unknown.",
+    "Incremental reuse is validation against each fresh snapshot, not a persistent cross-version cache. It acts within the requested routing scope; explicit unselected/manual routes retain their existing protection.",
+    "All corrected measured outputs have zero near-parallel flags. Conservative Route-only routing elsewhere still uses its existing exact-overlap rules and is not claimed to provide Auto channel clearance on every graph.",
+    "The comparison-unit budget bounds optional refinement work deterministically, not milliseconds. Expensive native routing remains available in the unchanged conservative path outside eligible full-view Auto layouts."
+  ]
+}

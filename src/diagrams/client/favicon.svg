@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>Model Studio</title>
+  <rect width="32" height="32" rx="8" fill="#2658be"/>
+  <path d="M9 10h13M10 12l9 9" fill="none" stroke="#fff" stroke-width="1.7"/>
+  <g fill="#fff">
+    <rect x="5" y="6" width="8" height="8" rx="2"/>
+    <rect x="21" y="6" width="6" height="6" rx="1.5"/>
+    <rect x="17" y="20" width="9" height="7" rx="2"/>
+  </g>
+</svg>

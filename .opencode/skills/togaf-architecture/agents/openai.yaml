@@ -1,0 +1,14 @@
+interface:
+  display_name: TOGAF Architecture
+  short_description: Tailor architecture work, roadmaps, and governance
+  default_prompt: Use $togaf-architecture to tailor an architecture engagement and
+    connect its decisions to ArchiMate views.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

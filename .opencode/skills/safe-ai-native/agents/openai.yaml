@@ -1,0 +1,14 @@
+interface:
+  display_name: AI-Native SAFe
+  short_description: Design and operate AI-Native SAFe responsibly
+  default_prompt: Use $safe-ai-native to plan an evidence-based transition from Core
+    SAFe to AI-Native SAFe.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,23 @@
+export declare const categories: {
+    readonly portfolio: "Portfolio and strategy";
+    readonly value: "Value streams and products";
+    readonly delivery: "Delivery organization";
+    readonly backlog: "Backlogs and work";
+    readonly planning: "Cadence and planning";
+    readonly role: "Roles and responsibilities";
+    readonly flow: "Delivery and flow";
+    readonly measure: "Objectives and measures";
+    readonly outcome: "AI-Native outcomes";
+    readonly aiPlanning: "AI-Native planning and delivery";
+    readonly discovery: "AI-Native discovery and evidence";
+    readonly grounding: "AI grounding";
+    readonly pipeline: "AI Innovation Pipeline";
+    readonly governance: "AI governance and assurance";
+    readonly quality: "Technical agility and quality";
+    readonly product: "Product discovery and design";
+    readonly market: "Market and adoption";
+    readonly system: "Large solutions and systems engineering";
+    readonly leadership: "Leadership, culture and change";
+    readonly adoption: "Implementation and improvement";
+    readonly organization: "Delivery organization";
+};

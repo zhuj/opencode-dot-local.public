@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "enabled": true,
+  "profiles": [
+    {
+      "id": "opencode",
+      "label": "OpenCode",
+      "kind": "opencode",
+      "command": "opencode",
+      "args": ["acp"],
+      "adp": {
+        "manifest": "editor-agent-definition.json",
+        "runtimeId": "opencode",
+        "launcherOnly": true
+      }
+    },
+    {
+      "id": "opencode2",
+      "label": "OpenCode 2",
+      "kind": "opencode",
+      "command": "opencode2",
+      "args": ["acp"],
+      "adp": {
+        "manifest": "editor-agent-definition.json",
+        "runtimeId": "opencode2",
+        "launcherOnly": true
+      }
+    }
+  ],
+  "scheduler": {
+    "maxActiveRuns": 2,
+    "maxQueuedRuns": 100,
+    "maxQueuedPerSession": 20
+  },
+  "mcpServers": [],
+  "defaultChangePolicy": "runtime",
+
+  // Optional voice dictation for the agent composer (see docs/agent-voice-control.md).
+  // Free preset 1 — local, offline; audio never leaves this machine.
+  // Needs ffmpeg and whisper-cli on PATH (or in env.PATH) plus a model file
+  // (https://github.com/ggml-org/whisper.cpp):
+  // "voiceToText": {
+  //   "providers": [
+  //     {
+  //       "label": "Local whisper",
+  //       "kind": "command",
+  //       "command": "scripts/voice-to-text/whisper-cpp.sh",
+  //       "env": { "WHISPER_MODEL": "/path/to/ggml-small.bin" }
+  //     }
+  //   ]
+  // },
+
+  // Free preset 2 — cloud fallback on Groq's free tier (no card required:
+  // 2,000 requests/day, 8 audio-hours/day). Set GROQ_API_KEY in the editor
+  // environment; audio is sent to Groq when this provider runs:
+  // "voiceToText": {
+  //   "providers": [
+  //     {
+  //       "label": "Local whisper",
+  //       "kind": "command",
+  //       "command": "scripts/voice-to-text/whisper-cpp.sh",
+  //       "env": { "WHISPER_MODEL": "/path/to/ggml-small.bin" }
+  //     },
+  //     {
+  //       "label": "Groq",
+  //       "kind": "http",
+  //       "baseUrl": "https://api.groq.com/openai/v1",
+  //       "model": "whisper-large-v3-turbo",
+  //       "apiKeyEnv": "GROQ_API_KEY"
+  //     }
+  //   ]
+  // }
+}

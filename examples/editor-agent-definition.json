@@ -1,0 +1,51 @@
+{
+  "adp_version": "0.3.0",
+  "id": "dot-local.editor.open-code",
+  "conformance_class": "minimal",
+  "runtime": {
+    "execution": [
+      {
+        "id": "opencode",
+        "backend": "binary",
+        "path": "opencode",
+        "args": ["acp"]
+      },
+      {
+        "id": "opencode2",
+        "backend": "binary",
+        "path": "opencode2",
+        "args": ["acp"]
+      }
+    ]
+  },
+  "flow": {
+    "id": "editor-launcher-reference",
+    "graph": {
+      "nodes": [
+        {
+          "id": "input",
+          "kind": "input"
+        }
+      ],
+      "edges": [],
+      "start_nodes": ["input"],
+      "end_nodes": ["input"]
+    }
+  },
+  "evaluation": {
+    "suites": [
+      {
+        "id": "definition-shape-example",
+        "metrics": [
+          {
+            "id": "noop",
+            "type": "deterministic",
+            "function": "noop",
+            "scoring": "boolean",
+            "threshold": true
+          }
+        ]
+      }
+    ]
+  }
+}

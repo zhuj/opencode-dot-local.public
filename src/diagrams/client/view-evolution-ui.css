@@ -1,0 +1,93 @@
+.view-evolution-dialog {box-sizing: border-box; width: min(1240px, calc(100vw - 32px)); max-width: 1240px; height: min(900px, 94dvh); max-height: 94dvh; padding: 0; border: 1px solid #cbd7e6; border-radius: 12px; background: #f8fafc; color: #263c56; overflow: hidden;}
+.view-evolution-dialog[open] {display: flex; flex-direction: column;}
+.view-evolution-dialog::backdrop {background: rgb(23 40 61 / 38%);}
+.view-evolution-dialog [hidden] {display: none !important;}
+.view-update-heading {padding: 19px 22px 10px; background: #fff;}
+.view-update-heading h2 {margin: 4px 0 7px; font-size: 20px;}
+.view-update-heading p {margin: 0; font-size: 12px; color: #58708a; line-height: 1.5;}
+.view-update-eyebrow {font-size: 10px; font-weight: 750; letter-spacing: .12em; color: #637d98;}
+.view-update-status {margin: 0; padding: 9px 22px; background: #edf4ff; color: #315d91; font-size: 12px; line-height: 1.5; border-bottom: 1px solid #dce4ef; overflow-wrap: anywhere;}
+.view-update-status[data-state=error], .view-update-error {color: #9b2f3a; background: #fff1f1;}
+.view-update-status[data-state=stale], .view-update-warning {color: #805117; background: #fff7e7;}
+.view-update-status[data-state=applied] {background: #edf8f1; color: #286449;}
+.view-update-body {flex: 1; min-height: 0; overflow: auto; padding: 16px 20px;}
+.view-update-controls {display: flex; align-items: end; gap: 12px; flex-wrap: wrap;}
+.view-update-controls > label {display: grid; gap: 6px; font-size: 11px; font-weight: 650; min-width: 0; flex: 1; margin: 0;}
+.view-evolution-dialog select {box-sizing: border-box; min-width: 0; width: 100%; max-width: 100%; padding: 8px 9px; border: 1px solid #bdcbdc; border-radius: 6px; background: #fff; color: #283f5b; font-size: 12px;}
+.view-evolution-dialog button {white-space: normal;}
+.view-evolution-dialog button:focus-visible, .view-evolution-dialog select:focus-visible, .view-evolution-dialog summary:focus-visible {outline: 2px solid #3975df; outline-offset: 2px;}
+.view-update-hint {display: block; color: #62758c; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; font-weight: 400;}
+.view-update-scope {margin: 12px 0; font-size: 12px;}
+.view-update-scope > summary {cursor: pointer; color: #4c6581;}
+.view-update-scope-list {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; padding-top: 10px;}
+.view-update-scope-list label {margin: 0; padding: 8px; border: 1px solid #dce4ef; border-radius: 5px; background: #fff; overflow-wrap: anywhere;}
+.view-update-scope-list input, .view-update-checkbox input {width: auto; margin: 0 6px 0 0; accent-color: #3975df;}
+.view-update-columns {display: grid; grid-template-columns: minmax(0,1.25fr) minmax(330px,1fr); gap: 16px; align-items: start;}
+.view-update-comparison {min-width: 0; position: sticky; top: 0; border: 1px solid #dce4ef; border-radius: 8px; background: #fff; overflow: hidden;}
+.view-update-segments {display: flex; align-items: center; gap: 5px; padding: 9px; border-bottom: 1px solid #e2e9f2; flex-wrap: wrap;}
+.view-update-segments button {font-size: 11px; min-height: 28px; padding: 5px 8px;}
+.view-update-segments button[aria-pressed=true] {background: #e7f0ff; color: #265ba6; border-color: #b4ccee;}
+.view-update-zoom {display: flex; margin-left: auto; gap: 4px;}
+.view-update-picture {min-height: 320px; max-height: 54dvh; overflow: auto; padding: 14px; background-image: radial-gradient(#e6edf5 .8px, transparent .8px); background-size: 18px 18px;}
+.view-update-picture > .view-preview {display: block; width: 100%; height: auto; overflow: visible;}
+.view-update-picture svg {display: block; height: auto; max-width: none; min-height: 320px;}
+.view-update-picture [data-update-action=add] {filter: drop-shadow(0 0 3px #2fa771);}
+.view-update-picture [data-update-action=remove] {opacity: .65; filter: drop-shadow(0 0 3px #d44d61);}
+.view-update-picture [data-update-action=support], .view-update-picture [data-update-action=move], .view-update-picture [data-update-action=retarget] {filter: drop-shadow(0 0 3px #4c82d6);}
+.view-update-legend {padding: 10px 12px; border-top: 1px solid #e2e9f2; margin: 0; font-size: 10px; line-height: 1.5; color: #62758c;}
+.view-update-review {min-width: 0; border: 1px solid #dce4ef; border-radius: 8px; background: #fff; overflow: hidden;}
+.view-update-counts {display: flex; flex-wrap: wrap; gap: 7px; padding: 11px 12px; font-size: 11px; color: #3c5572; border-bottom: 1px solid #e6ecf4; min-height: 18px;}
+.view-update-counts span {border-radius: 4px; padding: 4px 6px; background: #f0f5fc;}
+.view-update-tabs {display: flex; gap: 2px; padding: 6px; border-bottom: 1px solid #e6ecf4; flex-wrap: wrap;}
+.view-update-tabs .button {font-size: 11px; border-color: transparent; background: transparent; padding: 6px 9px; min-height: 30px;}
+.view-update-tabs [aria-selected=true] {color: #265ba6; background: #eaf2ff;}
+.view-update-detail {padding: 12px; min-height: 240px; font-size: 12px; line-height: 1.5;}
+.view-update-detail h3 {font-size: 13px; margin: 0 0 9px;}
+.view-update-change {padding: 12px 0; border-bottom: 1px solid #e8eef5; min-width: 0;}
+.view-update-change:first-child {padding-top: 0;}
+.view-update-change:last-child {border-bottom: 0;}
+.view-update-change-heading {display: flex; align-items: start; flex-wrap: wrap; gap: 6px; margin-bottom: 4px;}
+.view-update-change-heading strong {font-size: 12px; overflow-wrap: anywhere;}
+.view-update-badge {font-size: 10px; border-radius: 4px; padding: 2px 5px; background: #edf3fc; color: #3a6191; flex: none;}
+.view-update-change[data-action=add] .view-update-badge {background: #e9f7ef; color: #26754d;}
+.view-update-change[data-action=remove] .view-update-badge {background: #fff0f1; color: #a43b48;}
+.view-update-evidence {margin: 7px 0; font-size: 11px;}
+.view-update-evidence summary {cursor: pointer; color: #365e90;}
+.view-update-evidence p {margin: 6px 0; padding-left: 9px; border-left: 2px solid #d6e4f6;}
+.view-update-retained {margin-top: 12px;}
+.view-update-retained > summary {cursor: pointer; padding: 7px 0; color: #526c88;}
+.view-update-settings {display: grid; gap: 9px; padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid #e0e8f2;}
+.view-update-settings .button {justify-self: start; font-size: 11px;}
+.view-update-checkbox {display: flex; align-items: start; font-size: 11px; line-height: 1.5; margin: 8px 0;}
+.view-update-checkbox input {flex: none; margin-top: 2px;}
+.view-update-source {border: 1px solid #dce4ef; border-radius: 6px; padding: 10px; margin: 10px 0;}
+.view-update-source .button {margin: 9px 0; font-size: 11px;}
+.view-update-source pre {max-height: 240px; overflow: auto; white-space: pre; background: #f5f8fc; padding: 8px; font-size: 10px; border-radius: 4px;}
+.view-update-error, .view-update-warning {padding: 10px; border-radius: 5px; overflow-wrap: anywhere;}
+.view-update-actions {display: flex; align-items: center; justify-content: end; gap: 10px; padding: 13px 20px; border-top: 1px solid #dce4ef; background: #fff; flex: none;}
+.view-update-actions > small {margin-right: auto; max-width: 55%;}
+.view-update-indicator {font-size: 11px; border: 1px solid #cbd9eb; border-radius: 5px; background: #edf4ff; color: #315d91; padding: 5px 8px; cursor: pointer;}
+.view-update-indicator[data-state=blocked] {border-color: #e3b5bc; background: #fff1f1; color: #9b2f3a;}
+@media (max-width: 800px) {
+  .view-update-columns {grid-template-columns: minmax(0,1fr);}
+  .view-update-comparison {position: static;}
+  .view-update-picture {max-height: 330px; min-height: 220px;}
+  .view-update-picture svg {min-height: 220px !important;}
+  .view-update-scope-list {grid-template-columns: repeat(2,minmax(0,1fr));}
+}
+@media (max-width: 480px) {
+  .view-evolution-dialog {width: calc(100vw - 16px); height: 96dvh; max-height: 96dvh; border-radius: 8px;}
+  .view-update-heading {padding: 15px 12px 9px;}
+  .view-update-heading h2 {font-size: 18px;}
+  .view-update-status {padding: 9px 12px;}
+  .view-update-body {padding: 12px;}
+  .view-update-controls {display: grid; grid-template-columns: minmax(0,1fr);}
+  .view-update-controls > .button {justify-self: start;}
+  .view-update-scope-list {grid-template-columns: minmax(0,1fr);}
+  .view-update-actions {padding: 10px 12px; flex-wrap: wrap;}
+  .view-update-actions > small {max-width: none; flex-basis: 100%;}
+  .view-update-actions .button {font-size: 12px;}
+}
+.view-update-history-pictures {display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; margin: 12px 0;}
+.view-update-history-pictures .view-preview {display: block; width: 100%; height: auto;}
+.view-update-history-pictures svg {width: 100%; height: 150px;}

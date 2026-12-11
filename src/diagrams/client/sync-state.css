@@ -1,0 +1,24 @@
+/* Pending state stays visible without intercepting any editing gesture. */
+.workspace-node[data-sync-state="queued"] > .node-shell,
+.workspace-node[data-sync-state="sending"] > .node-shell {
+  stroke-dasharray: 5 3;
+}
+.workspace-node .sync-indicator {fill: #ca8a04; stroke: white; stroke-width: 1.5; pointer-events: none;}
+.link-line[data-sync-state="queued"] > .link-route,
+.link-line[data-sync-state="sending"] > .link-route {stroke-dasharray: 5 3;}
+.workspace-node:is([data-sync-state="failed"], [data-sync-state="conflict"], [data-sync-state="blocked"]) .sync-indicator {fill: #dc2626;}
+.link-line:is([data-sync-state="failed"], [data-sync-state="conflict"], [data-sync-state="blocked"]) > .link-route {stroke: #dc2626; stroke-dasharray: 3 3;}
+.workspace-node[data-sync-state="uncertain"] .sync-indicator {fill: #b45309;}
+.link-line[data-sync-state="uncertain"] > .link-route {stroke: #b45309; stroke-dasharray: 3 5;}
+
+.save-indicator[role="button"] {cursor: pointer;}
+.save-indicator[role="button"]:focus-visible {outline: 2px solid #2563eb; outline-offset: 4px; border-radius: 4px;}
+.sync-status-panel {position: fixed; z-index: 1000; top: 62px; right: 20px; width: min(420px, calc(100vw - 40px)); max-height: 70vh; overflow: auto; padding: 16px; border: 1px solid #cbd5e1; border-radius: 12px; background: white; color: #1e293b; box-shadow: 0 10px 32px #0f172a26;}
+.sync-status-panel[hidden] {display: none;}
+.sync-status-panel header {display: flex; align-items: center; justify-content: space-between; gap: 12px;}
+.sync-status-panel p {font-size: 12px; line-height: 1.5; color: #64748b;}
+.sync-status-panel ol {list-style: none; margin: 12px 0; padding: 0;}
+.sync-status-panel li {border-top: 1px solid #e2e8f0; padding: 12px 0;}
+.sync-status-panel li > strong, .sync-status-panel li > span {display: block; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere;}
+.sync-status-panel li > span {color: #a16207;}
+.sync-status-actions {display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;}

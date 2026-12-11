@@ -1,0 +1,69 @@
+.view-prefill-panel {border-top: 1px solid #dce4ef; margin-top: 18px; padding-top: 16px; min-width: 0;}
+.view-prefill-panel [hidden] {display: none !important;}
+.view-prefill-panel .prefill-heading {display: block; color: #273d58; font-size: 13px; font-weight: 700; margin-bottom: 8px;}
+.prefill-selector {display: flex; align-items: center; gap: 8px;}
+.prefill-selector > select {min-width: 0; flex: 1;}
+.prefill-reuse {flex: none;}
+.prefill-hint {display: block; color: #5d7088; font-size: 11px; line-height: 1.5; font-weight: 400; overflow-wrap: anywhere;}
+.prefill-selector + .prefill-hint {margin-top: 7px;}
+.prefill-body {display: grid; gap: 14px; margin-top: 12px;}
+.prefill-description {font-size: 12px; color: #3c506c; line-height: 1.55; margin: 0;}
+.prefill-references {display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px;}
+.prefill-references a {font-size: 11px; color: #235db5; text-underline-offset: 2px;}
+.prefill-parameter-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px;}
+.prefill-parameter {display: grid; align-content: start; gap: 5px; min-width: 0;}
+.prefill-parameter > label {font-size: 12px; font-weight: 650; margin: 0; color: #334a68;}
+.prefill-parameter-node {grid-column: 1 / -1;}
+.prefill-parameter-boolean label {display: flex; align-items: start; gap: 7px;}
+.view-prefill-panel input[type=checkbox] {width: 15px; height: 15px; flex: none; margin: 1px 0 0; accent-color: #356dcc;}
+.view-prefill-panel input:not([type=checkbox]), .view-prefill-panel select, .view-prefill-panel textarea {
+  box-sizing: border-box; width: 100%; min-width: 0; border: 1px solid #bdcbdc; border-radius: 6px;
+  padding: 8px 10px; color: #253d5a; background: #fff; font-size: 12px;
+}
+.view-prefill-panel input:focus-visible, .view-prefill-panel select:focus-visible, .view-prefill-panel textarea:focus-visible,
+.view-prefill-panel summary:focus-visible {outline: 2px solid #3975df; outline-offset: 2px;}
+.prefill-inclusion-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;}
+.prefill-types {border: 1px solid #dce4ef; border-radius: 7px; padding: 9px; min-width: 0;}
+.prefill-types > summary, .prefill-query > summary, .prefill-result-lists summary {font-size: 12px; font-weight: 650; cursor: pointer; color: #334a68;}
+.prefill-types > .prefill-hint {margin-top: 8px;}
+.prefill-type-actions {display: flex; gap: 6px; margin: 8px 0;}
+.prefill-type-actions .button {min-height: 25px; padding: 4px 9px; font-size: 11px;}
+.prefill-type-list {max-height: 210px; overflow: auto; display: grid; gap: 7px;}
+.prefill-type-list label {display: flex; align-items: start; gap: 7px; margin: 0; font-size: 12px; cursor: pointer;}
+.prefill-type-list span {min-width: 0;}
+.prefill-query {background: #f5f8fc; border: 1px solid #dce4ef; border-radius: 7px; padding: 10px; min-width: 0;}
+.prefill-query > .prefill-hint {margin-top: 8px;}
+.prefill-query pre {overflow: auto; max-height: 170px; margin: 10px 0; padding: 10px; font-size: 11px; color: #334a68; background: #fff; border: 1px solid #e0e7f0;}
+.prefill-query textarea {font-family: ui-monospace, SFMono-Regular, Consolas, monospace; line-height: 1.5; resize: vertical; margin-bottom: 8px;}
+.prefill-source-choice {display: flex; align-items: start; gap: 9px; margin: 0;}
+.prefill-source-choice strong {font-size: 12px; font-weight: 650; color: #334a68;}
+.prefill-source-choice .prefill-hint {margin-top: 4px;}
+.prefill-body > button {justify-self: start;}
+.prefill-error {padding: 9px 11px; border: 1px solid #e5aeb1; border-radius: 6px; background: #fff6f6; color: #972e39; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere;}
+.prefill-error-actions {display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px;}
+.prefill-error-actions .button {max-width: 100%; white-space: normal; text-align: left;}
+.prefill-result {border: 1px solid #dce4ef; border-radius: 7px; padding: 12px; min-width: 0;}
+.prefill-result h3 {font-size: 13px; margin: 0 0 9px; color: #273d58;}
+.prefill-totals {display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px;}
+.prefill-totals strong {border-radius: 5px; background: #eaf2ff; padding: 5px 8px; font-size: 12px; color: #25518e;}
+.prefill-totals span {font-size: 11px; color: #526b87;}
+.prefill-result-lists {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px;}
+.prefill-result-lists ul {padding: 0; margin: 8px 0 0; list-style: none; max-height: 220px; overflow: auto;}
+.prefill-result-lists li {font-size: 12px; padding: 6px 0; border-bottom: 1px solid #edf1f6; overflow-wrap: anywhere;}
+#view-dialog:has(.view-prefill-panel), .view-prefill-dialog {width: min(780px, calc(100vw - 36px)); max-width: 780px; max-height: 90dvh; overflow: auto; box-sizing: border-box;}
+.view-prefill-dialog {border: 1px solid #cbd7e6; border-radius: 12px; padding: 22px; color: #253d5a; background: #fff;}
+.view-prefill-dialog::backdrop {background: rgb(23 40 61 / 38%);}
+.view-prefill-dialog h2 {font-size: 18px; margin: 0;}
+.view-prefill-dialog .dialog-actions, #view-dialog:has(.view-prefill-panel) .dialog-actions {position: sticky; bottom: -22px; padding: 14px 0 3px; margin-top: 16px; background: #fff; border-top: 1px solid #edf1f6; z-index: 1;}
+@media (max-width: 640px) {
+  .prefill-parameter-grid, .prefill-inclusion-grid, .prefill-result-lists {grid-template-columns: minmax(0, 1fr);}
+  .prefill-selector {align-items: stretch; flex-direction: column;}
+  .view-prefill-dialog {padding: 15px;}
+}
+
+.prefill-parameter-nodes {grid-column: 1 / -1;}
+.prefill-node-choices {max-height: 240px; overflow: auto; border: 1px solid #dce4ef; border-radius: 6px;}
+.prefill-node-choice {display: flex !important; align-items: start; gap: 9px; padding: 9px 10px; margin: 0 !important; border-bottom: 1px solid #edf1f6; font-size: 12px;}
+.prefill-node-choice:last-child {border-bottom: 0;}
+.prefill-node-choice:has(input:checked) {background: #f0f6ff;}
+.prefill-node-choice span {min-width: 0; overflow-wrap: anywhere;}

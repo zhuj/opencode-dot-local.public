@@ -1,0 +1,5406 @@
+{
+  "schema": "dot-local.estimation-performance",
+  "schemaVersion": 1,
+  "description": "Controlled real Chromium measurements; synthetic local data, not RUM or a statistical latency guarantee.",
+  "methodology": "performance.md",
+  "harness": "../../scripts/benchmark-estimation-ui.ts",
+  "fixture": "../../scripts/estimation-benchmark-fixture.ts",
+  "summaryGenerator": "../../scripts/summarize-estimation-benchmark.ts",
+  "baseline": {
+    "label": "baseline-native",
+    "targetCommit": "dc9602ee47456c49ed14bb165ee435054f294179",
+    "targetSourceState": "clean",
+    "bundleSha256": "1219b96f9429b0b20c94bffd7cadbb7ec68a272168e7723005a8b4d4327c4394",
+    "sourceFingerprint": {
+      "algorithm": "sha256",
+      "digest": "3c662886b2f92c8bca7ac00e247026ac582a8c599f6d992cd4934acfa66e2075",
+      "fileCount": 886,
+      "byteCount": 8346941,
+      "scope": "Existing Git-listed tracked and untracked nonignored files under src",
+      "encoding": "Sorted relative path, NUL, file|symlink, NUL, byte length, NUL, exact bytes; symlinks use link text"
+    },
+    "sourceFingerprintRecordedAfterRun": true,
+    "environment": {
+      "createdAt": "2026-11-27T22:28:58.998Z",
+      "storage": "native",
+      "sizes": [
+        35,
+        500,
+        1000
+      ],
+      "iterations": 3,
+      "settleMs": 700,
+      "browserVersion": "158.0.8127.0",
+      "bunVersion": "1.4.5",
+      "platform": "linux",
+      "kernel": "6.18.57",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logicalCpus": 9,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      },
+      "headless": true,
+      "cpuThrottling": 1,
+      "networkThrottling": "none",
+      "fixtureVersion": 1
+    },
+    "samples": [
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 26.8,
+        "domReadyMs": 10.1,
+        "triggerSequenceMs": 16.3,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 345.7,
+        "domReadyMs": 330.5,
+        "triggerSequenceMs": 13.4,
+        "serviceApplyMs": [
+          306.6
+        ],
+        "repositoryTransactionMs": [
+          301.8
+        ],
+        "httpWriteMs": [
+          309.4
+        ],
+        "readyAfterWriteResponseMs": 34.6,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 0,
+          "addedNodes": 36,
+          "removedNodes": 35,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 294.3,
+        "domReadyMs": 282.8,
+        "triggerSequenceMs": 4.7,
+        "serviceApplyMs": [
+          258.5
+        ],
+        "repositoryTransactionMs": [
+          257.8
+        ],
+        "httpWriteMs": [
+          260.5
+        ],
+        "readyAfterWriteResponseMs": 33.3,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 36,
+          "retainedNodes": 0,
+          "addedNodes": 35,
+          "removedNodes": 36,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 30.1,
+        "domReadyMs": 13.5,
+        "triggerSequenceMs": 8,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 393.5,
+        "domReadyMs": 376.8,
+        "triggerSequenceMs": 5.3,
+        "serviceApplyMs": [
+          308.6
+        ],
+        "repositoryTransactionMs": [
+          308.1
+        ],
+        "httpWriteMs": [
+          313.8
+        ],
+        "readyAfterWriteResponseMs": 78.6,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 50,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 0,
+          "addedNodes": 36,
+          "removedNodes": 35,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 314.5,
+        "domReadyMs": 304.2,
+        "triggerSequenceMs": 3.4,
+        "serviceApplyMs": [
+          279.5
+        ],
+        "repositoryTransactionMs": [
+          279.3
+        ],
+        "httpWriteMs": [
+          281.3
+        ],
+        "readyAfterWriteResponseMs": 32.8,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 36,
+          "retainedNodes": 0,
+          "addedNodes": 35,
+          "removedNodes": 36,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 21,
+        "domReadyMs": 15.1,
+        "triggerSequenceMs": 75.4,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 50,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 308.3,
+        "domReadyMs": 303.2,
+        "triggerSequenceMs": 4.2,
+        "serviceApplyMs": [
+          281.6
+        ],
+        "repositoryTransactionMs": [
+          281.2
+        ],
+        "httpWriteMs": [
+          283.4
+        ],
+        "readyAfterWriteResponseMs": 24,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 0,
+          "addedNodes": 36,
+          "removedNodes": 35,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 316.2,
+        "domReadyMs": 313.4,
+        "triggerSequenceMs": 3.3,
+        "serviceApplyMs": [
+          287.8
+        ],
+        "repositoryTransactionMs": [
+          287.6
+        ],
+        "httpWriteMs": [
+          289.4
+        ],
+        "readyAfterWriteResponseMs": 26.3,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 36,
+          "retainedNodes": 0,
+          "addedNodes": 35,
+          "removedNodes": 36,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "cancel",
+        "readyMs": 23.1,
+        "domReadyMs": 7.6,
+        "triggerSequenceMs": 5.1,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "open",
+        "readyMs": 29.9,
+        "domReadyMs": 13.2,
+        "triggerSequenceMs": 7,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "add",
+        "readyMs": 267.6,
+        "domReadyMs": 265.6,
+        "triggerSequenceMs": 4.7,
+        "serviceApplyMs": [
+          242.7
+        ],
+        "repositoryTransactionMs": [
+          242.2
+        ],
+        "httpWriteMs": [
+          244.5
+        ],
+        "readyAfterWriteResponseMs": 21.9,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 0,
+          "addedNodes": 36,
+          "removedNodes": 35,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "delete",
+        "readyMs": 436.2,
+        "domReadyMs": 432.4,
+        "triggerSequenceMs": 12.6,
+        "serviceApplyMs": [
+          397.5
+        ],
+        "repositoryTransactionMs": [
+          397.3
+        ],
+        "httpWriteMs": [
+          399.6
+        ],
+        "readyAfterWriteResponseMs": 36,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 36,
+          "retainedNodes": 0,
+          "addedNodes": 35,
+          "removedNodes": 36,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "navigation",
+        "action": "navigate",
+        "readyMs": 32.3,
+        "domReadyMs": 11.4,
+        "triggerSequenceMs": 146.7,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 33,
+        "domReadyMs": 20.7,
+        "triggerSequenceMs": 28.2,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.5,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 1686.1,
+        "domReadyMs": 1682.2,
+        "triggerSequenceMs": 8.4,
+        "serviceApplyMs": [
+          1530.7
+        ],
+        "repositoryTransactionMs": [
+          1530.2
+        ],
+        "httpWriteMs": [
+          1533.2
+        ],
+        "readyAfterWriteResponseMs": 148.3,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 135,
+        "longestTaskMs": 135,
+        "maxFrameGapMs": 133.3,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 0,
+          "addedNodes": 501,
+          "removedNodes": 500,
+          "mutationBatches": 1,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 1827.2,
+        "domReadyMs": 1823.6,
+        "triggerSequenceMs": 7.4,
+        "serviceApplyMs": [
+          1690.6
+        ],
+        "repositoryTransactionMs": [
+          1690.3
+        ],
+        "httpWriteMs": [
+          1693.5
+        ],
+        "readyAfterWriteResponseMs": 132.9,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 119,
+        "longestTaskMs": 119,
+        "maxFrameGapMs": 100,
+        "dom": {
+          "priorNodes": 501,
+          "retainedNodes": 0,
+          "addedNodes": 500,
+          "removedNodes": 501,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 30.1,
+        "domReadyMs": 26.7,
+        "triggerSequenceMs": 39,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.7,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 1902.9,
+        "domReadyMs": 1899.2,
+        "triggerSequenceMs": 17.9,
+        "serviceApplyMs": [
+          1640.3
+        ],
+        "repositoryTransactionMs": [
+          1640
+        ],
+        "httpWriteMs": [
+          1646.8
+        ],
+        "readyAfterWriteResponseMs": 251.9,
+        "writePendingAtReady": false,
+        "apiFetches": 7,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 1,
+          "GET storageIssues": 2,
+          "GET profile": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 226,
+        "longestTaskMs": 121,
+        "maxFrameGapMs": 116.8,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 0,
+          "addedNodes": 1002,
+          "removedNodes": 1001,
+          "mutationBatches": 2,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 1562.6,
+        "domReadyMs": 1558,
+        "triggerSequenceMs": 8,
+        "serviceApplyMs": [
+          1437.4
+        ],
+        "repositoryTransactionMs": [
+          1437.1
+        ],
+        "httpWriteMs": [
+          1440.1
+        ],
+        "readyAfterWriteResponseMs": 122.1,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 107,
+        "longestTaskMs": 107,
+        "maxFrameGapMs": 100,
+        "dom": {
+          "priorNodes": 501,
+          "retainedNodes": 0,
+          "addedNodes": 500,
+          "removedNodes": 501,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 29.8,
+        "domReadyMs": 17.6,
+        "triggerSequenceMs": 27,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.7,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 1966.4,
+        "domReadyMs": 1960.6,
+        "triggerSequenceMs": 6.3,
+        "serviceApplyMs": [
+          1728.7
+        ],
+        "repositoryTransactionMs": [
+          1728.3
+        ],
+        "httpWriteMs": [
+          1731.6
+        ],
+        "readyAfterWriteResponseMs": 231.6,
+        "writePendingAtReady": false,
+        "apiFetches": 7,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 1,
+          "GET storageIssues": 2,
+          "GET profile": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 189,
+        "longestTaskMs": 102,
+        "maxFrameGapMs": 116.7,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 0,
+          "addedNodes": 1002,
+          "removedNodes": 1001,
+          "mutationBatches": 2,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 1780.4,
+        "domReadyMs": 1777,
+        "triggerSequenceMs": 7.1,
+        "serviceApplyMs": [
+          1666.7
+        ],
+        "repositoryTransactionMs": [
+          1666.3
+        ],
+        "httpWriteMs": [
+          1670.7
+        ],
+        "readyAfterWriteResponseMs": 109.2,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 97,
+        "longestTaskMs": 97,
+        "maxFrameGapMs": 83.2,
+        "dom": {
+          "priorNodes": 501,
+          "retainedNodes": 0,
+          "addedNodes": 500,
+          "removedNodes": 501,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "cancel",
+        "readyMs": 25.5,
+        "domReadyMs": 17.5,
+        "triggerSequenceMs": 26.6,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "open",
+        "readyMs": 29.6,
+        "domReadyMs": 15.7,
+        "triggerSequenceMs": 19.8,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.5,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "add",
+        "readyMs": 1847.8,
+        "domReadyMs": 1844.4,
+        "triggerSequenceMs": 7.2,
+        "serviceApplyMs": [
+          1727.1
+        ],
+        "repositoryTransactionMs": [
+          1726.7
+        ],
+        "httpWriteMs": [
+          1729.6
+        ],
+        "readyAfterWriteResponseMs": 114.7,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 101,
+        "longestTaskMs": 101,
+        "maxFrameGapMs": 99.9,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 0,
+          "addedNodes": 501,
+          "removedNodes": 500,
+          "mutationBatches": 1,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "delete",
+        "readyMs": 1702.5,
+        "domReadyMs": 1699.5,
+        "triggerSequenceMs": 7.9,
+        "serviceApplyMs": [
+          1475.5
+        ],
+        "repositoryTransactionMs": [
+          1475.3
+        ],
+        "httpWriteMs": [
+          1477.9
+        ],
+        "readyAfterWriteResponseMs": 223.8,
+        "writePendingAtReady": false,
+        "apiFetches": 7,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 1,
+          "GET storageIssues": 2,
+          "GET profile": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 194,
+        "longestTaskMs": 98,
+        "maxFrameGapMs": 100.1,
+        "dom": {
+          "priorNodes": 501,
+          "retainedNodes": 0,
+          "addedNodes": 1000,
+          "removedNodes": 1001,
+          "mutationBatches": 2,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "navigation",
+        "action": "navigate",
+        "readyMs": 22.3,
+        "domReadyMs": 19.6,
+        "triggerSequenceMs": 440.7,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 35.8,
+        "domReadyMs": 31.8,
+        "triggerSequenceMs": 40,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0.1,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 3321.4,
+        "domReadyMs": 3316.8,
+        "triggerSequenceMs": 16.2,
+        "serviceApplyMs": [
+          3083.1
+        ],
+        "repositoryTransactionMs": [
+          3082.7
+        ],
+        "httpWriteMs": [
+          3086.2
+        ],
+        "readyAfterWriteResponseMs": 226.8,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 255,
+        "longestTaskMs": 204,
+        "maxFrameGapMs": 200,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 0,
+          "addedNodes": 1001,
+          "removedNodes": 1000,
+          "mutationBatches": 1,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 3214,
+        "domReadyMs": 3169.8,
+        "triggerSequenceMs": 10.9,
+        "serviceApplyMs": [
+          2867.1
+        ],
+        "repositoryTransactionMs": [
+          2866.8
+        ],
+        "httpWriteMs": [
+          2871.5
+        ],
+        "readyAfterWriteResponseMs": 341.9,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 330,
+        "longestTaskMs": 278,
+        "maxFrameGapMs": 283.3,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 0,
+          "addedNodes": 1000,
+          "removedNodes": 1001,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 37.1,
+        "domReadyMs": 33.2,
+        "triggerSequenceMs": 39.5,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 3447.2,
+        "domReadyMs": 3439.7,
+        "triggerSequenceMs": 10.6,
+        "serviceApplyMs": [
+          3200.4
+        ],
+        "repositoryTransactionMs": [
+          3200
+        ],
+        "httpWriteMs": [
+          3203.9
+        ],
+        "readyAfterWriteResponseMs": 236.6,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 270,
+        "longestTaskMs": 208,
+        "maxFrameGapMs": 216.7,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 0,
+          "addedNodes": 1001,
+          "removedNodes": 1000,
+          "mutationBatches": 1,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 3372.5,
+        "domReadyMs": 3366.1,
+        "triggerSequenceMs": 7.6,
+        "serviceApplyMs": [
+          3132.3
+        ],
+        "repositoryTransactionMs": [
+          3132.1
+        ],
+        "httpWriteMs": [
+          3135.6
+        ],
+        "readyAfterWriteResponseMs": 236.4,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 282,
+        "longestTaskMs": 212,
+        "maxFrameGapMs": 216.6,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 0,
+          "addedNodes": 1000,
+          "removedNodes": 1001,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 31.3,
+        "domReadyMs": 27.8,
+        "triggerSequenceMs": 32.7,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 3125.1,
+        "domReadyMs": 3120.9,
+        "triggerSequenceMs": 14.4,
+        "serviceApplyMs": [
+          2897.4
+        ],
+        "repositoryTransactionMs": [
+          2897.1
+        ],
+        "httpWriteMs": [
+          2901.3
+        ],
+        "readyAfterWriteResponseMs": 217.9,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 260,
+        "longestTaskMs": 197,
+        "maxFrameGapMs": 200.1,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 0,
+          "addedNodes": 1001,
+          "removedNodes": 1000,
+          "mutationBatches": 1,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 3023.3,
+        "domReadyMs": 3018.8,
+        "triggerSequenceMs": 8.4,
+        "serviceApplyMs": [
+          2737.7
+        ],
+        "repositoryTransactionMs": [
+          2737.5
+        ],
+        "httpWriteMs": [
+          2740.9
+        ],
+        "readyAfterWriteResponseMs": 281.9,
+        "writePendingAtReady": false,
+        "apiFetches": 10,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET storageIssues": 2,
+          "GET profile": 3
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 259,
+        "longestTaskMs": 259,
+        "maxFrameGapMs": 266.7,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 0,
+          "addedNodes": 1000,
+          "removedNodes": 1001,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "cancel",
+        "readyMs": 29.1,
+        "domReadyMs": 25.7,
+        "triggerSequenceMs": 30.4,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "open",
+        "readyMs": 33.2,
+        "domReadyMs": 29,
+        "triggerSequenceMs": 34.9,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.5,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "add",
+        "readyMs": 2954.7,
+        "domReadyMs": 2949,
+        "triggerSequenceMs": 14.4,
+        "serviceApplyMs": [
+          2681
+        ],
+        "repositoryTransactionMs": [
+          2680.7
+        ],
+        "httpWriteMs": [
+          2684.8
+        ],
+        "readyAfterWriteResponseMs": 262.8,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 286,
+        "longestTaskMs": 231,
+        "maxFrameGapMs": 233.4,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 0,
+          "addedNodes": 1001,
+          "removedNodes": 1000,
+          "mutationBatches": 1,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "delete",
+        "readyMs": 3071.6,
+        "domReadyMs": 3065.3,
+        "triggerSequenceMs": 7.8,
+        "serviceApplyMs": [
+          2830.2
+        ],
+        "repositoryTransactionMs": [
+          2830
+        ],
+        "httpWriteMs": [
+          2833.7
+        ],
+        "readyAfterWriteResponseMs": 237.4,
+        "writePendingAtReady": false,
+        "apiFetches": 10,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET storageIssues": 2,
+          "GET profile": 3
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 213,
+        "longestTaskMs": 213,
+        "maxFrameGapMs": 216.6,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 0,
+          "addedNodes": 1000,
+          "removedNodes": 1001,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "navigation",
+        "action": "navigate",
+        "readyMs": 38.1,
+        "domReadyMs": 34.3,
+        "triggerSequenceMs": 803.2,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 72,
+        "longestTaskMs": 72,
+        "maxFrameGapMs": 50,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "rapid",
+        "action": "open",
+        "readyMs": 37.8,
+        "domReadyMs": 33.6,
+        "triggerSequenceMs": 40.6,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "rapid",
+        "action": "add",
+        "readyMs": 3301.3,
+        "domReadyMs": 3297,
+        "triggerSequenceMs": 16.8,
+        "serviceApplyMs": [
+          2839.9
+        ],
+        "repositoryTransactionMs": [
+          2839.5
+        ],
+        "httpWriteMs": [
+          2843.1
+        ],
+        "readyAfterWriteResponseMs": 451.5,
+        "writePendingAtReady": false,
+        "apiFetches": 7,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 1,
+          "GET storageIssues": 2,
+          "GET profile": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 409,
+        "longestTaskMs": 211,
+        "maxFrameGapMs": 216.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 0,
+          "addedNodes": 2002,
+          "removedNodes": 2001,
+          "mutationBatches": 2,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "rapid",
+        "action": "delete",
+        "readyMs": 3014.5,
+        "domReadyMs": 3009.7,
+        "triggerSequenceMs": 7,
+        "serviceApplyMs": [
+          2751.9
+        ],
+        "repositoryTransactionMs": [
+          2751.7
+        ],
+        "httpWriteMs": [
+          2754.9
+        ],
+        "readyAfterWriteResponseMs": 259.1,
+        "writePendingAtReady": false,
+        "apiFetches": 7,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 1,
+          "GET storageIssues": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 236,
+        "longestTaskMs": 236,
+        "maxFrameGapMs": 250,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 0,
+          "addedNodes": 1000,
+          "removedNodes": 1001,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "rapid",
+        "action": "open",
+        "readyMs": 29.8,
+        "domReadyMs": 26.4,
+        "triggerSequenceMs": 32.8,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "rapid",
+        "action": "add",
+        "readyMs": 3538.8,
+        "domReadyMs": 3532.7,
+        "triggerSequenceMs": 12.7,
+        "serviceApplyMs": [
+          3025.7
+        ],
+        "repositoryTransactionMs": [
+          3025.3
+        ],
+        "httpWriteMs": [
+          3029.4
+        ],
+        "readyAfterWriteResponseMs": 503.8,
+        "writePendingAtReady": false,
+        "apiFetches": 7,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 1,
+          "GET storageIssues": 2,
+          "GET profile": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 427,
+        "longestTaskMs": 246,
+        "maxFrameGapMs": 266.7,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 0,
+          "addedNodes": 2002,
+          "removedNodes": 2001,
+          "mutationBatches": 2,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "rapid",
+        "action": "delete",
+        "readyMs": 3004.8,
+        "domReadyMs": 3000.4,
+        "triggerSequenceMs": 7.5,
+        "serviceApplyMs": [
+          2742.3
+        ],
+        "repositoryTransactionMs": [
+          2742
+        ],
+        "httpWriteMs": [
+          2744.9
+        ],
+        "readyAfterWriteResponseMs": 259.5,
+        "writePendingAtReady": false,
+        "apiFetches": 7,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 1,
+          "GET storageIssues": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 221,
+        "longestTaskMs": 221,
+        "maxFrameGapMs": 233.4,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 0,
+          "addedNodes": 1000,
+          "removedNodes": 1001,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "rapid",
+        "action": "open",
+        "readyMs": 31.8,
+        "domReadyMs": 28.2,
+        "triggerSequenceMs": 34.8,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.7,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "rapid",
+        "action": "add",
+        "readyMs": 3113.7,
+        "domReadyMs": 3107.6,
+        "triggerSequenceMs": 12.6,
+        "serviceApplyMs": [
+          2881.9
+        ],
+        "repositoryTransactionMs": [
+          2881.5
+        ],
+        "httpWriteMs": [
+          2887.9
+        ],
+        "readyAfterWriteResponseMs": 220.1,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 195,
+        "longestTaskMs": 195,
+        "maxFrameGapMs": 200,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 0,
+          "addedNodes": 1001,
+          "removedNodes": 1000,
+          "mutationBatches": 1,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "rapid",
+        "action": "delete",
+        "readyMs": 2987.1,
+        "domReadyMs": 2980.9,
+        "triggerSequenceMs": 6.6,
+        "serviceApplyMs": [
+          2768.2
+        ],
+        "repositoryTransactionMs": [
+          2768
+        ],
+        "httpWriteMs": [
+          2771.7
+        ],
+        "readyAfterWriteResponseMs": 214.9,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 192,
+        "longestTaskMs": 192,
+        "maxFrameGapMs": 199.9,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 0,
+          "addedNodes": 1000,
+          "removedNodes": 1001,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "profiled",
+        "action": "open",
+        "readyMs": 38.3,
+        "domReadyMs": 34.5,
+        "triggerSequenceMs": 41,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "profiled",
+        "action": "add",
+        "readyMs": 3033.8,
+        "domReadyMs": 3029.4,
+        "triggerSequenceMs": 12.8,
+        "serviceApplyMs": [
+          2803
+        ],
+        "repositoryTransactionMs": [
+          2802.4
+        ],
+        "httpWriteMs": [
+          2805.7
+        ],
+        "readyAfterWriteResponseMs": 220.8,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 199,
+        "longestTaskMs": 199,
+        "maxFrameGapMs": 200,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 0,
+          "addedNodes": 1001,
+          "removedNodes": 1000,
+          "mutationBatches": 1,
+          "targetVisible": false
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "profiled",
+        "action": "delete",
+        "readyMs": 2930.6,
+        "domReadyMs": 2925.7,
+        "triggerSequenceMs": 5.9,
+        "serviceApplyMs": [
+          2708.8
+        ],
+        "repositoryTransactionMs": [
+          2708.5
+        ],
+        "httpWriteMs": [
+          2711.7
+        ],
+        "readyAfterWriteResponseMs": 218.4,
+        "writePendingAtReady": false,
+        "apiFetches": 9,
+        "requestCounts": {
+          "POST changes": 1,
+          "GET modelOrStorageList": 2,
+          "GET model": 2,
+          "GET profile": 2,
+          "GET storageIssues": 2
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 195,
+        "longestTaskMs": 195,
+        "maxFrameGapMs": 183.3,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 0,
+          "addedNodes": 1000,
+          "removedNodes": 1001,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      }
+    ],
+    "summaries": [
+      {
+        "key": "35/steady/open",
+        "n": 3,
+        "readyMedianMs": 26.8,
+        "readyMaxMs": 30.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 16.3
+      },
+      {
+        "key": "35/steady/add",
+        "n": 3,
+        "readyMedianMs": 345.7,
+        "readyMaxMs": 393.5,
+        "serviceApplyMedianMs": 306.6,
+        "httpWriteMedianMs": 309.4,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 5.3
+      },
+      {
+        "key": "35/steady/delete",
+        "n": 3,
+        "readyMedianMs": 314.5,
+        "readyMaxMs": 316.2,
+        "serviceApplyMedianMs": 279.5,
+        "httpWriteMedianMs": 281.3,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 3.4
+      },
+      {
+        "key": "35/cancel-restart/cancel",
+        "n": 1,
+        "readyMedianMs": 23.1,
+        "readyMaxMs": 23.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 5.1
+      },
+      {
+        "key": "35/cancel-restart/open",
+        "n": 1,
+        "readyMedianMs": 29.9,
+        "readyMaxMs": 29.9,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 7
+      },
+      {
+        "key": "35/cancel-restart/add",
+        "n": 1,
+        "readyMedianMs": 267.6,
+        "readyMaxMs": 267.6,
+        "serviceApplyMedianMs": 242.7,
+        "httpWriteMedianMs": 244.5,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 4.7
+      },
+      {
+        "key": "35/cancel-restart/delete",
+        "n": 1,
+        "readyMedianMs": 436.2,
+        "readyMaxMs": 436.2,
+        "serviceApplyMedianMs": 397.5,
+        "httpWriteMedianMs": 399.6,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 12.6
+      },
+      {
+        "key": "35/navigation/navigate",
+        "n": 1,
+        "readyMedianMs": 32.3,
+        "readyMaxMs": 32.3,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 146.7
+      },
+      {
+        "key": "500/steady/open",
+        "n": 3,
+        "readyMedianMs": 30.1,
+        "readyMaxMs": 33,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 28.2
+      },
+      {
+        "key": "500/steady/add",
+        "n": 3,
+        "readyMedianMs": 1902.9,
+        "readyMaxMs": 1966.4,
+        "serviceApplyMedianMs": 1640.3,
+        "httpWriteMedianMs": 1646.8,
+        "apiFetchMedian": 7,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 189,
+        "longestTaskMs": 135,
+        "triggerSequenceMedianMs": 8.4
+      },
+      {
+        "key": "500/steady/delete",
+        "n": 3,
+        "readyMedianMs": 1780.4,
+        "readyMaxMs": 1827.2,
+        "serviceApplyMedianMs": 1666.7,
+        "httpWriteMedianMs": 1670.7,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 107,
+        "longestTaskMs": 119,
+        "triggerSequenceMedianMs": 7.4
+      },
+      {
+        "key": "500/cancel-restart/cancel",
+        "n": 1,
+        "readyMedianMs": 25.5,
+        "readyMaxMs": 25.5,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 26.6
+      },
+      {
+        "key": "500/cancel-restart/open",
+        "n": 1,
+        "readyMedianMs": 29.6,
+        "readyMaxMs": 29.6,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 19.8
+      },
+      {
+        "key": "500/cancel-restart/add",
+        "n": 1,
+        "readyMedianMs": 1847.8,
+        "readyMaxMs": 1847.8,
+        "serviceApplyMedianMs": 1727.1,
+        "httpWriteMedianMs": 1729.6,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 101,
+        "longestTaskMs": 101,
+        "triggerSequenceMedianMs": 7.2
+      },
+      {
+        "key": "500/cancel-restart/delete",
+        "n": 1,
+        "readyMedianMs": 1702.5,
+        "readyMaxMs": 1702.5,
+        "serviceApplyMedianMs": 1475.5,
+        "httpWriteMedianMs": 1477.9,
+        "apiFetchMedian": 7,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 194,
+        "longestTaskMs": 98,
+        "triggerSequenceMedianMs": 7.9
+      },
+      {
+        "key": "500/navigation/navigate",
+        "n": 1,
+        "readyMedianMs": 22.3,
+        "readyMaxMs": 22.3,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 440.7
+      },
+      {
+        "key": "1000/steady/open",
+        "n": 3,
+        "readyMedianMs": 35.8,
+        "readyMaxMs": 37.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 39.5
+      },
+      {
+        "key": "1000/steady/add",
+        "n": 3,
+        "readyMedianMs": 3321.4,
+        "readyMaxMs": 3447.2,
+        "serviceApplyMedianMs": 3083.1,
+        "httpWriteMedianMs": 3086.2,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 260,
+        "longestTaskMs": 208,
+        "triggerSequenceMedianMs": 14.4
+      },
+      {
+        "key": "1000/steady/delete",
+        "n": 3,
+        "readyMedianMs": 3214,
+        "readyMaxMs": 3372.5,
+        "serviceApplyMedianMs": 2867.1,
+        "httpWriteMedianMs": 2871.5,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 282,
+        "longestTaskMs": 278,
+        "triggerSequenceMedianMs": 8.4
+      },
+      {
+        "key": "1000/cancel-restart/cancel",
+        "n": 1,
+        "readyMedianMs": 29.1,
+        "readyMaxMs": 29.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 30.4
+      },
+      {
+        "key": "1000/cancel-restart/open",
+        "n": 1,
+        "readyMedianMs": 33.2,
+        "readyMaxMs": 33.2,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 34.9
+      },
+      {
+        "key": "1000/cancel-restart/add",
+        "n": 1,
+        "readyMedianMs": 2954.7,
+        "readyMaxMs": 2954.7,
+        "serviceApplyMedianMs": 2681,
+        "httpWriteMedianMs": 2684.8,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 286,
+        "longestTaskMs": 231,
+        "triggerSequenceMedianMs": 14.4
+      },
+      {
+        "key": "1000/cancel-restart/delete",
+        "n": 1,
+        "readyMedianMs": 3071.6,
+        "readyMaxMs": 3071.6,
+        "serviceApplyMedianMs": 2830.2,
+        "httpWriteMedianMs": 2833.7,
+        "apiFetchMedian": 10,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 213,
+        "longestTaskMs": 213,
+        "triggerSequenceMedianMs": 7.8
+      },
+      {
+        "key": "1000/navigation/navigate",
+        "n": 1,
+        "readyMedianMs": 38.1,
+        "readyMaxMs": 38.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 72,
+        "longestTaskMs": 72,
+        "triggerSequenceMedianMs": 803.2
+      },
+      {
+        "key": "1000/rapid/open",
+        "n": 3,
+        "readyMedianMs": 31.8,
+        "readyMaxMs": 37.8,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 34.8
+      },
+      {
+        "key": "1000/rapid/add",
+        "n": 3,
+        "readyMedianMs": 3301.3,
+        "readyMaxMs": 3538.8,
+        "serviceApplyMedianMs": 2881.9,
+        "httpWriteMedianMs": 2887.9,
+        "apiFetchMedian": 7,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 409,
+        "longestTaskMs": 246,
+        "triggerSequenceMedianMs": 12.7
+      },
+      {
+        "key": "1000/rapid/delete",
+        "n": 3,
+        "readyMedianMs": 3004.8,
+        "readyMaxMs": 3014.5,
+        "serviceApplyMedianMs": 2751.9,
+        "httpWriteMedianMs": 2754.9,
+        "apiFetchMedian": 7,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 221,
+        "longestTaskMs": 236,
+        "triggerSequenceMedianMs": 7
+      },
+      {
+        "key": "1000/profiled/open",
+        "n": 1,
+        "readyMedianMs": 38.3,
+        "readyMaxMs": 38.3,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 41
+      },
+      {
+        "key": "1000/profiled/add",
+        "n": 1,
+        "readyMedianMs": 3033.8,
+        "readyMaxMs": 3033.8,
+        "serviceApplyMedianMs": 2803,
+        "httpWriteMedianMs": 2805.7,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 199,
+        "longestTaskMs": 199,
+        "triggerSequenceMedianMs": 12.8
+      },
+      {
+        "key": "1000/profiled/delete",
+        "n": 1,
+        "readyMedianMs": 2930.6,
+        "readyMaxMs": 2930.6,
+        "serviceApplyMedianMs": 2708.8,
+        "httpWriteMedianMs": 2711.7,
+        "apiFetchMedian": 9,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 195,
+        "longestTaskMs": 195,
+        "triggerSequenceMedianMs": 5.9
+      }
+    ]
+  },
+  "candidate": {
+    "label": "after-native",
+    "targetCommit": "dc9602ee47456c49ed14bb165ee435054f294179",
+    "targetSourceState": "working-tree changes",
+    "bundleSha256": "c2106af80901ae872d0548e3a699d80e97f8025ebc51268e443bc1cb83d5a0a3",
+    "sourceFingerprint": {
+      "algorithm": "sha256",
+      "digest": "df18c0e09199f4cc63aadf230fa9ba56e676b3037a9ee7aa84410a8ef96d7ea8",
+      "fileCount": 888,
+      "byteCount": 8411148,
+      "scope": "Existing Git-listed tracked and untracked nonignored files under src",
+      "encoding": "Sorted relative path, NUL, file|symlink, NUL, byte length, NUL, exact bytes; symlinks use link text"
+    },
+    "environment": {
+      "createdAt": "2026-11-27T23:07:10.818Z",
+      "storage": "native",
+      "sizes": [
+        35,
+        500,
+        1000
+      ],
+      "iterations": 3,
+      "settleMs": 700,
+      "browserVersion": "158.0.8127.0",
+      "bunVersion": "1.4.5",
+      "platform": "linux",
+      "kernel": "6.18.57",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logicalCpus": 9,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      },
+      "headless": true,
+      "cpuThrottling": 1,
+      "networkThrottling": "none",
+      "fixtureVersion": 1,
+      "sourceTraceEnabled": false,
+      "switchViewsEnabled": true,
+      "quickCreateEnabled": true
+    },
+    "samples": [
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 26.7,
+        "domReadyMs": 13.1,
+        "triggerSequenceMs": 17.5,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 312.6,
+        "domReadyMs": 303.1,
+        "triggerSequenceMs": 7.4,
+        "serviceApplyMs": [
+          289.7
+        ],
+        "repositoryTransactionMs": [
+          286.8
+        ],
+        "httpWriteMs": [
+          291.8
+        ],
+        "readyAfterWriteResponseMs": 19.5,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 277.5,
+        "domReadyMs": 262,
+        "triggerSequenceMs": 3.6,
+        "serviceApplyMs": [
+          244.9
+        ],
+        "repositoryTransactionMs": [
+          244.2
+        ],
+        "httpWriteMs": [
+          246.6
+        ],
+        "readyAfterWriteResponseMs": 30.5,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 36,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 38.5,
+        "domReadyMs": 34.2,
+        "triggerSequenceMs": 43.2,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 294.3,
+        "domReadyMs": 278.8,
+        "triggerSequenceMs": 4,
+        "serviceApplyMs": [
+          261.4
+        ],
+        "repositoryTransactionMs": [
+          261
+        ],
+        "httpWriteMs": [
+          263.3
+        ],
+        "readyAfterWriteResponseMs": 30.4,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 278.4,
+        "domReadyMs": 265.7,
+        "triggerSequenceMs": 3.4,
+        "serviceApplyMs": [
+          252.8
+        ],
+        "repositoryTransactionMs": [
+          252.6
+        ],
+        "httpWriteMs": [
+          254.5
+        ],
+        "readyAfterWriteResponseMs": 23.4,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 36,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 29.6,
+        "domReadyMs": 13.1,
+        "triggerSequenceMs": 6.9,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 313.4,
+        "domReadyMs": 303.1,
+        "triggerSequenceMs": 6.2,
+        "serviceApplyMs": [
+          290.4
+        ],
+        "repositoryTransactionMs": [
+          290.1
+        ],
+        "httpWriteMs": [
+          292.4
+        ],
+        "readyAfterWriteResponseMs": 20.4,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 278.1,
+        "domReadyMs": 262.7,
+        "triggerSequenceMs": 3,
+        "serviceApplyMs": [
+          243.7
+        ],
+        "repositoryTransactionMs": [
+          243.5
+        ],
+        "httpWriteMs": [
+          245.3
+        ],
+        "readyAfterWriteResponseMs": 32.3,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 36,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "cancel",
+        "readyMs": 26.1,
+        "domReadyMs": 10.3,
+        "triggerSequenceMs": 5.4,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "open",
+        "readyMs": 29.4,
+        "domReadyMs": 12.7,
+        "triggerSequenceMs": 9.7,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "add",
+        "readyMs": 277.8,
+        "domReadyMs": 262.6,
+        "triggerSequenceMs": 9.1,
+        "serviceApplyMs": [
+          244.4
+        ],
+        "repositoryTransactionMs": [
+          244.1
+        ],
+        "httpWriteMs": [
+          246.7
+        ],
+        "readyAfterWriteResponseMs": 30.5,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "delete",
+        "readyMs": 261,
+        "domReadyMs": 245.3,
+        "triggerSequenceMs": 3.5,
+        "serviceApplyMs": [
+          229.5
+        ],
+        "repositoryTransactionMs": [
+          229.3
+        ],
+        "httpWriteMs": [
+          231.3
+        ],
+        "readyAfterWriteResponseMs": 29.3,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 36,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 35,
+        "iteration": 0,
+        "scenario": "navigation",
+        "action": "navigate",
+        "readyMs": 24.3,
+        "domReadyMs": 7.4,
+        "triggerSequenceMs": 45.6,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 35,
+          "retainedNodes": 35,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 32.9,
+        "domReadyMs": 22.2,
+        "triggerSequenceMs": 27.5,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 753.4,
+        "domReadyMs": 748.3,
+        "triggerSequenceMs": 5.9,
+        "serviceApplyMs": [
+          700.9
+        ],
+        "repositoryTransactionMs": [
+          700.4
+        ],
+        "httpWriteMs": [
+          704.7
+        ],
+        "readyAfterWriteResponseMs": 47,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 33.3,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 558.4,
+        "domReadyMs": 556.5,
+        "triggerSequenceMs": 13.4,
+        "serviceApplyMs": [
+          506.8
+        ],
+        "repositoryTransactionMs": [
+          506.6
+        ],
+        "httpWriteMs": [
+          509.3
+        ],
+        "readyAfterWriteResponseMs": 48.6,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 33.4,
+        "dom": {
+          "priorNodes": 501,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 50.6,
+        "domReadyMs": 48.5,
+        "triggerSequenceMs": 56.6,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 676.7,
+        "domReadyMs": 674.8,
+        "triggerSequenceMs": 3.9,
+        "serviceApplyMs": [
+          622
+        ],
+        "repositoryTransactionMs": [
+          621.6
+        ],
+        "httpWriteMs": [
+          626
+        ],
+        "readyAfterWriteResponseMs": 50.1,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 630.6,
+        "domReadyMs": 627.3,
+        "triggerSequenceMs": 4,
+        "serviceApplyMs": [
+          563.6
+        ],
+        "repositoryTransactionMs": [
+          563.2
+        ],
+        "httpWriteMs": [
+          566.9
+        ],
+        "readyAfterWriteResponseMs": 63.3,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 53,
+        "longestTaskMs": 53,
+        "maxFrameGapMs": 50,
+        "dom": {
+          "priorNodes": 501,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 29.1,
+        "domReadyMs": 19.7,
+        "triggerSequenceMs": 24.5,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 753.7,
+        "domReadyMs": 751.8,
+        "triggerSequenceMs": 4.5,
+        "serviceApplyMs": [
+          707
+        ],
+        "repositoryTransactionMs": [
+          706.3
+        ],
+        "httpWriteMs": [
+          710.5
+        ],
+        "readyAfterWriteResponseMs": 42.5,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 534,
+        "domReadyMs": 532.2,
+        "triggerSequenceMs": 4,
+        "serviceApplyMs": [
+          493.4
+        ],
+        "repositoryTransactionMs": [
+          493.1
+        ],
+        "httpWriteMs": [
+          495.8
+        ],
+        "readyAfterWriteResponseMs": 37.8,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 501,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "cancel",
+        "readyMs": 21.9,
+        "domReadyMs": 14.9,
+        "triggerSequenceMs": 17.8,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "open",
+        "readyMs": 30.2,
+        "domReadyMs": 16.1,
+        "triggerSequenceMs": 20.4,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "add",
+        "readyMs": 700.2,
+        "domReadyMs": 697.7,
+        "triggerSequenceMs": 3.8,
+        "serviceApplyMs": [
+          645.5
+        ],
+        "repositoryTransactionMs": [
+          645.2
+        ],
+        "httpWriteMs": [
+          649.1
+        ],
+        "readyAfterWriteResponseMs": 50.4,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 33.3,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "delete",
+        "readyMs": 548,
+        "domReadyMs": 546.1,
+        "triggerSequenceMs": 6.3,
+        "serviceApplyMs": [
+          501.5
+        ],
+        "repositoryTransactionMs": [
+          501.2
+        ],
+        "httpWriteMs": [
+          504.1
+        ],
+        "readyAfterWriteResponseMs": 43.4,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 501,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 500,
+        "iteration": 0,
+        "scenario": "navigation",
+        "action": "navigate",
+        "readyMs": 27.1,
+        "domReadyMs": 10.6,
+        "triggerSequenceMs": 47.5,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 500,
+          "retainedNodes": 500,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 34.2,
+        "domReadyMs": 30.8,
+        "triggerSequenceMs": 37.4,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 1017.2,
+        "domReadyMs": 1014.3,
+        "triggerSequenceMs": 5.8,
+        "serviceApplyMs": [
+          919.9
+        ],
+        "repositoryTransactionMs": [
+          919.6
+        ],
+        "httpWriteMs": [
+          923.1
+        ],
+        "readyAfterWriteResponseMs": 92.4,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 74,
+        "longestTaskMs": 74,
+        "maxFrameGapMs": 66.7,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 1149.9,
+        "domReadyMs": 1144.6,
+        "triggerSequenceMs": 7,
+        "serviceApplyMs": [
+          1010.8
+        ],
+        "repositoryTransactionMs": [
+          1010.5
+        ],
+        "httpWriteMs": [
+          1015.2
+        ],
+        "readyAfterWriteResponseMs": 134.1,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 102,
+        "longestTaskMs": 102,
+        "maxFrameGapMs": 116.7,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 35.6,
+        "domReadyMs": 32.8,
+        "triggerSequenceMs": 37.9,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0.1,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 1286.9,
+        "domReadyMs": 1283.8,
+        "triggerSequenceMs": 4.7,
+        "serviceApplyMs": [
+          1155.5
+        ],
+        "repositoryTransactionMs": [
+          1155
+        ],
+        "httpWriteMs": [
+          1159.7
+        ],
+        "readyAfterWriteResponseMs": 126.2,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 100,
+        "longestTaskMs": 100,
+        "maxFrameGapMs": 100.1,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 1085.6,
+        "domReadyMs": 1082.9,
+        "triggerSequenceMs": 9.1,
+        "serviceApplyMs": [
+          975.5
+        ],
+        "repositoryTransactionMs": [
+          975.1
+        ],
+        "httpWriteMs": [
+          981.3
+        ],
+        "readyAfterWriteResponseMs": 103.8,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 86,
+        "longestTaskMs": 86,
+        "maxFrameGapMs": 83.4,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "open",
+        "readyMs": 36.4,
+        "domReadyMs": 33.1,
+        "triggerSequenceMs": 43.4,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0.1,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "add",
+        "readyMs": 1211.8,
+        "domReadyMs": 1209.3,
+        "triggerSequenceMs": 5,
+        "serviceApplyMs": [
+          1123.5
+        ],
+        "repositoryTransactionMs": [
+          1123.1
+        ],
+        "httpWriteMs": [
+          1127.7
+        ],
+        "readyAfterWriteResponseMs": 83.1,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 66,
+        "longestTaskMs": 66,
+        "maxFrameGapMs": 66.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "steady",
+        "action": "delete",
+        "readyMs": 999.8,
+        "domReadyMs": 997.2,
+        "triggerSequenceMs": 8.6,
+        "serviceApplyMs": [
+          893.4
+        ],
+        "repositoryTransactionMs": [
+          893.2
+        ],
+        "httpWriteMs": [
+          904.5
+        ],
+        "readyAfterWriteResponseMs": 94.9,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 70,
+        "longestTaskMs": 70,
+        "maxFrameGapMs": 83.3,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "cancel",
+        "readyMs": 31.8,
+        "domReadyMs": 28.3,
+        "triggerSequenceMs": 38.3,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "open",
+        "readyMs": 34.1,
+        "domReadyMs": 31.1,
+        "triggerSequenceMs": 36.5,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "add",
+        "readyMs": 1294.1,
+        "domReadyMs": 1291.2,
+        "triggerSequenceMs": 4.7,
+        "serviceApplyMs": [
+          1194
+        ],
+        "repositoryTransactionMs": [
+          1193.4
+        ],
+        "httpWriteMs": [
+          1211.9
+        ],
+        "readyAfterWriteResponseMs": 81.5,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 64,
+        "longestTaskMs": 64,
+        "maxFrameGapMs": 66.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "cancel-restart",
+        "action": "delete",
+        "readyMs": 1103.1,
+        "domReadyMs": 1100.2,
+        "triggerSequenceMs": 30.6,
+        "serviceApplyMs": [
+          980.2
+        ],
+        "repositoryTransactionMs": [
+          980
+        ],
+        "httpWriteMs": [
+          1010.3
+        ],
+        "readyAfterWriteResponseMs": 92.3,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 69,
+        "longestTaskMs": 69,
+        "maxFrameGapMs": 66.6,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "navigation",
+        "action": "navigate",
+        "readyMs": 35.1,
+        "domReadyMs": 18.1,
+        "triggerSequenceMs": 178.2,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.8,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "rapid",
+        "action": "open",
+        "readyMs": 158.8,
+        "domReadyMs": 152.3,
+        "triggerSequenceMs": 162.7,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 152,
+        "longestTaskMs": 152,
+        "maxFrameGapMs": 16.7,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "rapid",
+        "action": "add",
+        "readyMs": 1147.2,
+        "domReadyMs": 1143.4,
+        "triggerSequenceMs": 5.9,
+        "serviceApplyMs": [
+          1059
+        ],
+        "repositoryTransactionMs": [
+          1058.4
+        ],
+        "httpWriteMs": [
+          1062.6
+        ],
+        "readyAfterWriteResponseMs": 83.5,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 65,
+        "longestTaskMs": 65,
+        "maxFrameGapMs": 66.7,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "rapid",
+        "action": "delete",
+        "readyMs": 1030,
+        "domReadyMs": 1027.5,
+        "triggerSequenceMs": 5.7,
+        "serviceApplyMs": [
+          947.4
+        ],
+        "repositoryTransactionMs": [
+          947.2
+        ],
+        "httpWriteMs": [
+          953.2
+        ],
+        "readyAfterWriteResponseMs": 76.4,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 60,
+        "longestTaskMs": 60,
+        "maxFrameGapMs": 50.1,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "rapid",
+        "action": "open",
+        "readyMs": 32.4,
+        "domReadyMs": 29.6,
+        "triggerSequenceMs": 34.5,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0.1,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "rapid",
+        "action": "add",
+        "readyMs": 1124.9,
+        "domReadyMs": 1118.8,
+        "triggerSequenceMs": 4,
+        "serviceApplyMs": [
+          1041
+        ],
+        "repositoryTransactionMs": [
+          1040.7
+        ],
+        "httpWriteMs": [
+          1044.4
+        ],
+        "readyAfterWriteResponseMs": 79.8,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 60,
+        "longestTaskMs": 60,
+        "maxFrameGapMs": 50,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "rapid",
+        "action": "delete",
+        "readyMs": 1001.8,
+        "domReadyMs": 999,
+        "triggerSequenceMs": 7.4,
+        "serviceApplyMs": [
+          901.4
+        ],
+        "repositoryTransactionMs": [
+          901.2
+        ],
+        "httpWriteMs": [
+          904.7
+        ],
+        "readyAfterWriteResponseMs": 96.6,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 78,
+        "longestTaskMs": 78,
+        "maxFrameGapMs": 83.3,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "rapid",
+        "action": "open",
+        "readyMs": 34.7,
+        "domReadyMs": 31.4,
+        "triggerSequenceMs": 39.4,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "rapid",
+        "action": "add",
+        "readyMs": 1097.4,
+        "domReadyMs": 1094.7,
+        "triggerSequenceMs": 5.7,
+        "serviceApplyMs": [
+          1011.2
+        ],
+        "repositoryTransactionMs": [
+          1010.9
+        ],
+        "httpWriteMs": [
+          1017.5
+        ],
+        "readyAfterWriteResponseMs": 79.1,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 62,
+        "longestTaskMs": 62,
+        "maxFrameGapMs": 66.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "scenario": "rapid",
+        "action": "delete",
+        "readyMs": 861.8,
+        "domReadyMs": 859.2,
+        "triggerSequenceMs": 6.1,
+        "serviceApplyMs": [
+          780.2
+        ],
+        "repositoryTransactionMs": [
+          779.6
+        ],
+        "httpWriteMs": [
+          784.8
+        ],
+        "readyAfterWriteResponseMs": 76.5,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 60,
+        "longestTaskMs": 60,
+        "maxFrameGapMs": 66.6,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "view-cancel",
+        "action": "open",
+        "readyMs": 35.9,
+        "domReadyMs": 32.8,
+        "triggerSequenceMs": 38.5,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 0,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "view-cancel",
+        "action": "add",
+        "readyMs": 1186.4,
+        "domReadyMs": 1182.2,
+        "triggerSequenceMs": 4.3,
+        "serviceApplyMs": [
+          1089.7
+        ],
+        "repositoryTransactionMs": [
+          1089.2
+        ],
+        "httpWriteMs": [
+          1094
+        ],
+        "readyAfterWriteResponseMs": 91.6,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 70,
+        "longestTaskMs": 70,
+        "maxFrameGapMs": 66.7,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "view-cancel-general",
+        "action": "switch",
+        "readyMs": 666,
+        "domReadyMs": 571.2,
+        "triggerSequenceMs": 108.5,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 1,
+        "requestCounts": {
+          "GET profile": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 3,
+        "longTaskTotalMs": 461,
+        "longestTaskMs": 310,
+        "maxFrameGapMs": 349.9,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 0,
+          "addedNodes": 0,
+          "removedNodes": 1001,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "view-cancel-tree",
+        "action": "switch",
+        "readyMs": 270.6,
+        "domReadyMs": 263,
+        "triggerSequenceMs": 270.2,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 1,
+        "requestCounts": {
+          "GET profile": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 170,
+        "longestTaskMs": 170,
+        "maxFrameGapMs": 166.7,
+        "dom": {
+          "priorNodes": 0,
+          "retainedNodes": 0,
+          "addedNodes": 3003,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "view-cancel",
+        "action": "delete",
+        "readyMs": 939.1,
+        "domReadyMs": 934.9,
+        "triggerSequenceMs": 7.3,
+        "serviceApplyMs": [
+          815.5
+        ],
+        "repositoryTransactionMs": [
+          815.2
+        ],
+        "httpWriteMs": [
+          819.8
+        ],
+        "readyAfterWriteResponseMs": 118.8,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 93,
+        "longestTaskMs": 93,
+        "maxFrameGapMs": 83.3,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "quick-insert",
+        "action": "inline-open",
+        "readyMs": 19.7,
+        "domReadyMs": 7,
+        "triggerSequenceMs": 9,
+        "serviceApplyMs": [
+          1014.4
+        ],
+        "repositoryTransactionMs": [
+          1014
+        ],
+        "httpWriteMs": [
+          1017.4
+        ],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": true,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        },
+        "details": {
+          "creationPendingAtReady": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "quick-insert",
+        "action": "inline-save",
+        "readyMs": 1904.6,
+        "domReadyMs": 1902,
+        "triggerSequenceMs": 4.9,
+        "serviceApplyMs": [
+          772.6
+        ],
+        "repositoryTransactionMs": [
+          771.3
+        ],
+        "httpWriteMs": [
+          776
+        ],
+        "readyAfterWriteResponseMs": 81.8,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 2,
+        "longTaskTotalMs": 122,
+        "longestTaskMs": 68,
+        "maxFrameGapMs": 66.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "quick-insert",
+        "action": "delete",
+        "readyMs": 995.8,
+        "domReadyMs": 993.6,
+        "triggerSequenceMs": 6.7,
+        "serviceApplyMs": [
+          907
+        ],
+        "repositoryTransactionMs": [
+          906.7
+        ],
+        "httpWriteMs": [
+          911
+        ],
+        "readyAfterWriteResponseMs": 84.3,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 68,
+        "longestTaskMs": 68,
+        "maxFrameGapMs": 50,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "quick-enter",
+        "action": "inline-open",
+        "readyMs": 17.7,
+        "domReadyMs": 6,
+        "triggerSequenceMs": 10.2,
+        "serviceApplyMs": [
+          967.9
+        ],
+        "repositoryTransactionMs": [
+          967.5
+        ],
+        "httpWriteMs": [
+          971.2
+        ],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": true,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        },
+        "details": {
+          "creationPendingAtReady": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "quick-enter",
+        "action": "inline-save",
+        "readyMs": 1932.6,
+        "domReadyMs": 1930,
+        "triggerSequenceMs": 1.8,
+        "serviceApplyMs": [
+          854
+        ],
+        "repositoryTransactionMs": [
+          853.6
+        ],
+        "httpWriteMs": [
+          858.3
+        ],
+        "readyAfterWriteResponseMs": 81.6,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 65,
+        "longestTaskMs": 65,
+        "maxFrameGapMs": 50,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "scenario": "quick-enter",
+        "action": "delete",
+        "readyMs": 984.1,
+        "domReadyMs": 981.9,
+        "triggerSequenceMs": 6.8,
+        "serviceApplyMs": [
+          890.7
+        ],
+        "repositoryTransactionMs": [
+          890.5
+        ],
+        "httpWriteMs": [
+          896.4
+        ],
+        "readyAfterWriteResponseMs": 87.2,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 75,
+        "longestTaskMs": 75,
+        "maxFrameGapMs": 66.7,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "quick-cancel",
+        "action": "inline-open",
+        "readyMs": 19.5,
+        "domReadyMs": 6.8,
+        "triggerSequenceMs": 10.3,
+        "serviceApplyMs": [
+          1002.5
+        ],
+        "repositoryTransactionMs": [
+          1002.1
+        ],
+        "httpWriteMs": [
+          1005.6
+        ],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": true,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.7,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "quick-cancel",
+        "action": "inline-cancel",
+        "readyMs": 16.8,
+        "domReadyMs": 10.4,
+        "triggerSequenceMs": 12,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.7,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        },
+        "details": {
+          "creationPendingAtCancel": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "quick-cancel",
+        "action": "delete",
+        "readyMs": 977.4,
+        "domReadyMs": 974.3,
+        "triggerSequenceMs": 7.1,
+        "serviceApplyMs": [
+          852.2
+        ],
+        "repositoryTransactionMs": [
+          852
+        ],
+        "httpWriteMs": [
+          856.8
+        ],
+        "readyAfterWriteResponseMs": 120.3,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 90,
+        "longestTaskMs": 90,
+        "maxFrameGapMs": 83.4,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "profiled",
+        "action": "open",
+        "readyMs": 37.1,
+        "domReadyMs": 34.1,
+        "triggerSequenceMs": 48.8,
+        "serviceApplyMs": [],
+        "repositoryTransactionMs": [],
+        "httpWriteMs": [],
+        "readyAfterWriteResponseMs": null,
+        "writePendingAtReady": null,
+        "apiFetches": 0,
+        "requestCounts": {},
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "maxFrameGapMs": 16.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 0,
+          "mutationBatches": 0,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "profiled",
+        "action": "add",
+        "readyMs": 1033.3,
+        "domReadyMs": 1030.6,
+        "triggerSequenceMs": 5.3,
+        "serviceApplyMs": [
+          943.1
+        ],
+        "repositoryTransactionMs": [
+          942.8
+        ],
+        "httpWriteMs": [
+          946.5
+        ],
+        "readyAfterWriteResponseMs": 86,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 69,
+        "longestTaskMs": 69,
+        "maxFrameGapMs": 66.6,
+        "dom": {
+          "priorNodes": 1000,
+          "retainedNodes": 1000,
+          "addedNodes": 1,
+          "removedNodes": 0,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 0,
+        "scenario": "profiled",
+        "action": "delete",
+        "readyMs": 919.7,
+        "domReadyMs": 917.2,
+        "triggerSequenceMs": 27,
+        "serviceApplyMs": [
+          809.5
+        ],
+        "repositoryTransactionMs": [
+          809.3
+        ],
+        "httpWriteMs": [
+          836.1
+        ],
+        "readyAfterWriteResponseMs": 83.1,
+        "writePendingAtReady": false,
+        "apiFetches": 1,
+        "requestCounts": {
+          "POST changes": 1
+        },
+        "failedOrAbortedFetches": 0,
+        "longTaskCount": 1,
+        "longTaskTotalMs": 67,
+        "longestTaskMs": 67,
+        "maxFrameGapMs": 66.7,
+        "dom": {
+          "priorNodes": 1001,
+          "retainedNodes": 1000,
+          "addedNodes": 0,
+          "removedNodes": 1,
+          "mutationBatches": 1,
+          "targetVisible": true
+        }
+      }
+    ],
+    "summaries": [
+      {
+        "key": "35/steady/open",
+        "n": 3,
+        "readyMedianMs": 29.6,
+        "readyMaxMs": 38.5,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 17.5
+      },
+      {
+        "key": "35/steady/add",
+        "n": 3,
+        "readyMedianMs": 312.6,
+        "readyMaxMs": 313.4,
+        "serviceApplyMedianMs": 289.7,
+        "httpWriteMedianMs": 291.8,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 6.2
+      },
+      {
+        "key": "35/steady/delete",
+        "n": 3,
+        "readyMedianMs": 278.1,
+        "readyMaxMs": 278.4,
+        "serviceApplyMedianMs": 244.9,
+        "httpWriteMedianMs": 246.6,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 3.4
+      },
+      {
+        "key": "35/cancel-restart/cancel",
+        "n": 1,
+        "readyMedianMs": 26.1,
+        "readyMaxMs": 26.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 5.4
+      },
+      {
+        "key": "35/cancel-restart/open",
+        "n": 1,
+        "readyMedianMs": 29.4,
+        "readyMaxMs": 29.4,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 9.7
+      },
+      {
+        "key": "35/cancel-restart/add",
+        "n": 1,
+        "readyMedianMs": 277.8,
+        "readyMaxMs": 277.8,
+        "serviceApplyMedianMs": 244.4,
+        "httpWriteMedianMs": 246.7,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 9.1
+      },
+      {
+        "key": "35/cancel-restart/delete",
+        "n": 1,
+        "readyMedianMs": 261,
+        "readyMaxMs": 261,
+        "serviceApplyMedianMs": 229.5,
+        "httpWriteMedianMs": 231.3,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 3.5
+      },
+      {
+        "key": "35/navigation/navigate",
+        "n": 1,
+        "readyMedianMs": 24.3,
+        "readyMaxMs": 24.3,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 35,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 45.6
+      },
+      {
+        "key": "500/steady/open",
+        "n": 3,
+        "readyMedianMs": 32.9,
+        "readyMaxMs": 50.6,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 27.5
+      },
+      {
+        "key": "500/steady/add",
+        "n": 3,
+        "readyMedianMs": 753.4,
+        "readyMaxMs": 753.7,
+        "serviceApplyMedianMs": 700.9,
+        "httpWriteMedianMs": 704.7,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 4.5
+      },
+      {
+        "key": "500/steady/delete",
+        "n": 3,
+        "readyMedianMs": 558.4,
+        "readyMaxMs": 630.6,
+        "serviceApplyMedianMs": 506.8,
+        "httpWriteMedianMs": 509.3,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 53,
+        "triggerSequenceMedianMs": 4
+      },
+      {
+        "key": "500/cancel-restart/cancel",
+        "n": 1,
+        "readyMedianMs": 21.9,
+        "readyMaxMs": 21.9,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 17.8
+      },
+      {
+        "key": "500/cancel-restart/open",
+        "n": 1,
+        "readyMedianMs": 30.2,
+        "readyMaxMs": 30.2,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 20.4
+      },
+      {
+        "key": "500/cancel-restart/add",
+        "n": 1,
+        "readyMedianMs": 700.2,
+        "readyMaxMs": 700.2,
+        "serviceApplyMedianMs": 645.5,
+        "httpWriteMedianMs": 649.1,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 3.8
+      },
+      {
+        "key": "500/cancel-restart/delete",
+        "n": 1,
+        "readyMedianMs": 548,
+        "readyMaxMs": 548,
+        "serviceApplyMedianMs": 501.5,
+        "httpWriteMedianMs": 504.1,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 6.3
+      },
+      {
+        "key": "500/navigation/navigate",
+        "n": 1,
+        "readyMedianMs": 27.1,
+        "readyMaxMs": 27.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 500,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 47.5
+      },
+      {
+        "key": "1000/steady/open",
+        "n": 3,
+        "readyMedianMs": 35.6,
+        "readyMaxMs": 36.4,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 37.9
+      },
+      {
+        "key": "1000/steady/add",
+        "n": 3,
+        "readyMedianMs": 1211.8,
+        "readyMaxMs": 1286.9,
+        "serviceApplyMedianMs": 1123.5,
+        "httpWriteMedianMs": 1127.7,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 74,
+        "longestTaskMs": 100,
+        "triggerSequenceMedianMs": 5
+      },
+      {
+        "key": "1000/steady/delete",
+        "n": 3,
+        "readyMedianMs": 1085.6,
+        "readyMaxMs": 1149.9,
+        "serviceApplyMedianMs": 975.5,
+        "httpWriteMedianMs": 981.3,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 86,
+        "longestTaskMs": 102,
+        "triggerSequenceMedianMs": 8.6
+      },
+      {
+        "key": "1000/cancel-restart/cancel",
+        "n": 1,
+        "readyMedianMs": 31.8,
+        "readyMaxMs": 31.8,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 38.3
+      },
+      {
+        "key": "1000/cancel-restart/open",
+        "n": 1,
+        "readyMedianMs": 34.1,
+        "readyMaxMs": 34.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 36.5
+      },
+      {
+        "key": "1000/cancel-restart/add",
+        "n": 1,
+        "readyMedianMs": 1294.1,
+        "readyMaxMs": 1294.1,
+        "serviceApplyMedianMs": 1194,
+        "httpWriteMedianMs": 1211.9,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 64,
+        "longestTaskMs": 64,
+        "triggerSequenceMedianMs": 4.7
+      },
+      {
+        "key": "1000/cancel-restart/delete",
+        "n": 1,
+        "readyMedianMs": 1103.1,
+        "readyMaxMs": 1103.1,
+        "serviceApplyMedianMs": 980.2,
+        "httpWriteMedianMs": 1010.3,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 69,
+        "longestTaskMs": 69,
+        "triggerSequenceMedianMs": 30.6
+      },
+      {
+        "key": "1000/navigation/navigate",
+        "n": 1,
+        "readyMedianMs": 35.1,
+        "readyMaxMs": 35.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 178.2
+      },
+      {
+        "key": "1000/rapid/open",
+        "n": 3,
+        "readyMedianMs": 34.7,
+        "readyMaxMs": 158.8,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 152,
+        "triggerSequenceMedianMs": 39.4
+      },
+      {
+        "key": "1000/rapid/add",
+        "n": 3,
+        "readyMedianMs": 1124.9,
+        "readyMaxMs": 1147.2,
+        "serviceApplyMedianMs": 1041,
+        "httpWriteMedianMs": 1044.4,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 62,
+        "longestTaskMs": 65,
+        "triggerSequenceMedianMs": 5.7
+      },
+      {
+        "key": "1000/rapid/delete",
+        "n": 3,
+        "readyMedianMs": 1001.8,
+        "readyMaxMs": 1030,
+        "serviceApplyMedianMs": 901.4,
+        "httpWriteMedianMs": 904.7,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 60,
+        "longestTaskMs": 78,
+        "triggerSequenceMedianMs": 6.1
+      },
+      {
+        "key": "1000/view-cancel/open",
+        "n": 1,
+        "readyMedianMs": 35.9,
+        "readyMaxMs": 35.9,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 38.5
+      },
+      {
+        "key": "1000/view-cancel/add",
+        "n": 1,
+        "readyMedianMs": 1186.4,
+        "readyMaxMs": 1186.4,
+        "serviceApplyMedianMs": 1089.7,
+        "httpWriteMedianMs": 1094,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 70,
+        "longestTaskMs": 70,
+        "triggerSequenceMedianMs": 4.3
+      },
+      {
+        "key": "1000/view-cancel-general/switch",
+        "n": 1,
+        "readyMedianMs": 666,
+        "readyMaxMs": 666,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 461,
+        "longestTaskMs": 310,
+        "triggerSequenceMedianMs": 108.5
+      },
+      {
+        "key": "1000/view-cancel-tree/switch",
+        "n": 1,
+        "readyMedianMs": 270.6,
+        "readyMaxMs": 270.6,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 0,
+        "longTaskTotalMedianMs": 170,
+        "longestTaskMs": 170,
+        "triggerSequenceMedianMs": 270.2
+      },
+      {
+        "key": "1000/view-cancel/delete",
+        "n": 1,
+        "readyMedianMs": 939.1,
+        "readyMaxMs": 939.1,
+        "serviceApplyMedianMs": 815.5,
+        "httpWriteMedianMs": 819.8,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 93,
+        "longestTaskMs": 93,
+        "triggerSequenceMedianMs": 7.3
+      },
+      {
+        "key": "1000/quick-insert/inline-open",
+        "n": 1,
+        "readyMedianMs": 19.7,
+        "readyMaxMs": 19.7,
+        "serviceApplyMedianMs": 1014.4,
+        "httpWriteMedianMs": 1017.4,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 9
+      },
+      {
+        "key": "1000/quick-insert/inline-save",
+        "n": 1,
+        "readyMedianMs": 1904.6,
+        "readyMaxMs": 1904.6,
+        "serviceApplyMedianMs": 772.6,
+        "httpWriteMedianMs": 776,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 122,
+        "longestTaskMs": 68,
+        "triggerSequenceMedianMs": 4.9
+      },
+      {
+        "key": "1000/quick-insert/delete",
+        "n": 1,
+        "readyMedianMs": 995.8,
+        "readyMaxMs": 995.8,
+        "serviceApplyMedianMs": 907,
+        "httpWriteMedianMs": 911,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 68,
+        "longestTaskMs": 68,
+        "triggerSequenceMedianMs": 6.7
+      },
+      {
+        "key": "1000/quick-enter/inline-open",
+        "n": 1,
+        "readyMedianMs": 17.7,
+        "readyMaxMs": 17.7,
+        "serviceApplyMedianMs": 967.9,
+        "httpWriteMedianMs": 971.2,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 10.2
+      },
+      {
+        "key": "1000/quick-enter/inline-save",
+        "n": 1,
+        "readyMedianMs": 1932.6,
+        "readyMaxMs": 1932.6,
+        "serviceApplyMedianMs": 854,
+        "httpWriteMedianMs": 858.3,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 65,
+        "longestTaskMs": 65,
+        "triggerSequenceMedianMs": 1.8
+      },
+      {
+        "key": "1000/quick-enter/delete",
+        "n": 1,
+        "readyMedianMs": 984.1,
+        "readyMaxMs": 984.1,
+        "serviceApplyMedianMs": 890.7,
+        "httpWriteMedianMs": 896.4,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 75,
+        "longestTaskMs": 75,
+        "triggerSequenceMedianMs": 6.8
+      },
+      {
+        "key": "1000/quick-cancel/inline-open",
+        "n": 1,
+        "readyMedianMs": 19.5,
+        "readyMaxMs": 19.5,
+        "serviceApplyMedianMs": 1002.5,
+        "httpWriteMedianMs": 1005.6,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 10.3
+      },
+      {
+        "key": "1000/quick-cancel/inline-cancel",
+        "n": 1,
+        "readyMedianMs": 16.8,
+        "readyMaxMs": 16.8,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 12
+      },
+      {
+        "key": "1000/quick-cancel/delete",
+        "n": 1,
+        "readyMedianMs": 977.4,
+        "readyMaxMs": 977.4,
+        "serviceApplyMedianMs": 852.2,
+        "httpWriteMedianMs": 856.8,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 90,
+        "longestTaskMs": 90,
+        "triggerSequenceMedianMs": 7.1
+      },
+      {
+        "key": "1000/profiled/open",
+        "n": 1,
+        "readyMedianMs": 37.1,
+        "readyMaxMs": 37.1,
+        "serviceApplyMedianMs": null,
+        "httpWriteMedianMs": null,
+        "apiFetchMedian": 0,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 0,
+        "longestTaskMs": 0,
+        "triggerSequenceMedianMs": 48.8
+      },
+      {
+        "key": "1000/profiled/add",
+        "n": 1,
+        "readyMedianMs": 1033.3,
+        "readyMaxMs": 1033.3,
+        "serviceApplyMedianMs": 943.1,
+        "httpWriteMedianMs": 946.5,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 69,
+        "longestTaskMs": 69,
+        "triggerSequenceMedianMs": 5.3
+      },
+      {
+        "key": "1000/profiled/delete",
+        "n": 1,
+        "readyMedianMs": 919.7,
+        "readyMaxMs": 919.7,
+        "serviceApplyMedianMs": 809.5,
+        "httpWriteMedianMs": 836.1,
+        "apiFetchMedian": 1,
+        "retainedNodeMedian": 1000,
+        "longTaskTotalMedianMs": 67,
+        "longestTaskMs": 67,
+        "triggerSequenceMedianMs": 27
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "key": "35/steady/add",
+      "baselineN": 3,
+      "candidateN": 3,
+      "baselineReadyMedianMs": 345.7,
+      "candidateReadyMedianMs": 312.6,
+      "readyReductionPercent": 9.6,
+      "baselineApplyMedianMs": 306.6,
+      "candidateApplyMedianMs": 289.7,
+      "baselineApiFetchMedian": 9,
+      "candidateApiFetchMedian": 1
+    },
+    {
+      "key": "35/steady/delete",
+      "baselineN": 3,
+      "candidateN": 3,
+      "baselineReadyMedianMs": 314.5,
+      "candidateReadyMedianMs": 278.1,
+      "readyReductionPercent": 11.6,
+      "baselineApplyMedianMs": 279.5,
+      "candidateApplyMedianMs": 244.9,
+      "baselineApiFetchMedian": 9,
+      "candidateApiFetchMedian": 1
+    },
+    {
+      "key": "500/steady/add",
+      "baselineN": 3,
+      "candidateN": 3,
+      "baselineReadyMedianMs": 1902.9,
+      "candidateReadyMedianMs": 753.4,
+      "readyReductionPercent": 60.4,
+      "baselineApplyMedianMs": 1640.3,
+      "candidateApplyMedianMs": 700.9,
+      "baselineApiFetchMedian": 7,
+      "candidateApiFetchMedian": 1
+    },
+    {
+      "key": "500/steady/delete",
+      "baselineN": 3,
+      "candidateN": 3,
+      "baselineReadyMedianMs": 1780.4,
+      "candidateReadyMedianMs": 558.4,
+      "readyReductionPercent": 68.6,
+      "baselineApplyMedianMs": 1666.7,
+      "candidateApplyMedianMs": 506.8,
+      "baselineApiFetchMedian": 9,
+      "candidateApiFetchMedian": 1
+    },
+    {
+      "key": "1000/steady/add",
+      "baselineN": 3,
+      "candidateN": 3,
+      "baselineReadyMedianMs": 3321.4,
+      "candidateReadyMedianMs": 1211.8,
+      "readyReductionPercent": 63.5,
+      "baselineApplyMedianMs": 3083.1,
+      "candidateApplyMedianMs": 1123.5,
+      "baselineApiFetchMedian": 9,
+      "candidateApiFetchMedian": 1
+    },
+    {
+      "key": "1000/steady/delete",
+      "baselineN": 3,
+      "candidateN": 3,
+      "baselineReadyMedianMs": 3214,
+      "candidateReadyMedianMs": 1085.6,
+      "readyReductionPercent": 66.2,
+      "baselineApplyMedianMs": 2867.1,
+      "candidateApplyMedianMs": 975.5,
+      "baselineApiFetchMedian": 9,
+      "candidateApiFetchMedian": 1
+    }
+  ]
+}

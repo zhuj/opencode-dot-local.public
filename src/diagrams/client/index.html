@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fb">
+  <title>Model Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="/assets/main.css">
+</head>
+<body>
+  <div class="studio">
+    <header class="topbar">
+      <div class="header-identity-row">
+        <div class="brand" title="Model Studio">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M9 10h13M10 12l9 9" stroke="currentColor" stroke-width="1.7"/><rect x="5" y="6" width="8" height="8" rx="2" fill="currentColor"/><rect x="21" y="6" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="20" width="9" height="7" rx="2" fill="currentColor"/></svg>
+          </span>
+          <span>Model Studio</span>
+        </div>
+        <div class="top-title">
+          <div class="model-view-title"><span id="top-model">Workspace</span><span class="slash" aria-hidden="true">/</span><span id="view-subtitle" class="view-subtitle"></span><h1 id="view-title">Your models</h1><button class="icon-button" type="button" id="rename-view" title="Rename view" data-toolbar-hint aria-label="Rename view" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 15 11-11 4 4L9 19l-5 1 1-5ZM14 6l4 4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></div>
+        </div>
+        <div id="projection-toolbar" class="projection-toolbar header-find-controls" hidden>
+          <details id="find-menu" class="header-disclosure header-find">
+            <summary class="toolbar-icon" title="Find in this view (Ctrl+F or Command+F)" aria-label="Find in this view" data-toolbar-hint><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 15.5l5 5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="header-popup header-find-panel">
+              <div class="find-bar" role="search" aria-label="Find in this view">
+                <label for="find-query" class="find-label">Find in view</label>
+                <input id="find-query" type="search" placeholder="Find in view…" aria-label="Find in view text" maxlength="200" autocomplete="off">
+                <select id="find-type" aria-label="Find in view type"></select>
+                <output id="find-count" aria-live="polite">Type or text</output>
+                <button type="button" id="find-previous" class="icon-button" title="Previous match (Shift+Enter)" aria-label="Previous match" data-toolbar-hint disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" id="find-next" class="icon-button" title="Next match (Enter)" aria-label="Next match" data-toolbar-hint disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" id="find-select" class="button secondary" title="Select matches" aria-label="Select matches" data-toolbar-hint disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4m-8-8 3 3 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="toolbar-command-label">Select matches</span></button>
+                <button type="button" id="find-clear" class="icon-button" aria-label="Clear find" title="Clear find (Esc)" data-toolbar-hint disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+          </details>
+          <div id="view-filter-controls" class="dynamic-filter-controls" data-active="false" aria-label="Temporary view filter">
+            <button type="button" id="view-filter" class="button secondary toolbar-icon" aria-haspopup="dialog" aria-label="Filter view" title="Filter view" data-toolbar-hint><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2V12L3 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="header-filter-badge" aria-hidden="true"> active</span></button>
+            <details id="filter-options" class="header-disclosure header-filter-options">
+              <summary class="toolbar-icon" aria-label="Filter display options" title="Filter display options" data-toolbar-hint><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="header-popup header-filter-panel">
+                <label for="view-filter-mode" class="find-label">Use matches to</label>
+                <select id="view-filter-mode" aria-label="Filter mode"><option value="select">Select matches</option><option value="visible">Show matches only</option></select>
+                <output id="view-filter-summary" class="dynamic-filter-summary" aria-live="polite">Show all members of this view</output>
+              </div>
+            </details>
+            <button type="button" id="clear-view-filter" class="icon-button" aria-label="Clear filter" title="Clear filter" data-toolbar-hint hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="save-indicator" id="save-state"><i></i> Local workspace</span>
+          <details id="workspace-menu" class="header-disclosure header-workspace-menu">
+             <summary class="toolbar-icon" aria-label="Workspace actions" title="Workspace actions" data-toolbar-hint><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></summary>
+            <div class="header-popup header-workspace-actions">
+              <h2>Workspace</h2>
+              <button type="button" class="button secondary" id="storage-open" hidden>Sources &amp; index</button>
+              <button type="button" class="button secondary" id="semantic-workspace-open" disabled>Facts &amp; vocabulary…</button>
+              <button type="button" class="button secondary" id="export-svg" disabled>Export SVG</button>
+              <button type="button" class="button secondary" id="export-mermaid" disabled>Export Mermaid…</button>
+              <button type="button" class="button secondary" id="link-context" disabled>Link design context…</button>
+              <button type="button" class="button secondary" id="safe-copy" hidden>Use unified SAFe…</button>
+              <button type="button" class="button secondary" id="validate" disabled><svg viewBox="0 0 24 24" fill="none"><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/></svg> Validate model</button>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="header-tool-row">
+        <div id="editing-toolbar" class="editing-toolbar" role="group" aria-label="Diagram editing" hidden>
+          <div class="history-tools" role="group" aria-label="History">
+            <button type="button" id="undo-edit" class="icon-button" aria-label="Undo" title="Undo (Ctrl+Z)" data-toolbar-hint disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 6 5 11l5 5M5 11h9a5 5 0 0 1 5 5v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" id="redo-edit" class="icon-button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" data-toolbar-hint disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6 5 5-5 5m5-5h-9a5 5 0 0 0-5 5v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <button type="button" id="auto-edge" class="button secondary compact toolbar-icon" aria-label="Auto edge tool" title="Connect: choose endpoints, then choose a valid relationship" data-toolbar-hint><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="6" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 18H12V6h4.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+          <details id="selected-actions" class="selected-actions header-disclosure" role="group" aria-label="Selection actions" hidden>
+            <summary aria-label="Selection actions" title="Selection actions" data-toolbar-hint><svg class="selection-symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><output id="selection-summary">Selection</output><span class="selection-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="header-popup selection-actions-content">
+               <button type="button" id="edit-selected" class="button secondary compact" aria-label="Edit selected object" title="Edit selected object" data-toolbar-hint><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 15 11-11 4 4L9 19l-5 1 1-5ZM14 6l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="toolbar-command-label">Edit</span></button>
+               <button type="button" id="expand-selection" class="button secondary compact" aria-label="Expand view" title="Expand view" data-toolbar-hint><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M9 12h6m-3-3v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="toolbar-command-label">Expand view…</span></button>
+               <button type="button" id="arrange-selection" class="button secondary compact" aria-label="Arrange selection" title="Arrange selection" data-toolbar-hint><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4v16M8 5h10v4H8zM8 15h7v4H8zM8 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="toolbar-command-label">Arrange selection…</span></button>
+            </div>
+          </details>
+          <button type="button" id="explore-context" class="button secondary compact toolbar-icon" aria-label="Explore views…" title="Explore views…" data-toolbar-hint disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><path d="M14 4h6v6m0-6-7 7M4 14v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="toolbar-spacer" aria-hidden="true"></span>
+          <button type="button" id="layout-view" class="button secondary compact toolbar-icon" data-toolbar-hint aria-label="Automatic layout" title="Automatic layout" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="2" y="16" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="15" y="16" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4M5.5 16v-4h13v4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+          <button type="button" id="export-view" class="button secondary compact toolbar-icon" data-toolbar-hint aria-label="Export view" title="Export view" aria-haspopup="menu" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div id="top-view-controls" class="view-actions-row top-view-controls" hidden>
+            <details id="view-menu" class="view-menu header-disclosure">
+              <summary class="toolbar-icon" data-toolbar-hint aria-label="View settings" title="View settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></summary>
+              <div class="view-menu-content header-popup">
+                <div class="view-menu-heading"><h2>View settings</h2><span>Auto-save on</span></div>
+                <section id="view-connection-settings" class="view-settings-section" aria-labelledby="view-connections-title">
+                  <h3 id="view-connections-title">Connections <span>This view</span></h3>
+                  <form id="connection-settings-form" class="connection-settings-form">
+                    <label for="connection-routing">Default edge shape</label>
+                    <div class="connection-shape-row">
+                      <select id="connection-routing"><option value="smooth">Smooth</option><option value="direct">Direct (straight)</option><option value="perpendicular">Automatic perpendicular</option></select>
+                      <button id="toggle-connection-reset" class="button secondary compact" type="button" aria-expanded="false" aria-controls="connection-reset-menu">Reset edges…</button>
+                    </div>
+                    <div id="connection-reset-menu" class="connection-reset-actions" hidden>
+                      <button id="reset-view-edges" class="button secondary" type="button"><span>Reset all edge configuration</span><small>Use view defaults. Keep all middle points.</small></button>
+                      <button id="clear-view-edges" class="button secondary" type="button"><span>Reset and remove all middle points</span><small>Use view defaults and generate fresh automatic paths.</small></button>
+                      <p class="connection-settings-note">Both commands affect the entire view. Undo restores the previous configuration.</p>
+                    </div>
+                    <label for="view-routing-strategy">Routing strategy</label>
+                    <select id="view-routing-strategy" aria-describedby="view-routing-strategy-help"></select>
+                    <p id="view-routing-strategy-help" class="connection-settings-note">Standard and sharing choices save automatically. Balanced routes opens a preview and keeps nodes in place.</p>
+                    <fieldset class="connection-spacing-fields">
+                      <legend>Minimum distance <span>diagram units</span></legend>
+                      <label for="minimum-node-distance">Node–node</label><input id="minimum-node-distance" type="number" min="4" max="240" step="any" value="24" required inputmode="decimal" aria-describedby="connection-spacing-help">
+                      <label for="minimum-node-edge-distance">Node–edge</label><input id="minimum-node-edge-distance" type="number" min="4" max="120" step="any" value="10" required inputmode="decimal" aria-describedby="connection-spacing-help">
+                      <label for="minimum-edge-distance">Edge–edge</label><input id="minimum-edge-distance" type="number" min="4" max="120" step="any" value="18" required inputmode="decimal" aria-describedby="connection-spacing-help">
+                    </fieldset>
+                    <p id="connection-spacing-help" class="connection-settings-note">Node spacing applies on the next layout. Edge spacing applies to automatic perpendicular routes.</p>
+                    <p id="connection-settings-scope" class="connection-settings-note">Individual shape overrides and manual bends stay protected.</p>
+                    <div class="connection-save-status"><p id="connection-settings-status" class="connection-settings-note" role="status" aria-live="polite"></p><button id="retry-connection-settings" class="button secondary compact" type="button" hidden>Retry save</button></div>
+                  </form>
+                </section>
+                <details id="view-display-settings" class="view-settings-disclosure">
+                  <summary>Display &amp; grid <span>This browser</span></summary>
+                  <div class="view-settings-section">
+                    <div class="header-setting"><label for="presentation-mode">Presentation</label><select id="presentation-mode" aria-label="Global presentation mode" aria-describedby="presentation-mode-scope"><option value="subsystem">Subsystem</option><option value="structree">Structree</option><option value="structree-with-slots">Structree with slots</option></select><p id="presentation-mode-scope" class="connection-settings-note">Applies to every view in this browser.</p></div>
+                    <label class="view-label-preference" title="Keep all captions visible when zoomed out. Selected, hovered and search-highlighted objects always show their labels."><input type="checkbox" id="always-show-labels"> Always show labels</label>
+                    <button type="button" id="show-existing-links" aria-pressed="false" title="Preview existing model relationships omitted from this view">Show existing links</button><span id="existing-links-status" class="existing-links-status" role="status" hidden></span>
+                    <div class="header-grid-buttons"><button type="button" id="show-grid" class="button secondary compact" aria-pressed="false" title="Show the diagram grid independently of snapping">Show grid</button><button type="button" id="snap-to-grid" class="button secondary compact" aria-pressed="false" title="Snap node centers and manual bends to the grid">Snap to grid</button></div>
+                    <div class="header-setting"><label for="grid-size">Grid spacing</label><select id="grid-size" aria-label="Grid size"><option value="10">10 units</option><option value="20" selected>20 units</option><option value="40">40 units</option></select></div>
+                    <div id="view-display-actions"></div>
+                  </div>
+                </details>
+                <details id="structree-legend" class="view-settings-disclosure" hidden>
+                  <summary>Structree shapes &amp; colors <span>Legend</span></summary>
+                  <div id="structree-legend-content" class="view-settings-section"></div>
+                </details>
+                <details id="view-connect-tool" class="view-settings-disclosure">
+                  <summary>Connect tool <span>Current profile</span></summary>
+                  <div class="view-settings-section header-setting"><label for="connection-type">Create connections as</label><select id="connection-type" aria-label="Default relationship type"></select><p class="connection-settings-note">Choose the type used by the Connect tool. Existing relationships stay unchanged.</p></div>
+                </details>
+                <details id="view-details-settings" class="view-settings-disclosure">
+                  <summary>View details &amp; sources</summary>
+                  <div class="view-settings-section">
+                    <div class="view-context-status"><span id="top-profile" class="profile-chip" hidden></span><span id="view-count" class="view-count" hidden></span></div>
+                    <div class="header-setting"><label class="view-type-label" for="view-type">View type</label><div class="header-type-field"><select id="view-type" aria-label="View type"></select><span id="view-type-help"></span></div></div>
+                    <span id="view-policy" class="view-policy"></span>
+                    <div id="view-navigation-actions" class="view-menu-actions">
+                      <button type="button" id="prefill-view" aria-haspopup="dialog">Fill with existing objects…</button>
+                      <button type="button" id="view-sources" aria-haspopup="dialog">View sources…</button>
+                      <button type="button" id="refresh-view-sources">Refresh view sources</button>
+                      <button type="button" id="flex-card-types">Card types…</button>
+                      <button type="button" id="schema-overview" disabled>Schema overview…</button>
+                      <button type="button" id="duplicate-view">Duplicate view</button>
+                      <button type="button" id="selection-view" disabled>New subview from selection</button>
+                      <button type="button" id="generalize-view">Generalize view</button>
+                      <button type="button" id="delete-view">Delete view</button>
+                    </div>
+                  </div>
+                </details>
+                <button type="button" id="editor-help" class="button secondary editing-help" aria-label="Editing help" title="Mouse and keyboard help">Mouse &amp; keyboard shortcuts</button>
+              </div>
+            </details>
+          </div>
+           <button type="button" id="edit-menu-trigger" class="button secondary compact toolbar-icon" aria-haspopup="dialog" aria-label="Actions" title="Actions" data-toolbar-hint><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 6h13M7 12h13M7 18h13M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace" id="workspace">
+      <button id="workspace-scrim" class="workspace-scrim" type="button" tabindex="-1" aria-label="Close side panel" hidden></button>
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation and palette">
+        <div id="sidebar-rail" class="sidebar-rail" hidden></div>
+        <div class="sidebar-panel" id="sidebar-panel">
+        <div class="panel-heading sidebar-heading"><h2>Workspace</h2></div>
+        <div id="sidebar-content" class="sidebar-content">
+        <div class="sidebar-navigation" id="sidebar-navigation">
+        <section class="sidebar-section" data-panel-section="models">
+          <div class="section-heading"><button type="button" id="toggle-models-section" class="icon-button panel-toggle section-toggle" aria-expanded="true" aria-controls="models-section-content" aria-label="Collapse models panel" title="Collapse models panel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="workspace-list-label">Models</h2><button type="button" class="icon-button icon-add" id="new-model" title="New model" aria-label="New model">+</button></div>
+          <div id="models-section-content" class="section-content"><div id="models" class="model-list"></div></div>
+        </section>
+        <div id="models-resizer" class="panel-resizer section-resizer models-resizer" role="separator" tabindex="0" aria-label="Resize Models section" aria-orientation="horizontal" aria-controls="models-section-content" aria-valuemin="96" aria-valuemax="1000" aria-valuenow="100" title="Drag down or up to resize the Models section. Arrow keys resize; double-click resets. Enter collapses the Models section."></div>
+        <section class="sidebar-section view-section" data-panel-section="views">
+          <div class="section-heading"><button type="button" id="toggle-views-section" class="icon-button panel-toggle section-toggle" aria-expanded="true" aria-controls="views-section-content" aria-label="Collapse views panel" title="Collapse views panel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2><button id="manage-views" type="button" class="section-title-button" aria-haspopup="dialog" aria-controls="view-manager-dialog" title="Browse and edit all views" disabled>Views</button></h2><button type="button" class="icon-button icon-add" id="locate-current-view" title="Go to current view" aria-label="Go to current view" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button><button type="button" class="icon-button icon-add" id="new-view" title="New view" aria-label="New view" disabled>+</button></div>
+          <div id="views-section-content" class="section-content"><div id="views" class="view-list"></div></div>
+        </section>
+        <div id="views-resizer" class="panel-resizer section-resizer views-resizer" role="separator" tabindex="0" aria-label="Resize Views section" aria-orientation="horizontal" aria-controls="views-section-content" aria-valuemin="80" aria-valuemax="1000" aria-valuenow="80" title="Drag down or up to resize the Views section. Arrow keys resize; double-click resets. Enter collapses the Views section."></div>
+        </div>
+        <section class="sidebar-section palette-section" id="palette-section" data-panel-section="palette">
+          <div class="section-heading"><button type="button" id="toggle-palette-section" class="icon-button panel-toggle section-toggle" aria-expanded="true" aria-controls="palette-section-content" aria-label="Collapse objects panel" title="Collapse objects panel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Objects</h2></div>
+          <div id="palette-section-content" class="section-content">
+          <div class="object-tabs" role="tablist" aria-label="Object tools">
+            <button type="button" id="create-tab" role="tab" aria-selected="true" aria-controls="palette">Create</button>
+            <button type="button" id="browse-tab" role="tab" aria-selected="false" aria-controls="model-browser" tabindex="-1">Model objects</button>
+          </div>
+          <div id="palette" role="tabpanel" aria-labelledby="create-tab"></div>
+          <div id="model-browser" role="tabpanel" aria-labelledby="browse-tab" hidden>
+            <div class="browser-filters">
+              <input type="search" id="object-query" aria-label="Search model objects" placeholder="Search the whole model…" maxlength="200" autocomplete="off">
+              <select id="object-type" aria-label="Model object type"></select>
+              <select id="object-scope" aria-label="Model object scope"><option value="all">All model objects</option><option value="available">Available to add</option><option value="present">In this view</option></select>
+            </div>
+            <p id="browser-count" class="browser-count" role="status"></p>
+            <div id="browser-results" class="browser-results"></div>
+            <div id="browser-actions" class="browser-actions">
+              <label class="check-label"><input type="checkbox" id="include-connections" checked> Include connections</label>
+              <button type="button" id="add-selected-objects" class="button primary full-width" disabled>Add selected to view</button>
+              <button type="button" id="clear-object-selection" class="button secondary full-width" disabled>Clear selection</button>
+            </div>
+          </div>
+          </div>
+        </section>
+        <div class="sidebar-footer"><i class="local-dot"></i> Stored on this machine</div>
+        </div>
+        </div>
+      </aside>
+      <div id="sidebar-resizer" class="panel-resizer sidebar-resizer" role="separator" tabindex="0" aria-label="Resize left panel" aria-orientation="vertical" aria-controls="sidebar" aria-valuemin="180" aria-valuemax="480" aria-valuenow="240" title="Drag to resize the left panel. Arrow keys resize; double-click resets."></div>
+
+      <main class="workbench">
+        <div id="storage-issues" class="storage-issues" hidden role="status"></div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <div id="canvas-host" class="canvas-host" role="region" aria-label="Diagram canvas"></div>
+          <div id="canvas-overlay" class="canvas-overlay">
+            <div class="empty-art" aria-hidden="true">
+              <svg viewBox="0 0 116 88" fill="none"><path d="M38 44h24m12-14v28" stroke="#8da7d5" stroke-width="2"/><path d="M74 30h15m-15 28h15" stroke="#8da7d5" stroke-width="2"/><rect x="8" y="32" width="32" height="24" rx="6" fill="#d9e7ff" stroke="#7195d6" stroke-width="2"/><rect x="88" y="19" width="22" height="22" rx="5" fill="#fff" stroke="#7195d6" stroke-width="2"/><rect x="88" y="47" width="22" height="22" rx="5" fill="#fff" stroke="#7195d6" stroke-width="2"/><circle cx="74" cy="44" r="3" fill="#7195d6"/></svg>
+            </div>
+            <h2 id="empty-title">Create your first model</h2>
+            <p id="empty-description">Choose a starting palette, such as DFD, BPMN, mind maps, ArchiMate or SAFe. Every model can combine systems and their validated relationships.</p>
+            <button type="button" class="button primary" id="empty-create">New model</button>
+            <button type="button" class="button secondary" id="empty-sample">Load sample model</button>
+          </div>
+          <div class="canvas-tools" id="canvas-tools" hidden>
+            <button type="button" class="icon-button" id="select-tool" aria-label="Select and move" title="Select and move (Esc)" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 4 13 9-6 1-2 6L5 4Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg></button>
+            <span class="tool-divider"></span>
+            <button type="button" class="icon-button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+            <output id="zoom-label">100%</output>
+            <button type="button" class="icon-button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+            <span class="tool-divider"></span>
+            <button type="button" class="icon-button" id="zoom-fit" aria-label="Fit diagram" title="Fit diagram"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5H5v4m10-4h4v4m0 6v4h-4M5 15v4h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div id="tool-hint" class="tool-hint" hidden></div>
+        </div>
+        <footer class="canvas-footer"><span id="canvas-status" role="status">Choose or create a model to start.</span><span id="revision"></span></footer>
+      </main>
+
+      <div id="inspector-resizer" class="panel-resizer inspector-resizer" role="separator" tabindex="0" aria-label="Resize right panel" aria-orientation="vertical" aria-controls="inspector" aria-valuemin="220" aria-valuemax="560" aria-valuenow="280" title="Drag to resize. Arrow keys: 10 pixels; Shift: 40. Home/End min/max. Enter collapses. Double-click resets to 280px."></div>
+      <aside class="inspector" id="inspector" aria-label="Inspector">
+        <div class="section-heading panel-heading inspector-heading"><button type="button" id="toggle-inspector" class="icon-button panel-toggle" aria-expanded="true" aria-controls="inspector-body" aria-label="Collapse inspector panel" title="Collapse inspector panel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="panel-rail-label" aria-hidden="true">Inspector</span></button><h2>Inspector</h2><span id="inspector-badge" class="profile-chip" hidden></span></div>
+        <div id="inspector-body" class="inspector-body">
+          <div id="inspector-content" class="inspector-content"></div>
+          <section id="diagnostics" class="diagnostics" hidden aria-live="polite"></section>
+        </div>
+      </aside>
+      <div id="right-panel-rail" class="right-panel-rail" hidden>
+        <div id="right-panel-rail-inspector" class="right-panel-rail-slot" hidden>
+          <button type="button" id="toggle-inspector-rail" class="icon-button panel-toggle panel-rail-toggle" aria-expanded="false" aria-controls="inspector-body" aria-label="Expand inspector panel" title="Expand inspector panel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="panel-rail-label right-panel-rail-label" aria-hidden="true">Inspector</span></button>
+        </div>
+        <div id="right-panel-rail-agent" class="right-panel-rail-slot" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="alert" class="studio-toast" hidden><span id="toast-message" class="studio-toast-message"></span><button type="button" class="icon-button" id="toast-close" aria-label="Dismiss message">×</button></div>
+
+  <dialog id="model-dialog">
+    <form id="model-form">
+      <h2 id="model-dialog-title">New model</h2>
+      <label for="model-name" id="model-name-label">Model name</label>
+      <input id="model-name" name="name" required maxlength="120" placeholder="e.g. Platform dependencies" autocomplete="off">
+      <label for="model-profile">Starting palette</label>
+      <select id="model-profile" name="profile"></select>
+      <p class="form-help">Every model can combine all systems. This choice sets the initial palette; it does not restrict the model.</p>
+      <p class="form-help" id="profile-description"></p>
+      <p class="form-help" id="storage-parent" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="cancel-model">Cancel</button><button type="submit" id="create-model-submit" class="button primary">Create model</button></div>
+    </form>
+  </dialog>
+  <dialog id="view-dialog" aria-labelledby="view-dialog-title">
+    <form id="view-form">
+      <h2 id="view-dialog-title">New view</h2>
+      <label for="view-name">View name</label>
+      <input id="view-name" name="name" required maxlength="120" placeholder="e.g. Planning" autocomplete="off">
+      <section id="view-purpose-choices" class="view-purpose-choices"></section>
+      <label for="view-preset" id="view-preset-label">View type</label>
+      <select id="view-preset"></select><span id="view-preset-help"></span>
+      <p id="view-dialog-help" class="form-help"></p>
+      <div id="view-prefill-slot"></div>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="cancel-view">Cancel</button><button type="submit" class="button primary" id="view-submit">Create view</button></div>
+    </form>
+  </dialog>
+  <dialog id="node-dialog" aria-labelledby="node-dialog-title">
+    <form id="node-form">
+      <h2 id="node-dialog-title">Required node properties</h2>
+      <div id="node-fields"></div>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="cancel-node">Cancel</button><button type="submit" class="button primary">Place node</button></div>
+    </form>
+  </dialog>
+  <dialog id="storage-panel" class="storage-dialog" aria-labelledby="storage-panel-title">
+    <header class="storage-dialog-heading">
+      <h2 id="storage-panel-title">Storage</h2>
+      <button type="button" class="icon-button" id="close-storage-panel" aria-label="Close storage">×</button>
+    </header>
+    <nav class="storage-tabs" role="tablist" aria-label="Storage sections">
+      <button type="button" role="tab" id="storage-tab-sources" aria-selected="true" aria-controls="storage-panel-content">Sources</button>
+      <button type="button" role="tab" id="storage-tab-search" aria-selected="false" aria-controls="storage-panel-content" tabindex="-1">Search</button>
+      <button type="button" role="tab" id="storage-tab-index" aria-selected="false" aria-controls="storage-panel-content" tabindex="-1">Index</button>
+      <button type="button" role="tab" id="storage-tab-status" aria-selected="false" aria-controls="storage-panel-content" tabindex="-1">Status</button>
+    </nav>
+    <section id="storage-panel-content" class="storage-content" role="tabpanel" aria-labelledby="storage-tab-sources"></section>
+  </dialog>
+  <dialog id="source-editor" class="storage-dialog source-editor" aria-labelledby="source-editor-title">
+    <header class="storage-dialog-heading">
+      <h2 id="source-editor-title">Source record</h2>
+      <button type="button" class="icon-button" id="close-source-editor" aria-label="Close source editor">×</button>
+    </header>
+    <section id="source-editor-content" class="storage-content"></section>
+  </dialog>
+  <section id="usage-popover" class="usage-popover" role="dialog" aria-label="Info" hidden></section>
+  <section id="canvas-context-menu" class="canvas-context-menu" role="menu" aria-label="Diagram actions" hidden></section>
+  <dialog id="interaction-help" class="interaction-help" aria-labelledby="interaction-help-title">
+    <h2 id="interaction-help-title" tabindex="-1" autofocus>Workspace &amp; canvas</h2>
+    <p>Move the node body. Use its centered green connection handle or a named port to draw relationships of the type chosen in <strong>Connect as</strong>.</p>
+    <label for="interaction-help-filter">Filter help topics</label>
+    <input id="interaction-help-filter" type="search" placeholder="Filter help topics…" autocomplete="off" aria-controls="interaction-help-topics">
+    <dl id="interaction-help-topics">
+      <dt>Panels &amp; palette</dt><dd>Drag the dividers to resize. The heading arrows collapse panels and sections. Tab to a divider and use arrow keys (Shift for larger steps), Home, or End; Enter collapses it. Double-click resets its size. Escape cancels a drag.</dd>
+      <dt>Views</dt><dd>Click the Views heading to browse the view hierarchy or group views by subsystem. Expand parents to see subviews, search their attributes, or edit saved view properties.</dd>
+      <dt>Diagram tools</dt><dd>Find and Filter are beside the view title. Ctrl+F or Command+F opens Find in view. Settings contains connection and grid controls; Actions finds other commands. On compact screens, side panels open over the canvas; Escape closes them.</dd>
+      <dt>Connect</dt><dd>Choose Connect, click the first node or port, then the second. Choose a relationship and direction from the popup. Required fields appear before anything is saved. Esc cancels.</dd>
+      <dt>Mixed systems</dt><dd>Choose a system in the palette or search all systems. Relates, Depends on and Custom can connect any node types. Custom asks for a verb. Native relationship rules remain in force.</dd>
+      <dt>Grid and snapping</dt><dd>Grid controls visibility; Snap aligns node centers and manual bends to a 10, 20 or 40 unit diagram grid, independently of zoom. Placement, dragging, paste and arrow nudges use node centers. Resizing snaps the moving center; Shift preserves proportions and Alt preserves the existing center. Group movement preserves spacing. Ports remain attached to the actual node.</dd>
+      <dt>Views and annotations</dt><dd>Drag a view from the sidebar onto the canvas, or add a View reference from Universal. Double-click it and choose Open referenced view. Annotation is a shared note; connect it to any node with Annotates.</dd>
+      <dt>Create a node</dt><dd>Drag a type from Create, or click a type and then the canvas. Double-click blank canvas for the current default type.</dd>
+      <dt>Select and move</dt><dd>Click an object; Shift-click extends or toggles selection. Drag blank canvas for a selection rectangle. Drag a selected node to move the group.</dd>
+      <dt>Resize</dt><dd>Drag a selected node’s side or corner. Shift keeps its proportions; Alt keeps its center.</dd>
+      <dt>Pan and zoom</dt><dd>Right-drag, or Ctrl-drag blank canvas, to pan. Use the wheel to zoom. A stationary right-click opens actions.</dd>
+      <dt>Draw a relationship</dt><dd>Drag a connection handle to a valid target. Release on blank canvas to keep drawing, then click for bends. Right-click steps back. Esc cancels. Ctrl-click blank space finishes at a new node of the source type; Alt-click uses the default node type.</dd>
+      <dt>Reshape and reconnect</dt><dd>Drag an edge path to add a joint. Select a bend and press Delete to remove it. Drag the first or last edge handle to reconnect. The rules still validate the new endpoints.</dd>
+      <dt>Node actions</dt><dd>Double-click a node for its type, properties, usage previews, editing and removal actions. Shift-click keeps its selection meaning. Hover opens Info with the object’s type and usage previews.</dd>
+      <dt>Edit a label</dt><dd>Select a node or relationship and press F2. Double-click also edits relationship labels. Enter saves, Ctrl+Enter adds a line, Esc cancels.</dd>
+      <dt>Move an edge caption</dt><dd>Drag freely, or start the drag with Ctrl (Command on Mac) to slide along the edge. Alt-drag starts a connection instead. The edge inspector also controls caption position, alignment, and background for this view.</dd>
+      <dt>Presentation mode</dt><dd>One global selector applies to every view in this browser. Subsystem is the default and uses subsystem notation, including the specialized estimation and planning editors. Structree shows source-object cards and reference connections with named slots collapsed. Structree with slots expands named slots. Switching mode preserves the same objects, relationships, view membership and saved positions.</dd>
+      <dt>Named slots</dt><dd>Subsystem mode hides slots and their visibility controls. In either Structree mode, use the translucent + or − inside a node's top-right corner to temporarily expand or collapse its slots across this model. Changing mode or reloading resets these temporary choices. Collapsed slots attach their relationships to the node body; their stored port bindings remain unchanged.</dd>
+      <dt>Automatic layout</dt><dd>Layered and Schematic arrangement support left to right, right to left, top to bottom and bottom to top. Direction changes placement; the semantic relationship endpoints stay unchanged. The chosen direction is saved for the view. Radial places roots centrally and leaves on the outer ring; Grid, Circle and Dynamic force provide other arrangements.</dd>
+      <dt>Live layout and saving</dt><dd>Dynamic force runs in a worker with center, repel, link and distance controls. Drag a node to pin it. Positions stay in memory between timed saves; edits and navigation flush them. Saving layout… remains until the files and local index have a save receipt.</dd>
+      <dt>Copy, move and duplicate</dt><dd>Ctrl+C / Ctrl+V places the same shared objects and internal relationships in a view. Ctrl+X removes their placements, so Paste moves them between views without changing identity. Ctrl+D or Edit → Paste as new objects creates independent copies. Source records are created through their owning editors.</dd>
+      <dt>Remove or delete</dt><dd>Delete removes the selection from the current saved view and keeps the shared objects and relationships. Shift+Delete asks for confirmation before deleting the objects and connected relationships everywhere. All model always shows every object, so Delete cannot hide objects there. A selected bend is removed before the edge with Delete; Shift+Delete deletes the selected edge everywhere after confirmation. Native source records keep their source-editor deletion rules.</dd>
+      <dt>More commands</dt><dd>Ctrl+A selects all; Ctrl+Shift+A selects the same types; Ctrl+R reverses selected relationships. Arrow keys nudge selected nodes. Edit includes alignment, distribution, route shape, and Info.</dd>
+      <dt>Undo and redo</dt><dd>Ctrl+Z undoes and Ctrl+Shift+Z or Ctrl+Y redoes this browser’s local edits, including changes waiting for sync. History stays in memory (up to 20 edits). Unrelated updates are preserved; conflicting changes require review.</dd>
+    </dl>
+    <p id="interaction-help-empty" class="form-help" role="status" hidden>No help topics match your filter.</p>
+    <div class="dialog-actions"><button type="button" id="close-interaction-help" class="button primary">Got it</button></div>
+  </dialog>
+  <script type="module" src="/assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.inspector-markdown-editor {margin-bottom: 10px;}
+.inspector-markdown-editor .studio-markdown-tabs {gap: 3px; padding: 5px 6px;}
+.inspector-markdown-editor .studio-markdown-tabs button {padding: 5px 8px;}
+.inspector-markdown-editor .studio-markdown-toolbar {padding: 4px;}
+.inspector-markdown-editor .studio-markdown-toolbar button {padding: 4px 6px;}
+.inspector-markdown-editor .studio-markdown-source,
+.inspector-markdown-editor .studio-markdown-visual,
+.inspector-markdown-editor .studio-markdown-preview {min-height: 160px; max-height: 42dvh; padding: 10px;}
+.inspector-markdown-editor .studio-markdown-visual .tiptap {min-height: 140px; font-size: 13px; line-height: 1.6;}
+.inspector-markdown-editor > .studio-markdown-note {padding: 6px 8px;}

@@ -1,0 +1,58 @@
+{
+  "measuredAt": "2026-11-11T16:52:38.254Z",
+  "runtime": {
+    "bun": "1.4.4",
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.18.57",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logicalCpus": 9
+  },
+  "options": {
+    "nodes": 10000,
+    "pages": 3,
+    "limit": 100,
+    "bodyBytes": 1024
+  },
+  "source": {
+    "files": 10000,
+    "bytes": 12660000,
+    "fixtureWriteMs": 253.539,
+    "osCache": "warm-after-fixture-writes",
+    "derivedIndex": false
+  },
+  "legacyOffset": {
+    "mode": "legacy-offset",
+    "elapsedMs": 18031.709,
+    "pageMs": [
+      6220.149,
+      5753.458,
+      6057.897
+    ],
+    "pageReadStarts": [
+      10000,
+      10000,
+      10000
+    ],
+    "fileReadStarts": 30000,
+    "returnedObjects": 300
+  },
+  "snapshotCursor": {
+    "mode": "snapshot-cursor",
+    "elapsedMs": 6244.14,
+    "pageMs": [
+      6242.202,
+      1.288,
+      0.444
+    ],
+    "pageReadStarts": [
+      10000,
+      0,
+      0
+    ],
+    "fileReadStarts": 10000,
+    "returnedObjects": 300
+  },
+  "equivalentObjectOrder": true,
+  "scope": "Current native source API; no browser, layout, HTTP or cold-cache measurement. Serialized snapshot accounting is not a heap limit."
+}

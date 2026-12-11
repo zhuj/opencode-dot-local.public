@@ -1,0 +1,17 @@
+.inspector-scope-section {display:flex;flex-direction:column;min-width:0;margin:13px 0;padding-top:12px;border-top:1px solid #dce5ef;}
+.inspector-scope-section > h3 {margin:0 0 5px;color:#29486e;font:700 12px/1.4 system-ui;}
+.inspector-scope-description {margin:0 0 10px;color:#52647c;font:11px/1.5 system-ui;}
+.inspector-identity {display:block;overflow-wrap:anywhere;color:#52647c;font:10px/1.5 ui-monospace,monospace;margin:0 0 12px;}
+.inspector-form .property-constraints {display:block;margin-top:3px;color:#52647c;font:10px/1.5 system-ui;font-weight:400;}
+.endpoint-scope-notice {font:11px/1.5 system-ui;color:#475569;background:#eef4fc;border-radius:4px;padding:8px;}
+.endpoint-occurrence {display:grid;gap:6px;margin-bottom:12px;}
+.endpoint-occurrence small {font-size:10px;color:#52647c;overflow-wrap:anywhere;}
+.diagnostic-row {margin-bottom:7px;padding:8px;border-radius:5px;font:11px/1.5 system-ui;background:#edf3fb;}
+.diagnostic-row .diagnostic-message {padding:0;margin:4px 0;background:none;color:inherit;}
+.diagnostic-row code {font-size:10px;overflow-wrap:anywhere;}
+.diagnostic-actions {display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.diagnostic-actions .button {font-size:10px;min-height:28px;padding:4px 7px;}
+.view-purpose-choices {margin:0 0 16px;padding:12px;border:1px solid #d5e0ed;border-radius:7px;background:#f7faff;}
+.view-purpose-choices h3 {margin:0;font:650 12px/1.5 system-ui;color:#29486e;}
+.view-purpose-buttons {display:flex;flex-wrap:wrap;gap:6px;}
+.view-purpose-buttons .button {font-size:11px;}

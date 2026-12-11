@@ -1,0 +1,218 @@
+{
+  "benchmark": "balanced-routing-synthetic/1",
+  "generatedAt": "2026-12-02T07:03:10.702Z",
+  "runtime": {
+    "bun": "1.4.5",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "methodology": "One measured run per policy, existing router first, in one process. Planning times include each policy's initialization; geometry measurement is timed separately. Input is inspected without planning.",
+  "unresolvedMetric": "unresolvedRoutes counts failed searches, not all invalid geometry. Input has no searches and therefore reports zero; its collision and overlap counts describe existing hazards.",
+  "fixture": {
+    "description": "Synthetic recreation of two aligned card columns, shared-source fan-out, horizontal references and one oversized card; not the original manually routed example.",
+    "nodes": 22,
+    "edges": 21,
+    "sha256": "8baf926d6fa6cf615fd152d7910f08c3850189c38ccef55d59040854da2bacd2",
+    "viewId": "main"
+  },
+  "options": {
+    "operation": "route-only",
+    "arrangement": "staggered",
+    "direction": "down",
+    "spacing": 72,
+    "routingSpace": "compact",
+    "caption": "label",
+    "connectionRouting": "perpendicular",
+    "edgeOverlap": "none",
+    "minimumNodeEdgeDistance": 10,
+    "minimumEdgeDistance": 18,
+    "preserveManualRoutes": true
+  },
+  "costDefaults": {
+    "bendPenalty": 24,
+    "crossingPenalty": 80,
+    "crossingClusterPenalty": 40,
+    "minimumCrossingAngle": 30,
+    "crossingClearance": 18,
+    "crossingClusterDistance": 36,
+    "captionClearance": 3,
+    "curveTolerance": 0.05,
+    "maximumCurveDepth": 14,
+    "maximumRoutePieces": 8192,
+    "workLimit": 12000000
+  },
+  "input": {
+    "metrics": {
+      "totalLength": 18581.219,
+      "cleanCrossings": 0,
+      "overlaps": 36,
+      "nodeCollisions": 45,
+      "captionCollisions": 72,
+      "unresolvedRoutes": 0,
+      "invalidRoutes": 0,
+      "invalidCrossings": 36,
+      "selfIntersections": 0,
+      "spacingViolations": 9,
+      "bends": 0,
+      "cost": 18581.219
+    },
+    "measurementRuntimeMs": 18.782082000000003,
+    "renderedEdges": 21,
+    "status": "not-planned",
+    "planningRuntimeMs": 0
+  },
+  "currentRouter": {
+    "policy": "avoid",
+    "metrics": {
+      "totalLength": 21606.886,
+      "cleanCrossings": 38,
+      "overlaps": 0,
+      "nodeCollisions": 18,
+      "captionCollisions": 7,
+      "unresolvedRoutes": 1,
+      "invalidRoutes": 0,
+      "invalidCrossings": 13,
+      "selfIntersections": 0,
+      "spacingViolations": 13,
+      "bends": 42,
+      "cost": 26461.8
+    },
+    "measurementRuntimeMs": 33.763615999999956,
+    "renderedEdges": 21,
+    "planningRuntimeMs": 336.68319,
+    "failedEdges": 1,
+    "changedEdges": 20,
+    "allEligibleRoutesResolved": false,
+    "complete": false,
+    "validGeometry": false,
+    "warnings": [
+      "Edge recall-05: no clear route with the minimum connection gap of 18; existing route kept."
+    ]
+  },
+  "balanced": {
+    "policy": "balanced",
+    "metrics": {
+      "totalLength": 23362.3,
+      "cleanCrossings": 9,
+      "overlaps": 0,
+      "nodeCollisions": 0,
+      "captionCollisions": 0,
+      "unresolvedRoutes": 0,
+      "invalidRoutes": 0,
+      "invalidCrossings": 0,
+      "selfIntersections": 0,
+      "spacingViolations": 0,
+      "bends": 26,
+      "cost": 24706.3
+    },
+    "measurementRuntimeMs": 5.220730999999887,
+    "renderedEdges": 21,
+    "planningRuntimeMs": 2107.174982,
+    "failedEdges": 0,
+    "changedEdges": 10,
+    "allEligibleRoutesResolved": true,
+    "complete": true,
+    "validGeometry": true,
+    "warnings": [],
+    "unresolved": [],
+    "workUnits": 10990352,
+    "workLimit": 12000000,
+    "budgetExhausted": false,
+    "refinements": 1,
+    "candidateEvaluations": 260,
+    "renderAuditWorkUnits": 219220,
+    "renderAuditWorkLimit": 12000000
+  },
+  "comparison": {
+    "qualityComparable": false,
+    "lengthReductionUnits": -1755.4140000000007,
+    "lengthReductionPercent": -8.12432666141711
+  },
+  "calibration": {
+    "crossingVsDetour": {
+      "description": "An already-valid long route around a protected edge competes with a short route through one clean crossing.",
+      "nodes": 4,
+      "edges": 2,
+      "captionNote": "These geometry-only fixtures define no captions; the aligned-card benchmark keeps its defined captions visible.",
+      "before": {
+        "totalLength": 3011.408,
+        "cleanCrossings": 0,
+        "overlaps": 0,
+        "nodeCollisions": 0,
+        "captionCollisions": 0,
+        "unresolvedRoutes": 0,
+        "invalidRoutes": 0,
+        "invalidCrossings": 0,
+        "selfIntersections": 0,
+        "spacingViolations": 0,
+        "bends": 2,
+        "cost": 3059.408
+      },
+      "after": {
+        "totalLength": 1800,
+        "cleanCrossings": 1,
+        "overlaps": 0,
+        "nodeCollisions": 0,
+        "captionCollisions": 0,
+        "unresolvedRoutes": 0,
+        "invalidRoutes": 0,
+        "invalidCrossings": 0,
+        "selfIntersections": 0,
+        "spacingViolations": 0,
+        "bends": 0,
+        "cost": 1880
+      },
+      "planningRuntimeMs": 12.889462000000094,
+      "failedEdges": 0,
+      "unresolved": [],
+      "qualityComparable": true,
+      "lengthReductionUnits": 1211.408,
+      "lengthReductionPercent": 40.22729567033095,
+      "warnings": []
+    },
+    "comparableCrossingFree": {
+      "description": "A comparable-length crossing-free alternative competes with an existing valid crossing route.",
+      "nodes": 4,
+      "edges": 2,
+      "captionNote": "These geometry-only fixtures define no captions; the aligned-card benchmark keeps its defined captions visible.",
+      "before": {
+        "totalLength": 882.815,
+        "cleanCrossings": 1,
+        "overlaps": 0,
+        "nodeCollisions": 0,
+        "captionCollisions": 0,
+        "unresolvedRoutes": 0,
+        "invalidRoutes": 0,
+        "invalidCrossings": 0,
+        "selfIntersections": 0,
+        "spacingViolations": 0,
+        "bends": 4,
+        "cost": 1058.815
+      },
+      "after": {
+        "totalLength": 895.704,
+        "cleanCrossings": 0,
+        "overlaps": 0,
+        "nodeCollisions": 0,
+        "captionCollisions": 0,
+        "unresolvedRoutes": 0,
+        "invalidRoutes": 0,
+        "invalidCrossings": 0,
+        "selfIntersections": 0,
+        "spacingViolations": 0,
+        "bends": 1,
+        "cost": 919.704
+      },
+      "planningRuntimeMs": 14.477496999999858,
+      "failedEdges": 0,
+      "unresolved": [],
+      "qualityComparable": true,
+      "lengthReductionUnits": -12.888999999999896,
+      "lengthReductionPercent": -1.459988785872453,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    "At least one routed result is incomplete or contains geometry violations. Raw length differences are descriptive, not an equivalent-quality improvement claim."
+  ]
+}

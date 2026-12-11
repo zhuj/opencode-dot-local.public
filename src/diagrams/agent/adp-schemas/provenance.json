@@ -1,0 +1,17 @@
+{
+  "upstream": "https://github.com/casabre/agent-definition-protocol",
+  "commit": "ccb8e5d034e985cbdbc750ce7b8d804cab238a8a",
+  "license": "Apache-2.0",
+  "retrieved": "2026-12-02",
+  "files": {
+    "adp.schema.json": "4acbe915cead7957cedcdfd48b9dfee1b50f269297dcfa28882a0d706d4867b5",
+    "artifacts.schema.json": "492c974d92005dff1949929fbc63fa2ec56e7bf568ebb3bedd49f1449c828539",
+    "evaluation.schema.json": "c3535d4c3e9b3fb32aeea269b7f2b57b41746d81157262e282811c26ba0b303c",
+    "flow.schema.json": "aab113b549346c38708f836b2aa1ce998d71dde30e6629de6aa4abc34153da5b",
+    "memory.schema.json": "3ad22bb0011a17c113499d18534aaa0a547a06dc6c6f5edfe665ae1c5d57b2f0",
+    "observability.schema.json": "c1d180caea0b968b2c48ed30e594852a195639907f00847c84a97576d05ddc79",
+    "runtime.schema.json": "336301804678a37dbb9b134af7b927abe906c1295590bd0388a941b00fb7648f",
+    "sandbox.schema.json": "ad3bb2190271fefb1a8a1acef7076707d54aedcd4aaac693d959b8038bbf7b76",
+    "workspace.schema.json": "a4c8e63446a619237e869c588b0076c8d00a601886b54249dd61bca929006c90"
+  }
+}

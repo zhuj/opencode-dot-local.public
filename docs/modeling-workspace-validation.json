@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-01",
+  "branch": "proposal/cross-subsystem-relations-and-views",
+  "baseCommit": "d6600cab8aebd4118f79e9ac4626effce37f6f4a",
+  "runtime": {
+    "bun": "1.4.5",
+    "mermaid": "12.4.0"
+  },
+  "gates": {
+    "build": "passed: server, model, editor",
+    "typecheck": "passed: diagram and root; root repeated after final semantic safeguard",
+    "sourceSchemas": "passed: generated schemas are current",
+    "biome": "passed: no errors or warnings; 23 existing informational diagnostics",
+    "skills": "passed: 22 skills and 173 Markdown files",
+    "stdio": "passed: 368 tools, materialization, CRUD/search, knowledge graph, excerpts, relaxed arguments, EOF shutdown and lock recovery",
+    "diffWhitespace": "passed"
+  },
+  "regression": {
+    "execution": "All 452 discovered test files, executed in two disjoint Bun partitions with a 60000 ms test timeout.",
+    "diagram": {
+      "files": 190,
+      "passed": 1497,
+      "skipped": 0,
+      "failed": 0
+    },
+    "core": {
+      "files": 262,
+      "passed": 2108,
+      "skipped": 2,
+      "failed": 2
+    },
+    "environmentFailures": [
+      {
+        "file": "src/lib/cache-recovery/__tests__/cache-recovery-sources-safety.test.ts",
+        "test": "blocks a nonregular Markdown Unix socket and closes its owned server"
+      },
+      {
+        "file": "src/lib/doctor/__tests__/doctor-boundaries.test.ts",
+        "test": "reports Markdown sockets as unobserved source paths while ignoring non-Markdown sockets"
+      }
+    ],
+    "failureDiagnosis": "Both unchanged tests require AF_UNIX socket creation, which this execution environment denies. Independent minimal Bun and Node probes reproduced the restriction; Node reported listen EPERM. Tests were not skipped or weakened.",
+    "skips": [
+      "actual local ONNX inference: cached model, semantic ordering, and over-context input",
+      "actual ONNX → filesystem → sqlite-vec → official MCP retrieval"
+    ],
+    "finalSemanticFollowup": {
+      "passed": 25,
+      "failed": 0,
+      "reason": "After the full run started, an additional regression and a narrow unscoped qualified-intent safeguard were added. Six affected semantic suites and root typechecking passed; the build and Biome check were repeated on the final source."
+    }
+  },
+  "browser": {
+    "modeling": {
+      "checks": [
+        "use-case: create members, source edit, reload, diagram/rows",
+        "data-type: create members, source edit, reload, diagram/rows",
+        "class: create members, source edit, reload, diagram/rows",
+        "sequence: create members, source edit, reload, diagram/rows",
+        "er: create members, source edit, reload, diagram/rows"
+      ],
+      "errors": [],
+      "cspViolations": []
+    },
+    "containers": {
+      "checks": [
+        "embedded target is visible but plain click selects only its outer reference and makes no source write",
+        "Ctrl+click, Cmd+click and existing Open referenced view context action navigate to the same target",
+        "card/embed toggle persists only occurrence presentation and preserves the strict target pointer",
+        "linked overlapping nodes paint above a moving group and source links/geometry do not create membership",
+        "pool header drag moves assigned visible native members; incidental overlaps and Alt frame-only drag stay separate",
+        "pool reassignment updates canonical BPMN scope atomically, shows provenance and readonly arrows, and creates no duplicate edge",
+        "foreign group members use removable explicit context relations without inheriting BPMN execution fields",
+        "saved presentation reloads, isolated preview endpoint handles missing targets, and browser/CSP remain clean"
+      ],
+      "errors": [],
+      "cspViolations": []
+    },
+    "contextAndLenses": {
+      "checks": [
+        "saved object table supports scoped filtering and keyboard selection without writing source membership",
+        "table double-click opens the canonical native source editor and creates no graph object",
+        "Save link writes native intentRefs once and projects one implementation relation to the existing ArchiMate object",
+        "typed-view intent binds the existing BPMN view with an observed source checksum and explicit expected view type",
+        "authored view-context bridge preserves rationale and typed binding independently of native work intent",
+        "automatic All model context is live-only with a named-view explanation; saved view pins remain available",
+        "two canonical anchors survive a partial table and reopening the navigator, then both are restored in their graph view",
+        "matrix retains the selected canonical task, reads direct links hidden from graph edges, and distinguishes missing links from edits",
+        "saved work board groups real task state, retains identity and does not invent drag-driven status transitions",
+        "saved swimlanes show native scope and explicit foreign context separately; temporary representation changes do not rewrite the saved view",
+        "CSV exports canonical references and unrelated native sources remain byte-identical; browser/CSP are clean"
+      ],
+      "errors": [],
+      "cspViolations": []
+    },
+    "mermaid": {
+      "runtimeFixtures": [
+        {
+          "target": "flowchart",
+          "emitted": "flowchart",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [],
+          "previews": 1,
+          "unsafeMarkup": false
+        },
+        {
+          "target": "sequence",
+          "emitted": "sequence",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [],
+          "previews": 1,
+          "unsafeMarkup": false
+        },
+        {
+          "target": "class",
+          "emitted": "class",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [
+            {
+              "code": "UNSUPPORTED_SEMANTICS",
+              "message": "The record diagram is a supported structural projection. Full member constraints, composite-key grouping, defaults, provenance, and owner validation remain in the companion.",
+              "elementIds": [
+                "base",
+                "order",
+                "string"
+              ],
+              "severity": "warning",
+              "axis": "semantic-facts"
+            }
+          ],
+          "previews": 1,
+          "unsafeMarkup": false
+        },
+        {
+          "target": "er",
+          "emitted": "er",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [
+            {
+              "code": "UNSUPPORTED_SEMANTICS",
+              "message": "Additional type/key/member structures are retained in the source companion but not drawn as independent records.",
+              "elementIds": [
+                "uuid"
+              ],
+              "severity": "warning",
+              "axis": "structure"
+            },
+            {
+              "code": "UNSUPPORTED_SEMANTICS",
+              "message": "The record diagram is a supported structural projection. Full member constraints, composite-key grouping, defaults, provenance, and owner validation remain in the companion.",
+              "elementIds": [
+                "customer",
+                "order"
+              ],
+              "severity": "warning",
+              "axis": "semantic-facts"
+            }
+          ],
+          "previews": 1,
+          "unsafeMarkup": false
+        },
+        {
+          "target": "gantt",
+          "emitted": "gantt",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [],
+          "previews": 1,
+          "unsafeMarkup": false
+        },
+        {
+          "target": "mindmap",
+          "emitted": "mindmap",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [],
+          "previews": 1,
+          "unsafeMarkup": false
+        },
+        {
+          "target": "kanban",
+          "emitted": "kanban",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [],
+          "previews": 1,
+          "unsafeMarkup": false
+        },
+        {
+          "target": "use-case",
+          "emitted": "use-case",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [],
+          "previews": 1,
+          "unsafeMarkup": false
+        },
+        {
+          "target": "swimlane",
+          "emitted": "swimlane",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [
+            {
+              "code": "UNSUPPORTED_SEMANTICS",
+              "message": "Swimlanes show declared responsibility and typed flow labels; this is not full BPMN exchange or execution semantics.",
+              "elementIds": [],
+              "severity": "warning",
+              "axis": "semantic-facts"
+            }
+          ],
+          "previews": 1,
+          "unsafeMarkup": false
+        },
+        {
+          "target": "sequence",
+          "emitted": "sequence",
+          "verification": {
+            "structural": "passed",
+            "syntax": "passed",
+            "render": "passed",
+            "runtime": "12.4.0",
+            "fullDomainConformance": false
+          },
+          "diagnostics": [],
+          "previews": 1,
+          "unsafeMarkup": false
+        }
+      ],
+      "dialog": "passed: working snapshot, source, preview, download, Escape and focus restoration"
+    }
+  },
+  "reproduce": [
+    "bun run check:skills",
+    "bun run check:schemas",
+    "bun run biome:check",
+    "bun run typecheck",
+    "bun test --timeout 60000",
+    "bun run build",
+    "bun run smoke",
+    "bun run test:cross-subsystem",
+    "CHROMIUM_PATH=/path/to/chromium bun run smoke:modeling-workspace",
+    "CHROMIUM_PATH=/path/to/chromium bun run smoke:mermaid"
+  ],
+  "scopeNotes": [
+    "Browser tests use temporary source repositories and check canonical owner writes, read-only projections, and source preservation.",
+    "Native UML/BPMN conformance, execution/simulation, DDL generation, and lossless Mermaid round-tripping are not asserted by these results.",
+    "Optional ONNX model inference was not exercised."
+  ]
+}

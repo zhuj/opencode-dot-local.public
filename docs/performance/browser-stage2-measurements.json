@@ -1,0 +1,3246 @@
+{
+  "schemaVersion": 1,
+  "title": "Complete editor build: follow-up browser comparison",
+  "modelCounts": {
+    "nodes": 469,
+    "edges": 1253,
+    "savedViews": 2
+  },
+  "environment": {
+    "viewport": {
+      "width": 1600,
+      "height": 1100
+    },
+    "browserArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--no-zygote",
+      "--disable-gpu"
+    ],
+    "browserVersion": "158.0.8127.0",
+    "bunVersion": "1.4.5",
+    "runCount": 3,
+    "labelMode": "auto",
+    "tracedScenarios": [],
+    "cameraPolicy": "50% zoom centered on highest-degree node",
+    "wheelDelta": 12,
+    "settlingFloorMs": 120,
+    "scenarios": [
+      "load",
+      "navigation",
+      "zoom",
+      "pan",
+      "marquee",
+      "overview",
+      "preview",
+      "apply"
+    ]
+  },
+  "baseline": {
+    "commit": "8fe637ea0ccbb2d62cb692e879f3c70b96d41ce4",
+    "bundleSha256": "a559cabc4c6c0631c79d93d6fe131e7c0169a9d8b70ff16cf796ee4ed9ac57c4",
+    "stylesheetSha256": "d2d78c260643f5bbdd183937ccb08458a9016b4a8fd3a334d97cd60538d65f95",
+    "runs": [
+      {
+        "run": 1,
+        "measures": [
+          {
+            "name": "cold-load",
+            "wallMs": 5466.448164,
+            "startupMs": 2724.928787,
+            "modelNodes": 469,
+            "domNodes": 469,
+            "domEdges": 1253,
+            "domElements": 27950
+          },
+          {
+            "name": "warm-reload",
+            "wallMs": 5365.114619
+          },
+          {
+            "name": "open-all-view",
+            "wallMs": 4646.332626999998,
+            "TaskMs": 1541.812,
+            "ScriptMs": 403.19300000000004,
+            "LayoutMs": 386.7699999999999,
+            "RecalcStyleMs": 157.10500000000002,
+            "layoutCount": 11,
+            "raf": {
+              "count": 198,
+              "total": 630.2000000029802,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 490.8999999985099
+            },
+            "frameIntervals": {
+              "count": 203,
+              "total": 4633.199999999999,
+              "median": 16.699999999999818,
+              "p95": 16.800000000000182,
+              "max": 600
+            },
+            "longTasks": {
+              "count": 7,
+              "total": 1315,
+              "median": 108,
+              "p95": 544,
+              "max": 544
+            },
+            "blockingMs": 965,
+            "mutationCount": 5562,
+            "viewportMutations": 1,
+            "heapBytes": 71256460,
+            "retainedDomNodes": 123059,
+            "activeDom": {
+              "elements": 27915,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "reopen-saved-view",
+            "wallMs": 2631.480179000002,
+            "TaskMs": 1206.5509999999997,
+            "ScriptMs": 352.37700000000007,
+            "LayoutMs": 224.3440000000001,
+            "RecalcStyleMs": 108.39299999999996,
+            "layoutCount": 10,
+            "raf": {
+              "count": 94,
+              "total": 467.1000000014901,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 304.0999999977648
+            },
+            "frameIntervals": {
+              "count": 98,
+              "total": 2616.699999999999,
+              "median": 16.69999999999891,
+              "p95": 66.60000000000036,
+              "max": 450.10000000000036
+            },
+            "longTasks": {
+              "count": 7,
+              "total": 1069,
+              "median": 99,
+              "p95": 374,
+              "max": 374
+            },
+            "blockingMs": 719,
+            "mutationCount": 5557,
+            "viewportMutations": 1,
+            "heapBytes": 107568312,
+            "retainedDomNodes": 170712,
+            "activeDom": {
+              "elements": 27950,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "wheel-zoom-30",
+            "wallMs": 2965.793852999999,
+            "TaskMs": 914.6049999999999,
+            "ScriptMs": 562.1749999999998,
+            "LayoutMs": 122.3049999999999,
+            "RecalcStyleMs": 6.778000000000062,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 554.4000000022352,
+              "median": 0.10000000149011612,
+              "p95": 22.900000002235174,
+              "max": 24.699999999254942
+            },
+            "frameIntervals": {
+              "count": 173,
+              "total": 2949.9000000000015,
+              "median": 16.69999999999709,
+              "p95": 16.799999999999272,
+              "max": 33.400000000001455
+            },
+            "longTasks": {
+              "count": 0,
+              "total": 0,
+              "median": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "blockingMs": 0,
+            "mutationCount": 285,
+            "viewportMutations": 30,
+            "heapBytes": 54234676,
+            "retainedDomNodes": 145409,
+            "activeDom": {
+              "elements": 5721,
+              "nodes": 8,
+              "edges": 164,
+              "labels": 197,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "pan-30",
+            "wallMs": 981.0039859999997,
+            "TaskMs": 809.5809999999997,
+            "ScriptMs": 517.6150000000001,
+            "LayoutMs": 11.486000000000107,
+            "RecalcStyleMs": 12.606999999999925,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 496.69999999180436,
+              "median": 0.09999999776482582,
+              "p95": 18.200000002980232,
+              "max": 21.5
+            },
+            "frameIntervals": {
+              "count": 41,
+              "total": 966.5999999999985,
+              "median": 16.700000000000728,
+              "p95": 33.400000000001455,
+              "max": 50
+            },
+            "longTasks": {
+              "count": 0,
+              "total": 0,
+              "median": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "blockingMs": 0,
+            "mutationCount": 1079,
+            "viewportMutations": 30,
+            "heapBytes": 94528232,
+            "retainedDomNodes": 111588,
+            "activeDom": {
+              "elements": 6019,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "marquee-30",
+            "wallMs": 1514.8031459999984,
+            "TaskMs": 1073.715,
+            "ScriptMs": 685.4480000000001,
+            "LayoutMs": 41.233999999999995,
+            "RecalcStyleMs": 53.75800000000008,
+            "layoutCount": 88,
+            "raf": {
+              "count": 63,
+              "total": 732.9000000022352,
+              "median": 2.099999997764826,
+              "p95": 23.899999998509884,
+              "max": 187.80000000074506
+            },
+            "frameIntervals": {
+              "count": 56,
+              "total": 1499.9000000000015,
+              "median": 16.700000000000728,
+              "p95": 50,
+              "max": 233.3000000000029
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 194,
+              "median": 194,
+              "p95": 194,
+              "max": 194
+            },
+            "blockingMs": 144,
+            "mutationCount": 4334,
+            "viewportMutations": 0,
+            "heapBytes": 140252184,
+            "retainedDomNodes": 118064,
+            "activeDom": {
+              "elements": 6081,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-pan-30",
+            "wallMs": 4800.526268000001,
+            "TaskMs": 4649.785999999999,
+            "ScriptMs": 503.4999999999994,
+            "LayoutMs": 77.05500000000009,
+            "RecalcStyleMs": 66.93799999999995,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 474.8999999985099,
+              "median": 0,
+              "p95": 17.199999999254942,
+              "max": 22.899999998509884
+            },
+            "frameIntervals": {
+              "count": 40,
+              "total": 4783.200000000001,
+              "median": 150,
+              "p95": 166.70000000000073,
+              "max": 199.89999999999782
+            },
+            "longTasks": {
+              "count": 32,
+              "total": 4623,
+              "median": 148.5,
+              "p95": 168,
+              "max": 187
+            },
+            "blockingMs": 3023,
+            "mutationCount": 1060,
+            "viewportMutations": 30,
+            "heapBytes": 203982156,
+            "retainedDomNodes": 123220,
+            "activeDom": {
+              "elements": 27792,
+              "nodes": 465,
+              "edges": 1248,
+              "labels": 3494,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-wheel-30",
+            "wallMs": 6731.493981,
+            "TaskMs": 2519.539999999999,
+            "ScriptMs": 550.2599999999998,
+            "LayoutMs": 727.4020000000002,
+            "RecalcStyleMs": 50.401999999999944,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 538.5,
+              "median": 0.10000000149011612,
+              "p95": 20.800000000745058,
+              "max": 22.300000000745058
+            },
+            "frameIntervals": {
+              "count": 313,
+              "total": 6716.4000000000015,
+              "median": 16.69999999999709,
+              "p95": 66.69999999999709,
+              "max": 116.60000000000582
+            },
+            "longTasks": {
+              "count": 21,
+              "total": 1831,
+              "median": 97,
+              "p95": 109,
+              "max": 121
+            },
+            "blockingMs": 781,
+            "mutationCount": 6288,
+            "viewportMutations": 30,
+            "heapBytes": 89058028,
+            "retainedDomNodes": 106489,
+            "activeDom": {
+              "elements": 27950,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-dialog-preview",
+            "wallMs": 723.1349749999936,
+            "TaskMs": 440.3170000000003,
+            "ScriptMs": 16.663000000000316,
+            "LayoutMs": 135.24799999999982,
+            "RecalcStyleMs": 73.20300000000002,
+            "layoutCount": 5,
+            "raf": {
+              "count": 1,
+              "total": 0.19999999925494194,
+              "median": 0.19999999925494194,
+              "p95": 0.19999999925494194,
+              "max": 0.19999999925494194
+            },
+            "frameIntervals": {
+              "count": 13,
+              "total": 700,
+              "median": 16.69999999999709,
+              "p95": 300,
+              "max": 300
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 278,
+              "median": 278,
+              "p95": 278,
+              "max": 278
+            },
+            "blockingMs": 228,
+            "mutationCount": 1176,
+            "viewportMutations": 0,
+            "heapBytes": 94200140,
+            "retainedDomNodes": 116411,
+            "activeDom": {
+              "elements": 30457,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 1,
+            "workerPlans": [
+              {
+                "durationMs": 172.40000000223517,
+                "nodeCount": 469,
+                "edgeCount": 0
+              }
+            ],
+            "details": {
+              "applyEnabledMs": 389.81720399999904,
+              "algorithm": "layered"
+            }
+          },
+          {
+            "name": "layout-preview-reopen",
+            "wallMs": 1134.602807000003,
+            "TaskMs": 1210.721000000003,
+            "ScriptMs": 97.61100000000056,
+            "LayoutMs": 316.43700000000007,
+            "RecalcStyleMs": 91.28099999999995,
+            "layoutCount": 10,
+            "raf": {
+              "count": 3,
+              "total": 61.20000000298023,
+              "median": 16.199999999254942,
+              "p95": 30.800000000745058,
+              "max": 30.800000000745058
+            },
+            "frameIntervals": {
+              "count": 7,
+              "total": 1116.699999999997,
+              "median": 133.3000000000029,
+              "p95": 549.9000000000015,
+              "max": 549.9000000000015
+            },
+            "longTasks": {
+              "count": 6,
+              "total": 943,
+              "median": 96.5,
+              "p95": 483,
+              "max": 483
+            },
+            "blockingMs": 643,
+            "mutationCount": 1173,
+            "viewportMutations": 0,
+            "heapBytes": 59105312,
+            "retainedDomNodes": 110111,
+            "activeDom": {
+              "elements": 30457,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-apply",
+            "wallMs": 3580.251790000002,
+            "TaskMs": 1122.9329999999998,
+            "ScriptMs": 162.2400000000006,
+            "LayoutMs": 339.8250000000003,
+            "RecalcStyleMs": 94.90599999999993,
+            "layoutCount": 6,
+            "raf": {
+              "count": 131,
+              "total": 162.20000000298023,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 160.09999999776483
+            },
+            "frameIntervals": {
+              "count": 151,
+              "total": 3566.5,
+              "median": 16.69999999999709,
+              "p95": 16.80000000000291,
+              "max": 350
+            },
+            "longTasks": {
+              "count": 6,
+              "total": 957,
+              "median": 145,
+              "p95": 299,
+              "max": 299
+            },
+            "blockingMs": 657,
+            "mutationCount": 13931,
+            "viewportMutations": 0,
+            "heapBytes": 89137308,
+            "retainedDomNodes": 125058,
+            "activeDom": {
+              "elements": 28069,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": [],
+            "details": {
+              "algorithm": "layered"
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "run": 2,
+        "measures": [
+          {
+            "name": "cold-load",
+            "wallMs": 5635.802378,
+            "startupMs": 2490.922265999994,
+            "modelNodes": 469,
+            "domNodes": 469,
+            "domEdges": 1253,
+            "domElements": 27950
+          },
+          {
+            "name": "warm-reload",
+            "wallMs": 5078.742467999997
+          },
+          {
+            "name": "open-all-view",
+            "wallMs": 4205.653271999996,
+            "TaskMs": 1315.1599999999999,
+            "ScriptMs": 349.241,
+            "LayoutMs": 252.946,
+            "RecalcStyleMs": 92.28,
+            "layoutCount": 11,
+            "raf": {
+              "count": 187,
+              "total": 430.50000001117587,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 295.5999999977648
+            },
+            "frameIntervals": {
+              "count": 192,
+              "total": 4199.800000000001,
+              "median": 16.699999999999818,
+              "p95": 16.800000000000182,
+              "max": 400
+            },
+            "longTasks": {
+              "count": 7,
+              "total": 1057,
+              "median": 103,
+              "p95": 353,
+              "max": 353
+            },
+            "blockingMs": 707,
+            "mutationCount": 5562,
+            "viewportMutations": 1,
+            "heapBytes": 53503808,
+            "retainedDomNodes": 80448,
+            "activeDom": {
+              "elements": 27915,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "reopen-saved-view",
+            "wallMs": 2629.4291159999993,
+            "TaskMs": 1305.396,
+            "ScriptMs": 337.6269999999999,
+            "LayoutMs": 328.40599999999995,
+            "RecalcStyleMs": 163.16699999999997,
+            "layoutCount": 10,
+            "raf": {
+              "count": 90,
+              "total": 472.00000001117587,
+              "median": 0,
+              "p95": 0.19999999925494194,
+              "max": 328.80000000074506
+            },
+            "frameIntervals": {
+              "count": 94,
+              "total": 2616.5999999999985,
+              "median": 16.69999999999891,
+              "p95": 50.100000000000364,
+              "max": 450
+            },
+            "longTasks": {
+              "count": 5,
+              "total": 1090,
+              "median": 132,
+              "p95": 406,
+              "max": 406
+            },
+            "blockingMs": 840,
+            "mutationCount": 5557,
+            "viewportMutations": 1,
+            "heapBytes": 51049252,
+            "retainedDomNodes": 105092,
+            "activeDom": {
+              "elements": 27950,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "wheel-zoom-30",
+            "wallMs": 2852.94707699999,
+            "TaskMs": 794.8519999999996,
+            "ScriptMs": 552.204,
+            "LayoutMs": 82.44600000000013,
+            "RecalcStyleMs": 5.65199999999999,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 543.5000000037253,
+              "median": 0.19999999925494194,
+              "p95": 21.200000002980232,
+              "max": 28.600000001490116
+            },
+            "frameIntervals": {
+              "count": 168,
+              "total": 2833.199999999997,
+              "median": 16.700000000000728,
+              "p95": 16.799999999999272,
+              "max": 33.29999999999927
+            },
+            "longTasks": {
+              "count": 0,
+              "total": 0,
+              "median": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "blockingMs": 0,
+            "mutationCount": 285,
+            "viewportMutations": 30,
+            "heapBytes": 161742680,
+            "retainedDomNodes": 113687,
+            "activeDom": {
+              "elements": 5721,
+              "nodes": 8,
+              "edges": 164,
+              "labels": 197,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "pan-30",
+            "wallMs": 1048.5568029999995,
+            "TaskMs": 847.2659999999994,
+            "ScriptMs": 598.6609999999998,
+            "LayoutMs": 11.67499999999988,
+            "RecalcStyleMs": 14.40600000000003,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 576.5999999940395,
+              "median": 0,
+              "p95": 23.600000001490116,
+              "max": 29.399999998509884
+            },
+            "frameIntervals": {
+              "count": 41,
+              "total": 1033.2999999999993,
+              "median": 16.799999999999272,
+              "p95": 33.400000000001455,
+              "max": 50.099999999998545
+            },
+            "longTasks": {
+              "count": 0,
+              "total": 0,
+              "median": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "blockingMs": 0,
+            "mutationCount": 1079,
+            "viewportMutations": 30,
+            "heapBytes": 196227880,
+            "retainedDomNodes": 118599,
+            "activeDom": {
+              "elements": 6019,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "marquee-30",
+            "wallMs": 1401.2928060000122,
+            "TaskMs": 1114.6029999999998,
+            "ScriptMs": 631.9050000000002,
+            "LayoutMs": 40.157999999999916,
+            "RecalcStyleMs": 54.42000000000002,
+            "layoutCount": 84,
+            "raf": {
+              "count": 61,
+              "total": 683.7000000141561,
+              "median": 0.5,
+              "p95": 22.200000002980232,
+              "max": 181.69999999925494
+            },
+            "frameIntervals": {
+              "count": 53,
+              "total": 1383.4000000000015,
+              "median": 16.700000000000728,
+              "p95": 49.89999999999782,
+              "max": 216.59999999999854
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 188,
+              "median": 188,
+              "p95": 188,
+              "max": 188
+            },
+            "blockingMs": 138,
+            "mutationCount": 4330,
+            "viewportMutations": 0,
+            "heapBytes": 54906360,
+            "retainedDomNodes": 107967,
+            "activeDom": {
+              "elements": 6081,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-pan-30",
+            "wallMs": 4681.600253000011,
+            "TaskMs": 4530.853,
+            "ScriptMs": 568.876,
+            "LayoutMs": 117.86099999999999,
+            "RecalcStyleMs": 60.49400000000005,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 546.8999999910593,
+              "median": 0.09999999776482582,
+              "p95": 21.599999997764826,
+              "max": 26
+            },
+            "frameIntervals": {
+              "count": 40,
+              "total": 4666.4000000000015,
+              "median": 133.40000000000146,
+              "p95": 166.6999999999971,
+              "max": 233.40000000000146
+            },
+            "longTasks": {
+              "count": 32,
+              "total": 4503,
+              "median": 141.5,
+              "p95": 172,
+              "max": 174
+            },
+            "blockingMs": 2903,
+            "mutationCount": 1060,
+            "viewportMutations": 30,
+            "heapBytes": 108694916,
+            "retainedDomNodes": 111934,
+            "activeDom": {
+              "elements": 27792,
+              "nodes": 465,
+              "edges": 1248,
+              "labels": 3494,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-wheel-30",
+            "wallMs": 6778.514780999991,
+            "TaskMs": 2535.279000000001,
+            "ScriptMs": 591.0219999999997,
+            "LayoutMs": 728.5239999999998,
+            "RecalcStyleMs": 48.47699999999999,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 567.9000000059605,
+              "median": 0.10000000149011612,
+              "p95": 20.600000001490116,
+              "max": 32.899999998509884
+            },
+            "frameIntervals": {
+              "count": 317,
+              "total": 6766.4000000000015,
+              "median": 16.69999999999709,
+              "p95": 66.70000000000073,
+              "max": 100
+            },
+            "longTasks": {
+              "count": 21,
+              "total": 1837,
+              "median": 95,
+              "p95": 111,
+              "max": 114
+            },
+            "blockingMs": 787,
+            "mutationCount": 6288,
+            "viewportMutations": 30,
+            "heapBytes": 84033668,
+            "retainedDomNodes": 106316,
+            "activeDom": {
+              "elements": 27950,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-dialog-preview",
+            "wallMs": 748.6367989999999,
+            "TaskMs": 465.4809999999969,
+            "ScriptMs": 14.403999999999861,
+            "LayoutMs": 143.3810000000002,
+            "RecalcStyleMs": 78.73799999999997,
+            "layoutCount": 5,
+            "raf": {
+              "count": 1,
+              "total": 0.4000000022351742,
+              "median": 0.4000000022351742,
+              "p95": 0.4000000022351742,
+              "max": 0.4000000022351742
+            },
+            "frameIntervals": {
+              "count": 13,
+              "total": 733.3000000000029,
+              "median": 16.700000000004366,
+              "p95": 316.59999999999854,
+              "max": 316.59999999999854
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 307,
+              "median": 307,
+              "p95": 307,
+              "max": 307
+            },
+            "blockingMs": 257,
+            "mutationCount": 1176,
+            "viewportMutations": 0,
+            "heapBytes": 91531596,
+            "retainedDomNodes": 116238,
+            "activeDom": {
+              "elements": 30457,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 1,
+            "workerPlans": [
+              {
+                "durationMs": 181,
+                "nodeCount": 469,
+                "edgeCount": 0
+              }
+            ],
+            "details": {
+              "applyEnabledMs": 425.6363299999939,
+              "algorithm": "layered"
+            }
+          },
+          {
+            "name": "layout-preview-reopen",
+            "wallMs": 861.3357360000082,
+            "TaskMs": 840.2960000000021,
+            "ScriptMs": 74.0829999999999,
+            "LayoutMs": 151.5089999999999,
+            "RecalcStyleMs": 74.22300000000004,
+            "layoutCount": 10,
+            "raf": {
+              "count": 3,
+              "total": 52.19999999552965,
+              "median": 17.099999997764826,
+              "p95": 19.099999997764826,
+              "max": 19.099999997764826
+            },
+            "frameIntervals": {
+              "count": 7,
+              "total": 850,
+              "median": 116.80000000000291,
+              "p95": 366.6999999999971,
+              "max": 366.6999999999971
+            },
+            "longTasks": {
+              "count": 4,
+              "total": 624,
+              "median": 117,
+              "p95": 309,
+              "max": 309
+            },
+            "blockingMs": 424,
+            "mutationCount": 1173,
+            "viewportMutations": 0,
+            "heapBytes": 88357512,
+            "retainedDomNodes": 126158,
+            "activeDom": {
+              "elements": 30457,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-apply",
+            "wallMs": 4053.855746999994,
+            "TaskMs": 1600.904,
+            "ScriptMs": 211.50100000000015,
+            "LayoutMs": 575.761,
+            "RecalcStyleMs": 115.45499999999987,
+            "layoutCount": 7,
+            "raf": {
+              "count": 134,
+              "total": 233.90000000968575,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 231.39999999850988
+            },
+            "frameIntervals": {
+              "count": 156,
+              "total": 4049.9000000000015,
+              "median": 16.69999999999709,
+              "p95": 16.700000000004366,
+              "max": 516.5999999999985
+            },
+            "longTasks": {
+              "count": 7,
+              "total": 1377,
+              "median": 142,
+              "p95": 461,
+              "max": 461
+            },
+            "blockingMs": 1027,
+            "mutationCount": 13931,
+            "viewportMutations": 0,
+            "heapBytes": 80073900,
+            "retainedDomNodes": 115184,
+            "activeDom": {
+              "elements": 28069,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": [],
+            "details": {
+              "algorithm": "layered"
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "run": 3,
+        "measures": [
+          {
+            "name": "cold-load",
+            "wallMs": 5420.318142000004,
+            "startupMs": 2518.510374999998,
+            "modelNodes": 469,
+            "domNodes": 469,
+            "domEdges": 1253,
+            "domElements": 27950
+          },
+          {
+            "name": "warm-reload",
+            "wallMs": 4962.219811999996
+          },
+          {
+            "name": "open-all-view",
+            "wallMs": 4230.792902999994,
+            "TaskMs": 1311.39,
+            "ScriptMs": 358.14099999999996,
+            "LayoutMs": 223.599,
+            "RecalcStyleMs": 103.73200000000001,
+            "layoutCount": 11,
+            "raf": {
+              "count": 194,
+              "total": 468.30000001192093,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 308.4000000022352
+            },
+            "frameIntervals": {
+              "count": 197,
+              "total": 4216.5,
+              "median": 16.699999999999818,
+              "p95": 16.800000000000182,
+              "max": 416.7000000000007
+            },
+            "longTasks": {
+              "count": 7,
+              "total": 1019,
+              "median": 115,
+              "p95": 370,
+              "max": 370
+            },
+            "blockingMs": 669,
+            "mutationCount": 5562,
+            "viewportMutations": 1,
+            "heapBytes": 56299092,
+            "retainedDomNodes": 84769,
+            "activeDom": {
+              "elements": 27915,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "reopen-saved-view",
+            "wallMs": 2765.0978389999946,
+            "TaskMs": 1420.729,
+            "ScriptMs": 439.8470000000001,
+            "LayoutMs": 252.53900000000002,
+            "RecalcStyleMs": 127.5,
+            "layoutCount": 10,
+            "raf": {
+              "count": 94,
+              "total": 577.7000000067055,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 330.5999999977648
+            },
+            "frameIntervals": {
+              "count": 98,
+              "total": 2749.8999999999996,
+              "median": 16.69999999999891,
+              "p95": 66.69999999999891,
+              "max": 450
+            },
+            "longTasks": {
+              "count": 6,
+              "total": 1213,
+              "median": 214.5,
+              "p95": 400,
+              "max": 400
+            },
+            "blockingMs": 913,
+            "mutationCount": 5557,
+            "viewportMutations": 1,
+            "heapBytes": 79121016,
+            "retainedDomNodes": 121489,
+            "activeDom": {
+              "elements": 27950,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "wheel-zoom-30",
+            "wallMs": 3215.2152979999955,
+            "TaskMs": 864.5399999999998,
+            "ScriptMs": 586.5199999999998,
+            "LayoutMs": 101.18700000000014,
+            "RecalcStyleMs": 7.1070000000000855,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 577.9000000022352,
+              "median": 0.10000000149011612,
+              "p95": 22.699999999254942,
+              "max": 24.5
+            },
+            "frameIntervals": {
+              "count": 189,
+              "total": 3199.9000000000015,
+              "median": 16.69999999999709,
+              "p95": 16.799999999999272,
+              "max": 50
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 60,
+              "median": 60,
+              "p95": 60,
+              "max": 60
+            },
+            "blockingMs": 10,
+            "mutationCount": 285,
+            "viewportMutations": 30,
+            "heapBytes": 90059792,
+            "retainedDomNodes": 106761,
+            "activeDom": {
+              "elements": 5721,
+              "nodes": 8,
+              "edges": 164,
+              "labels": 197,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "pan-30",
+            "wallMs": 1095.8977960000047,
+            "TaskMs": 867.7430000000008,
+            "ScriptMs": 642.4470000000002,
+            "LayoutMs": 13.196999999999903,
+            "RecalcStyleMs": 16.69699999999996,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 616.2999999821186,
+              "median": 0.09999999776482582,
+              "p95": 24.400000002235174,
+              "max": 28.699999999254942
+            },
+            "frameIntervals": {
+              "count": 40,
+              "total": 1083.2000000000007,
+              "median": 25,
+              "p95": 50,
+              "max": 66.59999999999854
+            },
+            "longTasks": {
+              "count": 0,
+              "total": 0,
+              "median": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "blockingMs": 0,
+            "mutationCount": 1079,
+            "viewportMutations": 30,
+            "heapBytes": 127852524,
+            "retainedDomNodes": 111673,
+            "activeDom": {
+              "elements": 6019,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "marquee-30",
+            "wallMs": 1693.0850009999995,
+            "TaskMs": 1238.118,
+            "ScriptMs": 834.1970000000001,
+            "LayoutMs": 55.05000000000004,
+            "RecalcStyleMs": 71.96599999999998,
+            "layoutCount": 92,
+            "raf": {
+              "count": 66,
+              "total": 908.0000000074506,
+              "median": 15.400000000372529,
+              "p95": 24.199999999254942,
+              "max": 219.89999999850988
+            },
+            "frameIntervals": {
+              "count": 60,
+              "total": 1683.2000000000007,
+              "median": 16.700000000000728,
+              "p95": 33.400000000001455,
+              "max": 250
+            },
+            "longTasks": {
+              "count": 2,
+              "total": 303,
+              "median": 151.5,
+              "p95": 228,
+              "max": 228
+            },
+            "blockingMs": 203,
+            "mutationCount": 4336,
+            "viewportMutations": 0,
+            "heapBytes": 191831392,
+            "retainedDomNodes": 118149,
+            "activeDom": {
+              "elements": 6081,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-pan-30",
+            "wallMs": 4752.036512999999,
+            "TaskMs": 4735.403,
+            "ScriptMs": 623.3950000000003,
+            "LayoutMs": 94.4450000000001,
+            "RecalcStyleMs": 63.95300000000004,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 599.7999999821186,
+              "median": 0.09999999776482582,
+              "p95": 25.599999997764826,
+              "max": 30.800000000745058
+            },
+            "frameIntervals": {
+              "count": 40,
+              "total": 4733.0999999999985,
+              "median": 141.64999999999964,
+              "p95": 166.70000000000073,
+              "max": 233.29999999999927
+            },
+            "longTasks": {
+              "count": 32,
+              "total": 4567,
+              "median": 146.5,
+              "p95": 165,
+              "max": 183
+            },
+            "blockingMs": 2967,
+            "mutationCount": 1060,
+            "viewportMutations": 30,
+            "heapBytes": 54241960,
+            "retainedDomNodes": 118400,
+            "activeDom": {
+              "elements": 27792,
+              "nodes": 465,
+              "edges": 1248,
+              "labels": 3494,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-wheel-30",
+            "wallMs": 7096.288926000008,
+            "TaskMs": 2653.829999999999,
+            "ScriptMs": 637.4190000000004,
+            "LayoutMs": 764.7220000000001,
+            "RecalcStyleMs": 50.75200000000002,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 621.1000000089407,
+              "median": 0.10000000149011612,
+              "p95": 23.200000002980232,
+              "max": 60.100000001490116
+            },
+            "frameIntervals": {
+              "count": 320,
+              "total": 7083,
+              "median": 16.69999999999709,
+              "p95": 50.099999999998545,
+              "max": 233.29999999999927
+            },
+            "longTasks": {
+              "count": 22,
+              "total": 2129,
+              "median": 93.5,
+              "p95": 157,
+              "max": 237
+            },
+            "blockingMs": 1029,
+            "mutationCount": 6288,
+            "viewportMutations": 30,
+            "heapBytes": 104320324,
+            "retainedDomNodes": 106502,
+            "activeDom": {
+              "elements": 27950,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-dialog-preview",
+            "wallMs": 926.2561400000122,
+            "TaskMs": 616.9110000000018,
+            "ScriptMs": 21.17399999999936,
+            "LayoutMs": 228.22500000000014,
+            "RecalcStyleMs": 107.09999999999997,
+            "layoutCount": 6,
+            "raf": {
+              "count": 2,
+              "total": 2.9999999962747097,
+              "median": 1.4999999981373549,
+              "p95": 2.599999997764826,
+              "max": 2.599999997764826
+            },
+            "frameIntervals": {
+              "count": 15,
+              "total": 916.5999999999985,
+              "median": 16.69999999999709,
+              "p95": 433.3000000000029,
+              "max": 433.3000000000029
+            },
+            "longTasks": {
+              "count": 2,
+              "total": 460,
+              "median": 230,
+              "p95": 406,
+              "max": 406
+            },
+            "blockingMs": 360,
+            "mutationCount": 1177,
+            "viewportMutations": 0,
+            "heapBytes": 111822000,
+            "retainedDomNodes": 116424,
+            "activeDom": {
+              "elements": 30457,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 1,
+            "workerPlans": [
+              {
+                "durationMs": 230.80000000074506,
+                "nodeCount": 469,
+                "edgeCount": 0
+              }
+            ],
+            "details": {
+              "applyEnabledMs": 560.7947270000004,
+              "algorithm": "layered"
+            }
+          },
+          {
+            "name": "layout-preview-reopen",
+            "wallMs": 953.1005320000113,
+            "TaskMs": 860.7489999999984,
+            "ScriptMs": 85.07900000000035,
+            "LayoutMs": 135.27100000000036,
+            "RecalcStyleMs": 79.66400000000019,
+            "layoutCount": 10,
+            "raf": {
+              "count": 3,
+              "total": 59.79999999701977,
+              "median": 17.300000000745058,
+              "p95": 25.699999999254942,
+              "max": 25.699999999254942
+            },
+            "frameIntervals": {
+              "count": 6,
+              "total": 916.5999999999985,
+              "median": 158.34999999999854,
+              "p95": 366.6000000000058,
+              "max": 366.6000000000058
+            },
+            "longTasks": {
+              "count": 4,
+              "total": 658,
+              "median": 134.5,
+              "p95": 318,
+              "max": 318
+            },
+            "blockingMs": 458,
+            "mutationCount": 1173,
+            "viewportMutations": 0,
+            "heapBytes": 67246536,
+            "retainedDomNodes": 120013,
+            "activeDom": {
+              "elements": 30457,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-apply",
+            "wallMs": 3803.2541520000086,
+            "TaskMs": 1230.7349999999992,
+            "ScriptMs": 155.2579999999999,
+            "LayoutMs": 393.90499999999975,
+            "RecalcStyleMs": 105.37700000000005,
+            "layoutCount": 6,
+            "raf": {
+              "count": 138,
+              "total": 160.3999999910593,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 158
+            },
+            "frameIntervals": {
+              "count": 158,
+              "total": 3799.9000000000015,
+              "median": 16.69999999999709,
+              "p95": 16.80000000000291,
+              "max": 433.29999999999563
+            },
+            "longTasks": {
+              "count": 5,
+              "total": 1021,
+              "median": 202,
+              "p95": 325,
+              "max": 325
+            },
+            "blockingMs": 771,
+            "mutationCount": 13930,
+            "viewportMutations": 0,
+            "heapBytes": 99693832,
+            "retainedDomNodes": 134960,
+            "activeDom": {
+              "elements": 28069,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 3521,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": [],
+            "details": {
+              "algorithm": "layered"
+            }
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "candidate": {
+    "baseCommit": "622ea876c79a1cabca01809141969a29945fdf3d",
+    "sourceCommit": "dd399854ebdf7773e8e9b5a8ba4d51e9da3a78fa",
+    "description": "Complete release build including the SQLite read projection, independent writes, publication-order recovery, semantic zoom and layout follow-up. Bundle hashes identify the measured build; the base commit alone does not.",
+    "bundleSha256": "e6435254f7ea4bc2a951b2d921e78c62799a8181a8c58fe3b106c731413b8d96",
+    "stylesheetSha256": "846911bf5f81e45fa0cdbbaf8208430743c4876c671fc258f00d315d86344d50",
+    "runs": [
+      {
+        "run": 1,
+        "measures": [
+          {
+            "name": "cold-load",
+            "wallMs": 1991.1322999999998,
+            "startupMs": 2888.369201,
+            "modelNodes": 469,
+            "domNodes": 469,
+            "domEdges": 1253,
+            "domElements": 22321
+          },
+          {
+            "name": "warm-reload",
+            "wallMs": 1823.4689470000003
+          },
+          {
+            "name": "open-all-view",
+            "wallMs": 1295.789604999999,
+            "TaskMs": 959.4879999999999,
+            "ScriptMs": 355.54599999999994,
+            "LayoutMs": 127.077,
+            "RecalcStyleMs": 96.264,
+            "layoutCount": 10,
+            "raf": {
+              "count": 24,
+              "total": 507.5000000037253,
+              "median": 0,
+              "p95": 129.09999999776483,
+              "max": 330.1000000014901
+            },
+            "frameIntervals": {
+              "count": 30,
+              "total": 1283.3,
+              "median": 16.699999999999818,
+              "p95": 166.70000000000027,
+              "max": 450
+            },
+            "longTasks": {
+              "count": 4,
+              "total": 772,
+              "median": 139.5,
+              "p95": 412,
+              "max": 412
+            },
+            "blockingMs": 572,
+            "mutationCount": 12602,
+            "viewportMutations": 1,
+            "heapBytes": 102262884,
+            "retainedDomNodes": 150035,
+            "activeDom": {
+              "elements": 22286,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "reopen-saved-view",
+            "wallMs": 1464.8925260000015,
+            "TaskMs": 1054.722,
+            "ScriptMs": 364.7030000000001,
+            "LayoutMs": 177.723,
+            "RecalcStyleMs": 135.052,
+            "layoutCount": 10,
+            "raf": {
+              "count": 29,
+              "total": 624.6999999918044,
+              "median": 0,
+              "p95": 100.39999999850988,
+              "max": 493.5999999977648
+            },
+            "frameIntervals": {
+              "count": 37,
+              "total": 1449.9999999999995,
+              "median": 16.699999999999818,
+              "p95": 100,
+              "max": 583.3000000000002
+            },
+            "longTasks": {
+              "count": 4,
+              "total": 795,
+              "median": 95,
+              "p95": 539,
+              "max": 539
+            },
+            "blockingMs": 595,
+            "mutationCount": 12600,
+            "viewportMutations": 1,
+            "heapBytes": 103616060,
+            "retainedDomNodes": 165676,
+            "activeDom": {
+              "elements": 22321,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "wheel-zoom-30",
+            "wallMs": 3098.508516,
+            "TaskMs": 901.7050000000006,
+            "ScriptMs": 588.7420000000001,
+            "LayoutMs": 133.76599999999993,
+            "RecalcStyleMs": 5.935000000000024,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 580.7999999783933,
+              "median": 0.10000000149011612,
+              "p95": 22.899999998509884,
+              "max": 41.79999999701977
+            },
+            "frameIntervals": {
+              "count": 182,
+              "total": 3083.199999999999,
+              "median": 16.69999999999891,
+              "p95": 16.799999999999272,
+              "max": 50.100000000000364
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 55,
+              "median": 55,
+              "p95": 55,
+              "max": 55
+            },
+            "blockingMs": 5,
+            "mutationCount": 285,
+            "viewportMutations": 30,
+            "heapBytes": 198967368,
+            "retainedDomNodes": 174373,
+            "activeDom": {
+              "elements": 5723,
+              "nodes": 8,
+              "edges": 164,
+              "labels": 197,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "pan-30",
+            "wallMs": 1094.374072999999,
+            "TaskMs": 866.2200000000003,
+            "ScriptMs": 614.9719999999999,
+            "LayoutMs": 13.952999999999992,
+            "RecalcStyleMs": 13.43099999999997,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 591.3999999985099,
+              "median": 0.09999999776482582,
+              "p95": 23.399999998509884,
+              "max": 27.699999999254942
+            },
+            "frameIntervals": {
+              "count": 40,
+              "total": 1083.300000000001,
+              "median": 24.99999999999909,
+              "p95": 50,
+              "max": 66.69999999999891
+            },
+            "longTasks": {
+              "count": 0,
+              "total": 0,
+              "median": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "blockingMs": 0,
+            "mutationCount": 1079,
+            "viewportMutations": 30,
+            "heapBytes": 237905788,
+            "retainedDomNodes": 179285,
+            "activeDom": {
+              "elements": 6021,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "marquee-30",
+            "wallMs": 1348.123689,
+            "TaskMs": 820.5689999999998,
+            "ScriptMs": 490.218,
+            "LayoutMs": 84.43800000000002,
+            "RecalcStyleMs": 67.291,
+            "layoutCount": 62,
+            "raf": {
+              "count": 49,
+              "total": 583.9999999925494,
+              "median": 0.3999999985098839,
+              "p95": 25.399999998509884,
+              "max": 257.69999999925494
+            },
+            "frameIntervals": {
+              "count": 55,
+              "total": 1333.199999999999,
+              "median": 16.69999999999891,
+              "p95": 33.399999999999636,
+              "max": 316.7000000000007
+            },
+            "longTasks": {
+              "count": 2,
+              "total": 323,
+              "median": 161.5,
+              "p95": 265,
+              "max": 265
+            },
+            "blockingMs": 223,
+            "mutationCount": 4310,
+            "viewportMutations": 0,
+            "heapBytes": 282830324,
+            "retainedDomNodes": 185761,
+            "activeDom": {
+              "elements": 6083,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-pan-30",
+            "wallMs": 4598.464002000001,
+            "TaskMs": 4447.179,
+            "ScriptMs": 662.6289999999999,
+            "LayoutMs": 13.639000000000067,
+            "RecalcStyleMs": 60.96999999999997,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 609.6999999992549,
+              "median": 0.09999999776482582,
+              "p95": 25.600000001490116,
+              "max": 39.100000001490116
+            },
+            "frameIntervals": {
+              "count": 40,
+              "total": 4583.199999999999,
+              "median": 133.39999999999964,
+              "p95": 166.70000000000073,
+              "max": 183.39999999999964
+            },
+            "longTasks": {
+              "count": 31,
+              "total": 4375,
+              "median": 140,
+              "p95": 168,
+              "max": 180
+            },
+            "blockingMs": 2825,
+            "mutationCount": 1060,
+            "viewportMutations": 30,
+            "heapBytes": 119572040,
+            "retainedDomNodes": 113577,
+            "activeDom": {
+              "elements": 22201,
+              "nodes": 465,
+              "edges": 1248,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-wheel-30",
+            "wallMs": 5498.657958,
+            "TaskMs": 1235.3649999999998,
+            "ScriptMs": 566.8660000000001,
+            "LayoutMs": 82.45199999999997,
+            "RecalcStyleMs": 33.660000000000025,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 554.8999999910593,
+              "median": 0.10000000149011612,
+              "p95": 21,
+              "max": 31
+            },
+            "frameIntervals": {
+              "count": 308,
+              "total": 5483.100000000002,
+              "median": 16.700000000000728,
+              "p95": 33.29999999999927,
+              "max": 83.29999999999927
+            },
+            "longTasks": {
+              "count": 2,
+              "total": 147,
+              "median": 73.5,
+              "p95": 96,
+              "max": 96
+            },
+            "blockingMs": 47,
+            "mutationCount": 6288,
+            "viewportMutations": 30,
+            "heapBytes": 161778880,
+            "retainedDomNodes": 114939,
+            "activeDom": {
+              "elements": 22321,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-dialog-preview",
+            "wallMs": 531.6335209999997,
+            "TaskMs": 245.31199999999842,
+            "ScriptMs": 23.730000000000473,
+            "LayoutMs": 10.580999999999952,
+            "RecalcStyleMs": 55.86000000000002,
+            "layoutCount": 5,
+            "raf": {
+              "count": 1,
+              "total": 0.6000000014901161,
+              "median": 0.6000000014901161,
+              "p95": 0.6000000014901161,
+              "max": 0.6000000014901161
+            },
+            "frameIntervals": {
+              "count": 13,
+              "total": 516.5999999999985,
+              "median": 16.700000000000728,
+              "p95": 199.89999999999782,
+              "max": 199.89999999999782
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 113,
+              "median": 113,
+              "p95": 113,
+              "max": 113
+            },
+            "blockingMs": 63,
+            "mutationCount": 1176,
+            "viewportMutations": 0,
+            "heapBytes": 167327488,
+            "retainedDomNodes": 124861,
+            "activeDom": {
+              "elements": 24828,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 1,
+            "workerPlans": [
+              {
+                "durationMs": 172.90000000223517,
+                "nodeCount": 469,
+                "edgeCount": 0
+              }
+            ],
+            "details": {
+              "applyEnabledMs": 209.29389300000184,
+              "algorithm": "layered"
+            }
+          },
+          {
+            "name": "layout-preview-reopen",
+            "wallMs": 396.3461099999986,
+            "TaskMs": 233.7199999999999,
+            "ScriptMs": 20.154999999999923,
+            "LayoutMs": 6.5310000000000645,
+            "RecalcStyleMs": 51.038999999999945,
+            "layoutCount": 5,
+            "raf": {
+              "count": 2,
+              "total": 15.300000000745058,
+              "median": 7.650000000372529,
+              "p95": 15.300000000745058,
+              "max": 15.300000000745058
+            },
+            "frameIntervals": {
+              "count": 6,
+              "total": 383.2999999999993,
+              "median": 16.700000000000728,
+              "p95": 250,
+              "max": 250
+            },
+            "longTasks": {
+              "count": 2,
+              "total": 172,
+              "median": 86,
+              "p95": 120,
+              "max": 120
+            },
+            "blockingMs": 72,
+            "mutationCount": 1169,
+            "viewportMutations": 0,
+            "heapBytes": 190765776,
+            "retainedDomNodes": 134782,
+            "activeDom": {
+              "elements": 24828,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-apply",
+            "wallMs": 3232.2872789999965,
+            "TaskMs": 889.367,
+            "ScriptMs": 169.72400000000044,
+            "LayoutMs": 42.772000000000034,
+            "RecalcStyleMs": 91.83399999999997,
+            "layoutCount": 9,
+            "raf": {
+              "count": 125,
+              "total": 207.19999999180436,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 205.10000000149012
+            },
+            "frameIntervals": {
+              "count": 144,
+              "total": 3216.5,
+              "median": 16.69999999999891,
+              "p95": 16.80000000000291,
+              "max": 383.2999999999993
+            },
+            "longTasks": {
+              "count": 5,
+              "total": 623,
+              "median": 104,
+              "p95": 258,
+              "max": 258
+            },
+            "blockingMs": 373,
+            "mutationCount": 20980,
+            "viewportMutations": 0,
+            "heapBytes": 80273392,
+            "retainedDomNodes": 127131,
+            "activeDom": {
+              "elements": 22440,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": [],
+            "details": {
+              "algorithm": "layered"
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "run": 2,
+        "measures": [
+          {
+            "name": "cold-load",
+            "wallMs": 1585.9730419999978,
+            "startupMs": 2733.6948730000004,
+            "modelNodes": 469,
+            "domNodes": 469,
+            "domEdges": 1253,
+            "domElements": 22321
+          },
+          {
+            "name": "warm-reload",
+            "wallMs": 1535.4999240000034
+          },
+          {
+            "name": "open-all-view",
+            "wallMs": 1229.164638000002,
+            "TaskMs": 880.5400000000001,
+            "ScriptMs": 340.942,
+            "LayoutMs": 84.478,
+            "RecalcStyleMs": 98.06799999999998,
+            "layoutCount": 10,
+            "raf": {
+              "count": 25,
+              "total": 450.59999998658895,
+              "median": 0,
+              "p95": 127.19999999925494,
+              "max": 281.0999999977648
+            },
+            "frameIntervals": {
+              "count": 31,
+              "total": 1216.6000000000001,
+              "median": 16.700000000000045,
+              "p95": 133.30000000000018,
+              "max": 383.2999999999997
+            },
+            "longTasks": {
+              "count": 6,
+              "total": 783,
+              "median": 99.5,
+              "p95": 336,
+              "max": 336
+            },
+            "blockingMs": 483,
+            "mutationCount": 12602,
+            "viewportMutations": 1,
+            "heapBytes": 97329112,
+            "retainedDomNodes": 150032,
+            "activeDom": {
+              "elements": 22286,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "reopen-saved-view",
+            "wallMs": 1232.0202439999994,
+            "TaskMs": 860.757,
+            "ScriptMs": 318.6269999999999,
+            "LayoutMs": 84.47000000000001,
+            "RecalcStyleMs": 89.584,
+            "layoutCount": 10,
+            "raf": {
+              "count": 24,
+              "total": 435.30000000819564,
+              "median": 0,
+              "p95": 111.30000000074506,
+              "max": 289.5999999977648
+            },
+            "frameIntervals": {
+              "count": 32,
+              "total": 1216.5,
+              "median": 16.699999999999818,
+              "p95": 116.69999999999982,
+              "max": 383.3000000000002
+            },
+            "longTasks": {
+              "count": 5,
+              "total": 715,
+              "median": 108,
+              "p95": 336,
+              "max": 336
+            },
+            "blockingMs": 465,
+            "mutationCount": 12600,
+            "viewportMutations": 1,
+            "heapBytes": 115327396,
+            "retainedDomNodes": 201206,
+            "activeDom": {
+              "elements": 22321,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "wheel-zoom-30",
+            "wallMs": 2965.428221999995,
+            "TaskMs": 779.484,
+            "ScriptMs": 556.959,
+            "LayoutMs": 87.01900000000002,
+            "RecalcStyleMs": 5.7349999999999905,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 550.4000000022352,
+              "median": 0.10000000149011612,
+              "p95": 19.800000000745058,
+              "max": 21.100000001490116
+            },
+            "frameIntervals": {
+              "count": 177,
+              "total": 2949.8999999999996,
+              "median": 16.69999999999891,
+              "p95": 16.700000000000728,
+              "max": 16.80000000000109
+            },
+            "longTasks": {
+              "count": 0,
+              "total": 0,
+              "median": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "blockingMs": 0,
+            "mutationCount": 285,
+            "viewportMutations": 30,
+            "heapBytes": 121629392,
+            "retainedDomNodes": 158099,
+            "activeDom": {
+              "elements": 5723,
+              "nodes": 8,
+              "edges": 164,
+              "labels": 197,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "pan-30",
+            "wallMs": 1031.733994000002,
+            "TaskMs": 846.4279999999995,
+            "ScriptMs": 624.2169999999998,
+            "LayoutMs": 12.153999999999998,
+            "RecalcStyleMs": 14.09399999999994,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 596.3000000119209,
+              "median": 0.10000000149011612,
+              "p95": 19.599999997764826,
+              "max": 76.60000000149012
+            },
+            "frameIntervals": {
+              "count": 40,
+              "total": 1016.5999999999985,
+              "median": 16.700000000000728,
+              "p95": 50,
+              "max": 83.30000000000109
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 86,
+              "median": 86,
+              "p95": 86,
+              "max": 86
+            },
+            "blockingMs": 36,
+            "mutationCount": 1079,
+            "viewportMutations": 30,
+            "heapBytes": 169489364,
+            "retainedDomNodes": 163011,
+            "activeDom": {
+              "elements": 6021,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "marquee-30",
+            "wallMs": 1231.7940640000015,
+            "TaskMs": 746.5929999999998,
+            "ScriptMs": 446.9850000000002,
+            "LayoutMs": 43.09799999999997,
+            "RecalcStyleMs": 52.038000000000025,
+            "layoutCount": 62,
+            "raf": {
+              "count": 49,
+              "total": 502.4000000022352,
+              "median": 0.3999999985098839,
+              "p95": 21.900000002235174,
+              "max": 194.29999999701977
+            },
+            "frameIntervals": {
+              "count": 55,
+              "total": 1216.7000000000007,
+              "median": 16.700000000000728,
+              "p95": 33.400000000001455,
+              "max": 216.70000000000073
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 201,
+              "median": 201,
+              "p95": 201,
+              "max": 201
+            },
+            "blockingMs": 151,
+            "mutationCount": 4310,
+            "viewportMutations": 0,
+            "heapBytes": 168391980,
+            "retainedDomNodes": 169487,
+            "activeDom": {
+              "elements": 6083,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-pan-30",
+            "wallMs": 4531.814213999998,
+            "TaskMs": 4383.306,
+            "ScriptMs": 543.0489999999999,
+            "LayoutMs": 12.393999999999906,
+            "RecalcStyleMs": 54.376999999999896,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 516.599999986589,
+              "median": 0.09999999776482582,
+              "p95": 18.899999998509884,
+              "max": 24.400000002235174
+            },
+            "frameIntervals": {
+              "count": 40,
+              "total": 4516.6,
+              "median": 133.3000000000029,
+              "p95": 166.60000000000036,
+              "max": 183.29999999999927
+            },
+            "longTasks": {
+              "count": 31,
+              "total": 4322,
+              "median": 141,
+              "p95": 167,
+              "max": 177
+            },
+            "blockingMs": 2772,
+            "mutationCount": 1060,
+            "viewportMutations": 30,
+            "heapBytes": 210714972,
+            "retainedDomNodes": 181637,
+            "activeDom": {
+              "elements": 22201,
+              "nodes": 465,
+              "edges": 1248,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-wheel-30",
+            "wallMs": 5563.97363600001,
+            "TaskMs": 1280.6810000000014,
+            "ScriptMs": 561.8429999999996,
+            "LayoutMs": 81.646,
+            "RecalcStyleMs": 37.36799999999996,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 548.7999999970198,
+              "median": 0.10000000149011612,
+              "p95": 21.099999997764826,
+              "max": 22.699999999254942
+            },
+            "frameIntervals": {
+              "count": 308,
+              "total": 5549.799999999999,
+              "median": 16.700000000000728,
+              "p95": 33.29999999999927,
+              "max": 50
+            },
+            "longTasks": {
+              "count": 4,
+              "total": 206,
+              "median": 51.5,
+              "p95": 53,
+              "max": 53
+            },
+            "blockingMs": 6,
+            "mutationCount": 6288,
+            "viewportMutations": 30,
+            "heapBytes": 250962700,
+            "retainedDomNodes": 182999,
+            "activeDom": {
+              "elements": 22321,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-dialog-preview",
+            "wallMs": 579.454819999999,
+            "TaskMs": 299.00700000000137,
+            "ScriptMs": 21.251000000000353,
+            "LayoutMs": 17.72499999999999,
+            "RecalcStyleMs": 64.62200000000007,
+            "layoutCount": 5,
+            "raf": {
+              "count": 1,
+              "total": 0.6000000014901161,
+              "median": 0.6000000014901161,
+              "p95": 0.6000000014901161,
+              "max": 0.6000000014901161
+            },
+            "frameIntervals": {
+              "count": 13,
+              "total": 566.7000000000007,
+              "median": 16.700000000000728,
+              "p95": 200,
+              "max": 200
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 142,
+              "median": 142,
+              "p95": 142,
+              "max": 142
+            },
+            "blockingMs": 92,
+            "mutationCount": 1176,
+            "viewportMutations": 0,
+            "heapBytes": 255323612,
+            "retainedDomNodes": 192921,
+            "activeDom": {
+              "elements": 24828,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 1,
+            "workerPlans": [
+              {
+                "durationMs": 169.10000000149012,
+                "nodeCount": 469,
+                "edgeCount": 0
+              }
+            ],
+            "details": {
+              "applyEnabledMs": 260.57414199999766,
+              "algorithm": "layered"
+            }
+          },
+          {
+            "name": "layout-preview-reopen",
+            "wallMs": 459.81618999999773,
+            "TaskMs": 277.68499999999995,
+            "ScriptMs": 19.913999999999987,
+            "LayoutMs": 12.939000000000034,
+            "RecalcStyleMs": 55.66199999999999,
+            "layoutCount": 5,
+            "raf": {
+              "count": 2,
+              "total": 16.300000000745058,
+              "median": 8.150000000372529,
+              "p95": 16.300000000745058,
+              "max": 16.300000000745058
+            },
+            "frameIntervals": {
+              "count": 7,
+              "total": 449.8999999999978,
+              "median": 16.69999999999709,
+              "p95": 200,
+              "max": 200
+            },
+            "longTasks": {
+              "count": 2,
+              "total": 185,
+              "median": 92.5,
+              "p95": 131,
+              "max": 131
+            },
+            "blockingMs": 85,
+            "mutationCount": 1169,
+            "viewportMutations": 0,
+            "heapBytes": 244093020,
+            "retainedDomNodes": 202842,
+            "activeDom": {
+              "elements": 24828,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-apply",
+            "wallMs": 3248.7264929999947,
+            "TaskMs": 836.7979999999999,
+            "ScriptMs": 166.42800000000068,
+            "LayoutMs": 56.89099999999991,
+            "RecalcStyleMs": 118.70100000000005,
+            "layoutCount": 9,
+            "raf": {
+              "count": 129,
+              "total": 236.99999999254942,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 234.69999999925494
+            },
+            "frameIntervals": {
+              "count": 147,
+              "total": 3233.2000000000007,
+              "median": 16.700000000000728,
+              "p95": 16.799999999999272,
+              "max": 350
+            },
+            "longTasks": {
+              "count": 5,
+              "total": 588,
+              "median": 77,
+              "p95": 286,
+              "max": 286
+            },
+            "blockingMs": 338,
+            "mutationCount": 20980,
+            "viewportMutations": 0,
+            "heapBytes": 256111556,
+            "retainedDomNodes": 221326,
+            "activeDom": {
+              "elements": 22440,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": [],
+            "details": {
+              "algorithm": "layered"
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "run": 3,
+        "measures": [
+          {
+            "name": "cold-load",
+            "wallMs": 1685.3637509999971,
+            "startupMs": 2581.2910059999995,
+            "modelNodes": 469,
+            "domNodes": 469,
+            "domEdges": 1253,
+            "domElements": 22321
+          },
+          {
+            "name": "warm-reload",
+            "wallMs": 1345.1220740000135
+          },
+          {
+            "name": "open-all-view",
+            "wallMs": 1305.7578189999913,
+            "TaskMs": 896.1989999999998,
+            "ScriptMs": 358.861,
+            "LayoutMs": 103.47900000000001,
+            "RecalcStyleMs": 116.56199999999998,
+            "layoutCount": 10,
+            "raf": {
+              "count": 25,
+              "total": 525.1999999918044,
+              "median": 0,
+              "p95": 127.69999999925494,
+              "max": 359.69999999925494
+            },
+            "frameIntervals": {
+              "count": 34,
+              "total": 1300,
+              "median": 16.699999999999818,
+              "p95": 133.29999999999973,
+              "max": 450
+            },
+            "longTasks": {
+              "count": 4,
+              "total": 709,
+              "median": 111.5,
+              "p95": 413,
+              "max": 413
+            },
+            "blockingMs": 509,
+            "mutationCount": 12602,
+            "viewportMutations": 1,
+            "heapBytes": 99508232,
+            "retainedDomNodes": 150035,
+            "activeDom": {
+              "elements": 22286,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "reopen-saved-view",
+            "wallMs": 1215.0144449999934,
+            "TaskMs": 878.717,
+            "ScriptMs": 330.25499999999994,
+            "LayoutMs": 127.194,
+            "RecalcStyleMs": 98.17300000000002,
+            "layoutCount": 10,
+            "raf": {
+              "count": 24,
+              "total": 506.09999999403954,
+              "median": 0,
+              "p95": 97.90000000223517,
+              "max": 376.20000000298023
+            },
+            "frameIntervals": {
+              "count": 32,
+              "total": 1200,
+              "median": 16.699999999999818,
+              "p95": 100,
+              "max": 466.6999999999998
+            },
+            "longTasks": {
+              "count": 4,
+              "total": 672,
+              "median": 93,
+              "p95": 425,
+              "max": 425
+            },
+            "blockingMs": 472,
+            "mutationCount": 12600,
+            "viewportMutations": 1,
+            "heapBytes": 102644468,
+            "retainedDomNodes": 165676,
+            "activeDom": {
+              "elements": 22321,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "wheel-zoom-30",
+            "wallMs": 3031.5667089999915,
+            "TaskMs": 813.7340000000002,
+            "ScriptMs": 557.854,
+            "LayoutMs": 103.36499999999998,
+            "RecalcStyleMs": 6.011999999999906,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 550.6999999918044,
+              "median": 0.19999999925494194,
+              "p95": 20.399999998509884,
+              "max": 32.100000001490116
+            },
+            "frameIntervals": {
+              "count": 180,
+              "total": 3016.6000000000004,
+              "median": 16.69999999999891,
+              "p95": 16.700000000000728,
+              "max": 33.30000000000109
+            },
+            "longTasks": {
+              "count": 0,
+              "total": 0,
+              "median": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "blockingMs": 0,
+            "mutationCount": 285,
+            "viewportMutations": 30,
+            "heapBytes": 184977692,
+            "retainedDomNodes": 174174,
+            "activeDom": {
+              "elements": 5723,
+              "nodes": 8,
+              "edges": 164,
+              "labels": 197,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "pan-30",
+            "wallMs": 1032.3551880000014,
+            "TaskMs": 855.0849999999999,
+            "ScriptMs": 602.9480000000001,
+            "LayoutMs": 17.710000000000004,
+            "RecalcStyleMs": 14.211000000000084,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 576.9000000096858,
+              "median": 0.09999999776482582,
+              "p95": 24.800000000745058,
+              "max": 37.19999999925494
+            },
+            "frameIntervals": {
+              "count": 40,
+              "total": 1016.6000000000004,
+              "median": 16.700000000000728,
+              "p95": 50,
+              "max": 66.69999999999891
+            },
+            "longTasks": {
+              "count": 0,
+              "total": 0,
+              "median": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "blockingMs": 0,
+            "mutationCount": 1079,
+            "viewportMutations": 30,
+            "heapBytes": 229042784,
+            "retainedDomNodes": 179086,
+            "activeDom": {
+              "elements": 6021,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "marquee-30",
+            "wallMs": 1336.113108999998,
+            "TaskMs": 847.9049999999999,
+            "ScriptMs": 432.30599999999964,
+            "LayoutMs": 81.74199999999998,
+            "RecalcStyleMs": 75.04999999999995,
+            "layoutCount": 62,
+            "raf": {
+              "count": 49,
+              "total": 531.6999999918044,
+              "median": 0.4000000022351742,
+              "p95": 17.800000000745058,
+              "max": 252.10000000149012
+            },
+            "frameIntervals": {
+              "count": 57,
+              "total": 1333.2999999999993,
+              "median": 16.69999999999891,
+              "p95": 33.400000000001455,
+              "max": 316.8000000000011
+            },
+            "longTasks": {
+              "count": 2,
+              "total": 317,
+              "median": 158.5,
+              "p95": 260,
+              "max": 260
+            },
+            "blockingMs": 217,
+            "mutationCount": 4310,
+            "viewportMutations": 0,
+            "heapBytes": 247459968,
+            "retainedDomNodes": 185562,
+            "activeDom": {
+              "elements": 6083,
+              "nodes": 10,
+              "edges": 190,
+              "labels": 234,
+              "detailLevel": "full"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-pan-30",
+            "wallMs": 4783.167679000006,
+            "TaskMs": 4767.954000000001,
+            "ScriptMs": 671.8739999999995,
+            "LayoutMs": 13.135999999999925,
+            "RecalcStyleMs": 50.42199999999997,
+            "layoutCount": 32,
+            "raf": {
+              "count": 91,
+              "total": 648.3999999947846,
+              "median": 0.09999999776482582,
+              "p95": 26.399999998509884,
+              "max": 36.19999999925494
+            },
+            "frameIntervals": {
+              "count": 36,
+              "total": 4766.500000000002,
+              "median": 150,
+              "p95": 183.3000000000011,
+              "max": 200
+            },
+            "longTasks": {
+              "count": 31,
+              "total": 4567,
+              "median": 150,
+              "p95": 189,
+              "max": 196
+            },
+            "blockingMs": 3017,
+            "mutationCount": 1060,
+            "viewportMutations": 30,
+            "heapBytes": 55341728,
+            "retainedDomNodes": 192331,
+            "activeDom": {
+              "elements": 22201,
+              "nodes": 465,
+              "edges": 1248,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "overview-wheel-30",
+            "wallMs": 5548.492629,
+            "TaskMs": 1307.3120000000013,
+            "ScriptMs": 633.9510000000006,
+            "LayoutMs": 86.75900000000003,
+            "RecalcStyleMs": 58.63200000000002,
+            "layoutCount": 30,
+            "raf": {
+              "count": 61,
+              "total": 610.6000000052154,
+              "median": 1.2999999970197678,
+              "p95": 20,
+              "max": 81.69999999925494
+            },
+            "frameIntervals": {
+              "count": 308,
+              "total": 5533.0999999999985,
+              "median": 16.700000000000728,
+              "p95": 33.29999999999927,
+              "max": 150
+            },
+            "longTasks": {
+              "count": 2,
+              "total": 204,
+              "median": 102,
+              "p95": 153,
+              "max": 153
+            },
+            "blockingMs": 104,
+            "mutationCount": 6288,
+            "viewportMutations": 30,
+            "heapBytes": 111039316,
+            "retainedDomNodes": 110027,
+            "activeDom": {
+              "elements": 22321,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-dialog-preview",
+            "wallMs": 548.539288999993,
+            "TaskMs": 282.13100000000145,
+            "ScriptMs": 24.378999999999706,
+            "LayoutMs": 12.638000000000037,
+            "RecalcStyleMs": 50.56499999999997,
+            "layoutCount": 5,
+            "raf": {
+              "count": 1,
+              "total": 0.6000000014901161,
+              "median": 0.6000000014901161,
+              "p95": 0.6000000014901161,
+              "max": 0.6000000014901161
+            },
+            "frameIntervals": {
+              "count": 13,
+              "total": 533.2999999999993,
+              "median": 16.700000000000728,
+              "p95": 233.3000000000029,
+              "max": 233.3000000000029
+            },
+            "longTasks": {
+              "count": 1,
+              "total": 106,
+              "median": 106,
+              "p95": 106,
+              "max": 106
+            },
+            "blockingMs": 56,
+            "mutationCount": 1176,
+            "viewportMutations": 0,
+            "heapBytes": 118349568,
+            "retainedDomNodes": 119949,
+            "activeDom": {
+              "elements": 24828,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 1,
+            "workerPlans": [
+              {
+                "durationMs": 197.19999999925494,
+                "nodeCount": 469,
+                "edgeCount": 0
+              }
+            ],
+            "details": {
+              "applyEnabledMs": 244.70520900000702,
+              "algorithm": "layered"
+            }
+          },
+          {
+            "name": "layout-preview-reopen",
+            "wallMs": 413.8670800000109,
+            "TaskMs": 248.2369999999996,
+            "ScriptMs": 23.907000000000345,
+            "LayoutMs": 7.646999999999959,
+            "RecalcStyleMs": 53.33800000000011,
+            "layoutCount": 5,
+            "raf": {
+              "count": 2,
+              "total": 17.600000001490116,
+              "median": 8.800000000745058,
+              "p95": 17.600000001490116,
+              "max": 17.600000001490116
+            },
+            "frameIntervals": {
+              "count": 5,
+              "total": 400,
+              "median": 16.799999999999272,
+              "p95": 316.6999999999971,
+              "max": 316.6999999999971
+            },
+            "longTasks": {
+              "count": 2,
+              "total": 171,
+              "median": 85.5,
+              "p95": 117,
+              "max": 117
+            },
+            "blockingMs": 71,
+            "mutationCount": 1169,
+            "viewportMutations": 0,
+            "heapBytes": 116129536,
+            "retainedDomNodes": 129870,
+            "activeDom": {
+              "elements": 24828,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": []
+          },
+          {
+            "name": "layout-apply",
+            "wallMs": 3165.109559000004,
+            "TaskMs": 774.4049999999997,
+            "ScriptMs": 186.14200000000025,
+            "LayoutMs": 41.98800000000003,
+            "RecalcStyleMs": 89.40099999999984,
+            "layoutCount": 9,
+            "raf": {
+              "count": 130,
+              "total": 220.2000000141561,
+              "median": 0,
+              "p95": 0.10000000149011612,
+              "max": 217.69999999925494
+            },
+            "frameIntervals": {
+              "count": 148,
+              "total": 3149.9000000000015,
+              "median": 16.700000000000728,
+              "p95": 16.80000000000291,
+              "max": 333.2999999999993
+            },
+            "longTasks": {
+              "count": 5,
+              "total": 545,
+              "median": 69,
+              "p95": 263,
+              "max": 263
+            },
+            "blockingMs": 295,
+            "mutationCount": 20980,
+            "viewportMutations": 0,
+            "heapBytes": 128899144,
+            "retainedDomNodes": 148354,
+            "activeDom": {
+              "elements": 22440,
+              "nodes": 469,
+              "edges": 1253,
+              "labels": 0,
+              "detailLevel": "overview"
+            },
+            "workerStarts": 0,
+            "workerPlans": [],
+            "details": {
+              "algorithm": "layered"
+            }
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "harness": {
+    "path": "scripts/benchmark-editor.ts",
+    "sha256": "996f92032036e6dca39d882a852b4e2b70460c9fa14ec23bd4624bfd935eff3c"
+  },
+  "methodology": {
+    "execution": "Three complete baseline runs followed by three complete candidate runs. Heavy tests/builds/other benchmarks were not run concurrently. Each run used a fresh disposable copy of identical source inputs.",
+    "timing": "Browser wall times include input dispatch and fixed settling floors. Cold-page-load starts after server readiness; server startup is recorded separately. These are not isolated frame-render or backend query durations.",
+    "navigation": "Checks assert source checksum unchanged and no persistent edit operations during navigation scenarios.",
+    "layout": "Dialog and Apply use the layered node-layout scenario (469 nodes, no edge-routing work in its preview). Auto Schematic routing is measured separately.",
+    "privacy": "Raw camera identifiers, input/output paths, source content, raw traces and screenshots are excluded.",
+    "scope": "This comparison starts at the prior performance release. The earlier original-to-first-phase measurements remain in browser-measurements.json. Nested stage times must not be summed.",
+    "memory": "Detached captions and geometry caches retain objects outside active SVG; a reduced active DOM is not a claim of lower retained heap."
+  },
+  "comparisons": [
+    {
+      "scenario": "cold-load",
+      "baselineMs": {
+        "samples": [
+          5466.448164,
+          5635.802378,
+          5420.318142000004
+        ],
+        "median": 5466.448164,
+        "min": 5420.318142000004,
+        "max": 5635.802378
+      },
+      "candidateMs": {
+        "samples": [
+          1991.1322999999998,
+          1585.9730419999978,
+          1685.3637509999971
+        ],
+        "median": 1685.3637509999971,
+        "min": 1585.9730419999978,
+        "max": 1991.1322999999998
+      },
+      "medianSpeedup": 3.243482696691754,
+      "medianElapsedReductionPercent": 69.1689429692359
+    },
+    {
+      "scenario": "warm-reload",
+      "baselineMs": {
+        "samples": [
+          5365.114619,
+          5078.742467999997,
+          4962.219811999996
+        ],
+        "median": 5078.742467999997,
+        "min": 4962.219811999996,
+        "max": 5365.114619
+      },
+      "candidateMs": {
+        "samples": [
+          1823.4689470000003,
+          1535.4999240000034,
+          1345.1220740000135
+        ],
+        "median": 1535.4999240000034,
+        "min": 1345.1220740000135,
+        "max": 1823.4689470000003
+      },
+      "medianSpeedup": 3.3075498009597983,
+      "medianElapsedReductionPercent": 69.7661392820203
+    },
+    {
+      "scenario": "open-all-view",
+      "baselineMs": {
+        "samples": [
+          4646.332626999998,
+          4205.653271999996,
+          4230.792902999994
+        ],
+        "median": 4230.792902999994,
+        "min": 4205.653271999996,
+        "max": 4646.332626999998
+      },
+      "candidateMs": {
+        "samples": [
+          1295.789604999999,
+          1229.164638000002,
+          1305.7578189999913
+        ],
+        "median": 1295.789604999999,
+        "min": 1229.164638000002,
+        "max": 1305.7578189999913
+      },
+      "medianSpeedup": 3.2650307477964353,
+      "medianElapsedReductionPercent": 69.37241706912258
+    },
+    {
+      "scenario": "reopen-saved-view",
+      "baselineMs": {
+        "samples": [
+          2631.480179000002,
+          2629.4291159999993,
+          2765.0978389999946
+        ],
+        "median": 2631.480179000002,
+        "min": 2629.4291159999993,
+        "max": 2765.0978389999946
+      },
+      "candidateMs": {
+        "samples": [
+          1464.8925260000015,
+          1232.0202439999994,
+          1215.0144449999934
+        ],
+        "median": 1232.0202439999994,
+        "min": 1215.0144449999934,
+        "max": 1464.8925260000015
+      },
+      "medianSpeedup": 2.1359066069047508,
+      "medianElapsedReductionPercent": 53.18147353600118
+    },
+    {
+      "scenario": "wheel-zoom-30",
+      "baselineMs": {
+        "samples": [
+          2965.793852999999,
+          2852.94707699999,
+          3215.2152979999955
+        ],
+        "median": 2965.793852999999,
+        "min": 2852.94707699999,
+        "max": 3215.2152979999955
+      },
+      "candidateMs": {
+        "samples": [
+          3098.508516,
+          2965.428221999995,
+          3031.5667089999915
+        ],
+        "median": 3031.5667089999915,
+        "min": 2965.428221999995,
+        "max": 3098.508516
+      },
+      "medianSpeedup": 0.9783040050529884,
+      "medianElapsedReductionPercent": -2.2177150287590264
+    },
+    {
+      "scenario": "pan-30",
+      "baselineMs": {
+        "samples": [
+          981.0039859999997,
+          1048.5568029999995,
+          1095.8977960000047
+        ],
+        "median": 1048.5568029999995,
+        "min": 981.0039859999997,
+        "max": 1095.8977960000047
+      },
+      "candidateMs": {
+        "samples": [
+          1094.374072999999,
+          1031.733994000002,
+          1032.3551880000014
+        ],
+        "median": 1032.3551880000014,
+        "min": 1031.733994000002,
+        "max": 1094.374072999999
+      },
+      "medianSpeedup": 1.0156938379235405,
+      "medianElapsedReductionPercent": 1.545134698820716
+    },
+    {
+      "scenario": "marquee-30",
+      "baselineMs": {
+        "samples": [
+          1514.8031459999984,
+          1401.2928060000122,
+          1693.0850009999995
+        ],
+        "median": 1514.8031459999984,
+        "min": 1401.2928060000122,
+        "max": 1693.0850009999995
+      },
+      "candidateMs": {
+        "samples": [
+          1348.123689,
+          1231.7940640000015,
+          1336.113108999998
+        ],
+        "median": 1336.113108999998,
+        "min": 1231.7940640000015,
+        "max": 1348.123689
+      },
+      "medianSpeedup": 1.133738705051505,
+      "medianElapsedReductionPercent": 11.796254679814378
+    },
+    {
+      "scenario": "overview-pan-30",
+      "baselineMs": {
+        "samples": [
+          4800.526268000001,
+          4681.600253000011,
+          4752.036512999999
+        ],
+        "median": 4752.036512999999,
+        "min": 4681.600253000011,
+        "max": 4800.526268000001
+      },
+      "candidateMs": {
+        "samples": [
+          4598.464002000001,
+          4531.814213999998,
+          4783.167679000006
+        ],
+        "median": 4598.464002000001,
+        "min": 4531.814213999998,
+        "max": 4783.167679000006
+      },
+      "medianSpeedup": 1.0333964799840132,
+      "medianElapsedReductionPercent": 3.2317199284953912
+    },
+    {
+      "scenario": "overview-wheel-30",
+      "baselineMs": {
+        "samples": [
+          6731.493981,
+          6778.514780999991,
+          7096.288926000008
+        ],
+        "median": 6778.514780999991,
+        "min": 6731.493981,
+        "max": 7096.288926000008
+      },
+      "candidateMs": {
+        "samples": [
+          5498.657958,
+          5563.97363600001,
+          5548.492629
+        ],
+        "median": 5548.492629,
+        "min": 5498.657958,
+        "max": 5563.97363600001
+      },
+      "medianSpeedup": 1.221685822482867,
+      "medianElapsedReductionPercent": 18.145894664827054
+    },
+    {
+      "scenario": "layout-dialog-preview",
+      "baselineMs": {
+        "samples": [
+          723.1349749999936,
+          748.6367989999999,
+          926.2561400000122
+        ],
+        "median": 748.6367989999999,
+        "min": 723.1349749999936,
+        "max": 926.2561400000122
+      },
+      "candidateMs": {
+        "samples": [
+          531.6335209999997,
+          579.454819999999,
+          548.539288999993
+        ],
+        "median": 548.539288999993,
+        "min": 531.6335209999997,
+        "max": 579.454819999999
+      },
+      "medianSpeedup": 1.3647824577247545,
+      "medianElapsedReductionPercent": 26.728249301569118
+    },
+    {
+      "scenario": "layout-preview-reopen",
+      "baselineMs": {
+        "samples": [
+          1134.602807000003,
+          861.3357360000082,
+          953.1005320000113
+        ],
+        "median": 953.1005320000113,
+        "min": 861.3357360000082,
+        "max": 1134.602807000003
+      },
+      "candidateMs": {
+        "samples": [
+          396.3461099999986,
+          459.81618999999773,
+          413.8670800000109
+        ],
+        "median": 413.8670800000109,
+        "min": 396.3461099999986,
+        "max": 459.81618999999773
+      },
+      "medianSpeedup": 2.302914578274711,
+      "medianElapsedReductionPercent": 56.57676539834247
+    },
+    {
+      "scenario": "layout-apply",
+      "baselineMs": {
+        "samples": [
+          3580.251790000002,
+          4053.855746999994,
+          3803.2541520000086
+        ],
+        "median": 3803.2541520000086,
+        "min": 3580.251790000002,
+        "max": 4053.855746999994
+      },
+      "candidateMs": {
+        "samples": [
+          3232.2872789999965,
+          3248.7264929999947,
+          3165.109559000004
+        ],
+        "median": 3232.2872789999965,
+        "min": 3165.109559000004,
+        "max": 3248.7264929999947
+      },
+      "medianSpeedup": 1.1766448411654356,
+      "medianElapsedReductionPercent": 15.012587909744578
+    }
+  ],
+  "serverStartupMs": {
+    "baseline": {
+      "samples": [
+        2724.928787,
+        2490.922265999994,
+        2518.510374999998
+      ],
+      "median": 2518.510374999998,
+      "min": 2490.922265999994,
+      "max": 2724.928787
+    },
+    "candidate": {
+      "samples": [
+        2888.369201,
+        2733.6948730000004,
+        2581.2910059999995
+      ],
+      "median": 2733.6948730000004,
+      "min": 2581.2910059999995,
+      "max": 2888.369201
+    }
+  },
+  "serverStartupAndColdPageMs": {
+    "baseline": {
+      "samples": [
+        8191.376951,
+        8126.724643999994,
+        7938.828517000002
+      ],
+      "median": 8126.724643999994,
+      "min": 7938.828517000002,
+      "max": 8191.376951
+    },
+    "candidate": {
+      "samples": [
+        4879.501501,
+        4319.667914999998,
+        4266.654756999997
+      ],
+      "median": 4319.667914999998,
+      "min": 4266.654756999997,
+      "max": 4879.501501
+    }
+  }
+}

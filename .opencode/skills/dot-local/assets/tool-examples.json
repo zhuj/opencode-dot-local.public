@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "purpose": "Illustrative schema fixtures; IDs and checksums are not live tokens. Invalid entries are rejection cases, not recipes.",
+  "examples": [
+    {
+      "id": "capabilities-detail",
+      "catalog": "core",
+      "tool": "dot_local_capabilities",
+      "arguments": {
+        "detail": "full"
+      },
+      "valid": true
+    },
+    {
+      "id": "canonical-types",
+      "catalog": "core",
+      "tool": "structree_types",
+      "arguments": {
+        "subsystem": "archimate"
+      },
+      "valid": true
+    },
+    {
+      "id": "canonical-schema",
+      "catalog": "core",
+      "tool": "structree_schema",
+      "arguments": {
+        "type": "node:archimate4:applicationComponent"
+      },
+      "valid": true
+    },
+    {
+      "id": "canonical-read",
+      "catalog": "core",
+      "tool": "structree_get",
+      "arguments": {
+        "type": "node:archimate4:applicationComponent",
+        "id": "payments"
+      },
+      "valid": true
+    },
+    {
+      "id": "canonical-patch",
+      "catalog": "core",
+      "tool": "structree_patch",
+      "arguments": {
+        "type": "node:archimate4:applicationComponent",
+        "id": "payments",
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "patch": {
+          "label": "Payments"
+        }
+      },
+      "valid": true
+    },
+    {
+      "id": "canonical-patch-needs-guard",
+      "catalog": "core",
+      "tool": "structree_patch",
+      "arguments": {
+        "type": "work_item",
+        "id": "task-one",
+        "patch": {
+          "title": "Example"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "canonical-relations",
+      "catalog": "core",
+      "tool": "structree_relations",
+      "arguments": {
+        "type": "work_item",
+        "id": "task-one",
+        "direction": "both",
+        "limit": 20
+      },
+      "valid": true
+    },
+    {
+      "id": "annotate-existing-relation",
+      "catalog": "core",
+      "tool": "structree_link",
+      "arguments": {
+        "id": "evidence-link",
+        "source": {
+          "type": "node:universal:annotation",
+          "id": "decision-note"
+        },
+        "target": {
+          "relationId": "existing-relation"
+        },
+        "relation": "annotates"
+      },
+      "valid": true
+    },
+    {
+      "id": "literal-is-not-a-link-endpoint",
+      "catalog": "core",
+      "tool": "structree_link",
+      "arguments": {
+        "id": "bad-literal",
+        "source": {
+          "type": "work_item",
+          "id": "task-one"
+        },
+        "target": 12,
+        "relation": "relates"
+      },
+      "valid": false
+    },
+    {
+      "id": "resolve-isolated-memory-reference",
+      "catalog": "core",
+      "tool": "objects_resolve_reference",
+      "arguments": {
+        "reference": "dot-local://memory/architecture-decision"
+      },
+      "valid": true
+    },
+    {
+      "id": "prepared-view",
+      "catalog": "core",
+      "tool": "diagram_preview_changes",
+      "arguments": {
+        "modelId": "architecture",
+        "expectedRevision": 7,
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "prepare": true,
+        "operations": [
+          {
+            "kind": "createView",
+            "viewId": "stakeholder-review",
+            "name": "Stakeholder review"
+          },
+          {
+            "kind": "includeObjects",
+            "viewId": "stakeholder-review",
+            "entityIds": [
+              "payments"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "id": "apply-exact-preparation",
+      "catalog": "core",
+      "tool": "diagram_apply_changes",
+      "arguments": {
+        "modelId": "architecture",
+        "changeSetId": "prepared-fixture",
+        "requestId": "review-request-1"
+      },
+      "valid": true
+    },
+    {
+      "id": "prepared-apply-needs-request",
+      "catalog": "core",
+      "tool": "diagram_apply_changes",
+      "arguments": {
+        "modelId": "architecture",
+        "changeSetId": "prepared-fixture"
+      },
+      "valid": false
+    },
+    {
+      "id": "inspect-durable-outcome",
+      "catalog": "core",
+      "tool": "diagram_get_change_receipt",
+      "arguments": {
+        "modelId": "architecture",
+        "requestId": "review-request-1"
+      },
+      "valid": true
+    },
+    {
+      "id": "inspect-prepared-operations",
+      "catalog": "core",
+      "tool": "diagram_get_prepared_change",
+      "arguments": {
+        "modelId": "architecture",
+        "changeSetId": "prepared-fixture",
+        "includeOperations": true,
+        "offset": 0,
+        "limit": 20
+      },
+      "valid": true
+    },
+    {
+      "id": "unknown-estimate",
+      "catalog": "full",
+      "tool": "diagram_estimation_set_estimate",
+      "arguments": {
+        "modelId": "architecture",
+        "expectedRevision": 7,
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nodeId": "estimate-one",
+        "points": null
+      },
+      "valid": true
+    },
+    {
+      "id": "authored-zero-estimate",
+      "catalog": "full",
+      "tool": "diagram_estimation_set_estimate",
+      "arguments": {
+        "modelId": "architecture",
+        "expectedRevision": 7,
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nodeId": "estimate-one",
+        "points": {
+          "optimistic": 0,
+          "mostLikely": 0,
+          "pessimistic": 0
+        }
+      },
+      "valid": true
+    },
+    {
+      "id": "partial-estimate-rejected",
+      "catalog": "full",
+      "tool": "diagram_estimation_set_estimate",
+      "arguments": {
+        "modelId": "architecture",
+        "expectedRevision": 7,
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nodeId": "estimate-one",
+        "points": {
+          "optimistic": 1,
+          "pessimistic": 5
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "shared-canonical-task",
+      "catalog": "full",
+      "tool": "diagram_planning_attach_task",
+      "arguments": {
+        "modelId": "architecture",
+        "expectedRevision": 7,
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "taskId": "canonical-task",
+        "parentId": "release-scope",
+        "relationshipId": "scope-task"
+      },
+      "valid": true
+    },
+    {
+      "id": "calendar-schedule",
+      "catalog": "full",
+      "tool": "diagram_planning_set_schedule",
+      "arguments": {
+        "modelId": "architecture",
+        "expectedRevision": 7,
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "taskId": "canonical-task",
+        "scopeId": "release-scope",
+        "relationshipId": "task-schedule",
+        "startDate": "2026-12-01",
+        "finishDate": "2026-12-03"
+      },
+      "valid": true
+    },
+    {
+      "id": "calendar-dependency",
+      "catalog": "full",
+      "tool": "diagram_planning_link",
+      "arguments": {
+        "modelId": "architecture",
+        "expectedRevision": 7,
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "id": "first-before-second",
+        "kind": "precedes",
+        "sourceId": "first-task",
+        "targetId": "second-task",
+        "dependency": "FS",
+        "lagDays": 0
+      },
+      "valid": true
+    },
+    {
+      "id": "synchronization-evidence",
+      "catalog": "full",
+      "tool": "diagram_planning_decide",
+      "arguments": {
+        "modelId": "architecture",
+        "expectedRevision": 7,
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "relationshipId": "gate-input",
+        "decision": "accepted",
+        "evidence": "Inspected the current task's retained acceptance evidence."
+      },
+      "valid": true
+    },
+    {
+      "id": "predicate-discovery",
+      "catalog": "core",
+      "tool": "semantic_catalog",
+      "arguments": {
+        "kind": "predicates",
+        "query": "depends",
+        "limit": 20
+      },
+      "valid": true
+    },
+    {
+      "id": "resolve-semantic-identity",
+      "catalog": "core",
+      "tool": "semantic_resolve",
+      "arguments": {
+        "reference": "dot-local://object/work_item/task-one"
+      },
+      "valid": true
+    },
+    {
+      "id": "bounded-statements",
+      "catalog": "core",
+      "tool": "semantic_query",
+      "arguments": {
+        "subject": "dot-local://object/work_item/task-one",
+        "includeLiterals": true,
+        "limit": 20,
+        "maxScan": 100,
+        "reviewState": "all",
+        "includeDerived": true,
+        "maxBytes": 65536
+      },
+      "valid": true
+    },
+    {
+      "id": "semantic-reference-not-an-object",
+      "catalog": "core",
+      "tool": "semantic_query",
+      "arguments": {
+        "subject": {
+          "type": "work_item",
+          "id": "task-one"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "statement-explanation",
+      "catalog": "core",
+      "tool": "semantic_explain",
+      "arguments": {
+        "statementId": "statement-id-returned-by-query",
+        "maxScan": 100
+      },
+      "valid": true
+    },
+    {
+      "id": "bounded-semantic-validation",
+      "catalog": "core",
+      "tool": "semantic_validate",
+      "arguments": {
+        "maxScan": 100
+      },
+      "valid": true
+    },
+    {
+      "id": "structured-memory-assertion",
+      "catalog": "full",
+      "tool": "memory_remember",
+      "arguments": {
+        "title": "Payments latency assumption",
+        "body": "Illustrative proposed constraint; not an observed measurement.",
+        "assertions": [
+          {
+            "id": "latency-budget",
+            "subject": "dot-local://object/node%3Aarchimate4%3AapplicationComponent/payments",
+            "predicate": "project:latencyBudget",
+            "object": {
+              "kind": "literal",
+              "value": 250,
+              "datatype": "xsd:integer",
+              "unit": "ms"
+            },
+            "annotation": {
+              "origin": "authored",
+              "reviewState": "proposed",
+              "attributedTo": "fixture-author"
+            }
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "id": "retained-assertion-retraction",
+      "catalog": "full",
+      "tool": "memory_revise",
+      "arguments": {
+        "id": "payments-latency",
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "changes": {
+          "assertions": [
+            {
+              "id": "latency-budget",
+              "subject": "dot-local://object/node%3Aarchimate4%3AapplicationComponent/payments",
+              "predicate": "project:latencyBudget",
+              "object": {
+                "kind": "literal",
+                "value": 250,
+                "datatype": "xsd:integer",
+                "unit": "ms"
+              },
+              "annotation": {
+                "origin": "authored",
+                "reviewState": "retracted",
+                "attributedTo": "fixture-author",
+                "reason": "The current requirement no longer supports this assumption."
+              }
+            }
+          ]
+        }
+      },
+      "valid": true
+    },
+    {
+      "id": "unknown-is-not-null-literal",
+      "catalog": "full",
+      "tool": "memory_remember",
+      "arguments": {
+        "title": "Incomplete fixture",
+        "body": "Use explicit unknown instead.",
+        "assertions": [
+          {
+            "id": "latency-budget",
+            "subject": "dot-local://object/node%3Aarchimate4%3AapplicationComponent/payments",
+            "predicate": "project:latencyBudget",
+            "object": {
+              "kind": "literal",
+              "value": null
+            },
+            "annotation": {
+              "origin": "authored",
+              "reviewState": "proposed",
+              "attributedTo": "fixture-author"
+            }
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "id": "jsonld-retained-claims",
+      "catalog": "core",
+      "tool": "semantic_export",
+      "arguments": {
+        "format": "jsonld",
+        "namespace": "urn:workspace:payments-demo:",
+        "subject": "dot-local://object/project/payments",
+        "reviewState": "all",
+        "limit": 20,
+        "maxScan": 100,
+        "maxBytes": 65536
+      },
+      "valid": true
+    },
+    {
+      "id": "shacl-declared-shapes",
+      "catalog": "core",
+      "tool": "semantic_export",
+      "arguments": {
+        "format": "shacl",
+        "namespace": "https://example.test/workspaces/payments/",
+        "limit": 20
+      },
+      "valid": true
+    },
+    {
+      "id": "export-needs-workspace-namespace",
+      "catalog": "core",
+      "tool": "semantic_export",
+      "arguments": {
+        "format": "jsonld"
+      },
+      "valid": false
+    },
+    {
+      "id": "export-rejects-relative-namespace",
+      "catalog": "core",
+      "tool": "semantic_export",
+      "arguments": {
+        "format": "jsonld",
+        "namespace": "payments/"
+      },
+      "valid": false
+    },
+    {
+      "id": "prepared-relation-evidence",
+      "catalog": "core",
+      "tool": "diagram_preview_changes",
+      "arguments": {
+        "modelId": "architecture",
+        "expectedRevision": 7,
+        "expectedChecksum": "0000000000000000000000000000000000000000000000000000000000000000",
+        "prepare": true,
+        "operations": [
+          {
+            "kind": "updateRelationship",
+            "relationshipId": "existing-relation",
+            "assertion": {
+              "origin": "authored",
+              "reviewState": "proposed",
+              "qualifiers": [
+                {
+                  "predicate": "project:environment",
+                  "value": {
+                    "kind": "literal",
+                    "value": "staging"
+                  }
+                }
+              ],
+              "evidence": [
+                {
+                  "reference": "https://example.test/decision/42",
+                  "locator": "rationale"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "valid": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.field-caption { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0 0 5px; min-width: 0; }
+.field-caption > label { margin: 0; }
+.field-with-information { position: relative; min-width: 0; }
+.field-with-information > label { display: flex; flex-direction: column; gap: 6px; padding-right: 28px; }
+.field-with-information > button { position: absolute; right: 0; top: -3px; }
+.field-with-information > label > input, .field-with-information > label > select { min-width: 0; }
+.field-control-information { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 3px; min-width: 0; }
+.field-control-information > input { width: 100%; min-width: 0; }
+.route-point > .field-control-information { flex: 1; }
+.inspector-type-help { display: flex; align-items: center; gap: 6px; justify-content: space-between; margin-bottom: 14px; font-size: 12px; color: #4a607e; }
+.inspector-type-help > span { min-width: 0; overflow-wrap: anywhere; }

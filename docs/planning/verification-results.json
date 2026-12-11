@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "planning-verification.v1",
+  "recordedAt": "2026-11-28T00:18:13.988932+00:00",
+  "baseCommit": "b6546735bf4e17def172c7f989b3f9c38504ce70",
+  "runtime": {
+    "bun": "1.4.5",
+    "chromium": "158.0.8127.0"
+  },
+  "scope": "Integrated planning and estimation checkout; functional checks, not latency guarantees.",
+  "automated": {
+    "diagrams": {
+      "passed": 424,
+      "failed": 0,
+      "files": 63
+    },
+    "nativeTasks": {
+      "passed": 114,
+      "failed": 0,
+      "files": 12
+    },
+    "typecheck": "passed",
+    "editorBuild": "passed",
+    "serverBuild": "passed",
+    "changedConfiguredBiomeFiles": 21
+  },
+  "mcp": {
+    "source": {
+      "stdio": "passed",
+      "tools": 314,
+      "materialization": "passed",
+      "crud_and_search": "passed",
+      "knowledge_graph": "passed",
+      "lexical_excerpt": "passed",
+      "relaxed_arguments": "passed",
+      "eof_shutdown": "passed",
+      "crashed_lock_recovery": "passed"
+    },
+    "compiled": {
+      "stdio": "passed",
+      "tools": 314,
+      "materialization": "passed",
+      "crud_and_search": "passed",
+      "knowledge_graph": "passed",
+      "lexical_excerpt": "passed",
+      "relaxed_arguments": "passed",
+      "eof_shutdown": "passed",
+      "crashed_lock_recovery": "passed"
+    }
+  },
+  "browser": {
+    "planning": {
+      "status": "passed",
+      "observations": {
+        "initial": {
+          "scopeRows": 46,
+          "renderedRows": 18,
+          "tasks": 41,
+          "unscheduled": 33
+        },
+        "schedule": {
+          "invalidRejected": true,
+          "inclusiveDates": true,
+          "noOpNoWrite": true,
+          "escapeNoWrite": true,
+          "sourceBytesPreserved": true,
+          "undoRedo": true
+        },
+        "membership": {
+          "existingTaskIdentity": true,
+          "moveGroupingOnly": true,
+          "removePreservesTask": true
+        },
+        "pointer": {
+          "dateProposal": true,
+          "explicitSave": true
+        },
+        "dependency": {
+          "type": "SS",
+          "lagCalendarDays": -1,
+          "visibleArrows": true
+        },
+        "readiness": {
+          "noAutomaticAcceptance": true,
+          "evidencePinned": true,
+          "satisfiedWhenExplicit": true,
+          "changedSourceStalesDecision": true
+        },
+        "sharedSchedule": {
+          "oneCanonicalWindow": true,
+          "owningScopePreserved": true
+        },
+        "savedMembership": {
+          "externalMemberHiddenUntilIncluded": true
+        },
+        "taskEditor": {
+          "nativeSourceEditor": true
+        },
+        "taskCreation": {
+          "canonicalSource": true,
+          "attachedToSelectedPhase": true
+        },
+        "exports": {
+          "jsonYamlEquivalent": true,
+          "sharedGraphIdentity": true
+        },
+        "find": {
+          "shortcut": true,
+          "switchesScope": true,
+          "sharedTaskKeepsCurrentScope": true
+        },
+        "final": {
+          "nativeSourceBytesPreserved": true,
+          "responsiveInline": true,
+          "errors": 0,
+          "revision": 17
+        }
+      },
+      "errors": []
+    },
+    "estimationDialogSave": {
+      "status": "passed",
+      "observations": {
+        "unchangedSaves": {
+          "cases": 4,
+          "mutationRequests": 0,
+          "revisionUnchanged": true
+        },
+        "titleSave": {
+          "minimalDelta": true,
+          "waitedForReceipt": true,
+          "undoRedo": true
+        },
+        "points": {
+          "partialDelta": true,
+          "clearToUnknown": true,
+          "explicitZero": true
+        },
+        "optionalDefaults": {
+          "absentPreserved": true,
+          "explicitClearPreserved": true
+        },
+        "externalNoOp": {
+          "mutationRequests": 0,
+          "externalUpdatePreserved": true
+        },
+        "staleDraft": {
+          "rejectedWith409": true,
+          "draftRetained": true,
+          "externalUpdatePreserved": true
+        }
+      },
+      "mutationRequests": 11,
+      "errors": [],
+      "expectedConflicts": [
+        "Failed to load resource: the server responded with a status of 409 (Conflict)",
+        "[Model Studio] POST /api/models/estimation-dialog-save/changes \u2192 HTTP 409: [CONFLICT] The model changed since it was read. Reload and review your changes before retrying. (request 4df21845-3416-4b8b-9397-9e7d269ccfdc) {code: CONFLICT, message: The model changed since it was read. Reload and review your changes before retrying., details: Array(0), request: Object}"
+      ]
+    },
+    "estimationIdle": {
+      "inactivity": "Panels stay inert while the selection is changing and become current after quiet.",
+      "externalChanges": {
+        "reads": 1,
+        "retained": {
+          "nodes": 35,
+          "palette": true
+        }
+      },
+      "cancellation": {
+        "reads": [
+          {
+            "path": "/api/models/estimation-idle",
+            "aborted": false,
+            "complete": true
+          },
+          {
+            "path": "/api/models/estimation-idle",
+            "aborted": true,
+            "complete": true
+          },
+          {
+            "path": "/api/models/estimation-idle",
+            "aborted": false,
+            "complete": true
+          }
+        ],
+        "finalLabel": "Latest external change"
+      },
+      "staleActions": "History follows the authoritative snapshot immediately; a stale palette choice is safely discarded.",
+      "status": "passed"
+    }
+  },
+  "verificationOrder": "Combined native/browser checks passed; final phase reparent correction was followed by the full diagram suite, editor/server rebuilds and planning browser smoke. Estimation code and shared scheduler were unchanged by that correction.",
+  "runtimeSources": [
+    {
+      "path": "src/app/diagram-source.ts",
+      "sha256": "f9062e3da834764f82426d769f2602cc02e7da2e8aaca8de0ea58aeddb79cd1d"
+    },
+    {
+      "path": "src/diagrams/client/editor-ui.ts",
+      "sha256": "1b9fc066d976c2752c2712410f88f8c8a0f7fc9b1998aad01737151312e8d684"
+    },
+    {
+      "path": "src/diagrams/client/idle-work.ts",
+      "sha256": "768c0cebb5ed7bd8a07ce626505f8252d4890d6798da39a4b0b8d508e1df3cbb"
+    },
+    {
+      "path": "src/diagrams/client/main.ts",
+      "sha256": "d12d9a4162acf3fffa23649dc1e40fd29ddaae2ff7e451c1300e336a44766899"
+    },
+    {
+      "path": "src/diagrams/client/planning-canvas.ts",
+      "sha256": "42fb817613e9e865631093949649320df2a716b37acce90a39b13583cffd549b"
+    },
+    {
+      "path": "src/diagrams/client/planning-task-ui.ts",
+      "sha256": "e01edddb88fee49c8a36ce794e23f1ba689cffebe9a2f870fabef6931155ee4c"
+    },
+    {
+      "path": "src/diagrams/client/profile-load.ts",
+      "sha256": "7aa4b87eb97776eed8c3e39d509ccc3f825b52002e2f1998b5c9ca8f485307ae"
+    },
+    {
+      "path": "src/diagrams/composition.ts",
+      "sha256": "91f75425d337754f2a0250f1ff2cc80f8560988dafb970c402f82780075c358d"
+    },
+    {
+      "path": "src/diagrams/domain.ts",
+      "sha256": "233265eaf90061104163e362b224b8751aba0b0bad6fb0395521de8f73f2c9f2"
+    },
+    {
+      "path": "src/diagrams/dot-local/repository.ts",
+      "sha256": "9f7a148608be40135af4e460d51abdc25f77cdc870c5c06e588ffbb39d1864c6"
+    },
+    {
+      "path": "src/diagrams/dot-local/safe-display.ts",
+      "sha256": "382470a1276478bbee22948f6fed77b4952e5940433007eb5c52b6727a28450c"
+    },
+    {
+      "path": "src/diagrams/dot-local/storage-contracts.ts",
+      "sha256": "bf2e1749596a34f0be14414994ca2c14556528eb53175b48c8203c89a1444f98"
+    },
+    {
+      "path": "src/diagrams/index.ts",
+      "sha256": "4d526d7b5d4296c84f628f8fabfc95c3569edc3f7dc63d8fbead8a129371d73a"
+    },
+    {
+      "path": "src/diagrams/mcp-context.ts",
+      "sha256": "860b81989eafac946c0f856cfd87edcac7f9ff062447fe28bb41030257584255"
+    },
+    {
+      "path": "src/diagrams/mcp-planning.ts",
+      "sha256": "0f99fa51eed0e49404ab97c000fa385add227dfa08b1ac7e2b3ee8a35ec83c99"
+    },
+    {
+      "path": "src/diagrams/mcp.ts",
+      "sha256": "917b64f6a989bed01f8f7a1ac418adbfc35117f28857e286bb339fe1b627256a"
+    },
+    {
+      "path": "src/diagrams/packs/planning.ts",
+      "sha256": "df986c9fe4ef2d958adf04c57debc11fd0a96d8e63688de58ef080767cec148b"
+    },
+    {
+      "path": "src/diagrams/planning-gantt-layout.ts",
+      "sha256": "a733a691adfb631a6b751b1c7e33c4540544dbee24372c83fb4a18c190662084"
+    },
+    {
+      "path": "src/diagrams/planning-operations.ts",
+      "sha256": "962b961c3dc28c06814613be6fc11e9bd7c727f944fe593d739d32ad445ac16c"
+    },
+    {
+      "path": "src/diagrams/profiles.ts",
+      "sha256": "c32989122c5dc5f63556f5ac28f9839d4662e84d01120a97410764fb2c148932"
+    },
+    {
+      "path": "src/diagrams/server/api.ts",
+      "sha256": "05747ef6d53315a580affce64aa762d3e10092a36333c75e01c9ad026696b8f4"
+    },
+    {
+      "path": "src/diagrams/server/planning-api.ts",
+      "sha256": "11a10291f41b60dec7dfbc1f0c50b42089edc48d003118476cef916cac62f6a6"
+    },
+    {
+      "path": "src/diagrams/server/planning-task-api.ts",
+      "sha256": "5af7ce6ce658324a430f74b791fe1600ee1de3e095f972f25cfeee930d5690a5"
+    },
+    {
+      "path": "src/subsystems/base/notation.ts",
+      "sha256": "c8098f5308f1953b543c649abc8e88cff407013d9701cc81062bc668f7ffe485"
+    },
+    {
+      "path": "src/subsystems/planning/contracts.ts",
+      "sha256": "88d3bf31559cd7764b98fab800db85bf60f9e7706d4ce08368e83ccb780ee00e"
+    },
+    {
+      "path": "src/subsystems/planning/export.ts",
+      "sha256": "fec82d7c8f7e47c7d732933700ae0828742fbf8d787c9de164d91b13bb42d999"
+    },
+    {
+      "path": "src/subsystems/planning/index.ts",
+      "sha256": "f381e21bf1ed4ddbe0be0664105b0823260209da14f52d44e962723c0c187598"
+    },
+    {
+      "path": "src/subsystems/planning/model.ts",
+      "sha256": "8e1c5febd598b643fee653a92f27f6daf71d22a4ca97b0a220d39e5c92995769"
+    },
+    {
+      "path": "src/subsystems/planning/vocabulary.ts",
+      "sha256": "127978ba1d5be3869e2a2aba5734b4d0f112f9cdd51b63d120f141a3d27b326d"
+    },
+    {
+      "path": "src/subsystems/tasks/mutations.ts",
+      "sha256": "a08ca8093815fba2bcee8a107702f3456648b9d095c6382a3e90dcf98a4e26ee"
+    },
+    {
+      "path": "src/subsystems/tasks/planning-display.ts",
+      "sha256": "2ba5a34d2944294fbfb8e49629510813646cdb2a07ea4ff928cd982850a540d8"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.annotation-markdown {overflow: hidden; pointer-events: none;}
+.annotation-markdown-content {width: 100%; height: 100%; overflow: hidden;}
+.annotation-markdown .studio-markdown {font-size: 11px; line-height: 1.4; color: inherit;}
+.annotation-markdown .studio-markdown :is(h1, h2, h3, h4, h5, h6, blockquote) {color: inherit;}
+.annotation-markdown .studio-markdown :is(p, ul, ol) {margin-block: .4em;}
+.annotation-markdown .studio-markdown :is(pre, table) {overflow: hidden;}
+.annotation-markdown .studio-markdown pre {padding: 6px; margin-block: .5em;}
+.annotation-markdown .studio-markdown pre code {font-size: 1em;}
+.annotation-markdown .studio-markdown :is(code, th) {color: #243b56;}
+.annotation-markdown .studio-markdown table {font-size: 1em;}
+.annotation-markdown .studio-markdown :is(th, td) {padding: 3px 5px;}
+.annotation-markdown .studio-markdown blockquote {margin: .5em 0; padding-left: 8px;}
+.annotation-markdown .studio-markdown > :first-child {margin-top: 0;}
+.annotation-markdown .studio-markdown > :last-child {margin-bottom: 0;}

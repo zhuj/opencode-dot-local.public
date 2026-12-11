@@ -1,0 +1,1572 @@
+{
+  "schemaVersion": "planning.v1",
+  "modelId": "planning-browser",
+  "revision": 2,
+  "scopeId": "scope-release",
+  "calendar": "calendar-days",
+  "dateConvention": "inclusive",
+  "scopes": [
+    {
+      "id": "scope-followup",
+      "label": "Follow-up scope"
+    },
+    {
+      "id": "scope-release",
+      "label": "Release 7"
+    }
+  ],
+  "roots": ["scope-release"],
+  "rows": [
+    {
+      "id": "scope-release",
+      "parentId": null,
+      "parentRelationshipId": null,
+      "depth": 0,
+      "order": 0,
+      "kind": "scope",
+      "label": "Release 7",
+      "properties": {
+        "horizonStart": "2026-11-30",
+        "horizonFinish": "2026-12-20"
+      },
+      "childIds": ["phase-discovery", "phase-delivery", "release-milestone", "readiness-gate"],
+      "startDate": "2026-12-01",
+      "finishDate": "2026-12-18",
+      "scheduleId": null,
+      "scheduleScopeId": null,
+      "summary": true,
+      "coverage": {
+        "scheduled": 10,
+        "total": 11
+      }
+    },
+    {
+      "id": "phase-discovery",
+      "parentId": "scope-release",
+      "parentRelationshipId": "contains-discovery",
+      "depth": 1,
+      "order": 0,
+      "kind": "phase",
+      "label": "Discovery and contracts",
+      "properties": {
+        "owner": "alex"
+      },
+      "childIds": [
+        "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+        "source-8dfa5a585412c9ae2ae77ba89b3c641918934fb7",
+        "source-1d1b7b3181172dc2439a29c79831f765c65447bc"
+      ],
+      "startDate": "2026-12-01",
+      "finishDate": "2026-12-06",
+      "scheduleId": null,
+      "scheduleScopeId": null,
+      "summary": true,
+      "coverage": {
+        "scheduled": 3,
+        "total": 3
+      }
+    },
+    {
+      "id": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "parentId": "phase-discovery",
+      "parentRelationshipId": "contains-task-0",
+      "depth": 2,
+      "order": 0,
+      "kind": "task",
+      "label": "API contract tests",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-000",
+        "sourcePath": "vault/work-items/planning-task-000.md",
+        "sourceChecksum": "dbc61093f103c309ee4ebe9251f964dd05ef204be4b6c17d732e22b5190abfb7",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "childIds": [],
+      "startDate": "2026-12-01",
+      "finishDate": "2026-12-02",
+      "scheduleId": "schedule-task-0",
+      "scheduleScopeId": "scope-release",
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      },
+      "task": {
+        "sourceId": "planning-task-000",
+        "queueId": "planning-queue",
+        "owner": "alex",
+        "status": "planned",
+        "deadline": "2026-12-18T17:00:00Z",
+        "scheduledAt": null,
+        "startedAt": null,
+        "completedAt": null
+      }
+    },
+    {
+      "id": "source-8dfa5a585412c9ae2ae77ba89b3c641918934fb7",
+      "parentId": "phase-discovery",
+      "parentRelationshipId": "contains-task-1",
+      "depth": 2,
+      "order": 1,
+      "kind": "task",
+      "label": "Schema migration",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "morgan",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-001",
+        "sourcePath": "vault/work-items/planning-task-001.md",
+        "sourceChecksum": "9f1061a93a7f9270e79ae28c984a375a5898f31314be418cb14e0adf10e5c16c",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "childIds": [],
+      "startDate": "2026-12-03",
+      "finishDate": "2026-12-04",
+      "scheduleId": "schedule-task-1",
+      "scheduleScopeId": "scope-release",
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      },
+      "task": {
+        "sourceId": "planning-task-001",
+        "queueId": "planning-queue",
+        "owner": "morgan",
+        "status": "planned",
+        "deadline": "2026-12-18T17:00:00Z",
+        "scheduledAt": null,
+        "startedAt": null,
+        "completedAt": null
+      }
+    },
+    {
+      "id": "source-1d1b7b3181172dc2439a29c79831f765c65447bc",
+      "parentId": "phase-discovery",
+      "parentRelationshipId": "contains-task-2",
+      "depth": 2,
+      "order": 2,
+      "kind": "task",
+      "label": "Partner validation",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-002",
+        "sourcePath": "vault/work-items/planning-task-002.md",
+        "sourceChecksum": "974d97e49af3e8fc74bbbde0ce8a5f2274ae2d8ff062683c357843931ac308b2",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "childIds": [],
+      "startDate": "2026-12-05",
+      "finishDate": "2026-12-06",
+      "scheduleId": "schedule-task-2",
+      "scheduleScopeId": "scope-release",
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      },
+      "task": {
+        "sourceId": "planning-task-002",
+        "queueId": "planning-queue",
+        "owner": "alex",
+        "status": "planned",
+        "deadline": "2026-12-18T17:00:00Z",
+        "scheduledAt": null,
+        "startedAt": null,
+        "completedAt": null
+      }
+    },
+    {
+      "id": "phase-delivery",
+      "parentId": "scope-release",
+      "parentRelationshipId": "contains-delivery",
+      "depth": 1,
+      "order": 1,
+      "kind": "phase",
+      "label": "Delivery and verification",
+      "properties": {
+        "owner": "morgan"
+      },
+      "childIds": [
+        "source-2c1f198cbfb655fef4b09586faa32884c18277cf",
+        "source-c0cbb61ec0355ef087699cb8e2f5e141a6fa824d",
+        "source-ea2f84a42186cc53338dbf59256ee13cb6284844",
+        "source-bf30bd074a4031b60beab707511b902266784f62",
+        "source-aeacdbecaaf9537f1dbde064de34b63c854efe72",
+        "source-c1ac79258af4d6b125c1df6f396b9c940c08505a"
+      ],
+      "startDate": "2026-12-07",
+      "finishDate": "2026-12-16",
+      "scheduleId": null,
+      "scheduleScopeId": null,
+      "summary": true,
+      "coverage": {
+        "scheduled": 5,
+        "total": 6
+      }
+    },
+    {
+      "id": "source-2c1f198cbfb655fef4b09586faa32884c18277cf",
+      "parentId": "phase-delivery",
+      "parentRelationshipId": "contains-task-3",
+      "depth": 2,
+      "order": 3,
+      "kind": "task",
+      "label": "Client integration",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "morgan",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-003",
+        "sourcePath": "vault/work-items/planning-task-003.md",
+        "sourceChecksum": "e498276a4278ee24284401cc1496055517e5a86372ffdb6571a79560cbe2600c",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "childIds": [],
+      "startDate": "2026-12-07",
+      "finishDate": "2026-12-08",
+      "scheduleId": "schedule-task-3",
+      "scheduleScopeId": "scope-release",
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      },
+      "task": {
+        "sourceId": "planning-task-003",
+        "queueId": "planning-queue",
+        "owner": "morgan",
+        "status": "planned",
+        "deadline": "2026-12-18T17:00:00Z",
+        "scheduledAt": null,
+        "startedAt": null,
+        "completedAt": null
+      }
+    },
+    {
+      "id": "source-c0cbb61ec0355ef087699cb8e2f5e141a6fa824d",
+      "parentId": "phase-delivery",
+      "parentRelationshipId": "contains-task-4",
+      "depth": 2,
+      "order": 4,
+      "kind": "task",
+      "label": "Release readiness",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-004",
+        "sourcePath": "vault/work-items/planning-task-004.md",
+        "sourceChecksum": "93651419a9620611d4874853b5b6bc9ecd7f6f8a8aa81b8514ea53fefcc1f80b",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "childIds": [],
+      "startDate": "2026-12-09",
+      "finishDate": "2026-12-10",
+      "scheduleId": "schedule-task-4",
+      "scheduleScopeId": "scope-release",
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      },
+      "task": {
+        "sourceId": "planning-task-004",
+        "queueId": "planning-queue",
+        "owner": "alex",
+        "status": "planned",
+        "deadline": "2026-12-18T17:00:00Z",
+        "scheduledAt": null,
+        "startedAt": null,
+        "completedAt": null
+      }
+    },
+    {
+      "id": "source-ea2f84a42186cc53338dbf59256ee13cb6284844",
+      "parentId": "phase-delivery",
+      "parentRelationshipId": "contains-task-5",
+      "depth": 2,
+      "order": 5,
+      "kind": "task",
+      "label": "Delivery task 06",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "morgan",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-005",
+        "sourcePath": "vault/work-items/planning-task-005.md",
+        "sourceChecksum": "d9cadf0bd5badd2d9c51683d523646ab38cdacf5f96aa61c08938b69c6fd0f87",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "childIds": [],
+      "startDate": "2026-12-11",
+      "finishDate": "2026-12-12",
+      "scheduleId": "schedule-task-5",
+      "scheduleScopeId": "scope-release",
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      },
+      "task": {
+        "sourceId": "planning-task-005",
+        "queueId": "planning-queue",
+        "owner": "morgan",
+        "status": "planned",
+        "deadline": "2026-12-18T17:00:00Z",
+        "scheduledAt": null,
+        "startedAt": null,
+        "completedAt": null
+      }
+    },
+    {
+      "id": "source-bf30bd074a4031b60beab707511b902266784f62",
+      "parentId": "phase-delivery",
+      "parentRelationshipId": "contains-task-6",
+      "depth": 2,
+      "order": 6,
+      "kind": "task",
+      "label": "Delivery task 07",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-006",
+        "sourcePath": "vault/work-items/planning-task-006.md",
+        "sourceChecksum": "a1d1236b6e6d1d69d6327a5646aa35dfd3107061e36eba6cbdf64872e806771d",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "childIds": [],
+      "startDate": "2026-12-13",
+      "finishDate": "2026-12-14",
+      "scheduleId": "schedule-task-6",
+      "scheduleScopeId": "scope-release",
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      },
+      "task": {
+        "sourceId": "planning-task-006",
+        "queueId": "planning-queue",
+        "owner": "alex",
+        "status": "planned",
+        "deadline": "2026-12-18T17:00:00Z",
+        "scheduledAt": null,
+        "startedAt": null,
+        "completedAt": null
+      }
+    },
+    {
+      "id": "source-aeacdbecaaf9537f1dbde064de34b63c854efe72",
+      "parentId": "phase-delivery",
+      "parentRelationshipId": "contains-task-7",
+      "depth": 2,
+      "order": 7,
+      "kind": "task",
+      "label": "Delivery task 08",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "morgan",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-007",
+        "sourcePath": "vault/work-items/planning-task-007.md",
+        "sourceChecksum": "48504334c6a5abce2e7f1a0e4da06ea14b57360cf1c23f99c0c4b53fa1f2d118",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "childIds": [],
+      "startDate": "2026-12-15",
+      "finishDate": "2026-12-16",
+      "scheduleId": "schedule-task-7",
+      "scheduleScopeId": "scope-release",
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      },
+      "task": {
+        "sourceId": "planning-task-007",
+        "queueId": "planning-queue",
+        "owner": "morgan",
+        "status": "planned",
+        "deadline": "2026-12-18T17:00:00Z",
+        "scheduledAt": null,
+        "startedAt": null,
+        "completedAt": null
+      }
+    },
+    {
+      "id": "source-c1ac79258af4d6b125c1df6f396b9c940c08505a",
+      "parentId": "phase-delivery",
+      "parentRelationshipId": "contains-task-8",
+      "depth": 2,
+      "order": 8,
+      "kind": "task",
+      "label": "Delivery task 09",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-008",
+        "sourcePath": "vault/work-items/planning-task-008.md",
+        "sourceChecksum": "13720e8a57cd7898929fa7d31168a64f3989b5fe17546fc392e76a5f0634df9a",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "childIds": [],
+      "startDate": null,
+      "finishDate": null,
+      "scheduleId": null,
+      "scheduleScopeId": null,
+      "summary": false,
+      "coverage": {
+        "scheduled": 0,
+        "total": 1
+      },
+      "task": {
+        "sourceId": "planning-task-008",
+        "queueId": "planning-queue",
+        "owner": "alex",
+        "status": "planned",
+        "deadline": "2026-12-18T17:00:00Z",
+        "scheduledAt": null,
+        "startedAt": null,
+        "completedAt": null
+      }
+    },
+    {
+      "id": "release-milestone",
+      "parentId": "scope-release",
+      "parentRelationshipId": "contains-milestone",
+      "depth": 1,
+      "order": 2,
+      "kind": "milestone",
+      "label": "Consumer acceptance",
+      "properties": {
+        "date": "2026-12-18",
+        "state": "reached",
+        "evidence": "Contract acceptance record"
+      },
+      "childIds": [],
+      "startDate": "2026-12-18",
+      "finishDate": "2026-12-18",
+      "scheduleId": null,
+      "scheduleScopeId": null,
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "readiness-gate",
+      "parentId": "scope-release",
+      "parentRelationshipId": "contains-gate",
+      "depth": 1,
+      "order": 3,
+      "kind": "syncpoint",
+      "label": "Deployment readiness",
+      "properties": {
+        "date": "2026-12-17",
+        "policy": "all"
+      },
+      "childIds": [],
+      "startDate": "2026-12-17",
+      "finishDate": "2026-12-17",
+      "scheduleId": null,
+      "scheduleScopeId": null,
+      "summary": false,
+      "coverage": {
+        "scheduled": 1,
+        "total": 1
+      },
+      "gate": {
+        "state": "indeterminate",
+        "policy": "all",
+        "threshold": 2,
+        "required": 2,
+        "accepted": 1,
+        "rejected": 0,
+        "unknown": 1,
+        "clauses": [
+          {
+            "relationshipId": "requires-acceptance",
+            "targetId": "release-milestone",
+            "label": "Consumer acceptance",
+            "required": true,
+            "state": "accepted",
+            "evidence": "Consumer contract acceptance recorded for this milestone revision."
+          },
+          {
+            "relationshipId": "requires-contract",
+            "targetId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+            "label": "API contract tests",
+            "required": true,
+            "state": "pending",
+            "evidence": null
+          }
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "contains-delivery",
+      "type": "contains",
+      "sourceId": "scope-release",
+      "targetId": "phase-delivery",
+      "properties": {
+        "order": 1
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-discovery",
+      "type": "contains",
+      "sourceId": "scope-release",
+      "targetId": "phase-discovery",
+      "properties": {
+        "order": 0
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-gate",
+      "type": "contains",
+      "sourceId": "scope-release",
+      "targetId": "readiness-gate",
+      "properties": {
+        "order": 3
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-milestone",
+      "type": "contains",
+      "sourceId": "scope-release",
+      "targetId": "release-milestone",
+      "properties": {
+        "order": 2
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-task-0",
+      "type": "contains",
+      "sourceId": "phase-discovery",
+      "targetId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "properties": {
+        "order": 0
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-task-1",
+      "type": "contains",
+      "sourceId": "phase-discovery",
+      "targetId": "source-8dfa5a585412c9ae2ae77ba89b3c641918934fb7",
+      "properties": {
+        "order": 1
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-task-2",
+      "type": "contains",
+      "sourceId": "phase-discovery",
+      "targetId": "source-1d1b7b3181172dc2439a29c79831f765c65447bc",
+      "properties": {
+        "order": 2
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-task-3",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-2c1f198cbfb655fef4b09586faa32884c18277cf",
+      "properties": {
+        "order": 3
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-task-4",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-c0cbb61ec0355ef087699cb8e2f5e141a6fa824d",
+      "properties": {
+        "order": 4
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-task-5",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-ea2f84a42186cc53338dbf59256ee13cb6284844",
+      "properties": {
+        "order": 5
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-task-6",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-bf30bd074a4031b60beab707511b902266784f62",
+      "properties": {
+        "order": 6
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-task-7",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-aeacdbecaaf9537f1dbde064de34b63c854efe72",
+      "properties": {
+        "order": 7
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contains-task-8",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-c1ac79258af4d6b125c1df6f396b9c940c08505a",
+      "properties": {
+        "order": 8
+      },
+      "kind": "contains",
+      "boundary": false
+    },
+    {
+      "id": "contract-before-migration",
+      "type": "precedes",
+      "sourceId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "targetId": "source-8dfa5a585412c9ae2ae77ba89b3c641918934fb7",
+      "properties": {
+        "dependency": "FS",
+        "lagDays": 0
+      },
+      "kind": "precedes",
+      "boundary": false,
+      "dependency": "FS",
+      "lagDays": 0
+    },
+    {
+      "id": "followup-shared-task",
+      "type": "contains",
+      "sourceId": "scope-followup",
+      "targetId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "properties": {
+        "order": 0
+      },
+      "kind": "contains",
+      "boundary": true
+    },
+    {
+      "id": "requires-acceptance",
+      "type": "requires",
+      "sourceId": "readiness-gate",
+      "targetId": "release-milestone",
+      "properties": {
+        "required": true,
+        "decision": "accepted",
+        "evidence": "Consumer contract acceptance recorded for this milestone revision."
+      },
+      "metadata": {
+        "planningDecision": {
+          "target": {
+            "id": "release-milestone",
+            "type": "milestone",
+            "label": "Consumer acceptance",
+            "properties": {
+              "date": "2026-12-18",
+              "state": "reached",
+              "evidence": "Contract acceptance record"
+            }
+          },
+          "decision": "accepted",
+          "evidence": "Consumer contract acceptance recorded for this milestone revision.",
+          "recordedAt": "2026-11-28T00:10:13.571Z"
+        }
+      },
+      "kind": "requires",
+      "boundary": false
+    },
+    {
+      "id": "requires-contract",
+      "type": "requires",
+      "sourceId": "readiness-gate",
+      "targetId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "properties": {
+        "required": true,
+        "decision": "pending"
+      },
+      "kind": "requires",
+      "boundary": false
+    },
+    {
+      "id": "schedule-task-0",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "properties": {
+        "startDate": "2026-12-01",
+        "finishDate": "2026-12-02"
+      },
+      "kind": "schedules",
+      "boundary": false
+    },
+    {
+      "id": "schedule-task-1",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-8dfa5a585412c9ae2ae77ba89b3c641918934fb7",
+      "properties": {
+        "startDate": "2026-12-03",
+        "finishDate": "2026-12-04"
+      },
+      "kind": "schedules",
+      "boundary": false
+    },
+    {
+      "id": "schedule-task-2",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-1d1b7b3181172dc2439a29c79831f765c65447bc",
+      "properties": {
+        "startDate": "2026-12-05",
+        "finishDate": "2026-12-06"
+      },
+      "kind": "schedules",
+      "boundary": false
+    },
+    {
+      "id": "schedule-task-3",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-2c1f198cbfb655fef4b09586faa32884c18277cf",
+      "properties": {
+        "startDate": "2026-12-07",
+        "finishDate": "2026-12-08"
+      },
+      "kind": "schedules",
+      "boundary": false
+    },
+    {
+      "id": "schedule-task-4",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-c0cbb61ec0355ef087699cb8e2f5e141a6fa824d",
+      "properties": {
+        "startDate": "2026-12-09",
+        "finishDate": "2026-12-10"
+      },
+      "kind": "schedules",
+      "boundary": false
+    },
+    {
+      "id": "schedule-task-5",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-ea2f84a42186cc53338dbf59256ee13cb6284844",
+      "properties": {
+        "startDate": "2026-12-11",
+        "finishDate": "2026-12-12"
+      },
+      "kind": "schedules",
+      "boundary": false
+    },
+    {
+      "id": "schedule-task-6",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-bf30bd074a4031b60beab707511b902266784f62",
+      "properties": {
+        "startDate": "2026-12-13",
+        "finishDate": "2026-12-14"
+      },
+      "kind": "schedules",
+      "boundary": false
+    },
+    {
+      "id": "schedule-task-7",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-aeacdbecaaf9537f1dbde064de34b63c854efe72",
+      "properties": {
+        "startDate": "2026-12-15",
+        "finishDate": "2026-12-16"
+      },
+      "kind": "schedules",
+      "boundary": false
+    }
+  ],
+  "boundaryNodes": [
+    {
+      "id": "scope-followup",
+      "type": "scope",
+      "label": "Follow-up scope",
+      "properties": {}
+    }
+  ],
+  "diagnostics": [],
+  "valid": true,
+  "summary": {
+    "tasks": 9,
+    "milestones": 1,
+    "syncpoints": 1,
+    "scheduled": 10,
+    "unscheduled": 1,
+    "startDate": "2026-12-01",
+    "finishDate": "2026-12-18"
+  },
+  "model": {
+    "id": "planning-browser",
+    "name": "Release planning",
+    "revision": 2,
+    "checksum": "722802368a1b863286a6ded9affdc9c9b6986f6f5400bee6bb3fd90e93e153eb"
+  },
+  "semantics": {
+    "taskIdentity": "canonical work_item; no task copies",
+    "dateUnit": "calendar day",
+    "plannedFinish": "inclusive",
+    "taskWorkflow": "owned by tasks subsystem",
+    "storyPointTimeConversion": "none",
+    "gatePurpose": "planning readiness; not execution authorization"
+  },
+  "nodes": [
+    {
+      "id": "scope-release",
+      "type": "scope",
+      "label": "Release 7",
+      "properties": {
+        "horizonStart": "2026-11-30",
+        "horizonFinish": "2026-12-20"
+      }
+    },
+    {
+      "id": "phase-discovery",
+      "type": "phase",
+      "label": "Discovery and contracts",
+      "properties": {
+        "owner": "alex"
+      }
+    },
+    {
+      "id": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "type": "progress:work_item",
+      "label": "API contract tests",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-000",
+        "sourcePath": "vault/work-items/planning-task-000.md",
+        "sourceChecksum": "dbc61093f103c309ee4ebe9251f964dd05ef204be4b6c17d732e22b5190abfb7",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "ports": [
+        {
+          "id": "relations.parent",
+          "label": "Parent",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.parent",
+          "edgeTypes": ["progress:rel-work_item-parent"]
+        },
+        {
+          "id": "relations.dependsOn",
+          "label": "Depends On",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.dependsOn",
+          "edgeTypes": ["progress:rel-work_item-dependsOn"]
+        }
+      ],
+      "metadata": {},
+      "tags": {}
+    },
+    {
+      "id": "source-8dfa5a585412c9ae2ae77ba89b3c641918934fb7",
+      "type": "progress:work_item",
+      "label": "Schema migration",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "morgan",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-001",
+        "sourcePath": "vault/work-items/planning-task-001.md",
+        "sourceChecksum": "9f1061a93a7f9270e79ae28c984a375a5898f31314be418cb14e0adf10e5c16c",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "ports": [
+        {
+          "id": "relations.parent",
+          "label": "Parent",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.parent",
+          "edgeTypes": ["progress:rel-work_item-parent"]
+        },
+        {
+          "id": "relations.dependsOn",
+          "label": "Depends On",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.dependsOn",
+          "edgeTypes": ["progress:rel-work_item-dependsOn"]
+        }
+      ],
+      "metadata": {},
+      "tags": {}
+    },
+    {
+      "id": "source-1d1b7b3181172dc2439a29c79831f765c65447bc",
+      "type": "progress:work_item",
+      "label": "Partner validation",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-002",
+        "sourcePath": "vault/work-items/planning-task-002.md",
+        "sourceChecksum": "974d97e49af3e8fc74bbbde0ce8a5f2274ae2d8ff062683c357843931ac308b2",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "ports": [
+        {
+          "id": "relations.parent",
+          "label": "Parent",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.parent",
+          "edgeTypes": ["progress:rel-work_item-parent"]
+        },
+        {
+          "id": "relations.dependsOn",
+          "label": "Depends On",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.dependsOn",
+          "edgeTypes": ["progress:rel-work_item-dependsOn"]
+        }
+      ],
+      "metadata": {},
+      "tags": {}
+    },
+    {
+      "id": "phase-delivery",
+      "type": "phase",
+      "label": "Delivery and verification",
+      "properties": {
+        "owner": "morgan"
+      }
+    },
+    {
+      "id": "source-2c1f198cbfb655fef4b09586faa32884c18277cf",
+      "type": "progress:work_item",
+      "label": "Client integration",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "morgan",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-003",
+        "sourcePath": "vault/work-items/planning-task-003.md",
+        "sourceChecksum": "e498276a4278ee24284401cc1496055517e5a86372ffdb6571a79560cbe2600c",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "ports": [
+        {
+          "id": "relations.parent",
+          "label": "Parent",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.parent",
+          "edgeTypes": ["progress:rel-work_item-parent"]
+        },
+        {
+          "id": "relations.dependsOn",
+          "label": "Depends On",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.dependsOn",
+          "edgeTypes": ["progress:rel-work_item-dependsOn"]
+        }
+      ],
+      "metadata": {},
+      "tags": {}
+    },
+    {
+      "id": "source-c0cbb61ec0355ef087699cb8e2f5e141a6fa824d",
+      "type": "progress:work_item",
+      "label": "Release readiness",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-004",
+        "sourcePath": "vault/work-items/planning-task-004.md",
+        "sourceChecksum": "93651419a9620611d4874853b5b6bc9ecd7f6f8a8aa81b8514ea53fefcc1f80b",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "ports": [
+        {
+          "id": "relations.parent",
+          "label": "Parent",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.parent",
+          "edgeTypes": ["progress:rel-work_item-parent"]
+        },
+        {
+          "id": "relations.dependsOn",
+          "label": "Depends On",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.dependsOn",
+          "edgeTypes": ["progress:rel-work_item-dependsOn"]
+        }
+      ],
+      "metadata": {},
+      "tags": {}
+    },
+    {
+      "id": "source-ea2f84a42186cc53338dbf59256ee13cb6284844",
+      "type": "progress:work_item",
+      "label": "Delivery task 06",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "morgan",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-005",
+        "sourcePath": "vault/work-items/planning-task-005.md",
+        "sourceChecksum": "d9cadf0bd5badd2d9c51683d523646ab38cdacf5f96aa61c08938b69c6fd0f87",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "ports": [
+        {
+          "id": "relations.parent",
+          "label": "Parent",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.parent",
+          "edgeTypes": ["progress:rel-work_item-parent"]
+        },
+        {
+          "id": "relations.dependsOn",
+          "label": "Depends On",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.dependsOn",
+          "edgeTypes": ["progress:rel-work_item-dependsOn"]
+        }
+      ],
+      "metadata": {},
+      "tags": {}
+    },
+    {
+      "id": "source-bf30bd074a4031b60beab707511b902266784f62",
+      "type": "progress:work_item",
+      "label": "Delivery task 07",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-006",
+        "sourcePath": "vault/work-items/planning-task-006.md",
+        "sourceChecksum": "a1d1236b6e6d1d69d6327a5646aa35dfd3107061e36eba6cbdf64872e806771d",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "ports": [
+        {
+          "id": "relations.parent",
+          "label": "Parent",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.parent",
+          "edgeTypes": ["progress:rel-work_item-parent"]
+        },
+        {
+          "id": "relations.dependsOn",
+          "label": "Depends On",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.dependsOn",
+          "edgeTypes": ["progress:rel-work_item-dependsOn"]
+        }
+      ],
+      "metadata": {},
+      "tags": {}
+    },
+    {
+      "id": "source-aeacdbecaaf9537f1dbde064de34b63c854efe72",
+      "type": "progress:work_item",
+      "label": "Delivery task 08",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "morgan",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-007",
+        "sourcePath": "vault/work-items/planning-task-007.md",
+        "sourceChecksum": "48504334c6a5abce2e7f1a0e4da06ea14b57360cf1c23f99c0c4b53fa1f2d118",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "ports": [
+        {
+          "id": "relations.parent",
+          "label": "Parent",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.parent",
+          "edgeTypes": ["progress:rel-work_item-parent"]
+        },
+        {
+          "id": "relations.dependsOn",
+          "label": "Depends On",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.dependsOn",
+          "edgeTypes": ["progress:rel-work_item-dependsOn"]
+        }
+      ],
+      "metadata": {},
+      "tags": {}
+    },
+    {
+      "id": "source-c1ac79258af4d6b125c1df6f396b9c940c08505a",
+      "type": "progress:work_item",
+      "label": "Delivery task 09",
+      "properties": {
+        "taskQueueId": "planning-queue",
+        "taskKind": "task",
+        "taskDeadline": "2026-12-18T17:00:00Z",
+        "taskScheduledAt": null,
+        "taskStartedAt": null,
+        "taskCompletedAt": null,
+        "taskOwner": "alex",
+        "sourceType": "work_item",
+        "sourceId": "planning-task-008",
+        "sourcePath": "vault/work-items/planning-task-008.md",
+        "sourceChecksum": "13720e8a57cd7898929fa7d31168a64f3989b5fe17546fc392e76a5f0634df9a",
+        "sourcePartial": false,
+        "status": "planned"
+      },
+      "ports": [
+        {
+          "id": "relations.parent",
+          "label": "Parent",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.parent",
+          "edgeTypes": ["progress:rel-work_item-parent"]
+        },
+        {
+          "id": "relations.dependsOn",
+          "label": "Depends On",
+          "direction": "out",
+          "side": "right",
+          "property": "relations.dependsOn",
+          "edgeTypes": ["progress:rel-work_item-dependsOn"]
+        }
+      ],
+      "metadata": {},
+      "tags": {}
+    },
+    {
+      "id": "release-milestone",
+      "type": "milestone",
+      "label": "Consumer acceptance",
+      "properties": {
+        "date": "2026-12-18",
+        "state": "reached",
+        "evidence": "Contract acceptance record"
+      }
+    },
+    {
+      "id": "readiness-gate",
+      "type": "syncpoint",
+      "label": "Deployment readiness",
+      "properties": {
+        "date": "2026-12-17",
+        "policy": "all"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "contains-delivery",
+      "type": "contains",
+      "sourceId": "scope-release",
+      "targetId": "phase-delivery",
+      "properties": {
+        "order": 1
+      }
+    },
+    {
+      "id": "contains-discovery",
+      "type": "contains",
+      "sourceId": "scope-release",
+      "targetId": "phase-discovery",
+      "properties": {
+        "order": 0
+      }
+    },
+    {
+      "id": "contains-gate",
+      "type": "contains",
+      "sourceId": "scope-release",
+      "targetId": "readiness-gate",
+      "properties": {
+        "order": 3
+      }
+    },
+    {
+      "id": "contains-milestone",
+      "type": "contains",
+      "sourceId": "scope-release",
+      "targetId": "release-milestone",
+      "properties": {
+        "order": 2
+      }
+    },
+    {
+      "id": "contains-task-0",
+      "type": "contains",
+      "sourceId": "phase-discovery",
+      "targetId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "properties": {
+        "order": 0
+      }
+    },
+    {
+      "id": "contains-task-1",
+      "type": "contains",
+      "sourceId": "phase-discovery",
+      "targetId": "source-8dfa5a585412c9ae2ae77ba89b3c641918934fb7",
+      "properties": {
+        "order": 1
+      }
+    },
+    {
+      "id": "contains-task-2",
+      "type": "contains",
+      "sourceId": "phase-discovery",
+      "targetId": "source-1d1b7b3181172dc2439a29c79831f765c65447bc",
+      "properties": {
+        "order": 2
+      }
+    },
+    {
+      "id": "contains-task-3",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-2c1f198cbfb655fef4b09586faa32884c18277cf",
+      "properties": {
+        "order": 3
+      }
+    },
+    {
+      "id": "contains-task-4",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-c0cbb61ec0355ef087699cb8e2f5e141a6fa824d",
+      "properties": {
+        "order": 4
+      }
+    },
+    {
+      "id": "contains-task-5",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-ea2f84a42186cc53338dbf59256ee13cb6284844",
+      "properties": {
+        "order": 5
+      }
+    },
+    {
+      "id": "contains-task-6",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-bf30bd074a4031b60beab707511b902266784f62",
+      "properties": {
+        "order": 6
+      }
+    },
+    {
+      "id": "contains-task-7",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-aeacdbecaaf9537f1dbde064de34b63c854efe72",
+      "properties": {
+        "order": 7
+      }
+    },
+    {
+      "id": "contains-task-8",
+      "type": "contains",
+      "sourceId": "phase-delivery",
+      "targetId": "source-c1ac79258af4d6b125c1df6f396b9c940c08505a",
+      "properties": {
+        "order": 8
+      }
+    },
+    {
+      "id": "contract-before-migration",
+      "type": "precedes",
+      "sourceId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "targetId": "source-8dfa5a585412c9ae2ae77ba89b3c641918934fb7",
+      "properties": {
+        "dependency": "FS",
+        "lagDays": 0
+      }
+    },
+    {
+      "id": "followup-shared-task",
+      "type": "contains",
+      "sourceId": "scope-followup",
+      "targetId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "properties": {
+        "order": 0
+      }
+    },
+    {
+      "id": "requires-acceptance",
+      "type": "requires",
+      "sourceId": "readiness-gate",
+      "targetId": "release-milestone",
+      "properties": {
+        "required": true,
+        "decision": "accepted",
+        "evidence": "Consumer contract acceptance recorded for this milestone revision."
+      },
+      "metadata": {
+        "planningDecision": {
+          "target": {
+            "id": "release-milestone",
+            "type": "milestone",
+            "label": "Consumer acceptance",
+            "properties": {
+              "date": "2026-12-18",
+              "state": "reached",
+              "evidence": "Contract acceptance record"
+            }
+          },
+          "decision": "accepted",
+          "evidence": "Consumer contract acceptance recorded for this milestone revision.",
+          "recordedAt": "2026-11-28T00:10:13.571Z"
+        }
+      }
+    },
+    {
+      "id": "requires-contract",
+      "type": "requires",
+      "sourceId": "readiness-gate",
+      "targetId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "properties": {
+        "required": true,
+        "decision": "pending"
+      }
+    },
+    {
+      "id": "schedule-task-0",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-7e1f073e4d6c32ed5216349c63367707772ccb1f",
+      "properties": {
+        "startDate": "2026-12-01",
+        "finishDate": "2026-12-02"
+      }
+    },
+    {
+      "id": "schedule-task-1",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-8dfa5a585412c9ae2ae77ba89b3c641918934fb7",
+      "properties": {
+        "startDate": "2026-12-03",
+        "finishDate": "2026-12-04"
+      }
+    },
+    {
+      "id": "schedule-task-2",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-1d1b7b3181172dc2439a29c79831f765c65447bc",
+      "properties": {
+        "startDate": "2026-12-05",
+        "finishDate": "2026-12-06"
+      }
+    },
+    {
+      "id": "schedule-task-3",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-2c1f198cbfb655fef4b09586faa32884c18277cf",
+      "properties": {
+        "startDate": "2026-12-07",
+        "finishDate": "2026-12-08"
+      }
+    },
+    {
+      "id": "schedule-task-4",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-c0cbb61ec0355ef087699cb8e2f5e141a6fa824d",
+      "properties": {
+        "startDate": "2026-12-09",
+        "finishDate": "2026-12-10"
+      }
+    },
+    {
+      "id": "schedule-task-5",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-ea2f84a42186cc53338dbf59256ee13cb6284844",
+      "properties": {
+        "startDate": "2026-12-11",
+        "finishDate": "2026-12-12"
+      }
+    },
+    {
+      "id": "schedule-task-6",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-bf30bd074a4031b60beab707511b902266784f62",
+      "properties": {
+        "startDate": "2026-12-13",
+        "finishDate": "2026-12-14"
+      }
+    },
+    {
+      "id": "schedule-task-7",
+      "type": "schedules",
+      "sourceId": "scope-release",
+      "targetId": "source-aeacdbecaaf9537f1dbde064de34b63c854efe72",
+      "properties": {
+        "startDate": "2026-12-15",
+        "finishDate": "2026-12-16"
+      }
+    }
+  ]
+}

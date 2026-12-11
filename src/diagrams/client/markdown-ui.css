@@ -1,0 +1,53 @@
+.studio-markdown {font-size: 13px; line-height: 1.7; color: #30455d; overflow-wrap: anywhere; min-width: 0; font-weight: 400;}
+.studio-markdown > :first-child {margin-top: 0;}
+.studio-markdown > :last-child {margin-bottom: 0;}
+.studio-markdown h1, .studio-markdown h2, .studio-markdown h3, .studio-markdown h4, .studio-markdown h5, .studio-markdown h6 {line-height: 1.35; margin: 1.1em 0 .5em; color: #243b56;}
+.studio-markdown h1 {font-size: 1.65em;}.studio-markdown h2 {font-size: 1.4em;}.studio-markdown h3 {font-size: 1.18em;}
+.studio-markdown p {margin: .7em 0;}.studio-markdown ul, .studio-markdown ol {padding-left: 1.6em; margin: .6em 0;}
+.studio-markdown li {margin: .25em 0;}.studio-markdown li p {margin: .25em 0;}
+.studio-markdown blockquote {border-left: 3px solid #9ab5dc; padding: 2px 0 2px 14px; margin: 12px 0; color: #526a85;}
+.studio-markdown code {font: .92em ui-monospace, SFMono-Regular, Consolas, monospace; background: #edf2f8; border-radius: 4px; padding: 2px 4px;}
+.studio-markdown pre {background: #f2f5f9; border: 1px solid #e0e7f0; border-radius: 7px; padding: 12px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;}
+.studio-markdown pre code {padding: 0; background: none; font-size: 12px;}
+.studio-markdown a {color: #245bb3; text-decoration: underline; text-underline-offset: 2px;}
+.studio-markdown table {display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; font-size: 12px;}
+.studio-markdown th, .studio-markdown td {border: 1px solid #d6e0ed; padding: 7px 9px; vertical-align: top;}
+.studio-markdown th {background: #f2f6fb; text-align: left;}.studio-markdown hr {border: 0; border-top: 1px solid #d6e0ed; margin: 18px 0;}
+.studio-markdown input[type=checkbox] {width: 14px; height: 14px; margin-right: 5px; accent-color: #356dcc;}
+.studio-markdown-note {font-size: 11px !important; line-height: 1.55 !important; color: #5d7088; font-weight: 400; margin: 8px 0 0; overflow-wrap: anywhere;}
+.studio-markdown-editor {min-width: 0; width: 100%; border: 1px solid #bdcbdc; border-radius: 9px; background: #fff; overflow: hidden; font-weight: 400;}
+.studio-markdown-editor [hidden] {display: none !important;}
+.studio-markdown-tabs {display: flex; flex-wrap: wrap; gap: 5px; border-bottom: 1px solid #dce4ef; padding: 8px 10px; background: #f7f9fc;}
+.studio-markdown-tabs button, .studio-markdown-toolbar button {font: inherit; font-size: 12px; color: #425b78; border: 1px solid transparent; border-radius: 5px; padding: 7px 10px; background: transparent; cursor: pointer;}
+.studio-markdown-tabs button[aria-selected=true], .studio-markdown-toolbar button[aria-pressed=true] {background: #eaf2ff; border-color: #a4bfe7; color: #245bb3;}
+.studio-markdown-tabs button:disabled, .studio-markdown-toolbar button:disabled {opacity: .45; cursor: default;}
+.studio-markdown-toolbar {display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 8px; border-bottom: 1px solid #e2e8f0;}
+.studio-markdown-toolbar button {padding: 6px 8px; font-size: 11px;}.studio-markdown-toolbar button:hover:not(:disabled) {background: #edf3fb;}
+.studio-markdown-source, .source-edit-form textarea.studio-markdown-source {width: 100%; min-height: min(440px, 55dvh); max-height: none; resize: vertical; border: 0; border-radius: 0; padding: 18px; font: 13px/1.75 ui-monospace, SFMono-Regular, Consolas, monospace; color: #243b56; background: #fff;}
+.studio-markdown-visual, .studio-markdown-preview {min-height: min(440px, 55dvh); max-height: 65dvh; overflow: auto; padding: 18px;}
+.studio-markdown-visual .tiptap {min-height: 380px; outline: none; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; color: #30455d;}
+.studio-markdown-visual .tiptap p {margin: .6em 0;}.studio-markdown-visual .tiptap h1 {font-size: 1.7em;}.studio-markdown-visual .tiptap h2 {font-size: 1.45em;}
+.studio-markdown-visual .tiptap h3 {font-size: 1.2em;}.studio-markdown-visual .tiptap :first-child {margin-top: 0;}
+.studio-markdown-visual .tiptap ul, .studio-markdown-visual .tiptap ol {padding-left: 1.6em;}
+.studio-markdown-visual .tiptap blockquote {border-left: 3px solid #9ab5dc; padding-left: 14px; margin-left: 0; color: #526a85;}
+.studio-markdown-visual .tiptap pre {background: #f2f5f9; padding: 12px; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere;}
+.studio-markdown-visual .tiptap code {font-family: ui-monospace, monospace; background: #edf2f8; border-radius: 3px;}
+.studio-markdown-visual .tiptap table {width: 100%; border-collapse: collapse; table-layout: fixed;}
+.studio-markdown-visual .tiptap th, .studio-markdown-visual .tiptap td {border: 1px solid #c8d6e7; padding: 6px 9px; position: relative;}
+.studio-markdown-visual .tiptap th {background: #f2f6fb;}.studio-markdown-visual .tiptap .selectedCell {background: #e8f1ff;}
+.studio-markdown-visual .tiptap ul[data-type=taskList] {list-style: none; padding: 0;}.studio-markdown-visual .tiptap ul[data-type=taskList] li {display: flex; gap: 8px; align-items: start;}
+.studio-markdown-visual .tiptap ul[data-type=taskList] li > label {flex: none; margin-top: 4px;}.studio-markdown-visual .tiptap ul[data-type=taskList] li > div {flex: 1;}
+.studio-markdown-editor > .studio-markdown-note {border-top: 1px solid #e2e8f0; margin: 0; padding: 9px 12px; background: #f7f9fc;}
+.studio-markdown-editor :focus-visible {outline: 2px solid #3975df; outline-offset: -2px;}
+.inspector-markdown, .node-action-markdown {border: 1px solid #dce4ef; border-radius: 8px; padding: 13px; margin: 12px 0; min-width: 0;}
+.inspector-markdown h3, .node-action-markdown h3 {font-size: 13px; margin: 0 0 10px;}.inspector-markdown .studio-markdown {font-size: 12px;}
+.storage-markdown-field {grid-column: 1 / -1;}
+@media (max-width: 600px) {
+  .studio-markdown-source, .source-edit-form textarea.studio-markdown-source, .studio-markdown-visual, .studio-markdown-preview {min-height: 360px; padding: 12px;}
+  .studio-markdown-visual .tiptap {min-height: 330px;}
+}
+
+.studio-markdown-editor {scroll-margin-block-start: 72px;}
+
+.studio-markdown input[type=checkbox] {display: inline-block; padding: 0; vertical-align: middle;}
+.studio-markdown li:has(> input[type=checkbox]), .studio-markdown li:has(> p > input[type=checkbox]) {list-style: none;}

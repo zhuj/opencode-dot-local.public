@@ -1,0 +1,17 @@
+.jq-editor {display: grid; gap: 7px; min-width: 0; width: 100%;}
+.jq-editor-heading {display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;}
+.jq-editor-heading > label {font-size: 12px; font-weight: 650; color: #425c7c;}
+.jq-editor-actions {display: flex; gap: 5px; flex-wrap: wrap;}
+.jq-editor textarea.jq-editor-input {box-sizing: border-box; min-width: 0; width: 100%; min-height: 94px; max-height: 65vh; resize: vertical; padding: 9px 11px; border: 1px solid #cdd8e6; border-radius: 6px; background: #fff; color: #344a67; font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; white-space: pre; overflow: auto;}
+.jq-editor textarea[readonly] {background: #f7f9fc;}
+.jq-editor textarea:focus-visible {outline: 2px solid #3975df; outline-offset: 1px;}
+.jq-editor.jq-editor-expanded textarea.jq-editor-input {min-height: min(45vh, 420px);}
+.jq-editor-help, .jq-editor-status {margin: 0; font-size: 11px; line-height: 1.5; color: #65768d; overflow-wrap: anywhere;}
+.jq-editor-status[data-state="valid"] {color: #27734c;}
+.jq-editor-status[data-state="error"] {color: #ac3645; white-space: pre-wrap;}
+.jq-editor textarea[aria-invalid="true"] {border-color: #ac3645;}
+.dynamic-filter-condition-fields > .jq-editor {flex-basis: 100%;}
+.dynamic-query-conversion {display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin: 0 0 12px;}
+.dynamic-query-conversion p {flex: 1 1 230px; margin: 0;}
+.dynamic-query-conversion-message {margin: 7px 0 10px; font-size: 11px; line-height: 1.5; color: #426ca6;}
+.dynamic-query-diagnostic {white-space: pre-wrap;}
