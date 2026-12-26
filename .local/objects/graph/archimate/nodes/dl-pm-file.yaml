@@ -1,0 +1,9 @@
+id: dl-pm-file
+type: archimate4:dataObject
+label: Memory record (PM)
+properties: {}
+metadata:
+  source: src/subsystems/memory/files/lifecycle.ts#memoryCreate
+  description: PM Markdown source with status, category, scope, confidence and review date. Not a
+    structured memory instance.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

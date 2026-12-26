@@ -1,0 +1,11 @@
+.creation-preview-layer {position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; overflow: hidden;}
+.creation-preview-body {stroke-width: 2; stroke-dasharray: 6 4; opacity: .94;}
+.creation-preview-label {font: 13px system-ui, sans-serif; fill: #243d59; dominant-baseline: central;}
+.creation-preview-status {font: 11px system-ui, sans-serif; fill: #42648b; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round;}
+.creation-preview-node[data-creation-state="failed"] .creation-preview-body,
+.creation-preview-node[data-creation-state="uncertain"] .creation-preview-body {stroke: #a86513;}
+.creation-preview-node[data-creation-state="failed"] .creation-preview-status,
+.creation-preview-node[data-creation-state="uncertain"] .creation-preview-status {fill: #865017;}
+.creation-preview-notice {position: absolute; z-index: 14; left: 16px; bottom: 16px; max-width: min(560px, calc(100% - 32px)); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border: 1px solid #d7ae6a; border-radius: 8px; background: #fff9e9; color: #674a25; font-size: 12px; box-shadow: 0 3px 12px #23374d12;}
+.creation-preview-notice[hidden] {display: none;}
+.creation-preview-notice .button {font-size: 11px; padding: 4px 8px;}

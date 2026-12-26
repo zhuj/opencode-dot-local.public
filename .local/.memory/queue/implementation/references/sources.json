@@ -1,0 +1,169 @@
+{
+  "export_date": "2026-11-06",
+  "proposal_source_sha256": "0dbf46afcae71f6a769c04064bfc103080e243f70484d1a5966d2113bf489ad2",
+  "supplied_documents": [
+    {
+      "reference_id": "A1",
+      "original_filename": "SKILL(20261106-090728).md",
+      "archive_path": "references/inputs/structree-original-SKILL.md",
+      "sha256": "401cf0941b958ecd49664134f1447ed9620d6e93dfedcd370393e0a6bba77ea9"
+    },
+    {
+      "reference_id": "A2",
+      "original_filename": "object-model.md",
+      "archive_path": "references/inputs/object-model.md",
+      "sha256": "4ffba5f3f58587cfba0c6944cb605631e48cbd64b563c02fd6a5eb44ec022d17"
+    },
+    {
+      "reference_id": "A3",
+      "original_filename": "tool-reference.md",
+      "archive_path": "references/inputs/tool-reference.md",
+      "sha256": "abf39b49b60add935931774547c06f2e992a4a0fe3630bf67ed2b7d7aa72c3a1"
+    },
+    {
+      "reference_id": "A4",
+      "original_filename": "progress-tracking.md",
+      "archive_path": "references/inputs/structree-progress-tracking.md",
+      "sha256": "672fa9a75b7c78444b3a0c316fdc141ecc3cb432ce262d2c1755b7b3a00edec3"
+    },
+    {
+      "reference_id": "A5",
+      "original_filename": "SKILL(20261106-090826).md",
+      "archive_path": "references/inputs/brainstorming-SKILL.md",
+      "sha256": "42d27e6c1386796212ed05a7ab2546c48a4e3afdbeabeea80d8bad911e41aded"
+    },
+    {
+      "reference_id": "A6",
+      "original_filename": "SKILL(20261106-091012).md",
+      "archive_path": "references/inputs/writing-plans-SKILL.md",
+      "sha256": "ef8a670bd89632985a5bc30c72e14dee06603d8b8359ebeb37009efa37b9b8dc"
+    },
+    {
+      "reference_id": "A7",
+      "original_filename": "SKILL(20261106-090646).md",
+      "archive_path": "references/inputs/checklist-conventions-SKILL.md",
+      "sha256": "849654fa643d61317cd39d0a421ec73a0ebae58ef1bd8a07203902750d1b70c5"
+    },
+    {
+      "reference_id": "A8",
+      "original_filename": "SKILL(20261106-090901).md",
+      "archive_path": "references/inputs/progress-tracking-original-SKILL.md",
+      "sha256": "de8064f6493ed21240305adb6995c7e174fbbcf5f305d66c1f96a530d44489e7"
+    },
+    {
+      "reference_id": "A9",
+      "original_filename": "SKILL(20261106-090846).md",
+      "archive_path": "references/inputs/project-memory-original-SKILL.md",
+      "sha256": "778a306d39cc281af3fc2475fb6cae964f4a0ac09262a3609cf6313291730cba"
+    },
+    {
+      "reference_id": "A10",
+      "original_filename": "session-capture.md",
+      "archive_path": "references/inputs/session-capture.md",
+      "sha256": "af9bba2ff70eba5b4a7ff9a0cddff955e595ae3e4aa44820348aa900bda390dd"
+    },
+    {
+      "reference_id": "A11",
+      "original_filename": "project-memory.md",
+      "archive_path": "references/inputs/structree-project-memory.md",
+      "sha256": "e6f100390e78f404f5d9ceed0bb4150e7ab906a89b919457850bcc4f425493cd"
+    },
+    {
+      "reference_id": "A12",
+      "original_filename": "agent-workflows.md",
+      "archive_path": "references/inputs/agent-workflows.md",
+      "sha256": "22f18339fff0be19275d3f9d47cb42889c1798a5d9a21ce4c1ad26ce1f94320a"
+    },
+    {
+      "reference_id": "A13",
+      "original_filename": "memory-filesystem.md",
+      "archive_path": "references/inputs/memory-filesystem.md",
+      "sha256": "bc8e441def997bed4abd3763f297abfb5088a277c7757f033c8391f8b61acf1e"
+    },
+    {
+      "reference_id": "A14",
+      "original_filename": "progress-filesystem.md",
+      "archive_path": "references/inputs/progress-filesystem.md",
+      "sha256": "57dd98de8286815dc8c05d385f030e19f769aa25ae63a23c24eefda58b235166"
+    },
+    {
+      "reference_id": "A15",
+      "original_filename": "spec-document-reviewer-prompt.md",
+      "archive_path": "references/inputs/spec-document-reviewer-prompt.md",
+      "sha256": "5a897834476b1cfef003c260a15395782a5046b0932c73918e8f3004aec80d80"
+    }
+  ],
+  "web_sources": [
+    {
+      "reference_id": "W1",
+      "title": "Superpowers: brainstorming",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md",
+      "relevance": "Context before questions and explicit assumptions",
+      "inspected_on": "2026-11-06"
+    },
+    {
+      "reference_id": "W2",
+      "title": "Superpowers: writing-plans",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md",
+      "relevance": "Task-local implementation contracts",
+      "inspected_on": "2026-11-06"
+    },
+    {
+      "reference_id": "W3",
+      "title": "Cucumber: Example Mapping",
+      "url": "https://cucumber.io/docs/bdd/example-mapping/",
+      "relevance": "Rules, examples and unresolved questions",
+      "inspected_on": "2026-11-06"
+    },
+    {
+      "reference_id": "W4",
+      "title": "MADR: ADR template",
+      "url": "https://adr.github.io/madr/decisions/adr-template",
+      "relevance": "Drivers, alternatives, consequences and confirmation",
+      "inspected_on": "2026-11-06"
+    },
+    {
+      "reference_id": "W5",
+      "title": "GitHub Spec Kit: Agentic SDD",
+      "url": "https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md",
+      "relevance": "Read-only specification/plan/task consistency analysis",
+      "inspected_on": "2026-11-06"
+    },
+    {
+      "reference_id": "W6",
+      "title": "OpenSpec: concepts",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md",
+      "relevance": "Change proposals, deltas and artifact dependencies",
+      "inspected_on": "2026-11-06"
+    },
+    {
+      "reference_id": "W7",
+      "title": "Superpowers: verification-before-completion",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md",
+      "relevance": "Evidence for completion claims",
+      "inspected_on": "2026-11-06"
+    },
+    {
+      "reference_id": "W8",
+      "title": "Superpowers: subagent-driven-development",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md",
+      "relevance": "Focused task briefs and scoped review",
+      "inspected_on": "2026-11-06"
+    },
+    {
+      "reference_id": "W9",
+      "title": "Beads: core concepts",
+      "url": "https://github.com/gastownhall/beads/blob/main/docs/core-concepts/index.md",
+      "relevance": "Dependency-aware work selection",
+      "inspected_on": "2026-11-06"
+    },
+    {
+      "reference_id": "W10",
+      "title": "Beads: agent coordination",
+      "url": "https://github.com/gastownhall/beads/blob/main/docs/multi-agent/coordination.md",
+      "relevance": "Explicit ownership and documented atomic claims",
+      "inspected_on": "2026-11-06"
+    }
+  ],
+  "provenance_note": "Supplied documents are immutable user-provided inputs; private file-service URLs are omitted from the repository. Original document hashes and public research URLs are retained."
+}

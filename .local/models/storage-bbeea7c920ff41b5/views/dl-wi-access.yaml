@@ -1,0 +1,449 @@
+id: dl-wi-access
+name: "02.5.1 | Work item: writers and readers"
+viewTypeId: archimate4:application
+parentViewId: dl-wi-center
+nodes:
+  n1-progress-work-item:
+    x: 590
+    y: 327.5
+    width: 238
+    height: 225
+    id: n1-progress-work-item
+    entityId: progress-work-item
+  n2-dl-p-wi-plan:
+    x: 26
+    y: 76
+    width: 235
+    height: 70
+    id: n2-dl-p-wi-plan
+    entityId: dl-p-wi-plan
+  n3-dl-p-enqueue:
+    x: 26
+    y: 170
+    width: 235
+    height: 70
+    id: n3-dl-p-enqueue
+    entityId: dl-p-enqueue
+  n4-dl-p-work:
+    x: 26
+    y: 264
+    width: 235
+    height: 70
+    id: n4-dl-p-work
+    entityId: dl-p-work
+  n5-dl-p-claim:
+    x: 26
+    y: 358
+    width: 235
+    height: 70
+    id: n5-dl-p-claim
+    entityId: dl-p-claim
+  n6-dl-p-complete:
+    x: 26
+    y: 452
+    width: 235
+    height: 70
+    id: n6-dl-p-complete
+    entityId: dl-p-complete
+  n7-dl-p-capture:
+    x: 26
+    y: 546
+    width: 235
+    height: 70
+    id: n7-dl-p-capture
+    entityId: dl-p-capture
+  n8-dl-p-publish:
+    x: 26
+    y: 640
+    width: 235
+    height: 70
+    id: n8-dl-p-publish
+    entityId: dl-p-publish
+  n9-dl-p-change:
+    x: 26
+    y: 734
+    width: 235
+    height: 70
+    id: n9-dl-p-change
+    entityId: dl-p-change
+  n10-dl-p-wi-resume:
+    x: 1157
+    y: 29
+    width: 235
+    height: 70
+    id: n10-dl-p-wi-resume
+    entityId: dl-p-wi-resume
+  n11-dl-p-wi-review:
+    x: 1157
+    y: 123
+    width: 235
+    height: 70
+    id: n11-dl-p-wi-review
+    entityId: dl-p-wi-review
+  n12-dl-p-wi-dispatch:
+    x: 1157
+    y: 217
+    width: 235
+    height: 70
+    id: n12-dl-p-wi-dispatch
+    entityId: dl-p-wi-dispatch
+  n13-dl-p-ready:
+    x: 1157
+    y: 311
+    width: 235
+    height: 70
+    id: n13-dl-p-ready
+    entityId: dl-p-ready
+  n14-dl-p-flow:
+    x: 1157
+    y: 405
+    width: 235
+    height: 70
+    id: n14-dl-p-flow
+    entityId: dl-p-flow
+  n15-dl-p-deps:
+    x: 1157
+    y: 499
+    width: 235
+    height: 70
+    id: n15-dl-p-deps
+    entityId: dl-p-deps
+  n16-dl-p-allocation:
+    x: 1157
+    y: 593
+    width: 235
+    height: 70
+    id: n16-dl-p-allocation
+    entityId: dl-p-allocation
+  n17-dl-p-handoff:
+    x: 1157
+    y: 687
+    width: 235
+    height: 70
+    id: n17-dl-p-handoff
+    entityId: dl-p-handoff
+  n18-dl-est-p-pivot:
+    x: 1157
+    y: 781
+    width: 235
+    height: 70
+    id: n18-dl-est-p-pivot
+    entityId: dl-est-p-pivot
+edges:
+  e1-dl-p-wi-plan-to-progress-work-item:
+    routingPoints:
+      - x: 407
+        y: 111
+      - x: 566
+        y: 338.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e1-dl-p-wi-plan-to-progress-work-item
+    relationshipId: dl-p-wi-plan-to-progress-work-item
+    sourceOccurrenceId: n2-dl-p-wi-plan
+    targetOccurrenceId: n1-progress-work-item
+  e2-dl-p-enqueue-to-progress-work-item:
+    routingPoints:
+      - x: 407
+        y: 205
+      - x: 566
+        y: 367.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e2-dl-p-enqueue-to-progress-work-item
+    relationshipId: dl-p-enqueue-to-progress-work-item
+    sourceOccurrenceId: n3-dl-p-enqueue
+    targetOccurrenceId: n1-progress-work-item
+  e3-dl-p-work-to-progress-work-item:
+    routingPoints:
+      - x: 407
+        y: 299
+      - x: 566
+        y: 396.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e3-dl-p-work-to-progress-work-item
+    relationshipId: dl-p-work-to-progress-work-item
+    sourceOccurrenceId: n4-dl-p-work
+    targetOccurrenceId: n1-progress-work-item
+  e4-dl-p-claim-to-progress-work-item:
+    routingPoints:
+      - x: 407
+        y: 393
+      - x: 566
+        y: 425.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e4-dl-p-claim-to-progress-work-item
+    relationshipId: dl-p-claim-to-progress-work-item
+    sourceOccurrenceId: n5-dl-p-claim
+    targetOccurrenceId: n1-progress-work-item
+  e5-dl-p-complete-to-progress-work-item:
+    routingPoints:
+      - x: 407
+        y: 487
+      - x: 566
+        y: 454.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e5-dl-p-complete-to-progress-work-item
+    relationshipId: dl-p-complete-to-progress-work-item
+    sourceOccurrenceId: n6-dl-p-complete
+    targetOccurrenceId: n1-progress-work-item
+  e6-dl-p-capture-to-progress-work-item:
+    routingPoints:
+      - x: 407
+        y: 581
+      - x: 566
+        y: 483.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e6-dl-p-capture-to-progress-work-item
+    relationshipId: dl-p-capture-to-progress-work-item
+    sourceOccurrenceId: n7-dl-p-capture
+    targetOccurrenceId: n1-progress-work-item
+  e7-dl-p-publish-to-progress-work-item:
+    routingPoints:
+      - x: 407
+        y: 675
+      - x: 566
+        y: 512.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e7-dl-p-publish-to-progress-work-item
+    relationshipId: dl-p-publish-to-progress-work-item
+    sourceOccurrenceId: n8-dl-p-publish
+    targetOccurrenceId: n1-progress-work-item
+  e8-dl-p-change-to-progress-work-item:
+    routingPoints:
+      - x: 407
+        y: 769
+      - x: 566
+        y: 541.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e8-dl-p-change-to-progress-work-item
+    relationshipId: dl-p-change-to-progress-work-item
+    sourceOccurrenceId: n9-dl-p-change
+    targetOccurrenceId: n1-progress-work-item
+  e9-dl-p-wi-resume-to-progress-work-item:
+    routingPoints:
+      - x: 1011
+        y: 64
+      - x: 852
+        y: 338.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e9-dl-p-wi-resume-to-progress-work-item
+    relationshipId: dl-p-wi-resume-to-progress-work-item
+    sourceOccurrenceId: n10-dl-p-wi-resume
+    targetOccurrenceId: n1-progress-work-item
+  e10-dl-p-wi-review-to-progress-work-item:
+    routingPoints:
+      - x: 1011
+        y: 158
+      - x: 852
+        y: 363.875
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e10-dl-p-wi-review-to-progress-work-item
+    relationshipId: dl-p-wi-review-to-progress-work-item
+    sourceOccurrenceId: n11-dl-p-wi-review
+    targetOccurrenceId: n1-progress-work-item
+  e11-dl-p-wi-dispatch-to-progress-work-item:
+    routingPoints:
+      - x: 1011
+        y: 252
+      - x: 852
+        y: 389.25
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e11-dl-p-wi-dispatch-to-progress-work-item
+    relationshipId: dl-p-wi-dispatch-to-progress-work-item
+    sourceOccurrenceId: n12-dl-p-wi-dispatch
+    targetOccurrenceId: n1-progress-work-item
+  e12-dl-p-ready-to-progress-work-item:
+    routingPoints:
+      - x: 1011
+        y: 346
+      - x: 852
+        y: 414.625
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e12-dl-p-ready-to-progress-work-item
+    relationshipId: dl-p-ready-to-progress-work-item
+    sourceOccurrenceId: n13-dl-p-ready
+    targetOccurrenceId: n1-progress-work-item
+  e13-dl-p-flow-to-progress-work-item:
+    routing: polyline
+    labelPlacement:
+      segment: 0
+      ratio: 0.22188449848024316
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e13-dl-p-flow-to-progress-work-item
+    relationshipId: dl-p-flow-to-progress-work-item
+    sourceOccurrenceId: n14-dl-p-flow
+    targetOccurrenceId: n1-progress-work-item
+  e14-dl-p-deps-to-progress-work-item:
+    routingPoints:
+      - x: 1011
+        y: 534
+      - x: 852
+        y: 465.375
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e14-dl-p-deps-to-progress-work-item
+    relationshipId: dl-p-deps-to-progress-work-item
+    sourceOccurrenceId: n15-dl-p-deps
+    targetOccurrenceId: n1-progress-work-item
+  e15-dl-p-allocation-to-progress-work-item:
+    routingPoints:
+      - x: 1011
+        y: 628
+      - x: 852
+        y: 490.75
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e15-dl-p-allocation-to-progress-work-item
+    relationshipId: dl-p-allocation-to-progress-work-item
+    sourceOccurrenceId: n16-dl-p-allocation
+    targetOccurrenceId: n1-progress-work-item
+  e16-dl-p-handoff-to-progress-work-item:
+    routingPoints:
+      - x: 1011
+        y: 722
+      - x: 852
+        y: 516.125
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e16-dl-p-handoff-to-progress-work-item
+    relationshipId: dl-p-handoff-to-progress-work-item
+    sourceOccurrenceId: n17-dl-p-handoff
+    targetOccurrenceId: n1-progress-work-item
+  e17-dl-est-p-pivot-to-progress-work-item:
+    routingPoints:
+      - x: 1011
+        y: 816
+      - x: 852
+        y: 541.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e17-dl-est-p-pivot-to-progress-work-item
+    relationshipId: dl-est-p-pivot-to-progress-work-item
+    sourceOccurrenceId: n18-dl-est-p-pivot
+    targetOccurrenceId: n1-progress-work-item

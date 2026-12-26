@@ -1,0 +1,14 @@
+interface:
+  display_name: ArchiMate
+  short_description: Read, explain, and review versioned architecture models
+  default_prompt: Use $archimate to read this architecture model and explain its decisions,
+    relationships, and risks.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,9 @@
+id: dl-p-research
+type: archimate4:process
+label: Trace an experiment run
+properties: {}
+metadata:
+  source: src/subsystems/structree/traceability.ts#traceObjects
+  description: Find the experiment behind a reported run. The run holds a procedure snapshot, verdict
+    and criterion results.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

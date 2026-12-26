@@ -1,0 +1,13 @@
+id: dl-wi-ref-scope
+type: archimate4:association
+sourceId: dl-est-scope
+targetId: progress-work-item
+label: integration:estimates
+properties:
+  directed: true
+metadata:
+  source: src/diagrams/packs/integration.ts#integrationBridges
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: An estimation link can identify a work item as its sizing target. No fraction is assigned.
+  targetType: progress:work_item
+  edgeType: integration:estimates

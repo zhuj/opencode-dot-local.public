@@ -1,0 +1,10 @@
+id: dl-s-wi-complete-to-dl-task-contract
+type: archimate4:access
+sourceId: dl-s-wi-complete
+targetId: dl-task-contract
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/queue/mutations.ts#transitionTask

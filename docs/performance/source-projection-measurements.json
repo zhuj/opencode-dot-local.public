@@ -1,0 +1,5077 @@
+{
+  "schemaVersion": 1,
+  "title": "Studio source projection and persistence: three-run backend comparison",
+  "runtime": {
+    "bun": "1.4.5",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "modelCounts": {
+    "models": 1,
+    "nodes": 469,
+    "edges": 1253,
+    "views": 2
+  },
+  "repetitionsPerBuild": 3,
+  "baseline": {
+    "commit": "8fe637ea0ccbb2d62cb692e879f3c70b96d41ce4",
+    "relevantSourceSha256": "1c3466655341f673b704459873c278dc1a1c1f3e51ba09921e1311f567f1eca5"
+  },
+  "candidate": {
+    "baseCommit": "622ea876c79a1cabca01809141969a29945fdf3d",
+    "description": "Final measured source with SQLite read projection, exact-content syntax caches, independent file/database writes and publication ordering. sourceCommit records the measured implementation; baseCommit is its parent.",
+    "relevantSourceSha256": "d2072320c50d73c268cbf4cffdfe41e088213d3894e1c1c32190c0cbc2db3d21",
+    "sourceCommit": "dd399854ebdf7773e8e9b5a8ba4d51e9da3a78fa"
+  },
+  "sourceFiles": [
+    "src/app/diagram-host.ts",
+    "src/app/diagram-source.ts",
+    "src/diagrams/contracts.ts",
+    "src/diagrams/service.ts",
+    "src/diagrams/snapshot-order.ts",
+    "src/diagrams/dot-local/config.ts",
+    "src/diagrams/dot-local/repository.ts",
+    "src/diagrams/dot-local/source-files.ts",
+    "src/diagrams/dot-local/transaction-preparation.ts",
+    "src/diagrams/dot-local/structured-index.ts",
+    "src/diagrams/dot-local/native-read-index.ts",
+    "src/diagrams/dot-local/projection-reconciliation.ts",
+    "src/diagrams/dot-local/source-inventory.ts",
+    "src/lib/parsed-content-cache.ts",
+    "src/lib/framework.ts",
+    "src/lib/vault/codec.ts",
+    "src/lib/filesystem.ts"
+  ],
+  "harness": {
+    "path": "scripts/benchmark-source-projection.ts",
+    "sha256": "1db3f20740e24d767e5bcf6af41157de53ea27d58b98e73b07bb090fa85995bc"
+  },
+  "methodology": {
+    "coldOpen": "Copy excludes derived databases, caches and recovery directories; timed boundary includes config, native host, model mounts and list.",
+    "restartOpen": "Close and reopen the same disposable copy with derived databases retained; mandatory source verification remains enabled.",
+    "queries": "Direct editor service/repository calls, excluding HTTP serialization and browser rendering. Profile includes snapshot acquisition and composition; profile-composition isolates composition on an existing snapshot. Six operations are submitted together for concurrent-queries.",
+    "save": "One existing node moves by one model unit, including fresh guards, source commit and derived publication. Post-save and restart checksum/revision are asserted.",
+    "configuration": "Core application definitions, disabled embeddings, Bun SQLite, native sync defaults, Studio watcher/verifier defaults, dynamic-view scheduler disabled.",
+    "timing": "Stage durations are inclusive and can overlap/nest. Do not sum them. Cold is a new derived cache, not a flushed OS page cache; modules/JIT persist across runs.",
+    "counts": "Acquisition counts are scoped to each query call chain. Independent background work is reported separately, not claimed absent.",
+    "privacy": "No input paths, IDs, labels, object values, source bytes or geometry are written to this report.",
+    "execution": "Three complete immutable-baseline runs and three final-candidate runs, each batch serial with other benchmark processes paused. The final candidate batch followed the final correctness gate and approved public-export/API-test corrections. Each run copies the same input into its own disposable directory.",
+    "sampleScope": "The first three model query positions are reported separately, with three samples each. Ratios are median baseline divided by median candidate, not paired per-run ratios.",
+    "smallMeasurements": "Sub-millisecond direct source-detail results and approximately one-millisecond source-list results exclude transport. Their large ratios should not be interpreted as browser or network speedups."
+  },
+  "comparisons": [
+    {
+      "scenario": "cold-open",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 2381.9500940000003
+          },
+          {
+            "run": 2,
+            "elapsedMs": 1890.6369379999978
+          },
+          {
+            "run": 3,
+            "elapsedMs": 1711.925295000001
+          }
+        ],
+        "medianMs": 1890.6369379999978,
+        "minMs": 1711.925295000001,
+        "maxMs": 2381.9500940000003
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 2036.1819799999998
+          },
+          {
+            "run": 2,
+            "elapsedMs": 1301.968307
+          },
+          {
+            "run": 3,
+            "elapsedMs": 1187.7073629999995
+          }
+        ],
+        "medianMs": 1301.968307,
+        "minMs": 1187.7073629999995,
+        "maxMs": 2036.1819799999998
+      },
+      "medianSpeedup": 1.4521374505316569,
+      "medianElapsedReductionPercent": 31.13599545043896
+    },
+    {
+      "scenario": "warm-model-1",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 604.2733280000002
+          },
+          {
+            "run": 2,
+            "elapsedMs": 581.3717500000021
+          },
+          {
+            "run": 3,
+            "elapsedMs": 550.7211150000003
+          }
+        ],
+        "medianMs": 581.3717500000021,
+        "minMs": 550.7211150000003,
+        "maxMs": 604.2733280000002
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 62.89833499999986
+          },
+          {
+            "run": 2,
+            "elapsedMs": 36.81203000000005
+          },
+          {
+            "run": 3,
+            "elapsedMs": 35.85105900000053
+          }
+        ],
+        "medianMs": 36.81203000000005,
+        "minMs": 35.85105900000053,
+        "maxMs": 62.89833499999986
+      },
+      "medianSpeedup": 15.792982620083741,
+      "medianElapsedReductionPercent": 93.66807382711666
+    },
+    {
+      "scenario": "warm-model-2",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 549.8803590000002
+          },
+          {
+            "run": 2,
+            "elapsedMs": 585.1954450000012
+          },
+          {
+            "run": 3,
+            "elapsedMs": 578.0339320000021
+          }
+        ],
+        "medianMs": 578.0339320000021,
+        "minMs": 549.8803590000002,
+        "maxMs": 585.1954450000012
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 27.415379999999914
+          },
+          {
+            "run": 2,
+            "elapsedMs": 45.298917000000074
+          },
+          {
+            "run": 3,
+            "elapsedMs": 70.37671599999885
+          }
+        ],
+        "medianMs": 45.298917000000074,
+        "minMs": 27.415379999999914,
+        "maxMs": 70.37671599999885
+      },
+      "medianSpeedup": 12.760436016605015,
+      "medianElapsedReductionPercent": 92.16327718975504
+    },
+    {
+      "scenario": "warm-model-3",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 543.1716470000001
+          },
+          {
+            "run": 2,
+            "elapsedMs": 522.8465479999977
+          },
+          {
+            "run": 3,
+            "elapsedMs": 560.0085290000061
+          }
+        ],
+        "medianMs": 543.1716470000001,
+        "minMs": 522.8465479999977,
+        "maxMs": 560.0085290000061
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 41.48332500000015
+          },
+          {
+            "run": 2,
+            "elapsedMs": 32.13006300000052
+          },
+          {
+            "run": 3,
+            "elapsedMs": 16.377196999999796
+          }
+        ],
+        "medianMs": 32.13006300000052,
+        "minMs": 16.377196999999796,
+        "maxMs": 41.48332500000015
+      },
+      "medianSpeedup": 16.90540248862853,
+      "medianElapsedReductionPercent": 94.08473119363676
+    },
+    {
+      "scenario": "profile",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 526.4614069999998
+          },
+          {
+            "run": 2,
+            "elapsedMs": 530.6242029999994
+          },
+          {
+            "run": 3,
+            "elapsedMs": 593.9916890000022
+          }
+        ],
+        "medianMs": 530.6242029999994,
+        "minMs": 526.4614069999998,
+        "maxMs": 593.9916890000022
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 64.26483900000039
+          },
+          {
+            "run": 2,
+            "elapsedMs": 52.440521000000444
+          },
+          {
+            "run": 3,
+            "elapsedMs": 25.21645399999943
+          }
+        ],
+        "medianMs": 52.440521000000444,
+        "minMs": 25.21645399999943,
+        "maxMs": 64.26483900000039
+      },
+      "medianSpeedup": 10.118591365634886,
+      "medianElapsedReductionPercent": 90.11720145754443
+    },
+    {
+      "scenario": "profile-composition",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 9.195160000000214
+          },
+          {
+            "run": 2,
+            "elapsedMs": 14.446734000001015
+          },
+          {
+            "run": 3,
+            "elapsedMs": 8.091700999997556
+          }
+        ],
+        "medianMs": 9.195160000000214,
+        "minMs": 8.091700999997556,
+        "maxMs": 14.446734000001015
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 9.103092999999717
+          },
+          {
+            "run": 2,
+            "elapsedMs": 8.916110999999546
+          },
+          {
+            "run": 3,
+            "elapsedMs": 8.761559000000489
+          }
+        ],
+        "medianMs": 8.916110999999546,
+        "minMs": 8.761559000000489,
+        "maxMs": 9.103092999999717
+      },
+      "medianSpeedup": 1.0312971653224912,
+      "medianElapsedReductionPercent": 3.0347378403492886
+    },
+    {
+      "scenario": "model-list",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 522.2504479999998
+          },
+          {
+            "run": 2,
+            "elapsedMs": 561.054876000002
+          },
+          {
+            "run": 3,
+            "elapsedMs": 586.5181039999952
+          }
+        ],
+        "medianMs": 561.054876000002,
+        "minMs": 522.2504479999998,
+        "maxMs": 586.5181039999952
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 101.72373000000016
+          },
+          {
+            "run": 2,
+            "elapsedMs": 18.542411000000357
+          },
+          {
+            "run": 3,
+            "elapsedMs": 12.037345000000641
+          }
+        ],
+        "medianMs": 18.542411000000357,
+        "minMs": 12.037345000000641,
+        "maxMs": 101.72373000000016
+      },
+      "medianSpeedup": 30.25792471108483,
+      "medianElapsedReductionPercent": 96.69508067870348
+    },
+    {
+      "scenario": "source-list",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 1792.1868060000006
+          },
+          {
+            "run": 2,
+            "elapsedMs": 1637.5675650000012
+          },
+          {
+            "run": 3,
+            "elapsedMs": 1873.4370350000027
+          }
+        ],
+        "medianMs": 1792.1868060000006,
+        "minMs": 1637.5675650000012,
+        "maxMs": 1873.4370350000027
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 2.9420920000002297
+          },
+          {
+            "run": 2,
+            "elapsedMs": 1.0495370000007824
+          },
+          {
+            "run": 3,
+            "elapsedMs": 1.404751000000033
+          }
+        ],
+        "medianMs": 1.404751000000033,
+        "minMs": 1.0495370000007824,
+        "maxMs": 2.9420920000002297
+      },
+      "medianSpeedup": 1275.8039011895764,
+      "medianElapsedReductionPercent": 99.92161804811323
+    },
+    {
+      "scenario": "source-detail",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 31.194517999999334
+          },
+          {
+            "run": 2,
+            "elapsedMs": 102.88558899999771
+          },
+          {
+            "run": 3,
+            "elapsedMs": 28.15607799999998
+          }
+        ],
+        "medianMs": 31.194517999999334,
+        "minMs": 28.15607799999998,
+        "maxMs": 102.88558899999771
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 0.32520900000008623
+          },
+          {
+            "run": 2,
+            "elapsedMs": 0.10475800000040181
+          },
+          {
+            "run": 3,
+            "elapsedMs": 0.12143199999991339
+          }
+        ],
+        "medianMs": 0.12143199999991339,
+        "minMs": 0.10475800000040181,
+        "maxMs": 0.32520900000008623
+      },
+      "medianSpeedup": 256.88877725823164,
+      "medianElapsedReductionPercent": 99.61072647444043
+    },
+    {
+      "scenario": "source-schema",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 309.6534729999994
+          },
+          {
+            "run": 2,
+            "elapsedMs": 353.14036699999997
+          },
+          {
+            "run": 3,
+            "elapsedMs": 336.3967380000031
+          }
+        ],
+        "medianMs": 336.3967380000031,
+        "minMs": 309.6534729999994,
+        "maxMs": 353.14036699999997
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 6.159808999999768
+          },
+          {
+            "run": 2,
+            "elapsedMs": 5.421548999999686
+          },
+          {
+            "run": 3,
+            "elapsedMs": 5.070961999999781
+          }
+        ],
+        "medianMs": 5.421548999999686,
+        "minMs": 5.070961999999781,
+        "maxMs": 6.159808999999768
+      },
+      "medianSpeedup": 62.04808588837297,
+      "medianElapsedReductionPercent": 98.3883467383683
+    },
+    {
+      "scenario": "concurrent-queries",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 2871.299500000001
+          },
+          {
+            "run": 2,
+            "elapsedMs": 2810.709558999999
+          },
+          {
+            "run": 3,
+            "elapsedMs": 2702.219489999996
+          }
+        ],
+        "medianMs": 2810.709558999999,
+        "minMs": 2702.219489999996,
+        "maxMs": 2871.299500000001
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 165.8328800000004
+          },
+          {
+            "run": 2,
+            "elapsedMs": 130.9598900000001
+          },
+          {
+            "run": 3,
+            "elapsedMs": 55.00006200000098
+          }
+        ],
+        "medianMs": 130.9598900000001,
+        "minMs": 55.00006200000098,
+        "maxMs": 165.8328800000004
+      },
+      "medianSpeedup": 21.46236957743319,
+      "medianElapsedReductionPercent": 95.34068222806368
+    },
+    {
+      "scenario": "save-one-node",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 1501.811162
+          },
+          {
+            "run": 2,
+            "elapsedMs": 1565.7205930000018
+          },
+          {
+            "run": 3,
+            "elapsedMs": 1424.909225000003
+          }
+        ],
+        "medianMs": 1501.811162,
+        "minMs": 1424.909225000003,
+        "maxMs": 1565.7205930000018
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 1210.0502350000002
+          },
+          {
+            "run": 2,
+            "elapsedMs": 1158.8224809999992
+          },
+          {
+            "run": 3,
+            "elapsedMs": 1186.2547539999996
+          }
+        ],
+        "medianMs": 1186.2547539999996,
+        "minMs": 1158.8224809999992,
+        "maxMs": 1210.0502350000002
+      },
+      "medianSpeedup": 1.2660106582805741,
+      "medianElapsedReductionPercent": 21.01172344329668
+    },
+    {
+      "scenario": "read-after-save",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 525.0328569999983
+          },
+          {
+            "run": 2,
+            "elapsedMs": 445.24578400000246
+          },
+          {
+            "run": 3,
+            "elapsedMs": 470.71461100000306
+          }
+        ],
+        "medianMs": 470.71461100000306,
+        "minMs": 445.24578400000246,
+        "maxMs": 525.0328569999983
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 32.79351300000053
+          },
+          {
+            "run": 2,
+            "elapsedMs": 13.611619999999675
+          },
+          {
+            "run": 3,
+            "elapsedMs": 13.752913000000262
+          }
+        ],
+        "medianMs": 13.752913000000262,
+        "minMs": 13.611619999999675,
+        "maxMs": 32.79351300000053
+      },
+      "medianSpeedup": 34.226538843079574,
+      "medianElapsedReductionPercent": 97.07829060780946
+    },
+    {
+      "scenario": "restart-open",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 1467.5291149999994
+          },
+          {
+            "run": 2,
+            "elapsedMs": 1748.4651269999995
+          },
+          {
+            "run": 3,
+            "elapsedMs": 1530.9043669999955
+          }
+        ],
+        "medianMs": 1530.9043669999955,
+        "minMs": 1467.5291149999994,
+        "maxMs": 1748.4651269999995
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 1165.8569159999997
+          },
+          {
+            "run": 2,
+            "elapsedMs": 1181.5729840000004
+          },
+          {
+            "run": 3,
+            "elapsedMs": 1167.390273000001
+          }
+        ],
+        "medianMs": 1167.390273000001,
+        "minMs": 1165.8569159999997,
+        "maxMs": 1181.5729840000004
+      },
+      "medianSpeedup": 1.3113903742454727,
+      "medianElapsedReductionPercent": 23.74505565702627
+    },
+    {
+      "scenario": "read-after-restart",
+      "baseline": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 515.1803199999995
+          },
+          {
+            "run": 2,
+            "elapsedMs": 501.4560590000001
+          },
+          {
+            "run": 3,
+            "elapsedMs": 480.49835899999744
+          }
+        ],
+        "medianMs": 501.4560590000001,
+        "minMs": 480.49835899999744,
+        "maxMs": 515.1803199999995
+      },
+      "candidate": {
+        "samples": [
+          {
+            "run": 1,
+            "elapsedMs": 38.750004000000445
+          },
+          {
+            "run": 2,
+            "elapsedMs": 13.260974000000715
+          },
+          {
+            "run": 3,
+            "elapsedMs": 10.63778000000093
+          }
+        ],
+        "medianMs": 13.260974000000715,
+        "minMs": 10.63778000000093,
+        "maxMs": 38.750004000000445
+      },
+      "medianSpeedup": 37.814421399210424,
+      "medianElapsedReductionPercent": 97.35550627776925
+    }
+  ],
+  "ordinaryQueryAcquisition": {
+    "allCandidateCountsZero": true,
+    "scenarios": [
+      {
+        "scenario": "warm-model-1",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "warm-model-2",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "warm-model-3",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "profile",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "profile-composition",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "model-list",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 4,
+              "diagramFiles.scan": 4,
+              "diagramFiles.withObservation": 1,
+              "diagramFiles.withLock": 1,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "source-list",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 1,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 51,
+              "native.get": 0,
+              "confined.walk": 79,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 1,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 51,
+              "native.get": 0,
+              "confined.walk": 79,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 1,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 51,
+              "native.get": 0,
+              "confined.walk": 79,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "source-detail",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 1,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 1,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 1,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 1,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 1,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 1,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "source-schema",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 1,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 1,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 1,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 1,
+              "native.get": 0,
+              "confined.walk": 29,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "concurrent-queries",
+        "baseline": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 15,
+              "diagramFiles.scan": 12,
+              "diagramFiles.withObservation": 3,
+              "diagramFiles.withLock": 3,
+              "native.scan": 56,
+              "native.get": 0,
+              "confined.walk": 196,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 15,
+              "diagramFiles.scan": 12,
+              "diagramFiles.withObservation": 3,
+              "diagramFiles.withLock": 3,
+              "native.scan": 56,
+              "native.get": 0,
+              "confined.walk": 196,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 15,
+              "diagramFiles.scan": 12,
+              "diagramFiles.withObservation": 3,
+              "diagramFiles.withLock": 3,
+              "native.scan": 56,
+              "native.get": 0,
+              "confined.walk": 196,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "run": 1,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 2,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          },
+          {
+            "run": 3,
+            "counts": {
+              "diagramFiles.read": 0,
+              "diagramFiles.scan": 0,
+              "diagramFiles.withObservation": 0,
+              "diagramFiles.withLock": 0,
+              "native.scan": 0,
+              "native.get": 0,
+              "confined.walk": 0,
+              "confined.readText": 0,
+              "confined.readBytes": 0,
+              "confined.hash": 0
+            }
+          }
+        ]
+      }
+    ],
+    "boundary": "Only acquisition and lease methods called within each completed ordinary query chain are counted here. Startup, writes, reconciliation and separate native framework background indexing still acquire source files."
+  },
+  "inclusiveStages": {
+    "warning": "Each duration is the sum of inclusive method-call durations within one scenario. Calls can nest or overlap; do not sum rows or subtract them as exclusive CPU costs. Synchronous SQLite publication can extend the elapsed duration of a concurrent asynchronous file-commit promise.",
+    "selectedMethodNames": [
+      "diagramFiles.commit",
+      "diagramFiles.withLock",
+      "diagramFiles.withObservation",
+      "index.listNative",
+      "index.publishNative",
+      "index.readModel",
+      "index.readNative",
+      "index.sync",
+      "native.parse",
+      "native.scan",
+      "repository.observe",
+      "repository.parseFile",
+      "repository.prepareTransaction",
+      "repository.project",
+      "repository.syncNativeProjection",
+      "repository.syncProjection"
+    ],
+    "baseline": [
+      {
+        "run": 1,
+        "scenario": "background",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 932.297219,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "background",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 2.39106399999946,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "background",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 130.48694800000885,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "background",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 376.96130099999937,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "background",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 549.4356900000002,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "background",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 102.04458400000112,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "background",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 64.69583799999964,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 3,
+        "durationMs": 1551.466406,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 660.3956999999996,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 143.2836339999999,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "native.parse",
+        "calls": 1407,
+        "durationMs": 560.4601450000034,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "native.scan",
+        "calls": 3,
+        "durationMs": 1444.0395819999999,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 1363.7835060000002,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "repository.parseFile",
+        "calls": 6,
+        "durationMs": 258.33526800000027,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "repository.project",
+        "calls": 2,
+        "durationMs": 191.9118779999999,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "diagramFiles.withLock",
+        "calls": 3,
+        "durationMs": 4406.446428000001,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "diagramFiles.withObservation",
+        "calls": 3,
+        "durationMs": 4406.484977,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "native.parse",
+        "calls": 4555,
+        "durationMs": 1124.9635059999882,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "native.scan",
+        "calls": 56,
+        "durationMs": 5096.404691999995,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "repository.observe",
+        "calls": 3,
+        "durationMs": 2126.797015,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "repository.parseFile",
+        "calls": 9,
+        "durationMs": 313.88880999999856,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "repository.project",
+        "calls": 3,
+        "durationMs": 228.5428120000015,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "model-list",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 521.2885019999994,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "model-list",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 521.2938200000008,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "model-list",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 136.07975300000544,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "model-list",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 338.9425090000004,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "model-list",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 518.332359,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "model-list",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 108.07544899999903,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "model-list",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 65.98499999999967,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "profile",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 515.294825,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "profile",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 515.307264,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "profile",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 116.27366200000779,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "profile",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 347.589156,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "profile",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 508.47259100000065,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "profile",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 90.42761700000119,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "profile",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 64.47260800000004,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-restart",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 515.0713159999996,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-restart",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 515.0766939999994,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-restart",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 113.28870599999573,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-restart",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 335.6190480000005,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-restart",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 512.4548829999985,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-restart",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 105.92864299999928,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-restart",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 65.66669700000057,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-save",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 524.9422409999988,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-save",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 524.9531569999999,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-save",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 115.03734300000542,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-save",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 349.1551720000007,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-save",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 522.1699339999996,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-save",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 97.4109980000012,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-save",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 64.47491600000103,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 3,
+        "durationMs": 980.6697970000005,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 458.8123479999995,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 2.4748190000009345,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "native.parse",
+        "calls": 1407,
+        "durationMs": 365.1903430000075,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "native.scan",
+        "calls": 3,
+        "durationMs": 932.5079639999985,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 962.101729,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "repository.parseFile",
+        "calls": 6,
+        "durationMs": 207.0946039999999,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "repository.project",
+        "calls": 2,
+        "durationMs": 149.77410000000054,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.commit",
+        "calls": 1,
+        "durationMs": 48.74429299999974,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 1498.739966000001,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 125.26734800000122,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 235.97955399999955,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 593.9396849999994,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 974.6257089999999,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.parseFile",
+        "calls": 7,
+        "durationMs": 308.7979349999987,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.prepareTransaction",
+        "calls": 1,
+        "durationMs": 340.5321019999992,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.project",
+        "calls": 3,
+        "durationMs": 210.46970599999804,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "source-detail",
+        "stage": "native.parse",
+        "calls": 45,
+        "durationMs": 9.849866000003203,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "source-detail",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 29.23654499999975,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "source-list",
+        "stage": "native.parse",
+        "calls": 2634,
+        "durationMs": 706.4275690000104,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "source-list",
+        "stage": "native.scan",
+        "calls": 51,
+        "durationMs": 1774.9556169999987,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "source-schema",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 110.68894200000068,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "source-schema",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 305.13713499999994,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-1",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 604.179427,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-1",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 604.185485,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-1",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 127.62303800000791,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-1",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 410.8644680000002,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-1",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 600.967259,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-1",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 109.0152820000003,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-1",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 74.99239799999987,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-2",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 549.8301829999996,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-2",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 549.8360830000006,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-2",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 121.58618500000011,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-2",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 365.3306349999998,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-2",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 544.2865920000004,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-2",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 104.11922299999969,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-2",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 69.09904000000006,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-3",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 543.1204600000001,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-3",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 543.1259790000004,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-3",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 129.64886699999806,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-3",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 341.1246149999997,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-3",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 540.3013019999999,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-3",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 114.99054100000012,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-3",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 78.0217419999999,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "background",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 755.8456750000005,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "background",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 2.0378320000017993,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "background",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 120.82276599997931,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "background",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 275.6246690000007,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "background",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 454.91878799999904,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "background",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 110.24952300000223,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "background",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 63.35923399999956,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 3,
+        "durationMs": 1272.7972010000012,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 541.1588530000008,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 125.24653600000238,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "native.parse",
+        "calls": 1407,
+        "durationMs": 383.0747030000366,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "native.scan",
+        "calls": 3,
+        "durationMs": 1217.8449840000012,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 1118.283184,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "repository.parseFile",
+        "calls": 6,
+        "durationMs": 204.7776980000017,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "repository.project",
+        "calls": 2,
+        "durationMs": 122.20609999999942,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "diagramFiles.withLock",
+        "calls": 3,
+        "durationMs": 4447.662971999998,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "diagramFiles.withObservation",
+        "calls": 3,
+        "durationMs": 4447.687167,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "native.parse",
+        "calls": 4555,
+        "durationMs": 1153.9555320001127,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "native.scan",
+        "calls": 56,
+        "durationMs": 5050.987194999994,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "repository.observe",
+        "calls": 3,
+        "durationMs": 2110.5436160000027,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "repository.parseFile",
+        "calls": 9,
+        "durationMs": 350.29981699999917,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "repository.project",
+        "calls": 3,
+        "durationMs": 192.26320399999895,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "model-list",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 560.1970769999971,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "model-list",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 560.2049079999997,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "model-list",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 173.67531599998256,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "model-list",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 374.8597910000026,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "model-list",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 555.7640539999993,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "model-list",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 115.53200599999764,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "model-list",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 59.41785700000037,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "profile",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 516.6564890000009,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "profile",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 516.6617369999985,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "profile",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 116.84768299998177,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "profile",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 328.49470400000064,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "profile",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 514.0559710000016,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "profile",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 104.22955399999773,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "profile",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 76.53067699999883,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-restart",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 501.3860539999987,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-restart",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 501.3944270000029,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-restart",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 112.41344600001321,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-restart",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 332.44900600000256,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-restart",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 498.0795939999989,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-restart",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 100.035735999998,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-restart",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 60.282366000003094,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-save",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 445.15169199999946,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-save",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 445.16531300000133,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-save",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 123.28438700000333,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-save",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 255.44923199999903,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-save",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 434.3031310000006,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-save",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 114.95845899999404,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-save",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 58.963049000001774,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 3,
+        "durationMs": 1177.7162400000016,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 577.4872570000007,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 2.0183819999983825,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "native.parse",
+        "calls": 1407,
+        "durationMs": 405.6346369999046,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "native.scan",
+        "calls": 3,
+        "durationMs": 1166.563356999999,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 1157.091166000002,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "repository.parseFile",
+        "calls": 6,
+        "durationMs": 249.49876199999198,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "repository.project",
+        "calls": 2,
+        "durationMs": 146.4790150000008,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.commit",
+        "calls": 1,
+        "durationMs": 20.2310690000013,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 1565.3145120000008,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 125.41647199999716,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 273.9036319999177,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 745.2353350000012,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 1113.0218170000007,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.parseFile",
+        "calls": 7,
+        "durationMs": 311.57214900000326,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.prepareTransaction",
+        "calls": 1,
+        "durationMs": 303.9960719999981,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.project",
+        "calls": 3,
+        "durationMs": 190.4896039999985,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "source-detail",
+        "stage": "native.parse",
+        "calls": 45,
+        "durationMs": 12.068690999993123,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "source-detail",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 84.91787300000215,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "source-list",
+        "stage": "native.parse",
+        "calls": 2634,
+        "durationMs": 617.5203859999965,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "source-list",
+        "stage": "native.scan",
+        "calls": 51,
+        "durationMs": 1625.0077709999932,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "source-schema",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 119.32289400000445,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "source-schema",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 349.3060340000011,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-1",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 581.3118700000014,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-1",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 581.3170579999969,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-1",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 126.10950800000865,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-1",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 377.22525999999925,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-1",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 573.9065499999997,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-1",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 121.33852000000115,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-1",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 68.67198499999722,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-2",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 585.1396310000018,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-2",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 585.147101999999,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-2",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 131.38672799999404,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-2",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 370.243602999999,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-2",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 580.3873280000007,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-2",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 126.40481999999975,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-2",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 76.58505399999922,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-3",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 522.7144289999997,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-3",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 522.7507340000011,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-3",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 137.29220299998633,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-3",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 334.6451870000019,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-3",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 515.8065860000024,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-3",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 111.28133800000069,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-3",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 59.861573000001954,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "background",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 851.0297470000005,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "background",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 2.325113999999303,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "background",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 117.84411899995757,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "background",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 342.4245179999998,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "background",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 528.3043539999999,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "background",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 113.65509100000781,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "background",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 66.28290399999969,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 3,
+        "durationMs": 1200.1964619999999,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 567.8506159999997,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 101.33608200000162,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "native.parse",
+        "calls": 1407,
+        "durationMs": 364.31490599996323,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "native.scan",
+        "calls": 3,
+        "durationMs": 1021.106495,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 1059.9456409999984,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "repository.parseFile",
+        "calls": 6,
+        "durationMs": 219.9421889999976,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "repository.project",
+        "calls": 2,
+        "durationMs": 123.45674900000449,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "diagramFiles.withLock",
+        "calls": 3,
+        "durationMs": 4182.030504999995,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "diagramFiles.withObservation",
+        "calls": 3,
+        "durationMs": 4182.054259999997,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "native.parse",
+        "calls": 4555,
+        "durationMs": 1154.5371130003987,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "native.scan",
+        "calls": 56,
+        "durationMs": 4855.337180999981,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "repository.observe",
+        "calls": 3,
+        "durationMs": 2038.6154769999994,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "repository.parseFile",
+        "calls": 9,
+        "durationMs": 328.7828590000063,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "repository.project",
+        "calls": 3,
+        "durationMs": 175.51607800000056,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "model-list",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 585.4620060000016,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "model-list",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 585.4680950000038,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "model-list",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 134.35845300000074,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "model-list",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 400.87384100000054,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "model-list",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 582.1934829999955,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "model-list",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 111.40831600000092,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "model-list",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 63.552870000006806,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "profile",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 584.3184489999985,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "profile",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 584.326261000002,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "profile",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 135.5044389999457,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "profile",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 401.7010569999984,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "profile",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 580.6678229999961,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "profile",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 106.49401999999827,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "profile",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 66.08813000000373,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-restart",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 480.394011999997,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-restart",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 480.42296599999827,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-restart",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 104.67344899995078,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-restart",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 297.90883299999405,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-restart",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 466.8415129999994,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-restart",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 100.2318809999997,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-restart",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 63.3935119999951,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-save",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 470.6183669999955,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-save",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 470.653578999998,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-save",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 105.27435100002185,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-save",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 301.0883130000002,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-save",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 464.61767800000234,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-save",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 97.08926399999473,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-save",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 60.84651199999644,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 3,
+        "durationMs": 1022.1478610000049,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 509.0071889999963,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 2.0996260000028997,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "native.parse",
+        "calls": 1407,
+        "durationMs": 378.44900199989934,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "native.scan",
+        "calls": 3,
+        "durationMs": 1000.654770000001,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 999.0977960000018,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "repository.parseFile",
+        "calls": 6,
+        "durationMs": 219.55411500000628,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "repository.project",
+        "calls": 2,
+        "durationMs": 128.57430999999633,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.commit",
+        "calls": 1,
+        "durationMs": 25.434758000003058,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 1424.6722779999982,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 101.90431199999875,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 232.2871299999024,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 634.3821869999956,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 1005.8192560000025,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.parseFile",
+        "calls": 7,
+        "durationMs": 305.22830499998963,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.prepareTransaction",
+        "calls": 1,
+        "durationMs": 283.4044139999969,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.project",
+        "calls": 3,
+        "durationMs": 189.85396100000798,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "source-detail",
+        "stage": "native.parse",
+        "calls": 45,
+        "durationMs": 11.800276999972994,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "source-detail",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 26.885559000002104,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "source-list",
+        "stage": "native.parse",
+        "calls": 2634,
+        "durationMs": 716.4890470000391,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "source-list",
+        "stage": "native.scan",
+        "calls": 51,
+        "durationMs": 1862.4751760000072,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "source-schema",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 129.49314000009326,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "source-schema",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 332.82043200000044,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-1",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 550.682116,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-1",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 550.6899880000019,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-1",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 104.42550500001016,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-1",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 316.29827999999907,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-1",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 533.6335719999988,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-1",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 99.97282199999609,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-1",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 111.37219600000026,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-2",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 577.9889340000045,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-2",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 577.9988389999999,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-2",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 120.08100500000364,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-2",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 382.84454099999857,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-2",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 574.008931999997,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-2",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 112.82489300000816,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-2",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 68.3430720000033,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-3",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 559.8856449999948,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-3",
+        "stage": "diagramFiles.withObservation",
+        "calls": 1,
+        "durationMs": 559.8946480000013,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-3",
+        "stage": "native.parse",
+        "calls": 469,
+        "durationMs": 131.07000099986908,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-3",
+        "stage": "native.scan",
+        "calls": 1,
+        "durationMs": 370.39584599999944,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-3",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 554.9097959999999,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-3",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 120.22299900000507,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-3",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 57.83716099999583,
+        "errors": 0
+      }
+    ],
+    "candidate": [
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 2,
+        "durationMs": 1027.7907670000002,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "index.publishNative",
+        "calls": 1,
+        "durationMs": 19.941294999999627,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 29.972581999999875,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 172.95041900000024,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 471.234446999997,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 1071.467677,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 772.3267600000001,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 131.22661300000027,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 107.70284199999969,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "repository.syncNativeProjection",
+        "calls": 1,
+        "durationMs": 35.44150300000001,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "cold-open",
+        "stage": "repository.syncProjection",
+        "calls": 1,
+        "durationMs": 191.99436400000013,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "index.listNative",
+        "calls": 1,
+        "durationMs": 0.8638980000000629,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "index.readModel",
+        "calls": 3,
+        "durationMs": 148.4118440000002,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "concurrent-queries",
+        "stage": "index.readNative",
+        "calls": 1,
+        "durationMs": 0.10590000000001965,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "model-list",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 101.5023070000002,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "profile",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 51.28648999999996,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-restart",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 38.65648299999975,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "read-after-save",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 32.67024700000002,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 2,
+        "durationMs": 657.3876989999999,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "index.publishNative",
+        "calls": 1,
+        "durationMs": 15.830954999999449,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 34.86703699999998,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 25.130898000000343,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 274.6280339999839,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 687.1875140000002,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 563.0189440000004,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 92.57066899999882,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 63.278910999999425,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "repository.syncNativeProjection",
+        "calls": 1,
+        "durationMs": 30.2609539999994,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "restart-open",
+        "stage": "repository.syncProjection",
+        "calls": 1,
+        "durationMs": 39.24225800000022,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.commit",
+        "calls": 1,
+        "durationMs": 203.39757499999996,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 1206.9669589999999,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "index.publishNative",
+        "calls": 2,
+        "durationMs": 26.825262000000293,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 148.68528500000048,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 89.73419400001103,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 472.6163280000005,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 673.9641820000002,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.parseFile",
+        "calls": 7,
+        "durationMs": 83.63730900000064,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.prepareTransaction",
+        "calls": 1,
+        "durationMs": 305.542183,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.project",
+        "calls": 3,
+        "durationMs": 187.91836899999998,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.syncNativeProjection",
+        "calls": 2,
+        "durationMs": 53.96827200000007,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "save-one-node",
+        "stage": "repository.syncProjection",
+        "calls": 1,
+        "durationMs": 163.44486999999936,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "source-detail",
+        "stage": "index.readNative",
+        "calls": 1,
+        "durationMs": 0.22495799999978772,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "source-list",
+        "stage": "index.listNative",
+        "calls": 1,
+        "durationMs": 2.38479499999994,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-1",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 62.61370699999998,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-2",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 27.351983999999902,
+        "errors": 0
+      },
+      {
+        "run": 1,
+        "scenario": "warm-model-3",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 41.42763100000002,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 2,
+        "durationMs": 758.3579519999994,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "index.publishNative",
+        "calls": 1,
+        "durationMs": 17.246463000000404,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 35.354921000000104,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 151.55262199999925,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 273.9712359999912,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 691.753522,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 542.0832699999992,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 104.04020900000069,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 62.7911180000001,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "repository.syncNativeProjection",
+        "calls": 1,
+        "durationMs": 31.401307999999517,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "cold-open",
+        "stage": "repository.syncProjection",
+        "calls": 1,
+        "durationMs": 169.25482899999952,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "index.listNative",
+        "calls": 1,
+        "durationMs": 1.221176000000014,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "index.readModel",
+        "calls": 3,
+        "durationMs": 113.47933600000033,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "concurrent-queries",
+        "stage": "index.readNative",
+        "calls": 1,
+        "durationMs": 0.09764699999959703,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "model-list",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 18.37706199999957,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "profile",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 42.53517300000021,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-restart",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 13.181784999998854,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "read-after-save",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 13.515905000000203,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 2,
+        "durationMs": 670.611730999999,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "index.publishNative",
+        "calls": 1,
+        "durationMs": 13.70819499999925,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 13.755325999998604,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 40.06625499999973,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 260.8798080000088,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 652.7051100000008,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 516.1450239999995,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 96.3385449999987,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 60.71521300000131,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "repository.syncNativeProjection",
+        "calls": 1,
+        "durationMs": 27.282278000000588,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "restart-open",
+        "stage": "repository.syncProjection",
+        "calls": 1,
+        "durationMs": 54.461231999999654,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.commit",
+        "calls": 1,
+        "durationMs": 186.77354099999866,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 1158.4431710000008,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "index.publishNative",
+        "calls": 2,
+        "durationMs": 25.703244000001177,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 134.036564,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 76.4125860000122,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 494.95274900000004,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 682.8088480000006,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.parseFile",
+        "calls": 7,
+        "durationMs": 90.50229899999977,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.prepareTransaction",
+        "calls": 1,
+        "durationMs": 277.7988859999996,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.project",
+        "calls": 3,
+        "durationMs": 169.1218490000001,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.syncNativeProjection",
+        "calls": 2,
+        "durationMs": 52.10946300000069,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "save-one-node",
+        "stage": "repository.syncProjection",
+        "calls": 1,
+        "durationMs": 148.01167899999928,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "source-detail",
+        "stage": "index.readNative",
+        "calls": 1,
+        "durationMs": 0.08121200000005047,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "source-list",
+        "stage": "index.listNative",
+        "calls": 1,
+        "durationMs": 0.9584409999997661,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-1",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 36.70351799999935,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-2",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 45.19993799999975,
+        "errors": 0
+      },
+      {
+        "run": 2,
+        "scenario": "warm-model-3",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 31.970492999999806,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 2,
+        "durationMs": 732.0627490000006,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "index.publishNative",
+        "calls": 1,
+        "durationMs": 15.052286000000095,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 14.340185000000929,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 121.47481200000038,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 251.85589699999764,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 648.2608070000006,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 556.9893190000003,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 107.20355699999891,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 67.62516900000082,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "repository.syncNativeProjection",
+        "calls": 1,
+        "durationMs": 28.636233999999604,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "cold-open",
+        "stage": "repository.syncProjection",
+        "calls": 1,
+        "durationMs": 135.84858899999927,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "index.listNative",
+        "calls": 1,
+        "durationMs": 0.734494000000268,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "index.readModel",
+        "calls": 3,
+        "durationMs": 39.51810000000114,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "concurrent-queries",
+        "stage": "index.readNative",
+        "calls": 1,
+        "durationMs": 0.08207399999992049,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "model-list",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 11.897494000000734,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "profile",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 15.398606999999174,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-restart",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 10.5768079999998,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "read-after-save",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 13.641905000000406,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "diagramFiles.withLock",
+        "calls": 2,
+        "durationMs": 643.1913519999998,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "index.publishNative",
+        "calls": 1,
+        "durationMs": 14.848168000000442,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 14.701556999998502,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 24.093494999999166,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 261.0534489999973,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 728.8025199999993,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "repository.observe",
+        "calls": 1,
+        "durationMs": 570.1251760000014,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "repository.parseFile",
+        "calls": 3,
+        "durationMs": 95.04225499999666,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "repository.project",
+        "calls": 1,
+        "durationMs": 64.83808700000009,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "repository.syncNativeProjection",
+        "calls": 1,
+        "durationMs": 27.981557999999495,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "restart-open",
+        "stage": "repository.syncProjection",
+        "calls": 1,
+        "durationMs": 37.90207999999984,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.commit",
+        "calls": 1,
+        "durationMs": 182.60561100000086,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "diagramFiles.withLock",
+        "calls": 1,
+        "durationMs": 1186.018419,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "index.publishNative",
+        "calls": 2,
+        "durationMs": 25.296673999999257,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "index.sync",
+        "calls": 1,
+        "durationMs": 136.9364340000011,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "native.parse",
+        "calls": 938,
+        "durationMs": 83.21318600003906,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "native.scan",
+        "calls": 2,
+        "durationMs": 533.0677169999999,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.observe",
+        "calls": 2,
+        "durationMs": 726.2119089999997,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.parseFile",
+        "calls": 7,
+        "durationMs": 84.16518200000246,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.prepareTransaction",
+        "calls": 1,
+        "durationMs": 270.8623520000001,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.project",
+        "calls": 3,
+        "durationMs": 169.37120700000196,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.syncNativeProjection",
+        "calls": 2,
+        "durationMs": 50.19643200000064,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "save-one-node",
+        "stage": "repository.syncProjection",
+        "calls": 1,
+        "durationMs": 150.87984200000028,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "source-detail",
+        "stage": "index.readNative",
+        "calls": 1,
+        "durationMs": 0.08401600000070175,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "source-list",
+        "stage": "index.listNative",
+        "calls": 1,
+        "durationMs": 1.3585020000009536,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-1",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 35.802937000000384,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-2",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 70.22550799999954,
+        "errors": 0
+      },
+      {
+        "run": 3,
+        "scenario": "warm-model-3",
+        "stage": "index.readModel",
+        "calls": 1,
+        "durationMs": 16.28631999999925,
+        "errors": 0
+      }
+    ]
+  },
+  "validation": {
+    "sameModelCountsEveryRun": true,
+    "saveAdvancesExactlyOneRevision": true,
+    "savedChecksumMatchesImmediateReadAndRestart": true,
+    "instrumentedMethodErrors": 0,
+    "privacy": "Aggregate counts, fixed code paths, hashes and timings only. No input paths, private IDs, labels, authored values or geometry."
+  }
+}

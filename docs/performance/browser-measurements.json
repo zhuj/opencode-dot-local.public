@@ -1,0 +1,2059 @@
+{
+  "baselineCommit": "290ae72142fc429d1175b455e356202ea93f85bf",
+  "fixture": {
+    "nodes": 469,
+    "edges": 1253,
+    "approximateWidth": 43000,
+    "approximateHeight": 34000
+  },
+  "environment": {
+    "viewport": {
+      "width": 1600,
+      "height": 1100
+    },
+    "browserArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--no-zygote",
+      "--disable-gpu"
+    ],
+    "browserVersion": "158.0.8127.0",
+    "bunVersion": "1.4.5",
+    "cameraPolicy": "50% zoom centered on highest-degree node",
+    "wheelDelta": 12,
+    "settlingFloorMs": 120
+  },
+  "method": {
+    "repetitions": 3,
+    "runOrder": "Three baseline runs, then final candidate runs after implementation and validation; CPU-heavy work is serial. The two groups are not interleaved.",
+    "fixtureIsolation": "A fresh source-only copy per run; embeddings disabled. No original source edits.",
+    "caches": "Cold application cache per repetition; operating-system cache not flushed.",
+    "gestureValidity": "Verified blank marquee start and overlay, zero persistent operations, unchanged source checksum.",
+    "timing": "Wall times include trusted input delivery and a shared settling floor; main-thread timings overlap and are not additive.",
+    "uncertainty": "Three observations describe this environment and are not confidence intervals or a desktop GPU prediction."
+  },
+  "summary": [
+    {
+      "scenario": "cold-load",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 5494.679354999999,
+          "min": 5055.638143999997,
+          "max": 5512.623374999996
+        },
+        "startupMs": {
+          "median": 2446.1830959999934,
+          "min": 2357.9676980000004,
+          "max": 2832.4350270000004
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 5222.819406999988,
+          "min": 5076.666704000003,
+          "max": 5641.751792000001
+        },
+        "startupMs": {
+          "median": 2503.7744819999934,
+          "min": 2457.4420739999987,
+          "max": 2887.571086
+        }
+      },
+      "wallTimeRatio": 1.0520523354944353,
+      "wallTimeReductionPercent": 4.94769449563288
+    },
+    {
+      "scenario": "warm-reload",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 4847.728010999999,
+          "min": 4779.878908000001,
+          "max": 5186.689119000002
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 5000.925274000001,
+          "min": 4919.777971999996,
+          "max": 5881.3449180000025
+        }
+      },
+      "wallTimeRatio": 0.9693662163287101,
+      "wallTimeReductionPercent": -3.1601868473722394
+    },
+    {
+      "scenario": "open-all-view",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 4320.348394999999,
+          "min": 3822.7493400000094,
+          "max": 5239.593481999997
+        },
+        "ScriptMs": {
+          "median": 480.21400000000006,
+          "min": 446.92499999999995,
+          "max": 498.53499999999997
+        },
+        "LayoutMs": {
+          "median": 368.676,
+          "min": 317.784,
+          "max": 386.0109999999999
+        },
+        "TaskMs": {
+          "median": 1708.115,
+          "min": 1508.316,
+          "max": 1902.091
+        },
+        "blockingMs": {
+          "median": 833,
+          "min": 799,
+          "max": 988
+        },
+        "rafP95Ms": {
+          "median": 0.20000000018626451,
+          "min": 0.19999999972060323,
+          "max": 0.2999999998137355
+        },
+        "longTaskCount": {
+          "median": 8,
+          "min": 8,
+          "max": 8
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 4297.901727999997,
+          "min": 4271.379988000002,
+          "max": 4566.191965000005
+        },
+        "ScriptMs": {
+          "median": 399.609,
+          "min": 351.97,
+          "max": 432.261
+        },
+        "LayoutMs": {
+          "median": 291.715,
+          "min": 275.814,
+          "max": 338.94899999999996
+        },
+        "TaskMs": {
+          "median": 1377.322,
+          "min": 1308.382,
+          "max": 1500.3500000000001
+        },
+        "blockingMs": {
+          "median": 805,
+          "min": 732,
+          "max": 931
+        },
+        "rafP95Ms": {
+          "median": 0.10000000149011612,
+          "min": 0.10000000149011612,
+          "max": 0.10000000149011612
+        },
+        "longTaskCount": {
+          "median": 6,
+          "min": 5,
+          "max": 6
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "wallTimeRatio": 1.0052227036401895,
+      "wallTimeReductionPercent": 0.5195568724499123
+    },
+    {
+      "scenario": "reopen-saved-view",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 2716.3638170000013,
+          "min": 2715.8146549999947,
+          "max": 2747.9821260000026
+        },
+        "ScriptMs": {
+          "median": 448.542,
+          "min": 447.451,
+          "max": 470.02900000000005
+        },
+        "LayoutMs": {
+          "median": 301.0280000000001,
+          "min": 282.72799999999995,
+          "max": 402.015
+        },
+        "TaskMs": {
+          "median": 1394.234,
+          "min": 1347.4379999999999,
+          "max": 1433.3220000000003
+        },
+        "blockingMs": {
+          "median": 797,
+          "min": 734,
+          "max": 896
+        },
+        "rafP95Ms": {
+          "median": 0.900000000372529,
+          "min": 0.5,
+          "max": 68.89999999990687
+        },
+        "longTaskCount": {
+          "median": 8,
+          "min": 7,
+          "max": 8
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 2481.913864000002,
+          "min": 2447.894373000003,
+          "max": 2535.3686460000026
+        },
+        "ScriptMs": {
+          "median": 334.3590000000001,
+          "min": 326.753,
+          "max": 391.726
+        },
+        "LayoutMs": {
+          "median": 225.175,
+          "min": 207.467,
+          "max": 330.91800000000006
+        },
+        "TaskMs": {
+          "median": 1107.8190000000002,
+          "min": 1031.2880000000005,
+          "max": 1251.02
+        },
+        "blockingMs": {
+          "median": 687,
+          "min": 615,
+          "max": 787
+        },
+        "rafP95Ms": {
+          "median": 0.10000000149011612,
+          "min": 0.10000000149011612,
+          "max": 0.900000000372529
+        },
+        "longTaskCount": {
+          "median": 5,
+          "min": 5,
+          "max": 6
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "wallTimeRatio": 1.0944633721583494,
+      "wallTimeReductionPercent": 8.631021792173991
+    },
+    {
+      "scenario": "wheel-zoom-30",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 8081.4954080000025,
+          "min": 7581.748262000001,
+          "max": 8081.525510000007
+        },
+        "ScriptMs": {
+          "median": 2206.1510000000003,
+          "min": 2043.735,
+          "max": 2210.834
+        },
+        "LayoutMs": {
+          "median": 1503.889,
+          "min": 1391.33,
+          "max": 1554.8059999999998
+        },
+        "TaskMs": {
+          "median": 6013.362999999999,
+          "min": 5578.808999999999,
+          "max": 6018.852
+        },
+        "blockingMs": {
+          "median": 4121,
+          "min": 3687,
+          "max": 4130
+        },
+        "rafP95Ms": {
+          "median": 80.29999999981374,
+          "min": 71.20000000018626,
+          "max": 88.10000000009313
+        },
+        "longTaskCount": {
+          "median": 30,
+          "min": 30,
+          "max": 30
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 3251.8274630000087,
+          "min": 2981.5842239999984,
+          "max": 3265.3087950000045
+        },
+        "ScriptMs": {
+          "median": 566.4850000000001,
+          "min": 557.9730000000001,
+          "max": 681.7669999999998
+        },
+        "LayoutMs": {
+          "median": 89.75,
+          "min": 89.28599999999997,
+          "max": 102.99999999999999
+        },
+        "TaskMs": {
+          "median": 890.6479999999997,
+          "min": 817.8740000000007,
+          "max": 927.9869999999999
+        },
+        "blockingMs": {
+          "median": 0,
+          "min": 0,
+          "max": 19
+        },
+        "rafP95Ms": {
+          "median": 22.5,
+          "min": 21,
+          "max": 28.40000000037253
+        },
+        "longTaskCount": {
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "wallTimeRatio": 2.485216543606016,
+      "wallTimeReductionPercent": 59.7620576535752
+    },
+    {
+      "scenario": "pan-30",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 3829.882510999996,
+          "min": 3648.283036000008,
+          "max": 3899.283697000006
+        },
+        "ScriptMs": {
+          "median": 2237.686,
+          "min": 2157.6180000000004,
+          "max": 2261.794
+        },
+        "LayoutMs": {
+          "median": 95.2329999999999,
+          "min": 78.17100000000022,
+          "max": 120.07600000000008
+        },
+        "TaskMs": {
+          "median": 3758.0279999999993,
+          "min": 3494.4200000000014,
+          "max": 3808.8260000000014
+        },
+        "blockingMs": {
+          "median": 2044,
+          "min": 1873,
+          "max": 2131
+        },
+        "rafP95Ms": {
+          "median": 77.6000000005588,
+          "min": 73.5,
+          "max": 85.1999999997206
+        },
+        "longTaskCount": {
+          "median": 31,
+          "min": 31,
+          "max": 32
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 1068.863836000004,
+          "min": 1031.158327000001,
+          "max": 1081.9104789999983
+        },
+        "ScriptMs": {
+          "median": 602.9580000000001,
+          "min": 564.8729999999999,
+          "max": 636.914
+        },
+        "LayoutMs": {
+          "median": 12.129999999999864,
+          "min": 11.471000000000009,
+          "max": 12.583999999999929
+        },
+        "TaskMs": {
+          "median": 861.9669999999999,
+          "min": 844.9800000000005,
+          "max": 890.0100000000002
+        },
+        "blockingMs": {
+          "median": 0,
+          "min": 0,
+          "max": 10
+        },
+        "rafP95Ms": {
+          "median": 23.40000000037253,
+          "min": 20.699999999254942,
+          "max": 24.199999999254942
+        },
+        "longTaskCount": {
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "wallTimeRatio": 3.5831341486231945,
+      "wallTimeReductionPercent": 72.0914719203509
+    },
+    {
+      "scenario": "marquee-30",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 8447.877101999999,
+          "min": 7498.499617000009,
+          "max": 8530.829847
+        },
+        "ScriptMs": {
+          "median": 3373.901,
+          "min": 2906.2269999999994,
+          "max": 3435.2540000000004
+        },
+        "LayoutMs": {
+          "median": 153.1509999999998,
+          "min": 141.51200000000009,
+          "max": 153.9830000000002
+        },
+        "TaskMs": {
+          "median": 8034.732000000002,
+          "min": 7150.590000000001,
+          "max": 8071.063000000002
+        },
+        "blockingMs": {
+          "median": 5289,
+          "min": 4536,
+          "max": 5340
+        },
+        "rafP95Ms": {
+          "median": 95.10000000009313,
+          "min": 80.79999999981374,
+          "max": 100.59999999962747
+        },
+        "longTaskCount": {
+          "median": 45,
+          "min": 42,
+          "max": 45
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 1612.080163999999,
+          "min": 1565.3061589999998,
+          "max": 1746.5789689999947
+        },
+        "ScriptMs": {
+          "median": 805.987,
+          "min": 693.1789999999997,
+          "max": 881.2830000000002
+        },
+        "LayoutMs": {
+          "median": 45.381000000000114,
+          "min": 45.06999999999994,
+          "max": 46.523000000000096
+        },
+        "TaskMs": {
+          "median": 1334.1070000000004,
+          "min": 1131.851000000001,
+          "max": 1354.9589999999992
+        },
+        "blockingMs": {
+          "median": 172,
+          "min": 162,
+          "max": 177
+        },
+        "rafP95Ms": {
+          "median": 26.299999998882413,
+          "min": 20.899999998509884,
+          "max": 26.300000000745058
+        },
+        "longTaskCount": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "wallTimeRatio": 5.240357949097626,
+      "wallTimeReductionPercent": 80.91733408836706
+    },
+    {
+      "scenario": "layout-dialog-preview",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 747.6791550000053,
+          "min": 685.3171849999926,
+          "max": 958.2785349999976
+        },
+        "ScriptMs": {
+          "median": 16.792000000000584,
+          "min": 12.482000000000326,
+          "max": 27.623000000000175
+        },
+        "LayoutMs": {
+          "median": 145.42800000000034,
+          "min": 141.48899999999998,
+          "max": 222.57799999999995
+        },
+        "TaskMs": {
+          "median": 459.73800000000153,
+          "min": 423.97800000000177,
+          "max": 709.8650000000007
+        },
+        "blockingMs": {
+          "median": 240,
+          "min": 231,
+          "max": 399
+        },
+        "rafP95Ms": {
+          "median": 0.3000000002793968,
+          "min": 0.2999999998137355,
+          "max": 1
+        },
+        "longTaskCount": {
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "workerStarts": {
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 481.6653240000014,
+          "min": 406.39890000000014,
+          "max": 514.9351719999977
+        },
+        "ScriptMs": {
+          "median": 20.75199999999988,
+          "min": 20.33700000000005,
+          "max": 29.792000000000485
+        },
+        "LayoutMs": {
+          "median": 21.541000000000032,
+          "min": 16.372000000000053,
+          "max": 27.961000000000126
+        },
+        "TaskMs": {
+          "median": 195.00299999999982,
+          "min": 166.11499999999955,
+          "max": 215.55699999999865
+        },
+        "blockingMs": {
+          "median": 25,
+          "min": 21,
+          "max": 43
+        },
+        "rafP95Ms": {
+          "median": 0.30000000074505806,
+          "min": 0.2000000011175871,
+          "max": 3.900000000372529
+        },
+        "longTaskCount": {
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "workerStarts": {
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "wallTimeRatio": 1.5522793893296813,
+      "wallTimeReductionPercent": 35.57860737738528
+    },
+    {
+      "scenario": "layout-preview-reopen",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 715.0372270000225,
+          "min": 669.1406370000041,
+          "max": 798.3932249999998
+        },
+        "ScriptMs": {
+          "median": 16.96499999999901,
+          "min": 15.337999999999852,
+          "max": 18.620999999999555
+        },
+        "LayoutMs": {
+          "median": 130.49500000000026,
+          "min": 127.4740000000003,
+          "max": 201.6429999999998
+        },
+        "TaskMs": {
+          "median": 547.0620000000004,
+          "min": 509.7379999999987,
+          "max": 638.3810000000026
+        },
+        "blockingMs": {
+          "median": 224,
+          "min": 224,
+          "max": 303
+        },
+        "rafP95Ms": {
+          "median": 0.5,
+          "min": 0.39999999990686774,
+          "max": 1.2999999998137355
+        },
+        "longTaskCount": {
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "workerStarts": {
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 300.91990099998657,
+          "min": 247.99667700000282,
+          "max": 309.5749949999881
+        },
+        "ScriptMs": {
+          "median": 5.973999999999258,
+          "min": 4.09299999999968,
+          "max": 6.0669999999998225
+        },
+        "LayoutMs": {
+          "median": 13.571,
+          "min": 12.433000000000138,
+          "max": 15.591999999999828
+        },
+        "TaskMs": {
+          "median": 132.9089999999997,
+          "min": 107.95300000000019,
+          "max": 140.06899999999865
+        },
+        "blockingMs": {
+          "median": 21,
+          "min": 10,
+          "max": 26
+        },
+        "rafP95Ms": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "longTaskCount": {
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "wallTimeRatio": 2.3761712822046106,
+      "wallTimeReductionPercent": 57.91549172026856
+    },
+    {
+      "scenario": "layout-apply",
+      "nPerBuild": 3,
+      "baseline": {
+        "wallMs": {
+          "median": 4148.802039000002,
+          "min": 4131.762888000005,
+          "max": 4739.491585000011
+        },
+        "ScriptMs": {
+          "median": 159.99499999999856,
+          "min": 158.3939999999995,
+          "max": 186.79299999999978
+        },
+        "LayoutMs": {
+          "median": 430.5340000000006,
+          "min": 421.7810000000002,
+          "max": 592.619
+        },
+        "TaskMs": {
+          "median": 1501.9610000000014,
+          "min": 1439.2700000000004,
+          "max": 1963.073999999999
+        },
+        "blockingMs": {
+          "median": 896,
+          "min": 863,
+          "max": 1215
+        },
+        "rafP95Ms": {
+          "median": 0.10000000055879354,
+          "min": 0.10000000009313226,
+          "max": 0.19999999972060323
+        },
+        "longTaskCount": {
+          "median": 5,
+          "min": 5,
+          "max": 7
+        },
+        "workerStarts": {
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "candidate": {
+        "wallMs": {
+          "median": 3394.6637489999994,
+          "min": 3316.7479779999994,
+          "max": 3415.336785000007
+        },
+        "ScriptMs": {
+          "median": 188.03200000000064,
+          "min": 171.66599999999966,
+          "max": 194.7589999999999
+        },
+        "LayoutMs": {
+          "median": 66.20599999999999,
+          "min": 63.40299999999988,
+          "max": 68.554
+        },
+        "TaskMs": {
+          "median": 692.0889999999993,
+          "min": 681.4719999999994,
+          "max": 719.6509999999989
+        },
+        "blockingMs": {
+          "median": 302,
+          "min": 282,
+          "max": 311
+        },
+        "rafP95Ms": {
+          "median": 0.10000000149011612,
+          "min": 0.10000000149011612,
+          "max": 0.10000000149011612
+        },
+        "longTaskCount": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "workerStarts": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "wallTimeRatio": 1.2221540469868795,
+      "wallTimeReductionPercent": 18.177254130490518
+    }
+  ],
+  "builds": {
+    "baseline": {
+      "bundleSha256": "4839718304160db6f03afa325568d590eb941ebb80b51022d1417b21461064f8",
+      "stylesheetSha256": "f77d42d3471c483c9e49e2b81fa9b6cab79ca3f0ecda09c53cc3536c8077c708",
+      "stylesheetHashCapture": "Read afterward from the preserved immutable baseline distribution.",
+      "runs": [
+        {
+          "run": 1,
+          "samples": [
+            {
+              "name": "cold-load",
+              "wallMs": 5494.679354999999,
+              "startupMs": 2832.4350270000004,
+              "modelNodes": 469,
+              "domNodes": 469,
+              "domEdges": 1253,
+              "domElements": 27950
+            },
+            {
+              "name": "warm-reload",
+              "wallMs": 4779.878908000001
+            },
+            {
+              "name": "open-all-view",
+              "wallMs": 4320.348394999999,
+              "TaskMs": 1708.115,
+              "ScriptMs": 446.92499999999995,
+              "LayoutMs": 386.0109999999999,
+              "RecalcStyleMs": 59.141,
+              "layoutCount": 13,
+              "blockingMs": 833,
+              "activeDom": {
+                "elements": 27915,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.19999999972060323,
+              "frameIntervalP95Ms": 33.30000000000018,
+              "longTaskCount": 8,
+              "maxLongTaskMs": 323
+            },
+            {
+              "name": "reopen-saved-view",
+              "wallMs": 2716.3638170000013,
+              "TaskMs": 1347.4379999999999,
+              "ScriptMs": 447.451,
+              "LayoutMs": 301.0280000000001,
+              "RecalcStyleMs": 110.61800000000001,
+              "layoutCount": 12,
+              "blockingMs": 797,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.900000000372529,
+              "frameIntervalP95Ms": 133.29999999999927,
+              "longTaskCount": 7,
+              "maxLongTaskMs": 375
+            },
+            {
+              "name": "wheel-zoom-30",
+              "wallMs": 7581.748262000001,
+              "TaskMs": 5578.808999999999,
+              "ScriptMs": 2043.735,
+              "LayoutMs": 1391.33,
+              "RecalcStyleMs": 33.569999999999986,
+              "layoutCount": 30,
+              "blockingMs": 3687,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 71.20000000018626,
+              "frameIntervalP95Ms": 166.70000000000073,
+              "longTaskCount": 30,
+              "maxLongTaskMs": 250
+            },
+            {
+              "name": "pan-30",
+              "wallMs": 3829.882510999996,
+              "TaskMs": 3758.0279999999993,
+              "ScriptMs": 2261.794,
+              "LayoutMs": 120.07600000000008,
+              "RecalcStyleMs": 64.407,
+              "layoutCount": 90,
+              "blockingMs": 2044,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 85.1999999997206,
+              "frameIntervalP95Ms": 133.40000000000146,
+              "longTaskCount": 32,
+              "maxLongTaskMs": 181
+            },
+            {
+              "name": "marquee-30",
+              "wallMs": 8530.829847,
+              "TaskMs": 8071.063000000002,
+              "ScriptMs": 3435.2540000000004,
+              "LayoutMs": 141.51200000000009,
+              "RecalcStyleMs": 37.72200000000004,
+              "layoutCount": 111,
+              "blockingMs": 5289,
+              "activeDom": {
+                "elements": 28012,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 95.10000000009313,
+              "frameIntervalP95Ms": 200,
+              "longTaskCount": 45,
+              "maxLongTaskMs": 513
+            },
+            {
+              "name": "layout-dialog-preview",
+              "wallMs": 958.2785349999976,
+              "TaskMs": 709.8650000000007,
+              "ScriptMs": 27.623000000000175,
+              "LayoutMs": 222.57799999999995,
+              "RecalcStyleMs": 116.80699999999999,
+              "layoutCount": 7,
+              "blockingMs": 399,
+              "activeDom": {
+                "elements": 30512,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 196.10000000009313,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "details": {
+                "applyEnabledMs": 636.0983369999958,
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 1,
+              "frameIntervalP95Ms": 66.69999999999709,
+              "longTaskCount": 2,
+              "maxLongTaskMs": 438
+            },
+            {
+              "name": "layout-preview-reopen",
+              "wallMs": 798.3932249999998,
+              "TaskMs": 638.3810000000026,
+              "ScriptMs": 18.620999999999555,
+              "LayoutMs": 201.6429999999998,
+              "RecalcStyleMs": 72.29699999999994,
+              "layoutCount": 7,
+              "blockingMs": 303,
+              "activeDom": {
+                "elements": 30512,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 196.10000000009313,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "rafP95Ms": 0.5,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 353
+            },
+            {
+              "name": "layout-apply",
+              "wallMs": 4131.762888000005,
+              "TaskMs": 1501.9610000000014,
+              "ScriptMs": 159.99499999999856,
+              "LayoutMs": 430.5340000000006,
+              "RecalcStyleMs": 107.60199999999998,
+              "layoutCount": 9,
+              "blockingMs": 896,
+              "activeDom": {
+                "elements": 28131,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 241.5,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "details": {
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.10000000009313226,
+              "frameIntervalP95Ms": 16.80000000000291,
+              "longTaskCount": 5,
+              "maxLongTaskMs": 340
+            }
+          ],
+          "browserErrors": 0
+        },
+        {
+          "run": 2,
+          "samples": [
+            {
+              "name": "cold-load",
+              "wallMs": 5055.638143999997,
+              "startupMs": 2357.9676980000004,
+              "modelNodes": 469,
+              "domNodes": 469,
+              "domEdges": 1253,
+              "domElements": 27950
+            },
+            {
+              "name": "warm-reload",
+              "wallMs": 5186.689119000002
+            },
+            {
+              "name": "open-all-view",
+              "wallMs": 5239.593481999997,
+              "TaskMs": 1902.091,
+              "ScriptMs": 498.53499999999997,
+              "LayoutMs": 368.676,
+              "RecalcStyleMs": 84.62700000000001,
+              "layoutCount": 13,
+              "blockingMs": 988,
+              "activeDom": {
+                "elements": 27915,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.2999999998137355,
+              "frameIntervalP95Ms": 33.29999999999927,
+              "longTaskCount": 8,
+              "maxLongTaskMs": 376
+            },
+            {
+              "name": "reopen-saved-view",
+              "wallMs": 2715.8146549999947,
+              "TaskMs": 1433.3220000000003,
+              "ScriptMs": 470.02900000000005,
+              "LayoutMs": 402.015,
+              "RecalcStyleMs": 56.69099999999999,
+              "layoutCount": 12,
+              "blockingMs": 896,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 68.89999999990687,
+              "frameIntervalP95Ms": 150,
+              "longTaskCount": 8,
+              "maxLongTaskMs": 328
+            },
+            {
+              "name": "wheel-zoom-30",
+              "wallMs": 8081.4954080000025,
+              "TaskMs": 6013.362999999999,
+              "ScriptMs": 2206.1510000000003,
+              "LayoutMs": 1554.8059999999998,
+              "RecalcStyleMs": 37.33100000000003,
+              "layoutCount": 30,
+              "blockingMs": 4130,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 88.10000000009313,
+              "frameIntervalP95Ms": 200,
+              "longTaskCount": 30,
+              "maxLongTaskMs": 318
+            },
+            {
+              "name": "pan-30",
+              "wallMs": 3648.283036000008,
+              "TaskMs": 3494.4200000000014,
+              "ScriptMs": 2157.6180000000004,
+              "LayoutMs": 78.17100000000022,
+              "RecalcStyleMs": 65.81499999999996,
+              "layoutCount": 90,
+              "blockingMs": 1873,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 73.5,
+              "frameIntervalP95Ms": 133.40000000000146,
+              "longTaskCount": 31,
+              "maxLongTaskMs": 146
+            },
+            {
+              "name": "marquee-30",
+              "wallMs": 7498.499617000009,
+              "TaskMs": 7150.590000000001,
+              "ScriptMs": 2906.2269999999994,
+              "LayoutMs": 153.1509999999998,
+              "RecalcStyleMs": 33.95600000000004,
+              "layoutCount": 105,
+              "blockingMs": 4536,
+              "activeDom": {
+                "elements": 28012,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 80.79999999981374,
+              "frameIntervalP95Ms": 200,
+              "longTaskCount": 42,
+              "maxLongTaskMs": 449
+            },
+            {
+              "name": "layout-dialog-preview",
+              "wallMs": 747.6791550000053,
+              "TaskMs": 459.73800000000153,
+              "ScriptMs": 16.792000000000584,
+              "LayoutMs": 145.42800000000034,
+              "RecalcStyleMs": 76.85799999999998,
+              "layoutCount": 7,
+              "blockingMs": 240,
+              "activeDom": {
+                "elements": 30512,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 179.59999999962747,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "details": {
+                "applyEnabledMs": 425.92045900000085,
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.3000000002793968,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 290
+            },
+            {
+              "name": "layout-preview-reopen",
+              "wallMs": 669.1406370000041,
+              "TaskMs": 509.7379999999987,
+              "ScriptMs": 15.337999999999852,
+              "LayoutMs": 127.4740000000003,
+              "RecalcStyleMs": 65.41299999999994,
+              "layoutCount": 6,
+              "blockingMs": 224,
+              "activeDom": {
+                "elements": 30512,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 145.60000000009313,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "rafP95Ms": 0.39999999990686774,
+              "frameIntervalP95Ms": 283.3000000000029,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 274
+            },
+            {
+              "name": "layout-apply",
+              "wallMs": 4739.491585000011,
+              "TaskMs": 1963.073999999999,
+              "ScriptMs": 186.79299999999978,
+              "LayoutMs": 592.619,
+              "RecalcStyleMs": 197.70199999999994,
+              "layoutCount": 10,
+              "blockingMs": 1215,
+              "activeDom": {
+                "elements": 28131,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 531.8000000002794,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "details": {
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.19999999972060323,
+              "frameIntervalP95Ms": 16.80000000000291,
+              "longTaskCount": 7,
+              "maxLongTaskMs": 604
+            }
+          ],
+          "browserErrors": 0
+        },
+        {
+          "run": 3,
+          "samples": [
+            {
+              "name": "cold-load",
+              "wallMs": 5512.623374999996,
+              "startupMs": 2446.1830959999934,
+              "modelNodes": 469,
+              "domNodes": 469,
+              "domEdges": 1253,
+              "domElements": 27950
+            },
+            {
+              "name": "warm-reload",
+              "wallMs": 4847.728010999999
+            },
+            {
+              "name": "open-all-view",
+              "wallMs": 3822.7493400000094,
+              "TaskMs": 1508.316,
+              "ScriptMs": 480.21400000000006,
+              "LayoutMs": 317.784,
+              "RecalcStyleMs": 60.095,
+              "layoutCount": 11,
+              "blockingMs": 799,
+              "activeDom": {
+                "elements": 27915,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.20000000018626451,
+              "frameIntervalP95Ms": 16.800000000000182,
+              "longTaskCount": 8,
+              "maxLongTaskMs": 317
+            },
+            {
+              "name": "reopen-saved-view",
+              "wallMs": 2747.9821260000026,
+              "TaskMs": 1394.234,
+              "ScriptMs": 448.542,
+              "LayoutMs": 282.72799999999995,
+              "RecalcStyleMs": 66.766,
+              "layoutCount": 12,
+              "blockingMs": 734,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.5,
+              "frameIntervalP95Ms": 66.70000000000073,
+              "longTaskCount": 8,
+              "maxLongTaskMs": 325
+            },
+            {
+              "name": "wheel-zoom-30",
+              "wallMs": 8081.525510000007,
+              "TaskMs": 6018.852,
+              "ScriptMs": 2210.834,
+              "LayoutMs": 1503.889,
+              "RecalcStyleMs": 36.914,
+              "layoutCount": 30,
+              "blockingMs": 4121,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 80.29999999981374,
+              "frameIntervalP95Ms": 200,
+              "longTaskCount": 30,
+              "maxLongTaskMs": 353
+            },
+            {
+              "name": "pan-30",
+              "wallMs": 3899.283697000006,
+              "TaskMs": 3808.8260000000014,
+              "ScriptMs": 2237.686,
+              "LayoutMs": 95.2329999999999,
+              "RecalcStyleMs": 70.21499999999997,
+              "layoutCount": 90,
+              "blockingMs": 2131,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 77.6000000005588,
+              "frameIntervalP95Ms": 166.59999999999854,
+              "longTaskCount": 31,
+              "maxLongTaskMs": 193
+            },
+            {
+              "name": "marquee-30",
+              "wallMs": 8447.877101999999,
+              "TaskMs": 8034.732000000002,
+              "ScriptMs": 3373.901,
+              "LayoutMs": 153.9830000000002,
+              "RecalcStyleMs": 39.916000000000004,
+              "layoutCount": 108,
+              "blockingMs": 5340,
+              "activeDom": {
+                "elements": 28012,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 100.59999999962747,
+              "frameIntervalP95Ms": 250,
+              "longTaskCount": 45,
+              "maxLongTaskMs": 535
+            },
+            {
+              "name": "layout-dialog-preview",
+              "wallMs": 685.3171849999926,
+              "TaskMs": 423.97800000000177,
+              "ScriptMs": 12.482000000000326,
+              "LayoutMs": 141.48899999999998,
+              "RecalcStyleMs": 73.558,
+              "layoutCount": 7,
+              "blockingMs": 231,
+              "activeDom": {
+                "elements": 30512,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 148.1000000005588,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "details": {
+                "applyEnabledMs": 383.8185020000092,
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.2999999998137355,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 281
+            },
+            {
+              "name": "layout-preview-reopen",
+              "wallMs": 715.0372270000225,
+              "TaskMs": 547.0620000000004,
+              "ScriptMs": 16.96499999999901,
+              "LayoutMs": 130.49500000000026,
+              "RecalcStyleMs": 67.03999999999999,
+              "layoutCount": 6,
+              "blockingMs": 224,
+              "activeDom": {
+                "elements": 30512,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 197.29999999981374,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "rafP95Ms": 1.2999999998137355,
+              "frameIntervalP95Ms": 283.3000000000029,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 274
+            },
+            {
+              "name": "layout-apply",
+              "wallMs": 4148.802039000002,
+              "TaskMs": 1439.2700000000004,
+              "ScriptMs": 158.3939999999995,
+              "LayoutMs": 421.7810000000002,
+              "RecalcStyleMs": 104.53899999999993,
+              "layoutCount": 9,
+              "blockingMs": 863,
+              "activeDom": {
+                "elements": 28131,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 289.70000000018626,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "details": {
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.10000000055879354,
+              "frameIntervalP95Ms": 16.80000000000291,
+              "longTaskCount": 5,
+              "maxLongTaskMs": 333
+            }
+          ],
+          "browserErrors": 0
+        }
+      ]
+    },
+    "candidate": {
+      "bundleSha256": "a559cabc4c6c0631c79d93d6fe131e7c0169a9d8b70ff16cf796ee4ed9ac57c4",
+      "stylesheetSha256": "d2d78c260643f5bbdd183937ccb08458a9016b4a8fd3a334d97cd60538d65f95",
+      "stylesheetHashCapture": "Recorded by the harness before the runs.",
+      "runs": [
+        {
+          "run": 1,
+          "samples": [
+            {
+              "name": "cold-load",
+              "wallMs": 5641.751792000001,
+              "startupMs": 2887.571086,
+              "modelNodes": 469,
+              "domNodes": 469,
+              "domEdges": 1253,
+              "domElements": 27950
+            },
+            {
+              "name": "warm-reload",
+              "wallMs": 5000.925274000001
+            },
+            {
+              "name": "open-all-view",
+              "wallMs": 4271.379988000002,
+              "TaskMs": 1308.382,
+              "ScriptMs": 351.97,
+              "LayoutMs": 291.715,
+              "RecalcStyleMs": 92.333,
+              "layoutCount": 11,
+              "blockingMs": 732,
+              "activeDom": {
+                "elements": 27915,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.10000000149011612,
+              "frameIntervalP95Ms": 16.800000000000182,
+              "longTaskCount": 5,
+              "maxLongTaskMs": 345
+            },
+            {
+              "name": "reopen-saved-view",
+              "wallMs": 2535.3686460000026,
+              "TaskMs": 1251.02,
+              "ScriptMs": 326.753,
+              "LayoutMs": 330.91800000000006,
+              "RecalcStyleMs": 126.61800000000001,
+              "layoutCount": 10,
+              "blockingMs": 787,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.10000000149011612,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 6,
+              "maxLongTaskMs": 388
+            },
+            {
+              "name": "wheel-zoom-30",
+              "wallMs": 2981.5842239999984,
+              "TaskMs": 817.8740000000007,
+              "ScriptMs": 566.4850000000001,
+              "LayoutMs": 89.28599999999997,
+              "RecalcStyleMs": 5.757000000000012,
+              "layoutCount": 30,
+              "blockingMs": 0,
+              "activeDom": {
+                "elements": 5721,
+                "nodes": 8,
+                "edges": 164
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 22.5,
+              "frameIntervalP95Ms": 16.799999999999272,
+              "longTaskCount": 0,
+              "maxLongTaskMs": 0
+            },
+            {
+              "name": "pan-30",
+              "wallMs": 1031.158327000001,
+              "TaskMs": 861.9669999999999,
+              "ScriptMs": 564.8729999999999,
+              "LayoutMs": 11.471000000000009,
+              "RecalcStyleMs": 13.514999999999944,
+              "layoutCount": 32,
+              "blockingMs": 0,
+              "activeDom": {
+                "elements": 6019,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 20.699999999254942,
+              "frameIntervalP95Ms": 33.400000000001455,
+              "longTaskCount": 0,
+              "maxLongTaskMs": 0
+            },
+            {
+              "name": "marquee-30",
+              "wallMs": 1612.080163999999,
+              "TaskMs": 1334.1070000000004,
+              "ScriptMs": 805.987,
+              "LayoutMs": 46.523000000000096,
+              "RecalcStyleMs": 58.26900000000001,
+              "layoutCount": 94,
+              "blockingMs": 177,
+              "activeDom": {
+                "elements": 6081,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 26.300000000745058,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 2,
+              "maxLongTaskMs": 222
+            },
+            {
+              "name": "layout-dialog-preview",
+              "wallMs": 406.39890000000014,
+              "TaskMs": 166.11499999999955,
+              "ScriptMs": 20.75199999999988,
+              "LayoutMs": 16.372000000000053,
+              "RecalcStyleMs": 18.23700000000006,
+              "layoutCount": 6,
+              "blockingMs": 21,
+              "activeDom": {
+                "elements": 8588,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 114.20000000111759,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "details": {
+                "applyEnabledMs": 150.42712899999606,
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 3.900000000372529,
+              "frameIntervalP95Ms": 50.10000000000218,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 71
+            },
+            {
+              "name": "layout-preview-reopen",
+              "wallMs": 247.99667700000282,
+              "TaskMs": 107.95300000000019,
+              "ScriptMs": 4.09299999999968,
+              "LayoutMs": 12.433000000000138,
+              "RecalcStyleMs": 15.642000000000046,
+              "layoutCount": 4,
+              "blockingMs": 10,
+              "activeDom": {
+                "elements": 8588,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0,
+              "frameIntervalP95Ms": 49.89999999999782,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 60
+            },
+            {
+              "name": "layout-apply",
+              "wallMs": 3316.7479779999994,
+              "TaskMs": 681.4719999999994,
+              "ScriptMs": 194.7589999999999,
+              "LayoutMs": 63.40299999999988,
+              "RecalcStyleMs": 74.35499999999995,
+              "layoutCount": 7,
+              "blockingMs": 311,
+              "activeDom": {
+                "elements": 4316,
+                "nodes": 5,
+                "edges": 10
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "details": {
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.10000000149011612,
+              "frameIntervalP95Ms": 16.799999999999272,
+              "longTaskCount": 4,
+              "maxLongTaskMs": 279
+            }
+          ],
+          "browserErrors": 0
+        },
+        {
+          "run": 2,
+          "samples": [
+            {
+              "name": "cold-load",
+              "wallMs": 5076.666704000003,
+              "startupMs": 2457.4420739999987,
+              "modelNodes": 469,
+              "domNodes": 469,
+              "domEdges": 1253,
+              "domElements": 27950
+            },
+            {
+              "name": "warm-reload",
+              "wallMs": 5881.3449180000025
+            },
+            {
+              "name": "open-all-view",
+              "wallMs": 4297.901727999997,
+              "TaskMs": 1500.3500000000001,
+              "ScriptMs": 432.261,
+              "LayoutMs": 338.94899999999996,
+              "RecalcStyleMs": 146.66299999999998,
+              "layoutCount": 11,
+              "blockingMs": 931,
+              "activeDom": {
+                "elements": 27915,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.10000000149011612,
+              "frameIntervalP95Ms": 16.800000000000182,
+              "longTaskCount": 6,
+              "maxLongTaskMs": 632
+            },
+            {
+              "name": "reopen-saved-view",
+              "wallMs": 2481.913864000002,
+              "TaskMs": 1031.2880000000005,
+              "ScriptMs": 334.3590000000001,
+              "LayoutMs": 225.175,
+              "RecalcStyleMs": 114.90100000000002,
+              "layoutCount": 10,
+              "blockingMs": 615,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.900000000372529,
+              "frameIntervalP95Ms": 49.899999999999636,
+              "longTaskCount": 5,
+              "maxLongTaskMs": 365
+            },
+            {
+              "name": "wheel-zoom-30",
+              "wallMs": 3251.8274630000087,
+              "TaskMs": 890.6479999999997,
+              "ScriptMs": 557.9730000000001,
+              "LayoutMs": 102.99999999999999,
+              "RecalcStyleMs": 6.7269999999999275,
+              "layoutCount": 30,
+              "blockingMs": 0,
+              "activeDom": {
+                "elements": 5721,
+                "nodes": 8,
+                "edges": 164
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 21,
+              "frameIntervalP95Ms": 16.700000000000728,
+              "longTaskCount": 0,
+              "maxLongTaskMs": 0
+            },
+            {
+              "name": "pan-30",
+              "wallMs": 1081.9104789999983,
+              "TaskMs": 890.0100000000002,
+              "ScriptMs": 602.9580000000001,
+              "LayoutMs": 12.583999999999929,
+              "RecalcStyleMs": 12.904000000000027,
+              "layoutCount": 32,
+              "blockingMs": 10,
+              "activeDom": {
+                "elements": 6019,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 23.40000000037253,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 60
+            },
+            {
+              "name": "marquee-30",
+              "wallMs": 1565.3061589999998,
+              "TaskMs": 1131.851000000001,
+              "ScriptMs": 693.1789999999997,
+              "LayoutMs": 45.06999999999994,
+              "RecalcStyleMs": 56.88899999999997,
+              "layoutCount": 89,
+              "blockingMs": 162,
+              "activeDom": {
+                "elements": 6081,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 20.899999998509884,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 2,
+              "maxLongTaskMs": 210
+            },
+            {
+              "name": "layout-dialog-preview",
+              "wallMs": 514.9351719999977,
+              "TaskMs": 215.55699999999865,
+              "ScriptMs": 20.33700000000005,
+              "LayoutMs": 27.961000000000126,
+              "RecalcStyleMs": 25.03500000000003,
+              "layoutCount": 7,
+              "blockingMs": 43,
+              "activeDom": {
+                "elements": 8588,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 177.89999999850988,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "details": {
+                "applyEnabledMs": 163.52099800000724,
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.30000000074505806,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 93
+            },
+            {
+              "name": "layout-preview-reopen",
+              "wallMs": 309.5749949999881,
+              "TaskMs": 140.06899999999865,
+              "ScriptMs": 6.0669999999998225,
+              "LayoutMs": 13.571,
+              "RecalcStyleMs": 17.444000000000017,
+              "layoutCount": 4,
+              "blockingMs": 21,
+              "activeDom": {
+                "elements": 8588,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0,
+              "frameIntervalP95Ms": 66.70000000000073,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 71
+            },
+            {
+              "name": "layout-apply",
+              "wallMs": 3394.6637489999994,
+              "TaskMs": 692.0889999999993,
+              "ScriptMs": 171.66599999999966,
+              "LayoutMs": 66.20599999999999,
+              "RecalcStyleMs": 82.88499999999999,
+              "layoutCount": 7,
+              "blockingMs": 282,
+              "activeDom": {
+                "elements": 4316,
+                "nodes": 5,
+                "edges": 10
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "details": {
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.10000000149011612,
+              "frameIntervalP95Ms": 16.799999999999272,
+              "longTaskCount": 4,
+              "maxLongTaskMs": 258
+            }
+          ],
+          "browserErrors": 0
+        },
+        {
+          "run": 3,
+          "samples": [
+            {
+              "name": "cold-load",
+              "wallMs": 5222.819406999988,
+              "startupMs": 2503.7744819999934,
+              "modelNodes": 469,
+              "domNodes": 469,
+              "domEdges": 1253,
+              "domElements": 27950
+            },
+            {
+              "name": "warm-reload",
+              "wallMs": 4919.777971999996
+            },
+            {
+              "name": "open-all-view",
+              "wallMs": 4566.191965000005,
+              "TaskMs": 1377.322,
+              "ScriptMs": 399.609,
+              "LayoutMs": 275.814,
+              "RecalcStyleMs": 113.271,
+              "layoutCount": 11,
+              "blockingMs": 805,
+              "activeDom": {
+                "elements": 27915,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.10000000149011612,
+              "frameIntervalP95Ms": 16.800000000000182,
+              "longTaskCount": 6,
+              "maxLongTaskMs": 425
+            },
+            {
+              "name": "reopen-saved-view",
+              "wallMs": 2447.894373000003,
+              "TaskMs": 1107.8190000000002,
+              "ScriptMs": 391.726,
+              "LayoutMs": 207.467,
+              "RecalcStyleMs": 105.71900000000001,
+              "layoutCount": 10,
+              "blockingMs": 687,
+              "activeDom": {
+                "elements": 27950,
+                "nodes": 469,
+                "edges": 1253
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0.10000000149011612,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 5,
+              "maxLongTaskMs": 431
+            },
+            {
+              "name": "wheel-zoom-30",
+              "wallMs": 3265.3087950000045,
+              "TaskMs": 927.9869999999999,
+              "ScriptMs": 681.7669999999998,
+              "LayoutMs": 89.75,
+              "RecalcStyleMs": 6.603999999999943,
+              "layoutCount": 30,
+              "blockingMs": 19,
+              "activeDom": {
+                "elements": 5721,
+                "nodes": 8,
+                "edges": 164
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 28.40000000037253,
+              "frameIntervalP95Ms": 16.799999999999272,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 69
+            },
+            {
+              "name": "pan-30",
+              "wallMs": 1068.863836000004,
+              "TaskMs": 844.9800000000005,
+              "ScriptMs": 636.914,
+              "LayoutMs": 12.129999999999864,
+              "RecalcStyleMs": 14.689000000000064,
+              "layoutCount": 32,
+              "blockingMs": 0,
+              "activeDom": {
+                "elements": 6019,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 24.199999999254942,
+              "frameIntervalP95Ms": 49.89999999999782,
+              "longTaskCount": 0,
+              "maxLongTaskMs": 0
+            },
+            {
+              "name": "marquee-30",
+              "wallMs": 1746.5789689999947,
+              "TaskMs": 1354.9589999999992,
+              "ScriptMs": 881.2830000000002,
+              "LayoutMs": 45.381000000000114,
+              "RecalcStyleMs": 55.240999999999985,
+              "layoutCount": 97,
+              "blockingMs": 172,
+              "activeDom": {
+                "elements": 6081,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 26.299999998882413,
+              "frameIntervalP95Ms": 50,
+              "longTaskCount": 2,
+              "maxLongTaskMs": 210
+            },
+            {
+              "name": "layout-dialog-preview",
+              "wallMs": 481.6653240000014,
+              "TaskMs": 195.00299999999982,
+              "ScriptMs": 29.792000000000485,
+              "LayoutMs": 21.541000000000032,
+              "RecalcStyleMs": 20.155999999999953,
+              "layoutCount": 7,
+              "blockingMs": 25,
+              "activeDom": {
+                "elements": 8588,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 1,
+              "workerPlans": [
+                {
+                  "durationMs": 176.5,
+                  "nodeCount": 469,
+                  "edgeCount": 0
+                }
+              ],
+              "details": {
+                "applyEnabledMs": 153.9173199999932,
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.2000000011175871,
+              "frameIntervalP95Ms": 33.29999999999927,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 75
+            },
+            {
+              "name": "layout-preview-reopen",
+              "wallMs": 300.91990099998657,
+              "TaskMs": 132.9089999999997,
+              "ScriptMs": 5.973999999999258,
+              "LayoutMs": 15.591999999999828,
+              "RecalcStyleMs": 17.986999999999973,
+              "layoutCount": 4,
+              "blockingMs": 26,
+              "activeDom": {
+                "elements": 8588,
+                "nodes": 10,
+                "edges": 190
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "rafP95Ms": 0,
+              "frameIntervalP95Ms": 66.70000000000073,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 76
+            },
+            {
+              "name": "layout-apply",
+              "wallMs": 3415.336785000007,
+              "TaskMs": 719.6509999999989,
+              "ScriptMs": 188.03200000000064,
+              "LayoutMs": 68.554,
+              "RecalcStyleMs": 89.96000000000004,
+              "layoutCount": 7,
+              "blockingMs": 302,
+              "activeDom": {
+                "elements": 4316,
+                "nodes": 5,
+                "edges": 10
+              },
+              "workerStarts": 0,
+              "workerPlans": [],
+              "details": {
+                "algorithm": "layered"
+              },
+              "rafP95Ms": 0.10000000149011612,
+              "frameIntervalP95Ms": 16.799999999999272,
+              "longTaskCount": 4,
+              "maxLongTaskMs": 278
+            }
+          ],
+          "browserErrors": 0
+        }
+      ]
+    }
+  }
+}

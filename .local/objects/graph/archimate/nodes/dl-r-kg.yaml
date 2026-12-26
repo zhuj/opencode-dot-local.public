@@ -1,0 +1,10 @@
+id: dl-r-kg
+type: archimate4:role
+label: Graph editor
+properties: {}
+metadata:
+  description: "Software responsibility: Attach observations and typed links to eligible records
+    through guarded source edits, not a new graph database."
+  source: src/subsystems/index.ts#knowledgeGraphSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Responsibility inferred from implementation, not an access-control role.

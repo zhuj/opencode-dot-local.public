@@ -1,0 +1,280 @@
+id: dl-pi
+name: 04.1 | PI work, objectives and outcomes
+viewTypeId: archimate4:application
+parentViewId: dl-safe
+nodes:
+  n-1-dl-p-safe:
+    x: 755
+    y: 303.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-safe
+    entityId: dl-p-safe
+  n-2-dl-safe_pi:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-dl-safe_pi
+    entityId: dl-safe_pi
+  n-3-dl-safe_iteration:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-dl-safe_iteration
+    entityId: dl-safe_iteration
+  n-4-dl-safe_assignment:
+    x: 1245
+    y: 250
+    width: 267
+    height: 74
+    id: n-4-dl-safe_assignment
+    entityId: dl-safe_assignment
+  n-5-dl-safe_risk:
+    x: 1245
+    y: 357
+    width: 267
+    height: 74
+    id: n-5-dl-safe_risk
+    entityId: dl-safe_risk
+  n-6-dl-safe_objective:
+    x: 1245
+    y: 464
+    width: 267
+    height: 74
+    id: n-6-dl-safe_objective
+    entityId: dl-safe_objective
+  n-7-dl-safe_observation:
+    x: 1245
+    y: 571
+    width: 267
+    height: 74
+    id: n-7-dl-safe_observation
+    entityId: dl-safe_observation
+  n-8-dl-p-allocation:
+    x: 755
+    y: 819
+    width: 250
+    height: 74
+    id: n-8-dl-p-allocation
+    entityId: dl-p-allocation
+  n-9-dl-safe_assignment:
+    x: 1245
+    y: 712
+    width: 267
+    height: 74
+    id: n-9-dl-safe_assignment
+    entityId: dl-safe_assignment
+  n-10-dl-feature:
+    x: 1245
+    y: 819
+    width: 267
+    height: 74
+    id: n-10-dl-feature
+    entityId: dl-feature
+  n-11-progress-work-item:
+    x: 1245
+    y: 926
+    width: 267
+    height: 74
+    id: n-11-progress-work-item
+    entityId: progress-work-item
+  n-12-dl-p-observation:
+    x: 755
+    y: 1120.5
+    width: 250
+    height: 74
+    id: n-12-dl-p-observation
+    entityId: dl-p-observation
+  n-13-dl-safe_objective:
+    x: 1245
+    y: 1067
+    width: 267
+    height: 74
+    id: n-13-dl-safe_objective
+    entityId: dl-safe_objective
+  n-14-dl-safe_observation:
+    x: 1245
+    y: 1174
+    width: 267
+    height: 74
+    id: n-14-dl-safe_observation
+    entityId: dl-safe_observation
+  n-15-dl-c-safe:
+    x: 28
+    y: 819
+    width: 204
+    height: 74
+    id: n-15-dl-c-safe
+    entityId: dl-c-safe
+  n-16-dl-r-safe:
+    x: 342
+    y: 819
+    width: 204
+    height: 74
+    id: n-16-dl-r-safe
+    entityId: dl-r-safe
+edges:
+  e-dl-p-safe-to-dl-safe_pi:
+    routingPoints:
+      - x: 1037
+        y: 310.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-safe-to-dl-safe_pi
+    relationshipId: dl-p-safe-to-dl-safe_pi
+    sourceOccurrenceId: n-1-dl-p-safe
+    targetOccurrenceId: n-2-dl-safe_pi
+  e-dl-p-safe-to-dl-safe_iteration:
+    routingPoints:
+      - x: 1037
+        y: 322.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-safe-to-dl-safe_iteration
+    relationshipId: dl-p-safe-to-dl-safe_iteration
+    sourceOccurrenceId: n-1-dl-p-safe
+    targetOccurrenceId: n-3-dl-safe_iteration
+  e-dl-p-safe-to-dl-safe_assignment:
+    routingPoints:
+      - x: 1037
+        y: 334.5
+      - x: 1169
+        y: 287
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-safe-to-dl-safe_assignment
+    relationshipId: dl-p-safe-to-dl-safe_assignment
+    sourceOccurrenceId: n-1-dl-p-safe
+    targetOccurrenceId: n-4-dl-safe_assignment
+  e-dl-p-safe-to-dl-safe_risk:
+    routingPoints:
+      - x: 1037
+        y: 346.5
+      - x: 1169
+        y: 394
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-safe-to-dl-safe_risk
+    relationshipId: dl-p-safe-to-dl-safe_risk
+    sourceOccurrenceId: n-1-dl-p-safe
+    targetOccurrenceId: n-5-dl-safe_risk
+  e-dl-p-safe-to-dl-safe_objective:
+    routingPoints:
+      - x: 1037
+        y: 358.5
+      - x: 1169
+        y: 501
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-safe-to-dl-safe_objective
+    relationshipId: dl-p-safe-to-dl-safe_objective
+    sourceOccurrenceId: n-1-dl-p-safe
+    targetOccurrenceId: n-6-dl-safe_objective
+  e-dl-p-safe-to-dl-safe_observation:
+    routingPoints:
+      - x: 1037
+        y: 370.5
+      - x: 1169
+        y: 608
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-safe-to-dl-safe_observation
+    relationshipId: dl-p-safe-to-dl-safe_observation
+    sourceOccurrenceId: n-1-dl-p-safe
+    targetOccurrenceId: n-7-dl-safe_observation
+  e-dl-p-allocation-to-dl-safe_assignment:
+    routingPoints:
+      - x: 1037
+        y: 832
+      - x: 1169
+        y: 749
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-allocation-to-dl-safe_assignment
+    relationshipId: dl-p-allocation-to-dl-safe_assignment
+    sourceOccurrenceId: n-8-dl-p-allocation
+    targetOccurrenceId: n-9-dl-safe_assignment
+  e-dl-p-allocation-to-dl-feature:
+    routing: polyline
+    id: e-dl-p-allocation-to-dl-feature
+    relationshipId: dl-p-allocation-to-dl-feature
+    sourceOccurrenceId: n-8-dl-p-allocation
+    targetOccurrenceId: n-10-dl-feature
+  e-dl-p-allocation-to-progress-work-item:
+    routingPoints:
+      - x: 1037
+        y: 880
+      - x: 1169
+        y: 963
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-allocation-to-progress-work-item
+    relationshipId: dl-p-allocation-to-progress-work-item
+    sourceOccurrenceId: n-8-dl-p-allocation
+    targetOccurrenceId: n-11-progress-work-item
+  e-dl-p-observation-to-dl-safe_objective:
+    routingPoints:
+      - x: 1037
+        y: 1139.5
+      - x: 1169
+        y: 1104
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-observation-to-dl-safe_objective
+    relationshipId: dl-p-observation-to-dl-safe_objective
+    sourceOccurrenceId: n-12-dl-p-observation
+    targetOccurrenceId: n-13-dl-safe_objective
+  e-dl-p-observation-to-dl-safe_observation:
+    routingPoints:
+      - x: 1037
+        y: 1175.5
+      - x: 1169
+        y: 1211
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-observation-to-dl-safe_observation
+    relationshipId: dl-p-observation-to-dl-safe_observation
+    sourceOccurrenceId: n-12-dl-p-observation
+    targetOccurrenceId: n-14-dl-safe_observation
+  e-dl-c-safe-to-dl-r-safe:
+    routing: polyline
+    id: e-dl-c-safe-to-dl-r-safe
+    relationshipId: dl-c-safe-to-dl-r-safe
+    sourceOccurrenceId: n-15-dl-c-safe
+    targetOccurrenceId: n-16-dl-r-safe
+  e-dl-r-safe-to-dl-p-safe:
+    routingPoints:
+      - x: 578
+        y: 832
+      - x: 679
+        y: 340.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-safe-to-dl-p-safe
+    relationshipId: dl-r-safe-to-dl-p-safe
+    sourceOccurrenceId: n-16-dl-r-safe
+    targetOccurrenceId: n-1-dl-p-safe
+  e-dl-r-safe-to-dl-p-allocation:
+    routing: polyline
+    id: e-dl-r-safe-to-dl-p-allocation
+    relationshipId: dl-r-safe-to-dl-p-allocation
+    sourceOccurrenceId: n-16-dl-r-safe
+    targetOccurrenceId: n-8-dl-p-allocation
+  e-dl-r-safe-to-dl-p-observation:
+    routingPoints:
+      - x: 578
+        y: 880
+      - x: 679
+        y: 1157.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-safe-to-dl-p-observation
+    relationshipId: dl-r-safe-to-dl-p-observation
+    sourceOccurrenceId: n-16-dl-r-safe
+    targetOccurrenceId: n-12-dl-p-observation

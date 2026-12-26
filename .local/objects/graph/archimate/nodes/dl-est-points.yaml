@@ -1,0 +1,10 @@
+id: dl-est-points
+type: archimate4:dataObject
+label: Three-point inputs (SP)
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationSetEstimateOperations
+  description: Optimistic, mostLikely and pessimistic are finite story points on one estimate. All
+    three are set or all three absent; zero is valid.
+  storage: Properties of estimation:estimate

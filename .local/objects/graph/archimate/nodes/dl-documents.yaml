@@ -1,0 +1,9 @@
+id: dl-documents
+type: archimate4:dataObject
+label: Native Markdown records
+properties: {}
+metadata:
+  description: Registered objects, their frontmatter and Markdown bodies. Logical collection, not an
+    extra registered type.
+  source: src/lib/framework.ts#ObjectFramework
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

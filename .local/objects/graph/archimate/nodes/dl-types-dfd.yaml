@@ -1,0 +1,17 @@
+id: dl-types-dfd
+type: archimate4:dataObject
+label: Data flow (3 nodes, 1 edge)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: Data flow graph schema family. Counts describe qualified types, not instances. See
+    nodeTypes and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: dfd
+  version: 1.0.0
+  nodeTypes:
+    - node:dfd:process
+    - node:dfd:external-entity
+    - node:dfd:data-store
+  edgeTypes:
+    - edge:dfd:data-flow

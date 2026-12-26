@@ -1,0 +1,8 @@
+id: progress-plan
+type: archimate4:service
+label: Plan work
+properties: {}
+metadata:
+  description: Create a resumable work item from its title and intended outcome.
+  source: src/subsystems/progress/mutations.ts#planProgress
+  tool: progress_plan

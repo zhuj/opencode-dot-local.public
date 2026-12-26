@@ -1,0 +1,45 @@
+{
+  "schema": "dot-local.editor-creation-verification.v1",
+  "date": "2026-11-28",
+  "runtime": {
+    "bun": "1.4.5",
+    "chromium": "158.0.8127.0"
+  },
+  "checks": {
+    "diagramTests": {
+      "passed": 446,
+      "failed": 0,
+      "files": 68
+    },
+    "sourceCacheGuardTests": {
+      "passed": 40,
+      "failed": 0,
+      "files": 4
+    },
+    "planningPreparedMcpIntegration": {
+      "passed": 22,
+      "failed": 0,
+      "files": 4
+    },
+    "finalBackendRefinement": {
+      "passed": 22,
+      "failed": 0,
+      "overlapsOtherSuites": true
+    },
+    "typecheck": "passed",
+    "editorServerBuild": "passed",
+    "compiledServerSmoke": "passed",
+    "optimisticCreationSmoke": "passed",
+    "estimationUiSmoke": "passed",
+    "estimationDialogSaveSmoke": "passed",
+    "estimationIdleRefreshSmoke": "passed",
+    "biomeCoveredFiles": 4
+  },
+  "limits": [
+    "Synthetic timing comparisons are separate from the supplied trace.",
+    "Pending preview state is view/session-local.",
+    "Writes remain ordered and guarded.",
+    "Quick creation can still issue placeholder and entered-field writes separately.",
+    "Optional history serialized-size budget is enforced during inactivity;20-entry cap is immediate."
+  ]
+}

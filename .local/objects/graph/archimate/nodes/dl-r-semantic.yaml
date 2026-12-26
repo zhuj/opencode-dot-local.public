@@ -1,0 +1,9 @@
+id: dl-r-semantic
+type: archimate4:role
+label: Statement compiler
+properties: {}
+metadata:
+  source: src/app/semantic-service.ts#SemanticService
+  description: Project source-backed statements without inference or an independent statement store.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Modeled software responsibility

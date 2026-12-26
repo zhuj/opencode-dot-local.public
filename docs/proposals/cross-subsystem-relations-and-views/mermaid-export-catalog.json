@@ -1,0 +1,1344 @@
+{
+  "schema": "proposal.mermaid-export-catalog.v1",
+  "status": "proposal",
+  "executable": false,
+  "implemented": false,
+  "baselineCommit": "c376b90064efc0c0d5f8986eab89380c0badf4b4",
+  "researchDate": "2026-12-01",
+  "scope": "Every supported source selection has a generic labeled graph/card export path; native syntax is conditional on target support and semantic fidelity.",
+  "syntaxTargets": [
+    {
+      "id": "flowchart",
+      "declaration": "flowchart",
+      "documentation": "https://mermaid.ai/open-source/syntax/flowchart.html",
+      "stability": "supported-subset-to-be-tested",
+      "documentedMinimumVersion": null,
+      "certifiedRuntime": null,
+      "verification": "not-run-proposal-only"
+    },
+    {
+      "id": "sequence",
+      "declaration": "sequenceDiagram",
+      "documentation": "https://mermaid.ai/open-source/syntax/sequenceDiagram.html",
+      "stability": "supported-subset-to-be-tested",
+      "documentedMinimumVersion": null,
+      "certifiedRuntime": null,
+      "verification": "not-run-proposal-only"
+    },
+    {
+      "id": "class",
+      "declaration": "classDiagram",
+      "documentation": "https://mermaid.ai/open-source/syntax/classDiagram.html",
+      "stability": "supported-subset-to-be-tested",
+      "documentedMinimumVersion": null,
+      "certifiedRuntime": null,
+      "verification": "not-run-proposal-only"
+    },
+    {
+      "id": "er",
+      "declaration": "erDiagram",
+      "documentation": "https://mermaid.ai/open-source/syntax/entityRelationshipDiagram.html",
+      "stability": "supported-subset-to-be-tested",
+      "documentedMinimumVersion": null,
+      "certifiedRuntime": null,
+      "verification": "not-run-proposal-only"
+    },
+    {
+      "id": "gantt",
+      "declaration": "gantt",
+      "documentation": "https://mermaid.ai/open-source/syntax/gantt.html",
+      "stability": "supported-subset-to-be-tested",
+      "documentedMinimumVersion": null,
+      "certifiedRuntime": null,
+      "verification": "not-run-proposal-only"
+    },
+    {
+      "id": "mindmap",
+      "declaration": "mindmap",
+      "documentation": "https://mermaid.ai/open-source/syntax/mindmap.html",
+      "stability": "supported-subset-to-be-tested",
+      "documentedMinimumVersion": null,
+      "certifiedRuntime": null,
+      "verification": "not-run-proposal-only"
+    },
+    {
+      "id": "kanban",
+      "declaration": "kanban",
+      "documentation": "https://mermaid.ai/open-source/syntax/kanban.html",
+      "stability": "supported-subset-to-be-tested",
+      "documentedMinimumVersion": null,
+      "certifiedRuntime": null,
+      "verification": "not-run-proposal-only"
+    },
+    {
+      "id": "use-case",
+      "declaration": "usecase-beta",
+      "documentation": "https://mermaid.ai/open-source/syntax/usecase.html",
+      "stability": "beta-syntax-may-change",
+      "documentedMinimumVersion": "12.0.0",
+      "certifiedRuntime": null,
+      "verification": "not-run-proposal-only"
+    },
+    {
+      "id": "swimlane",
+      "declaration": "swimlane-beta",
+      "documentation": "https://mermaid.ai/open-source/syntax/swimlanes.html",
+      "stability": "beta-syntax-may-change",
+      "documentedMinimumVersion": "11.16.0",
+      "certifiedRuntime": null,
+      "verification": "not-run-proposal-only"
+    }
+  ],
+  "targetProfileContract": {
+    "required": [
+      "profileId",
+      "mermaidVersion",
+      "buildVariant",
+      "supportedDeclarations",
+      "featureFlags",
+      "verificationFixtures",
+      "verifiedAt"
+    ],
+    "defaults": "Pinned local runtime or conservative tested subset; no floating latest CDN. External host compatibility only after direct test.",
+    "externalTransmission": "Open in external editor is a separate explicit user action."
+  },
+  "inputScopes": [
+    "canonical-object",
+    "canonical-relationship",
+    "selection",
+    "current-visible-view",
+    "saved-view",
+    "query-result",
+    "preset-result",
+    "model",
+    "native-family",
+    "file-reference"
+  ],
+  "packages": [
+    "mmd",
+    "markdown",
+    "bundle"
+  ],
+  "snapshotModes": [
+    "confirmed",
+    "working-with-sync-state"
+  ],
+  "fidelityAxes": [
+    "semantic-facts",
+    "structure",
+    "presentation",
+    "interaction"
+  ],
+  "diagnosticCodes": [
+    "TARGET_SYNTAX_UNAVAILABLE",
+    "UNSUPPORTED_SEMANTICS",
+    "OCCURRENCE_ALIAS_REQUIRED",
+    "MULTIPLE_LANES_PER_SOURCE",
+    "NESTED_LANE_LEVEL_PROJECTED",
+    "REFERENCE_CYCLE",
+    "REFERENCE_UNAVAILABLE",
+    "CROSS_GRAMMAR_EMBED",
+    "PARTIAL_OBSERVATION",
+    "WORKING_SNAPSHOT",
+    "UNSCHEDULED_WORK",
+    "NON_ADDITIVE_OR_MIXED_UNITS",
+    "UNSUPPORTED_CALENDAR_CONSTRAINT",
+    "LIMIT_REQUIRES_SPLIT",
+    "INVALID_GENERATED_SYNTAX"
+  ],
+  "manifestContract": {
+    "required": [
+      "exporterVersion",
+      "targetProfile",
+      "sourceRefs",
+      "sourceRevisions",
+      "observationConsistency",
+      "scope",
+      "queryAndFilterParameters",
+      "symbolMap",
+      "occurrenceAliases",
+      "files",
+      "diagnostics",
+      "completeness",
+      "verification"
+    ],
+    "canonicalAuthority": false,
+    "labelIsIdentity": false,
+    "inverseRelationsStoredTwice": false
+  },
+  "commonPolicies": [
+    "No source mutation, task creation, membership inference, relation assertion, lifecycle change or schedule/estimate recalculation beyond existing read calculators.",
+    "Generate deterministic collision-safe symbols and grammar-specific escaping; retain source refs separately from labels.",
+    "A native diagram emitter preserves only its supported subset; do not call render success full language conformance.",
+    "Incomplete source reads never prove absence, zero, failed or passed verification.",
+    "A selected relation includes labeled boundary endpoints or explicit scope expansion, never unbounded traversal.",
+    "Reference cards, one-level compatible graph snapshots and multi-section bundles share the read-only reference/binding policy.",
+    "Do not silently truncate: split declared scopes or fail with actionable bounds diagnostics.",
+    "Preview with the exact target runtime and resource bounds; raw generated source cannot execute user callbacks or inject markup.",
+    "Parse/render verification is separate from semantic inventory comparison and owner validation.",
+    "Visible scope means logical display filtering, not viewport virtualization. A viewport-only excerpt requires a separate explicit scope and recorded bounds."
+  ],
+  "subsystemPolicies": [
+    {
+      "id": "archimate",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "base",
+      "status": "existing-subsystem",
+      "policy": "Export composed universal objects/relations and special pointers through their canonical owners."
+    },
+    {
+      "id": "bpmn",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "dependencies",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "dfd",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "domain-objects",
+      "status": "existing-subsystem",
+      "policy": "Resolve/export source records through canonical owner routing; no extra business-node population."
+    },
+    {
+      "id": "estimation",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "knowledge-graph",
+      "status": "existing-subsystem",
+      "policy": "Export adapter results with original owner refs; do not copy a second graph database."
+    },
+    {
+      "id": "memory",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "mindmap",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "planning",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "progress",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "safe",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "semantics",
+      "status": "existing-subsystem",
+      "policy": "Export qualified statements/assertions and provenance, preserving review state."
+    },
+    {
+      "id": "structree",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "tasks",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "wbs",
+      "status": "existing-subsystem",
+      "policy": "Export canonical sources and declared relations through the relevant source/view adapter; use a labeled flowchart fallback."
+    },
+    {
+      "id": "workflows",
+      "status": "existing-subsystem",
+      "policy": "Export observed plan/intent/verification context without invoking mutations."
+    },
+    {
+      "id": "use-case",
+      "status": "proposed-subsystem",
+      "policy": "Requires vocabulary, source/validator registration and emitter adapter; no current runtime support asserted."
+    },
+    {
+      "id": "data-type",
+      "status": "proposed-subsystem",
+      "policy": "Requires vocabulary, source/validator registration and emitter adapter; no current runtime support asserted."
+    },
+    {
+      "id": "sequence",
+      "status": "proposed-subsystem",
+      "policy": "Requires vocabulary, source/validator registration and emitter adapter; no current runtime support asserted."
+    },
+    {
+      "id": "class",
+      "status": "proposed-subsystem",
+      "policy": "Requires vocabulary, source/validator registration and emitter adapter; no current runtime support asserted."
+    },
+    {
+      "id": "er",
+      "status": "proposed-subsystem",
+      "policy": "Requires vocabulary, source/validator registration and emitter adapter; no current runtime support asserted."
+    }
+  ],
+  "cases": [
+    {
+      "id": "graph.mixed",
+      "sourceScope": "Any resolved canonical nodes/relationships in a declared model, selection or query result",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical object/edge identity mapping",
+        "Qualified relation labels and direction",
+        "Selected scalar facts and source provenance"
+      ],
+      "fidelityDiagnostics": [
+        "Native notation glyphs and exact geometry are not preserved",
+        "Unsupported relation semantics remain labels, not target-language rules",
+        "Boundary endpoints use labeled stubs"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "object.single",
+      "sourceScope": "One native or modeled object, including group/annotation/collection",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Stable identity",
+        "Selected typed facts",
+        "Explicitly requested neighborhood only"
+      ],
+      "fidelityDiagnostics": [
+        "A card is a projection; arbitrary rich text or structured fields may need a companion",
+        "No automatic expansion to all members or linked objects"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "relationship.single",
+      "sourceScope": "Canonical authored edge or native relationship slot through its relation pointer",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Backing relationship identity",
+        "Source/target roles and direction",
+        "Selected qualifiers/provenance"
+      ],
+      "fidelityDiagnostics": [
+        "Pointer is derived, not a second exported source fact",
+        "Relationship-owned references need their specific adapter"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "source.native",
+      "sourceScope": "Structree, tasks/progress, memory and native SAFe records",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Actual native identity",
+        "Selected source-owned fields and normalized links"
+      ],
+      "fidelityDiagnostics": [
+        "No copied task/source owner",
+        "Partial native records cannot export absent fields as known empty"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "source.file-reference",
+      "sourceScope": "Resolved PM/PG file context",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Original typed file URI",
+        "Selected context/backlinks",
+        "Availability state"
+      ],
+      "fidelityDiagnostics": [
+        "No implicit native graph source copy",
+        "Resolve through original file reader"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "view.reference",
+      "sourceScope": "Saved-view pointer or typed view binding",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Target model/view address",
+        "Expected capability and live/pinned binding status"
+      ],
+      "fidelityDiagnostics": [
+        "A target card is not embedded editable content",
+        "Missing/unavailable/stale target states differ"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "view.embedded",
+      "sourceScope": "Read-only target view displayed inside a parent occurrence",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Outer frame identity",
+        "Binding policy and source revision",
+        "Bounded graph snapshot or separately exported target section"
+      ],
+      "fidelityDiagnostics": [
+        "Cross-grammar nesting requires Markdown sections or a card",
+        "Cycles/depth/bytes bound expansion",
+        "Occurrence aliases never create canonical duplicates"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "archimate.design",
+      "sourceScope": "ArchiMate nodes and typed relationships",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Qualified element type and relationship name",
+        "Direction and selected properties",
+        "Grouping as declared projection"
+      ],
+      "fidelityDiagnostics": [
+        "Mermaid architecture syntax is not an ArchiMate serializer",
+        "Junction and relationship semantics require labels/provenance",
+        "Exact notation/conformance not transferred"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "bpmn.process",
+      "sourceScope": "BPMN process and collaboration view",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "swimlane",
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Node/flow type labels",
+        "Resolved pool/lane scope with source path",
+        "Selected conditions and boundary labels"
+      ],
+      "fidelityDiagnostics": [
+        "No full BPMN exchange or execution guarantee",
+        "Advanced events/subprocess semantics need annotations",
+        "One Mermaid lane per symbol; pool/lane levels need declared mapping"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "bpmn.data",
+      "sourceScope": "BPMN data/message view",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Typed input/output/message associations",
+        "Data/payload identity and explicit scope"
+      ],
+      "fidelityDiagnostics": [
+        "Message payload is distinct from process/pool membership",
+        "Do not invent missing responsibility assignments"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "dfd.dataflow",
+      "sourceScope": "DFD process/store/external entity graph",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Direction and authored payload labels",
+        "Typed endpoint identity"
+      ],
+      "fidelityDiagnostics": [
+        "Mermaid arrows do not enforce DFD endpoint rules",
+        "Data flow is not control flow"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "dependencies.sketch",
+      "sourceScope": "Modeled dependency task/milestone graph",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Dependent-to-prerequisite direction",
+        "Native correspondence where authored"
+      ],
+      "fidelityDiagnostics": [
+        "Do not convert informational dependencies into dates/readiness",
+        "Modeled tasks are not copied native work"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "mindmap.tree",
+      "sourceScope": "Mindmap topic forest",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "mindmap",
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Tree membership",
+        "Canonical topic mapping"
+      ],
+      "fidelityDiagnostics": [
+        "Cross-links/cycles need graph fallback or companion",
+        "Multiple roots need explicit sections or a display-only synthetic root"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "wbs.hierarchy",
+      "sourceScope": "WBS scope/decomposition tree",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "mindmap",
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Exact parentage and package type labels",
+        "Selected budget/effort with explicit units"
+      ],
+      "fidelityDiagnostics": [
+        "Not a native task hierarchy",
+        "No inferred calendar order or mixed-unit total"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "safe.modeled",
+      "sourceScope": "Modeled SAFe vocabulary and cross-pack traceability",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Exact modeled type identity",
+        "Declared relationship purpose"
+      ],
+      "fidelityDiagnostics": [
+        "Native SAFe records remain separate",
+        "Roadmap/board requires explicit source mapping"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "safe.native",
+      "sourceScope": "Native SAFe assignments/outcomes/observations",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart",
+        "kanban"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Native work/assignment identity",
+        "Selected cadence/objective/evidence links"
+      ],
+      "fidelityDiagnostics": [
+        "Owner workflows and observed verdicts are not target interactions",
+        "Columns require one declared dimension"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "planning.gantt",
+      "sourceScope": "Canonical queued work with planning scopes/windows/milestones",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "gantt"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Authored start/end dates",
+        "Milestones",
+        "Task/source identity mapping"
+      ],
+      "fidelityDiagnostics": [
+        "Unscheduled work has no fabricated dates",
+        "FS/SS/FF/SF/lag constraints may need companion instead of after conversion",
+        "No story-point-to-duration conversion"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "schedule.csv",
+        "constraints.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "estimation.tree",
+      "sourceScope": "Estimation hierarchy and canonical numeric contributions",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart",
+        "mindmap"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Owner-calculated known values/subtotals",
+        "Contribution IDs and units",
+        "Explicit hierarchy"
+      ],
+      "fidelityDiagnostics": [
+        "Unknown coverage stays unknown",
+        "Repeated appearance never increases totals",
+        "Graph labels are not a full spreadsheet"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "contributions.csv"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "semantics.statements",
+      "sourceScope": "Normalized statements/assertions with review state",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Subject/predicate/object identity",
+        "Review state/provenance",
+        "Selected qualifiers"
+      ],
+      "fidelityDiagnostics": [
+        "Proposed/disputed facts never become unconditional relations",
+        "Nontransactional or bounded observation declared"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "workflows.plan",
+      "sourceScope": "Resolved workflow plans/intent/verification context",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Source intent and work identity",
+        "Plan/evidence relations"
+      ],
+      "fidelityDiagnostics": [
+        "No hidden execution or plan publication",
+        "Native guarded mutations remain outside export"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "use-case.model",
+      "sourceScope": "Proposed use-case actors/boundaries/use cases",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "use-case",
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Supported actor/use-case/boundary structure",
+        "Declared include/extend/generalization labels"
+      ],
+      "fidelityDiagnostics": [
+        "Native syntax requires tested 12.0.0+ beta capability",
+        "Unsupported conditions/extension details remain in companion",
+        "Use case is not automatically a scenario/process"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "data-type.schema",
+      "sourceScope": "Proposed reusable structural type definitions and members",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "class",
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Stable type/member identity",
+        "Type references and selected constraints"
+      ],
+      "fidelityDiagnostics": [
+        "Class-style rendering does not change type identity",
+        "Union/recursive/constraint semantics may need labeled graph or companion",
+        "No hidden JSON-string serialization of member collections"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "sequence.interaction",
+      "sourceScope": "Proposed authored interaction with lifelines/events/message edges/fragments",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "sequence"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Supported authored partial order and fragment structure",
+        "Message identity and endpoint roles",
+        "Payload/operation context"
+      ],
+      "fidelityDiagnostics": [
+        "Never infer order from pixels or arbitrary BPMN edges",
+        "Concurrent event linearization recorded",
+        "A message has one canonical source"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "messages.csv"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "class.model",
+      "sourceScope": "Proposed classifiers/properties/operations/parameters and structure",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "class"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Supported compartments and relationships",
+        "Multiplicity labels",
+        "Stable member/source mapping"
+      ],
+      "fidelityDiagnostics": [
+        "Unsupported advanced member/classifier features need companion",
+        "Class-to-ER mapping never becomes equality"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "er.model",
+      "sourceScope": "Proposed entity/attribute/key/association model",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "er"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Supported cardinality and attribute/key markers",
+        "Stable entity/member identity",
+        "Logical/physical level"
+      ],
+      "fidelityDiagnostics": [
+        "Composite key grouping/order may need companion",
+        "Vendor/index/default semantics not assumed",
+        "Class/property and entity/attribute identities remain distinct"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "swimlane.view",
+      "sourceScope": "Proposed lane adapter over BPMN/work/SAFe/architecture/use-case/verification/data ownership",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "swimlane",
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Declared lane dimension and membership kind",
+        "Member-to-container mapping",
+        "Selected typed connections"
+      ],
+      "fidelityDiagnostics": [
+        "Native syntax requires tested 11.16.0+ beta capability",
+        "One lane per Mermaid symbol; aliases or split views explicit",
+        "Nested pool/lane levels not natively equivalent",
+        "Lane drag/edit behavior is not exported"
+      ],
+      "companionArtifacts": [
+        "manifest.json"
+      ],
+      "ownerWrites": false
+    },
+    {
+      "id": "renderer.object-table",
+      "sourceScope": "Canonical object table",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "object-table.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.object-table"
+    },
+    {
+      "id": "renderer.relationship-table",
+      "sourceScope": "Relationship and statement table",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "relationship-table.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.relationship-table"
+    },
+    {
+      "id": "renderer.traceability-matrix",
+      "sourceScope": "Traceability matrix",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "traceability-matrix.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.traceability-matrix"
+    },
+    {
+      "id": "renderer.dependency-matrix",
+      "sourceScope": "Dependency structure matrix",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "dependency-matrix.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.dependency-matrix"
+    },
+    {
+      "id": "renderer.kanban",
+      "sourceScope": "Canonical task Kanban",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "kanban",
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "Columns project one actual workflow/assignment dimension; output does not retain transition commands.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "kanban.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.kanban"
+    },
+    {
+      "id": "renderer.wbs-dictionary",
+      "sourceScope": "WBS dictionary and tree table",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "mindmap",
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "Keep exact hierarchy; dictionary columns remain in the companion.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "wbs-dictionary.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.wbs-dictionary"
+    },
+    {
+      "id": "renderer.pi-board",
+      "sourceScope": "PI and program board",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart",
+        "kanban"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "Two-dimensional team/iteration assignments need explicit projection and table companion.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "pi-board.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.pi-board"
+    },
+    {
+      "id": "renderer.delivery-roadmap",
+      "sourceScope": "Architecture delivery roadmap",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "gantt",
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "Use authored canonical task windows; missing dates remain unscheduled.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "delivery-roadmap.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.delivery-roadmap"
+    },
+    {
+      "id": "renderer.estimate-pivot",
+      "sourceScope": "Estimate contribution pivot",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "Aggregate nodes include distinct contribution IDs, units and allocation; no inferred additive total.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "estimate-pivot.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.estimate-pivot"
+    },
+    {
+      "id": "renderer.sync-matrix",
+      "sourceScope": "Synchronization input matrix",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "sync-matrix.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.sync-matrix"
+    },
+    {
+      "id": "renderer.verification-matrix",
+      "sourceScope": "Verification evidence matrix",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "verification-matrix.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.verification-matrix"
+    },
+    {
+      "id": "renderer.decision-register",
+      "sourceScope": "Decision register",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "decision-register.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.decision-register"
+    },
+    {
+      "id": "renderer.experiment-comparison",
+      "sourceScope": "Experiment run comparison",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "experiment-comparison.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.experiment-comparison"
+    },
+    {
+      "id": "renderer.outcome-scorecard",
+      "sourceScope": "Outcome scorecard",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "outcome-scorecard.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.outcome-scorecard"
+    },
+    {
+      "id": "renderer.view-catalog",
+      "sourceScope": "View catalog and evidence pack",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "References remain cards or separate diagram sections; nested grammars are not spliced.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "view-catalog.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.view-catalog"
+    },
+    {
+      "id": "renderer.baseline-diff",
+      "sourceScope": "Semantic baseline and change table",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "Added/removed/changed are explicit labels, not color-only; preserve compared revisions.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "baseline-diff.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.baseline-diff"
+    },
+    {
+      "id": "renderer.responsibility-matrix",
+      "sourceScope": "Responsibility matrix",
+      "status": "proposed",
+      "executable": false,
+      "preferredTargets": [
+        "flowchart"
+      ],
+      "fallbackTarget": "flowchart",
+      "preserves": [
+        "Canonical row/cell/contribution source refs",
+        "Selected values and explicit unknown state"
+      ],
+      "fidelityDiagnostics": [
+        "This is a graph/card projection of the table or matrix, with row/cell/contribution provenance in a companion; no invented native matrix syntax.",
+        "Sorting/grouping/display changes do not become source edits"
+      ],
+      "companionArtifacts": [
+        "manifest.json",
+        "responsibility-matrix.csv"
+      ],
+      "ownerWrites": false,
+      "sourceRendererProposalId": "proposal.renderer.responsibility-matrix"
+    }
+  ],
+  "counts": {
+    "currentSubsystems": 18,
+    "proposedSubsystems": 5,
+    "syntaxTargets": 9,
+    "exportCases": 43,
+    "nonGraphRendererCases": 17
+  },
+  "verification": {
+    "jsonAndReferenceChecks": "passed: unique case IDs, target references, all 17 renderer mappings, 18 existing subsystem IDs, and local source paths",
+    "mermaidParserOrRenderTests": "not-run-proposal-only",
+    "runtimeChanges": false
+  },
+  "sources": [
+    "https://mermaid.ai/open-source/intro/syntax-reference.html",
+    "src/subsystems/base/notation.ts",
+    "src/diagrams/contracts.ts",
+    "src/diagrams/profiles.ts",
+    "src/subsystems/domain-objects/storage.ts",
+    "src/diagrams/client/working-export.ts",
+    "src/subsystems/planning/export.ts",
+    "src/subsystems/estimation/export.ts"
+  ]
+}

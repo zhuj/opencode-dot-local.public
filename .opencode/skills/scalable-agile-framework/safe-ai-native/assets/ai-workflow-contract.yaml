@@ -1,0 +1,57 @@
+# Original design template, not an official SAFe schema or an executable policy.
+# Null means unresolved, never unlimited. Populate and validate in the real system.
+schema: local-ai-workflow-contract-v1
+name: null
+operating_model: null
+human_owner: null
+purpose:
+  customer_problem: null
+  outcome_id: null
+  intended_result: null
+  excluded_uses: []
+inputs:
+  authorized_sources: []
+  source_owners: []
+  provenance_required: true
+  freshness_rule: null
+  access_scope: null
+  retention_rule: null
+execution:
+  model_configuration_reference: null
+  tool_versions: []
+  allowed_tools: []
+  permitted_actions: []
+  authorization_preconditions: []
+  delegated_decision_scope: null
+  human_decision_points: []
+  max_attempts: null
+  max_delegation_depth: null
+  max_elapsed_seconds: null
+  max_cost_per_task: null
+  cost_currency: null
+  cancellation_mechanism: null
+outputs:
+  schema_reference: null
+  evidence_requirements: []
+  uncertainty_behavior: null
+  escalation_route: null
+evaluation:
+  baseline_reference: null
+  dataset_version: null
+  critical_failure_categories: []
+  acceptance_thresholds: []
+  human_assessment_owner: null
+operations:
+  deployment_population: null
+  telemetry_scope: null
+  sensitive_content_handling: null
+  alert_thresholds: []
+  rollback_trigger: null
+  rollback_operator: null
+  fallback_workflow: null
+  reassessment_triggers: []
+decision:
+  status: draft
+  authorized_by: null
+  scope_and_expiry: null
+  evidence_reference: null

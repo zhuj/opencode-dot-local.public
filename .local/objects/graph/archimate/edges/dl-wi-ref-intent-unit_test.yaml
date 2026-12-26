@@ -1,0 +1,15 @@
+id: dl-wi-ref-intent-unit_test
+type: archimate4:association
+sourceId: progress-work-item
+targetId: dl-unit_test
+label: investigates
+properties:
+  directed: true
+metadata:
+  source: src/subsystems/workflows/contracts.ts#permitsIntentTarget
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: Permitted alternative roles on work_item.intentRefs[].target for unit_test. Not
+    assertions of actual project links.
+  path: intentRefs[].target
+  roles:
+    - investigates

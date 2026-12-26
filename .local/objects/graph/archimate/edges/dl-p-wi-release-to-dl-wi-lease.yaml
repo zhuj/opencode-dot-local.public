@@ -1,0 +1,10 @@
+id: dl-p-wi-release-to-dl-wi-lease
+type: archimate4:access
+sourceId: dl-p-wi-release
+targetId: dl-wi-lease
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/claims.ts#releaseClaim

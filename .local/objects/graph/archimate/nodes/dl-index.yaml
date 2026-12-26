@@ -1,0 +1,9 @@
+id: dl-index
+type: archimate4:dataObject
+label: SQLite search index
+properties: {}
+metadata:
+  source: src/lib/sqlite/index.ts#SqliteIndex
+  description: Derived lexical and optional semantic search data. A receipt covers the source commit,
+    not search freshness.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

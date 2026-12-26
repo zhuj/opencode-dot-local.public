@@ -1,0 +1,15 @@
+id: dl-safe_risk
+type: archimate4:dataObject
+label: safe_risk
+properties: {}
+metadata:
+  source: src/subsystems/safe/registry.ts#SafeRiskSchema
+  description: Authored PI risk with ROAM disposition and references to decisions or mitigation work.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_risk
+  schema: SafeRiskSchema
+  directory: safe-risks
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, roam, owner, decision,
+    mitigation, relations
+  relationSlots: pi, team, decisions, mitigationWorkItems

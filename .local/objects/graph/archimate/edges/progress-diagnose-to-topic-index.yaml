@@ -1,0 +1,6 @@
+id: progress-diagnose-to-topic-index
+type: archimate4:access
+sourceId: progress-diagnose
+targetId: progress-topic-index
+properties:
+  accessMode: read

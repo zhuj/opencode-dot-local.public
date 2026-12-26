@@ -1,0 +1,5 @@
+id: progress-update-to-checkpoint-recorded
+type: archimate4:triggering
+sourceId: progress-update
+targetId: progress-checkpoint-recorded
+properties: {}

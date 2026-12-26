@@ -1,0 +1,7 @@
+id: progress-record-verification-to-observations
+type: archimate4:access
+sourceId: progress-record-verification
+targetId: progress-observations
+label: append
+properties:
+  accessMode: readWrite

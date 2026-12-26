@@ -1,0 +1,10 @@
+id: dl-p-decisions-to-dl-prr
+type: archimate4:access
+sourceId: dl-p-decisions
+targetId: dl-prr
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/structree/traceability.ts#traceObjects

@@ -1,0 +1,6 @@
+id: progress-update-to-work-item
+type: archimate4:access
+sourceId: progress-update
+targetId: progress-work-item
+properties:
+  accessMode: readWrite

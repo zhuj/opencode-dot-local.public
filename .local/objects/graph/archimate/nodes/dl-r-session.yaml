@@ -1,0 +1,9 @@
+id: dl-r-session
+type: archimate4:role
+label: Handoff coordinator
+properties: {}
+metadata:
+  source: src/session-context.ts#sessionContext
+  description: Combine independent progress and structured memory reads.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Modeled software responsibility

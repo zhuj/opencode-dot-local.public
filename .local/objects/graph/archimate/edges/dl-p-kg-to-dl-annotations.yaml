@@ -1,0 +1,10 @@
+id: dl-p-kg-to-dl-annotations
+type: archimate4:access
+sourceId: dl-p-kg
+targetId: dl-annotations
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  source: src/subsystems/knowledge-graph/service.ts#addObservations
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

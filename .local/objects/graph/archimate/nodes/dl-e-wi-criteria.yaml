@@ -1,0 +1,10 @@
+id: dl-e-wi-criteria
+type: archimate4:event
+label: Acceptance saved
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/verification.ts#withAcceptanceItems
+  description: Successful state change only. Convert existing conditions without rewriting their text
+    or order, or revise the identified set. Recompute the text revision for each stable ID.
+  basis: Domain outcome, not a message or delivery guarantee.

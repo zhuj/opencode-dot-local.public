@@ -1,0 +1,14 @@
+id: dl-task_queue
+type: archimate4:dataObject
+label: task_queue
+properties: {}
+metadata:
+  source: src/subsystems/progress/registry.ts#TaskQueueSchema
+  description: A project-owned queue of workflow tasks. Archiving requires all tasks to be closed.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: task_queue
+  schema: TaskQueueSchema
+  directory: task-queues
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, status, relations
+  relationSlots: project

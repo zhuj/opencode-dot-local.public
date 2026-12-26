@@ -1,0 +1,11 @@
+id: dl-c-model
+type: archimate4:applicationComponent
+label: Diagram service
+properties: {}
+metadata:
+  description: Validate and commit a prepared change against its original revision and checksum. Views
+    store placements, not copies of the domain records.
+  source: src/diagrams/service.ts#ModelService
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  scope: Supporting component
+  subview: dl-model

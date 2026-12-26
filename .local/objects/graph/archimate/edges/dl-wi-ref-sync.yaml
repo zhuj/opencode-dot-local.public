@@ -1,0 +1,12 @@
+id: dl-wi-ref-sync
+type: archimate4:association
+sourceId: dl-wi-relations
+targetId: dl-planning_sync_point
+label: dependencies[]
+properties:
+  directed: true
+metadata:
+  source: src/subsystems/progress/schemas.ts#DependencySchema
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: Prerequisite synchronization point.
+  path: relations.dependencies[]

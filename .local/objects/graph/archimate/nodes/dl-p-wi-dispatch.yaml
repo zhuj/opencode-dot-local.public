@@ -1,0 +1,9 @@
+id: dl-p-wi-dispatch
+type: archimate4:process
+label: Evaluate dispatchability
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/readiness.ts#inspectReadyWork
+  description: Check source assurance, lifecycle, blockers, dependencies, evidence and active claims.
+    For queued work, check membership and scheduling. No lease is granted by this read.

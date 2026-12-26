@@ -1,0 +1,10 @@
+id: dl-e-wi-release
+type: archimate4:event
+label: Claim released
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/claims.ts#releaseClaim
+  description: Successful state change only. Match the token and remove the current claim while
+    retaining the fence. Release is not completion.
+  basis: Domain outcome, not a message or delivery guarantee.

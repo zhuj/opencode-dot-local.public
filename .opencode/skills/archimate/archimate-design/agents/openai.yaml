@@ -1,0 +1,13 @@
+interface:
+  display_name: "ArchiMate Design"
+  short_description: "Design architecture models and readable diagram layouts"
+  default_prompt: "Use $archimate-design to design a model and related views with explicit axes, shared identities, protected geometry, coverage, and checked layout."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

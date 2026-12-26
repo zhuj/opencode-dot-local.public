@@ -1,0 +1,230 @@
+id: dl-tasks
+name: "02.3 | Queued tasks: creation and completion gates"
+viewTypeId: archimate4:application
+parentViewId: dl-work
+nodes:
+  n-1-dl-c-work:
+    x: 28
+    y: 498
+    width: 204
+    height: 74
+    id: n-1-dl-c-work
+    entityId: dl-c-work
+  n-2-dl-r-work:
+    x: 342
+    y: 498
+    width: 204
+    height: 74
+    id: n-2-dl-r-work
+    entityId: dl-r-work
+  n-3-dl-p-enqueue:
+    x: 755
+    y: 143
+    width: 250
+    height: 74
+    id: n-3-dl-p-enqueue
+    entityId: dl-p-enqueue
+  n-4-dl-task_queue:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-4-dl-task_queue
+    entityId: dl-task_queue
+  n-5-progress-work-item:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-5-progress-work-item
+    entityId: progress-work-item
+  n-6-dl-task-contract:
+    x: 1245
+    y: 250
+    width: 267
+    height: 74
+    id: n-6-dl-task-contract
+    entityId: dl-task-contract
+  n-7-dl-p-ready:
+    x: 755
+    y: 498
+    width: 250
+    height: 74
+    id: n-7-dl-p-ready
+    entityId: dl-p-ready
+  n-8-dl-task_queue:
+    x: 1245
+    y: 391
+    width: 267
+    height: 74
+    id: n-8-dl-task_queue
+    entityId: dl-task_queue
+  n-9-dl-task-contract:
+    x: 1245
+    y: 498
+    width: 267
+    height: 74
+    id: n-9-dl-task-contract
+    entityId: dl-task-contract
+  n-10-progress-observations:
+    x: 1245
+    y: 605
+    width: 267
+    height: 74
+    id: n-10-progress-observations
+    entityId: progress-observations
+  n-11-dl-p-complete:
+    x: 755
+    y: 853
+    width: 250
+    height: 74
+    id: n-11-dl-p-complete
+    entityId: dl-p-complete
+  n-12-dl-task-contract:
+    x: 1245
+    y: 746
+    width: 267
+    height: 74
+    id: n-12-dl-task-contract
+    entityId: dl-task-contract
+  n-13-progress-observations:
+    x: 1245
+    y: 853
+    width: 267
+    height: 74
+    id: n-13-progress-observations
+    entityId: progress-observations
+  n-14-progress-work-item:
+    x: 1245
+    y: 960
+    width: 267
+    height: 74
+    id: n-14-progress-work-item
+    entityId: progress-work-item
+edges:
+  e-dl-c-work-to-dl-r-work:
+    routing: polyline
+    id: e-dl-c-work-to-dl-r-work
+    relationshipId: dl-c-work-to-dl-r-work
+    sourceOccurrenceId: n-1-dl-c-work
+    targetOccurrenceId: n-2-dl-r-work
+  e-dl-r-work-to-dl-p-enqueue:
+    routingPoints:
+      - x: 578
+        y: 511
+      - x: 679
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-work-to-dl-p-enqueue
+    relationshipId: dl-r-work-to-dl-p-enqueue
+    sourceOccurrenceId: n-2-dl-r-work
+    targetOccurrenceId: n-3-dl-p-enqueue
+  e-dl-p-enqueue-to-dl-task_queue:
+    routingPoints:
+      - x: 1037
+        y: 156
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-enqueue-to-dl-task_queue
+    relationshipId: dl-p-enqueue-to-dl-task_queue
+    sourceOccurrenceId: n-3-dl-p-enqueue
+    targetOccurrenceId: n-4-dl-task_queue
+  e-dl-p-enqueue-to-progress-work-item:
+    routing: polyline
+    id: e-dl-p-enqueue-to-progress-work-item
+    relationshipId: dl-p-enqueue-to-progress-work-item
+    sourceOccurrenceId: n-3-dl-p-enqueue
+    targetOccurrenceId: n-5-progress-work-item
+  e-dl-p-enqueue-to-dl-task-contract:
+    routingPoints:
+      - x: 1037
+        y: 204
+      - x: 1169
+        y: 287
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-enqueue-to-dl-task-contract
+    relationshipId: dl-p-enqueue-to-dl-task-contract
+    sourceOccurrenceId: n-3-dl-p-enqueue
+    targetOccurrenceId: n-6-dl-task-contract
+  e-dl-r-work-to-dl-p-ready:
+    routing: polyline
+    id: e-dl-r-work-to-dl-p-ready
+    relationshipId: dl-r-work-to-dl-p-ready
+    sourceOccurrenceId: n-2-dl-r-work
+    targetOccurrenceId: n-7-dl-p-ready
+  e-dl-p-ready-to-dl-task_queue:
+    routingPoints:
+      - x: 1037
+        y: 511
+      - x: 1169
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-ready-to-dl-task_queue
+    relationshipId: dl-p-ready-to-dl-task_queue
+    sourceOccurrenceId: n-7-dl-p-ready
+    targetOccurrenceId: n-8-dl-task_queue
+  e-dl-p-ready-to-dl-task-contract:
+    routing: polyline
+    id: e-dl-p-ready-to-dl-task-contract
+    relationshipId: dl-p-ready-to-dl-task-contract
+    sourceOccurrenceId: n-7-dl-p-ready
+    targetOccurrenceId: n-9-dl-task-contract
+  e-dl-p-ready-to-progress-observations:
+    routingPoints:
+      - x: 1037
+        y: 559
+      - x: 1169
+        y: 642
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-ready-to-progress-observations
+    relationshipId: dl-p-ready-to-progress-observations
+    sourceOccurrenceId: n-7-dl-p-ready
+    targetOccurrenceId: n-10-progress-observations
+  e-dl-r-work-to-dl-p-complete:
+    routingPoints:
+      - x: 578
+        y: 559
+      - x: 679
+        y: 890
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-work-to-dl-p-complete
+    relationshipId: dl-r-work-to-dl-p-complete
+    sourceOccurrenceId: n-2-dl-r-work
+    targetOccurrenceId: n-11-dl-p-complete
+  e-dl-p-complete-to-dl-task-contract:
+    routingPoints:
+      - x: 1037
+        y: 866
+      - x: 1169
+        y: 783
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-complete-to-dl-task-contract
+    relationshipId: dl-p-complete-to-dl-task-contract
+    sourceOccurrenceId: n-11-dl-p-complete
+    targetOccurrenceId: n-12-dl-task-contract
+  e-dl-p-complete-to-progress-observations:
+    routing: polyline
+    id: e-dl-p-complete-to-progress-observations
+    relationshipId: dl-p-complete-to-progress-observations
+    sourceOccurrenceId: n-11-dl-p-complete
+    targetOccurrenceId: n-13-progress-observations
+  e-dl-p-complete-to-progress-work-item:
+    routingPoints:
+      - x: 1037
+        y: 914
+      - x: 1169
+        y: 997
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-complete-to-progress-work-item
+    relationshipId: dl-p-complete-to-progress-work-item
+    sourceOccurrenceId: n-11-dl-p-complete
+    targetOccurrenceId: n-14-progress-work-item

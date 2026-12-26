@@ -1,0 +1,593 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:dot-local:estimation:1",
+  "title": "dot-local estimation interchange v1",
+  "description": "The same logical data is emitted as JSON and YAML. Inputs are distinct from rollups; use isContribution rows for spreadsheet summation. Semantic O <= M <= P and graph integrity rules are also enforced by the application.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "unit",
+    "model",
+    "scope",
+    "policy",
+    "valid",
+    "diagnostics",
+    "nodes",
+    "edges",
+    "externalNodes",
+    "boundaryEdgeIds",
+    "hierarchy",
+    "calculation",
+    "rows"
+  ],
+  "properties": {
+    "schema": {
+      "const": "dot-local.estimation"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "unit": {
+      "const": "SP"
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "revision",
+        "checksum"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "rootIds",
+        "requestedRootId"
+      ],
+      "properties": {
+        "rootIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "requestedRootId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "hierarchyRelationship",
+        "aggregation",
+        "formula",
+        "crossLinksContribute",
+        "conversionToTime",
+        "correctionFactor"
+      ],
+      "properties": {
+        "hierarchyRelationship": {
+          "const": "parent-of"
+        },
+        "aggregation": {
+          "const": "unique-estimate-nodes"
+        },
+        "formula": {
+          "const": "(optimistic + 4 * mostLikely + pessimistic) / 6"
+        },
+        "crossLinksContribute": {
+          "const": false
+        },
+        "conversionToTime": {
+          "type": "null"
+        },
+        "correctionFactor": {
+          "const": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/diagnostic"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/entity"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/edge"
+      }
+    },
+    "externalNodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/entity"
+      }
+    },
+    "boundaryEdgeIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "hierarchy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "parentId",
+          "childIds",
+          "order",
+          "depth",
+          "pathIds",
+          "pathLabels"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "childIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pathIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pathLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "calculation": {
+      "$ref": "#/definitions/calculation"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/row"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "totals": {
+      "type": "object",
+      "required": [
+        "optimistic",
+        "mostLikely",
+        "pessimistic",
+        "weighted"
+      ],
+      "properties": {
+        "optimistic": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mostLikely": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pessimistic": {
+          "type": "number",
+          "minimum": 0
+        },
+        "weighted": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label",
+        "properties"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "sourceId",
+        "targetId",
+        "properties"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "targetId": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "rollup": {
+      "type": "object",
+      "required": [
+        "nodeId",
+        "unit",
+        "status",
+        "complete",
+        "estimateCount",
+        "estimatedCount",
+        "unestimatedCount",
+        "unallocatedTaskCount",
+        "unallocatedRoleCount",
+        "knownSubtotal",
+        "total"
+      ],
+      "properties": {
+        "nodeId": {
+          "type": "string"
+        },
+        "unit": {
+          "const": "SP"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unestimated",
+            "empty",
+            "invalid"
+          ]
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "estimateCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "estimatedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unestimatedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unallocatedTaskCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unallocatedRoleCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "knownSubtotal": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/totals"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/totals"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "elementIds"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "elementIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "calculation": {
+      "type": "object",
+      "required": [
+        "unit",
+        "formula",
+        "roots",
+        "summary",
+        "rollups",
+        "diagnostics",
+        "valid"
+      ],
+      "properties": {
+        "unit": {
+          "const": "SP"
+        },
+        "formula": {
+          "const": "(optimistic + 4 * mostLikely + pessimistic) / 6"
+        },
+        "roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "$ref": "#/definitions/rollup"
+        },
+        "rollups": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/rollup"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/diagnostic"
+          }
+        },
+        "valid": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "row": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "kind",
+        "label",
+        "parentId",
+        "depth",
+        "order",
+        "pathIds",
+        "pathLabels",
+        "unit",
+        "isContribution",
+        "optimistic",
+        "mostLikely",
+        "pessimistic",
+        "weighted",
+        "status",
+        "rollup"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "root",
+            "section",
+            "task",
+            "category",
+            "role",
+            "estimate",
+            "note"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parentRelationshipId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pathIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pathLabels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "path": {
+          "type": "string"
+        },
+        "unit": {
+          "const": "SP"
+        },
+        "isContribution": {
+          "type": "boolean"
+        },
+        "optimistic": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "mostLikely": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pessimistic": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "weighted": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unestimated",
+            "empty",
+            "invalid"
+          ]
+        },
+        "rollup": {
+          "$ref": "#/definitions/rollup"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,166 @@
+id: dl-flow
+name: "03 | Workflows: claims, plans and verification"
+viewTypeId: archimate4:application
+parentViewId: dl-architecture
+nodes:
+  n-1-dl-p-claim:
+    x: 755
+    y: 36
+    width: 250
+    height: 74
+    id: n-1-dl-p-claim
+    entityId: dl-p-claim
+  n-2-progress-work-item:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-progress-work-item
+    entityId: progress-work-item
+  n-3-dl-p-publish:
+    x: 755
+    y: 230.5
+    width: 250
+    height: 74
+    id: n-3-dl-p-publish
+    entityId: dl-p-publish
+  n-4-dl-publications:
+    x: 1245
+    y: 177
+    width: 267
+    height: 74
+    id: n-4-dl-publications
+    entityId: dl-publications
+  n-5-progress-work-item:
+    x: 1245
+    y: 284
+    width: 267
+    height: 74
+    id: n-5-progress-work-item
+    entityId: progress-work-item
+  n-6-dl-p-flow:
+    x: 755
+    y: 478.5
+    width: 250
+    height: 74
+    id: n-6-dl-p-flow
+    entityId: dl-p-flow
+  n-7-progress-work-item:
+    x: 1245
+    y: 425
+    width: 267
+    height: 74
+    id: n-7-progress-work-item
+    entityId: progress-work-item
+  n-8-progress-observations:
+    x: 1245
+    y: 532
+    width: 267
+    height: 74
+    id: n-8-progress-observations
+    entityId: progress-observations
+  n-9-dl-c-flow:
+    x: 28
+    y: 230.5
+    width: 204
+    height: 74
+    id: n-9-dl-c-flow
+    entityId: dl-c-flow
+  n-10-dl-r-flow:
+    x: 342
+    y: 230.5
+    width: 204
+    height: 74
+    id: n-10-dl-r-flow
+    entityId: dl-r-flow
+edges:
+  e-dl-p-claim-to-progress-work-item:
+    routing: polyline
+    id: e-dl-p-claim-to-progress-work-item
+    relationshipId: dl-p-claim-to-progress-work-item
+    sourceOccurrenceId: n-1-dl-p-claim
+    targetOccurrenceId: n-2-progress-work-item
+  e-dl-p-publish-to-dl-publications:
+    routingPoints:
+      - x: 1037
+        y: 249.5
+      - x: 1169
+        y: 214
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-publish-to-dl-publications
+    relationshipId: dl-p-publish-to-dl-publications
+    sourceOccurrenceId: n-3-dl-p-publish
+    targetOccurrenceId: n-4-dl-publications
+  e-dl-p-publish-to-progress-work-item:
+    routingPoints:
+      - x: 1037
+        y: 285.5
+      - x: 1169
+        y: 321
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-publish-to-progress-work-item
+    relationshipId: dl-p-publish-to-progress-work-item
+    sourceOccurrenceId: n-3-dl-p-publish
+    targetOccurrenceId: n-5-progress-work-item
+  e-dl-p-flow-to-progress-work-item:
+    routingPoints:
+      - x: 1037
+        y: 497.5
+      - x: 1169
+        y: 462
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-flow-to-progress-work-item
+    relationshipId: dl-p-flow-to-progress-work-item
+    sourceOccurrenceId: n-6-dl-p-flow
+    targetOccurrenceId: n-7-progress-work-item
+  e-dl-p-flow-to-progress-observations:
+    routingPoints:
+      - x: 1037
+        y: 533.5
+      - x: 1169
+        y: 569
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-flow-to-progress-observations
+    relationshipId: dl-p-flow-to-progress-observations
+    sourceOccurrenceId: n-6-dl-p-flow
+    targetOccurrenceId: n-8-progress-observations
+  e-dl-c-flow-to-dl-r-flow:
+    routing: polyline
+    id: e-dl-c-flow-to-dl-r-flow
+    relationshipId: dl-c-flow-to-dl-r-flow
+    sourceOccurrenceId: n-9-dl-c-flow
+    targetOccurrenceId: n-10-dl-r-flow
+  e-dl-r-flow-to-dl-p-claim:
+    routingPoints:
+      - x: 578
+        y: 243.5
+      - x: 679
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-flow-to-dl-p-claim
+    relationshipId: dl-r-flow-to-dl-p-claim
+    sourceOccurrenceId: n-10-dl-r-flow
+    targetOccurrenceId: n-1-dl-p-claim
+  e-dl-r-flow-to-dl-p-publish:
+    routing: polyline
+    id: e-dl-r-flow-to-dl-p-publish
+    relationshipId: dl-r-flow-to-dl-p-publish
+    sourceOccurrenceId: n-10-dl-r-flow
+    targetOccurrenceId: n-3-dl-p-publish
+  e-dl-r-flow-to-dl-p-flow:
+    routingPoints:
+      - x: 578
+        y: 291.5
+      - x: 679
+        y: 515.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-flow-to-dl-p-flow
+    relationshipId: dl-r-flow-to-dl-p-flow
+    sourceOccurrenceId: n-10-dl-r-flow
+    targetOccurrenceId: n-6-dl-p-flow

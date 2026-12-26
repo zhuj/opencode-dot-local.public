@@ -1,0 +1,8 @@
+id: dl-cards
+type: archimate4:dataObject
+label: Flex card values
+properties: {}
+metadata:
+  source: src/diagrams/flex-cards.ts#flexCardSchema
+  description: JSON values attached to eligible objects, keyed by type and schema version.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

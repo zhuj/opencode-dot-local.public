@@ -1,0 +1,9 @@
+id: est-f49f336a-adc9-417d-901f-e8ceeceb9f45
+type: estimation:estimate
+label: Estimate
+properties:
+  description: ""
+  side: auto
+  optimistic: 1
+  mostLikely: 2
+  pessimistic: 5

@@ -1,0 +1,8 @@
+id: dl-p-portfolio
+type: archimate4:process
+label: Resolve portfolio scope
+properties: {}
+metadata:
+  source: src/subsystems/safe/reads.ts#readSafeContext
+  description: Resolve project-scoped planning sources through portfolio and value stream membership.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

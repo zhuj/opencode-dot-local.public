@@ -1,0 +1,10 @@
+id: dl-r-intent
+type: archimate4:role
+label: Intent analyst
+properties: {}
+metadata:
+  description: "Software responsibility: Follow authored commitments back to requirements and goals or
+    forward to linked test definitions. Traces do not execute tests."
+  source: src/subsystems/index.ts#structreeSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Responsibility inferred from implementation, not an access-control role.

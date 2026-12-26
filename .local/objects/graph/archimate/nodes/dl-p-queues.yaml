@@ -1,0 +1,8 @@
+id: dl-p-queues
+type: archimate4:process
+label: Maintain task queues
+properties: {}
+metadata:
+  source: src/subsystems/progress/queue/mutations.ts#updateTaskQueue
+  description: Queue records reference a project. Guards check its membership and closure state.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

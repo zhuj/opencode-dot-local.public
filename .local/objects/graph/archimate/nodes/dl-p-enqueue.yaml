@@ -1,0 +1,9 @@
+id: dl-p-enqueue
+type: archimate4:process
+label: Create a queued task
+properties: {}
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/queue/mutations.ts#createTask
+  description: After queue and structure checks, create one planned work item with a task contract and
+    explicit definition of done.

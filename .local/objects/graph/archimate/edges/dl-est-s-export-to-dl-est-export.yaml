@@ -1,0 +1,10 @@
+id: dl-est-s-export-to-dl-est-export
+type: archimate4:access
+sourceId: dl-est-s-export
+targetId: dl-est-export
+label: returns
+properties:
+  accessMode: write
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#buildEstimationExport

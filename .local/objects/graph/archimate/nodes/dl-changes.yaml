@@ -1,0 +1,10 @@
+id: dl-changes
+type: archimate4:dataObject
+label: Change proposals
+properties: {}
+metadata:
+  source: src/subsystems/workflows/workflow-record-schemas.ts#ChangeProposalSchema
+  description: "work_item.changeProposals: scope, impact, review and application state."
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  embeddedIn: work_item
+  schema: ChangeProposalSchema

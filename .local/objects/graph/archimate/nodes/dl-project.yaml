@@ -1,0 +1,14 @@
+id: dl-project
+type: archimate4:dataObject
+label: project
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#ProjectSchema
+  description: Projects and their optional parent projects.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: project
+  schema: ProjectSchema
+  directory: projects
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, viewLinks, relations
+  relationSlots: partOf

@@ -1,0 +1,10 @@
+id: dl-p-safe-to-dl-safe_pi
+type: archimate4:access
+sourceId: dl-p-safe
+targetId: dl-safe_pi
+label: reads
+properties:
+  accessMode: read
+metadata:
+  source: src/subsystems/safe/reads.ts#observeSafePiBoard
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

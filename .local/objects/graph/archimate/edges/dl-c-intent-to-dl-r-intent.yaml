@@ -1,0 +1,8 @@
+id: dl-c-intent-to-dl-r-intent
+type: archimate4:assignment
+sourceId: dl-c-intent
+targetId: dl-r-intent
+properties: {}
+metadata:
+  source: src/subsystems/index.ts#structreeSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

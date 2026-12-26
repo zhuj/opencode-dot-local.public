@@ -1,0 +1,166 @@
+id: dl-pg
+name: "02.2 | File progress: PG records and topic index"
+viewTypeId: archimate4:application
+parentViewId: dl-work
+nodes:
+  n-1-dl-p-pg-new:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-pg-new
+    entityId: dl-p-pg-new
+  n-2-progress-pg-record:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-progress-pg-record
+    entityId: progress-pg-record
+  n-3-progress-topic-index:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-progress-topic-index
+    entityId: progress-topic-index
+  n-4-dl-p-pg-status:
+    x: 755
+    y: 337.5
+    width: 250
+    height: 74
+    id: n-4-dl-p-pg-status
+    entityId: dl-p-pg-status
+  n-5-progress-pg-record:
+    x: 1245
+    y: 284
+    width: 267
+    height: 74
+    id: n-5-progress-pg-record
+    entityId: progress-pg-record
+  n-6-progress-topic-index:
+    x: 1245
+    y: 391
+    width: 267
+    height: 74
+    id: n-6-progress-topic-index
+    entityId: progress-topic-index
+  n-7-dl-p-pg-read:
+    x: 755
+    y: 532
+    width: 250
+    height: 74
+    id: n-7-dl-p-pg-read
+    entityId: dl-p-pg-read
+  n-8-progress-pg-record:
+    x: 1245
+    y: 532
+    width: 267
+    height: 74
+    id: n-8-progress-pg-record
+    entityId: progress-pg-record
+  n-9-dl-c-pg:
+    x: 28
+    y: 337.5
+    width: 204
+    height: 74
+    id: n-9-dl-c-pg
+    entityId: dl-c-pg
+  n-10-dl-r-pg:
+    x: 342
+    y: 337.5
+    width: 204
+    height: 74
+    id: n-10-dl-r-pg
+    entityId: dl-r-pg
+edges:
+  e-dl-p-pg-new-to-progress-pg-record:
+    routingPoints:
+      - x: 1037
+        y: 108.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-pg-new-to-progress-pg-record
+    relationshipId: dl-p-pg-new-to-progress-pg-record
+    sourceOccurrenceId: n-1-dl-p-pg-new
+    targetOccurrenceId: n-2-progress-pg-record
+  e-dl-p-pg-new-to-progress-topic-index:
+    routingPoints:
+      - x: 1037
+        y: 144.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-pg-new-to-progress-topic-index
+    relationshipId: dl-p-pg-new-to-progress-topic-index
+    sourceOccurrenceId: n-1-dl-p-pg-new
+    targetOccurrenceId: n-3-progress-topic-index
+  e-dl-p-pg-status-to-progress-pg-record:
+    routingPoints:
+      - x: 1037
+        y: 356.5
+      - x: 1169
+        y: 321
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-pg-status-to-progress-pg-record
+    relationshipId: dl-p-pg-status-to-progress-pg-record
+    sourceOccurrenceId: n-4-dl-p-pg-status
+    targetOccurrenceId: n-5-progress-pg-record
+  e-dl-p-pg-status-to-progress-topic-index:
+    routingPoints:
+      - x: 1037
+        y: 392.5
+      - x: 1169
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-pg-status-to-progress-topic-index
+    relationshipId: dl-p-pg-status-to-progress-topic-index
+    sourceOccurrenceId: n-4-dl-p-pg-status
+    targetOccurrenceId: n-6-progress-topic-index
+  e-dl-p-pg-read-to-progress-pg-record:
+    routing: polyline
+    id: e-dl-p-pg-read-to-progress-pg-record
+    relationshipId: dl-p-pg-read-to-progress-pg-record
+    sourceOccurrenceId: n-7-dl-p-pg-read
+    targetOccurrenceId: n-8-progress-pg-record
+  e-dl-c-pg-to-dl-r-pg:
+    routing: polyline
+    id: e-dl-c-pg-to-dl-r-pg
+    relationshipId: dl-c-pg-to-dl-r-pg
+    sourceOccurrenceId: n-9-dl-c-pg
+    targetOccurrenceId: n-10-dl-r-pg
+  e-dl-r-pg-to-dl-p-pg-new:
+    routingPoints:
+      - x: 578
+        y: 350.5
+      - x: 679
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-pg-to-dl-p-pg-new
+    relationshipId: dl-r-pg-to-dl-p-pg-new
+    sourceOccurrenceId: n-10-dl-r-pg
+    targetOccurrenceId: n-1-dl-p-pg-new
+  e-dl-r-pg-to-dl-p-pg-status:
+    routing: polyline
+    id: e-dl-r-pg-to-dl-p-pg-status
+    relationshipId: dl-r-pg-to-dl-p-pg-status
+    sourceOccurrenceId: n-10-dl-r-pg
+    targetOccurrenceId: n-4-dl-p-pg-status
+  e-dl-r-pg-to-dl-p-pg-read:
+    routingPoints:
+      - x: 578
+        y: 398.5
+      - x: 679
+        y: 569
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-pg-to-dl-p-pg-read
+    relationshipId: dl-r-pg-to-dl-p-pg-read
+    sourceOccurrenceId: n-10-dl-r-pg
+    targetOccurrenceId: n-7-dl-p-pg-read

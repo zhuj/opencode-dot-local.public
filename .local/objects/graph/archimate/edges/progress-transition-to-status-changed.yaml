@@ -1,0 +1,5 @@
+id: progress-transition-to-status-changed
+type: archimate4:triggering
+sourceId: progress-transition
+targetId: progress-status-changed
+properties: {}

@@ -1,0 +1,6 @@
+id: progress-record-verification-to-work-item
+type: archimate4:access
+sourceId: progress-record-verification
+targetId: progress-work-item
+properties:
+  accessMode: readWrite

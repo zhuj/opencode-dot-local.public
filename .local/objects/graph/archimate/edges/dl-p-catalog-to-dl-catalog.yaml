@@ -1,0 +1,10 @@
+id: dl-p-catalog-to-dl-catalog
+type: archimate4:access
+sourceId: dl-p-catalog
+targetId: dl-catalog
+label: writes
+properties:
+  accessMode: write
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/app/source-catalog.ts#createNativeSourceCatalog

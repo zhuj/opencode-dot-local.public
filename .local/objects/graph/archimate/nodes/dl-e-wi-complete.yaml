@@ -1,0 +1,11 @@
+id: dl-e-wi-complete
+type: archimate4:event
+label: Task completed
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/queue/mutations.ts#transitionTask
+  description: "Successful state change only. Completion path only: require the saved completion
+    prerequisites and change the work item status. A rejected or replayed request does not newly
+    complete work."
+  basis: Domain outcome, not a message or delivery guarantee.

@@ -1,0 +1,15 @@
+id: dl-types-mindmap
+type: archimate4:dataObject
+label: Mind map (1 node, 1 edge)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: Mind map graph schema family. Counts describe qualified types, not instances. See
+    nodeTypes and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: mindmap
+  version: 1.0.0
+  nodeTypes:
+    - node:mindmap:topic
+  edgeTypes:
+    - edge:mindmap:parent

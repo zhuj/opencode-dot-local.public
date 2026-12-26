@@ -1,0 +1,6 @@
+id: progress-plan-to-work-item
+type: archimate4:access
+sourceId: progress-plan
+targetId: progress-work-item
+properties:
+  accessMode: write

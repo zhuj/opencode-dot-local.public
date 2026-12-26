@@ -1,0 +1,10 @@
+id: dl-p-handoff-to-dl-memory
+type: archimate4:access
+sourceId: dl-p-handoff
+targetId: dl-memory
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/session-context.ts#sessionContext

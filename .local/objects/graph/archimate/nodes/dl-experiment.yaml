@@ -1,0 +1,14 @@
+id: dl-experiment
+type: archimate4:dataObject
+label: experiment
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#ExperimentSchema
+  description: Project-owned investigations with a reproducible procedure and optional context links.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: experiment
+  schema: ExperimentSchema
+  directory: experiments
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations, procedure
+  relationSlots: project, goals, features, scenarios, scenarioAcceptanceCriteria

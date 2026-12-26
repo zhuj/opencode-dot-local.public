@@ -1,0 +1,37 @@
+{
+  "schema": "validation-report-benchmark/v1",
+  "observedAt": "2026-11-11T17:03:08.981Z",
+  "runtime": {
+    "bun": "1.4.4",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "fixture": {
+    "objects": 1000,
+    "bodyBytesPerObject": 4096,
+    "sourceCache": "warm: read immediately after generation"
+  },
+  "sourceValidation": {
+    "milliseconds": 1530.483,
+    "completeObjects": 1000,
+    "diagnostics": 0
+  },
+  "legacyFullInventory": {
+    "bytes": 9609350,
+    "milliseconds": 84.177
+  },
+  "summary": {
+    "bytes": 2046,
+    "milliseconds": 6.095
+  },
+  "inventoryPage": {
+    "bytes": 22124,
+    "milliseconds": 8.275
+  },
+  "summaryReductionPercent": 99.9787,
+  "constraints": [
+    "Payload bytes include duplicate text and structuredContent inside CallToolResult; exclude JSON-RPC transport framing.",
+    "Formatting measurements reuse one fully validated result; source acquisition is unchanged and measured separately.",
+    "One generated run; timing observations are not latency guarantees or browser measurements."
+  ]
+}

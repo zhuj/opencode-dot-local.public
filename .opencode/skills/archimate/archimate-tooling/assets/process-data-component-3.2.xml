@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-process-data-component-example">
+  <name xml:lang="en">Process, data and component — original ArchiMate 3.2 layout example</name>
+  <documentation>Fictional teaching model. Intended language: ArchiMate 3.2; the 3.x exchange namespace does not assert a language edition. Two custom viewpoints reuse one semantic model. Coordinates and bendpoints are initial geometry; receiving renderers may choose different attachments and label positions. No v4 conformance or application execution guarantee is claimed.</documentation>
+  <elements>
+    <element identifier="p-register" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Register order</name>
+    </element>
+    <element identifier="p-assess" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Assess order</name>
+    </element>
+    <element identifier="p-pay" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Prepare payment</name>
+    </element>
+    <element identifier="d-order" xsi:type="DataObject">
+      <name xml:lang="en">Order record</name>
+    </element>
+    <element identifier="d-risk" xsi:type="DataObject">
+      <name xml:lang="en">Risk decision</name>
+    </element>
+    <element identifier="d-payment" xsi:type="DataObject">
+      <name xml:lang="en">Payment request</name>
+    </element>
+    <element identifier="c-order" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Order gateway</name>
+    </element>
+    <element identifier="c-risk" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Risk engine</name>
+    </element>
+    <element identifier="c-payment" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Payment adapter</name>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="r-registered" xsi:type="Triggering" source="p-register" target="p-assess">
+      <name xml:lang="en">order registered</name>
+    </relationship>
+    <relationship identifier="r-assessed" xsi:type="Triggering" source="p-assess" target="p-pay">
+      <name xml:lang="en">assessment complete</name>
+    </relationship>
+    <relationship identifier="a-register" xsi:type="Assignment" source="c-order" target="p-register" />
+    <relationship identifier="a-assess" xsi:type="Assignment" source="c-risk" target="p-assess" />
+    <relationship identifier="a-pay" xsi:type="Assignment" source="c-payment" target="p-pay" />
+    <relationship identifier="x-order-write" xsi:type="Access" source="p-register" target="d-order" accessType="Write" />
+    <relationship identifier="x-order-read" xsi:type="Access" source="p-assess" target="d-order" accessType="Read" />
+    <relationship identifier="x-risk-write" xsi:type="Access" source="p-assess" target="d-risk" accessType="Write" />
+    <relationship identifier="x-risk-read" xsi:type="Access" source="p-pay" target="d-risk" accessType="Read" />
+    <relationship identifier="x-payment-write" xsi:type="Access" source="p-pay" target="d-payment" accessType="Write" />
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="v-bands" xsi:type="Diagram">
+        <name xml:lang="en">Process progression with data and performer bands</name>
+        <documentation>Horizontal position shows process progression. Vertical position shows presentation categories: application process, data object, application component. These bands are not language layers. Assignment routes bypass the data band; shared data reads use separate corridors. All nine elements and ten relationships are retained.</documentation>
+        <node identifier="n-bands-p-register" xsi:type="Element" elementRef="p-register" x="160" y="120" w="180" h="64" />
+        <node identifier="n-bands-p-assess" xsi:type="Element" elementRef="p-assess" x="500" y="120" w="180" h="64" />
+        <node identifier="n-bands-p-pay" xsi:type="Element" elementRef="p-pay" x="840" y="120" w="180" h="64" />
+        <node identifier="n-bands-d-order" xsi:type="Element" elementRef="d-order" x="160" y="300" w="180" h="64" />
+        <node identifier="n-bands-d-risk" xsi:type="Element" elementRef="d-risk" x="500" y="300" w="180" h="64" />
+        <node identifier="n-bands-d-payment" xsi:type="Element" elementRef="d-payment" x="840" y="300" w="180" h="64" />
+        <node identifier="n-bands-c-order" xsi:type="Element" elementRef="c-order" x="160" y="480" w="180" h="64" />
+        <node identifier="n-bands-c-risk" xsi:type="Element" elementRef="c-risk" x="500" y="480" w="180" h="64" />
+        <node identifier="n-bands-c-payment" xsi:type="Element" elementRef="c-payment" x="840" y="480" w="180" h="64" />
+        <connection identifier="e-bands-r-registered" xsi:type="Relationship" relationshipRef="r-registered" source="n-bands-p-register" target="n-bands-p-assess" />
+        <connection identifier="e-bands-r-assessed" xsi:type="Relationship" relationshipRef="r-assessed" source="n-bands-p-assess" target="n-bands-p-pay" />
+        <connection identifier="e-bands-a-register" xsi:type="Relationship" relationshipRef="a-register" source="n-bands-c-order" target="n-bands-p-register">
+          <bendpoint x="110" y="512" />
+          <bendpoint x="110" y="216" />
+          <bendpoint x="210" y="216" />
+        </connection>
+        <connection identifier="e-bands-a-assess" xsi:type="Relationship" relationshipRef="a-assess" source="n-bands-c-risk" target="n-bands-p-assess">
+          <bendpoint x="450" y="512" />
+          <bendpoint x="450" y="216" />
+          <bendpoint x="550" y="216" />
+        </connection>
+        <connection identifier="e-bands-a-pay" xsi:type="Relationship" relationshipRef="a-pay" source="n-bands-c-payment" target="n-bands-p-pay">
+          <bendpoint x="790" y="512" />
+          <bendpoint x="790" y="216" />
+          <bendpoint x="890" y="216" />
+        </connection>
+        <connection identifier="e-bands-x-order-write" xsi:type="Relationship" relationshipRef="x-order-write" source="n-bands-p-register" target="n-bands-d-order" />
+        <connection identifier="e-bands-x-order-read" xsi:type="Relationship" relationshipRef="x-order-read" source="n-bands-p-assess" target="n-bands-d-order">
+          <bendpoint x="420" y="168" />
+          <bendpoint x="420" y="410" />
+          <bendpoint x="310" y="410" />
+        </connection>
+        <connection identifier="e-bands-x-risk-write" xsi:type="Relationship" relationshipRef="x-risk-write" source="n-bands-p-assess" target="n-bands-d-risk" />
+        <connection identifier="e-bands-x-risk-read" xsi:type="Relationship" relationshipRef="x-risk-read" source="n-bands-p-pay" target="n-bands-d-risk">
+          <bendpoint x="760" y="168" />
+          <bendpoint x="760" y="410" />
+          <bendpoint x="650" y="410" />
+        </connection>
+        <connection identifier="e-bands-x-payment-write" xsi:type="Relationship" relationshipRef="x-payment-write" source="n-bands-p-pay" target="n-bands-d-payment" />
+      </view>
+      <view identifier="v-columns" xsi:type="Diagram">
+        <name xml:lang="en">Process / data / component columns</name>
+        <documentation>Horizontal position shows three presentation categories, not time or message flow. Process progression runs down the left column; component Assignment points back toward behavior. The same nine semantic element IDs and ten relationship IDs are reused. Separate occurrence IDs and routes belong only to this view.</documentation>
+        <node identifier="n-columns-p-register" xsi:type="Element" elementRef="p-register" x="160" y="120" w="180" h="64" />
+        <node identifier="n-columns-p-assess" xsi:type="Element" elementRef="p-assess" x="160" y="300" w="180" h="64" />
+        <node identifier="n-columns-p-pay" xsi:type="Element" elementRef="p-pay" x="160" y="480" w="180" h="64" />
+        <node identifier="n-columns-d-order" xsi:type="Element" elementRef="d-order" x="500" y="120" w="180" h="64" />
+        <node identifier="n-columns-d-risk" xsi:type="Element" elementRef="d-risk" x="500" y="300" w="180" h="64" />
+        <node identifier="n-columns-d-payment" xsi:type="Element" elementRef="d-payment" x="500" y="480" w="180" h="64" />
+        <node identifier="n-columns-c-order" xsi:type="Element" elementRef="c-order" x="840" y="120" w="180" h="64" />
+        <node identifier="n-columns-c-risk" xsi:type="Element" elementRef="c-risk" x="840" y="300" w="180" h="64" />
+        <node identifier="n-columns-c-payment" xsi:type="Element" elementRef="c-payment" x="840" y="480" w="180" h="64" />
+        <connection identifier="e-columns-r-registered" xsi:type="Relationship" relationshipRef="r-registered" source="n-columns-p-register" target="n-columns-p-assess">
+          <bendpoint x="100" y="164" />
+          <bendpoint x="100" y="332" />
+        </connection>
+        <connection identifier="e-columns-r-assessed" xsi:type="Relationship" relationshipRef="r-assessed" source="n-columns-p-assess" target="n-columns-p-pay">
+          <bendpoint x="100" y="344" />
+          <bendpoint x="100" y="512" />
+        </connection>
+        <connection identifier="e-columns-a-register" xsi:type="Relationship" relationshipRef="a-register" source="n-columns-c-order" target="n-columns-p-register">
+          <bendpoint x="780" y="152" />
+          <bendpoint x="780" y="92" />
+          <bendpoint x="210" y="92" />
+        </connection>
+        <connection identifier="e-columns-a-assess" xsi:type="Relationship" relationshipRef="a-assess" source="n-columns-c-risk" target="n-columns-p-assess">
+          <bendpoint x="780" y="332" />
+          <bendpoint x="780" y="272" />
+          <bendpoint x="210" y="272" />
+        </connection>
+        <connection identifier="e-columns-a-pay" xsi:type="Relationship" relationshipRef="a-pay" source="n-columns-c-payment" target="n-columns-p-pay">
+          <bendpoint x="780" y="512" />
+          <bendpoint x="780" y="452" />
+          <bendpoint x="210" y="452" />
+        </connection>
+        <connection identifier="e-columns-x-order-write" xsi:type="Relationship" relationshipRef="x-order-write" source="n-columns-p-register" target="n-columns-d-order" />
+        <connection identifier="e-columns-x-order-read" xsi:type="Relationship" relationshipRef="x-order-read" source="n-columns-p-assess" target="n-columns-d-order">
+          <bendpoint x="410" y="322" />
+          <bendpoint x="410" y="224" />
+          <bendpoint x="550" y="224" />
+        </connection>
+        <connection identifier="e-columns-x-risk-write" xsi:type="Relationship" relationshipRef="x-risk-write" source="n-columns-p-assess" target="n-columns-d-risk" />
+        <connection identifier="e-columns-x-risk-read" xsi:type="Relationship" relationshipRef="x-risk-read" source="n-columns-p-pay" target="n-columns-d-risk">
+          <bendpoint x="410" y="502" />
+          <bendpoint x="410" y="404" />
+          <bendpoint x="550" y="404" />
+        </connection>
+        <connection identifier="e-columns-x-payment-write" xsi:type="Relationship" relationshipRef="x-payment-write" source="n-columns-p-pay" target="n-columns-d-payment" />
+      </view>
+    </diagrams>
+  </views>
+</model>

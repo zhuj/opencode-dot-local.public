@@ -1,0 +1,11 @@
+id: dl-est-e-set
+type: archimate4:event
+label: Story points changed
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationSetEstimateOperations
+  description: Outcome of a committed change, not an event bus notification. Require an estimate node.
+    Accept finite 0 ≤ O ≤ M ≤ P or clear all three values together. Clearing returns the
+    contribution to unknown.
+  entryPoint: src/diagrams/mcp-estimation.ts#registerEstimationTools

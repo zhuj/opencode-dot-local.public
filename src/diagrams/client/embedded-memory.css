@@ -1,0 +1,33 @@
+.embedded-content-panel {fill: var(--canvas-background, #f8faff);}
+
+.embedded-content-preview {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 10px 12px;
+  color: inherit;
+  background: transparent;
+  font: 12px/1.6 system-ui, sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.embedded-content-preview, .embedded-content-preview * {pointer-events: none !important; user-select: none;}
+.embedded-content-preview .studio-markdown {font-size: 12px; line-height: 1.6; color: inherit;}
+.embedded-content-preview .studio-markdown :is(h1, h2, h3, h4, h5, h6, blockquote, a), .embedded-content-preview .studio-markdown-note {color: inherit;}
+.embedded-content-preview .studio-markdown :is(code, pre, th) {background: color-mix(in srgb, currentColor 7%, transparent);}
+.embedded-content-preview .studio-markdown :is(pre, blockquote, th, td, hr) {border-color: color-mix(in srgb, currentColor 25%, transparent);}
+.embedded-content-preview .studio-markdown pre {padding: 8px;}
+.embedded-content-preview .studio-markdown pre code {font-size: 11px;}
+.embedded-content-preview .studio-markdown th, .embedded-content-preview .studio-markdown td {padding: 4px 7px;}
+
+.embedded-content-section + .embedded-content-section {margin-top: 12px;}
+.embedded-section-title {font: 600 11px/1.35 system-ui, sans-serif; margin: 0 0 5px; color: inherit;}
+.embedded-content-origin {font-size: 9px; font-weight: 400; opacity: .7; margin-left: 6px;}
+.embedded-content-section dl {display: grid; grid-template-columns: minmax(70px, 35%) 1fr; gap: 3px 8px; margin: 0;}
+.embedded-content-section dt {font-weight: 500; opacity: .8;}
+.embedded-content-section dd {margin: 0; white-space: pre-wrap;}
+.embedded-content-section table {width: 100%; border-collapse: collapse; table-layout: auto; font-size: 11px;}
+.embedded-content-section th, .embedded-content-section td {padding: 4px 5px; text-align: left; vertical-align: top; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); overflow-wrap: anywhere;}
+.embedded-content-section th {font-weight: 600; background: color-mix(in srgb, currentColor 7%, transparent);}
+.embedded-content-notice {font-size: 10px; line-height: 1.4; opacity: .8;}

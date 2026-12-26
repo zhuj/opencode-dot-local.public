@@ -1,0 +1,4277 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "3b91d5bc094703b6000e996d6c66601a76fea253",
+  "scope": {
+    "data": "Disposable copies of the repaired supplied archive; no synthetic estimation fixture added.",
+    "view": "General All view",
+    "canonicalNodes": 942,
+    "nativeSourceNodes": 726,
+    "diagramNodes": 216,
+    "relationships": 2977,
+    "savedViews": 29,
+    "allViewNodePlacements": 942,
+    "estimationViews": 0,
+    "dynamicViewSourceRules": 0,
+    "allowedInternalSymlinks": 14,
+    "protectedSourceInputUnchanged": true
+  },
+  "units": {
+    "time": "milliseconds",
+    "backendProcessCpu": "user plus system CPU milliseconds across the process; can exceed elapsed time",
+    "httpResponse": "uncompressed UTF-8 body bytes",
+    "webSocket": "JavaScript UTF-16 code units in message text, not bytes",
+    "counts": "integer counts unless a statistic averages the two middle observations"
+  },
+  "statistics": {
+    "aggregation": "Recomputed from measured raw samples, excluding warmups. Median uses the mean of the two central values for even n.",
+    "rounding": "Milliseconds and percentages are rounded to three decimal places for serialization; this does not imply measurement accuracy.",
+    "values": "When present, values retain acquisition order within the named group.",
+    "missing": "null means unmeasured or inapplicable, not zero.",
+    "limits": [
+      "Small, exploratory, same-host measurements. No percentile or significance estimate is claimed.",
+      "Different transports and supplemental variants are not pooled.",
+      "Backend, browser and isolated native-read timings have different boundaries and must not be added or substituted for one another.",
+      "These measurements are not from the original user hardware."
+    ]
+  },
+  "backend": {
+    "environment": {
+      "runtime": "Bun",
+      "runtimeVersion": "1.4.5",
+      "platform": "linux",
+      "logicalCpuCount": 9,
+      "sameHostAcrossVariants": true
+    },
+    "methodology": {
+      "transport": "Real local HTTP mutation endpoint, ordinary editor operation protocol; no browser.",
+      "timing": "Fetch start through complete response body text. JSON request preparation and source-file fingerprinting are outside the timer.",
+      "workload": "One General node creation with All-view placement, followed by canonical cascading deletion; each operation advances revision once.",
+      "sourceChecks": "Both fresh authoritative observations remain enabled, including exact-byte read-set verification.",
+      "backgroundControls": "Embeddings and native source watch/rescan disabled; repository watcher and dynamic-view scheduler closed for controlled runs. Lifecycle reconciliation remains enabled.",
+      "warmup": "One complete creation/deletion pair excluded for each variant.",
+      "derivedBarrier": "Improved variants explicitly flush the derived index and read the current model after each pair, outside mutation timers. Baseline publishes eagerly and has no separate barrier sample.",
+      "stages": "Instrumented request-associated durations are inclusive and overlap. Parent stages include child work. Never sum stage medians or use them as an exclusive breakdown.",
+      "absentStage": "A missing stage means no instrumented call for that stage in that action group; it does not prove that all related CPU work vanished.",
+      "changedSourceBytes": "Sum of resulting contents of added or modified authoritative source files; excludes deleted contents, journal traffic and derived cache writes.",
+      "supplementalVariants": "eager-compact and deferred-full each have only three measured pairs; they illustrate configuration tradeoffs, not a controlled attribution of every optimization."
+    },
+    "primaryComparison": [
+      {
+        "action": "create",
+        "baselineN": 5,
+        "finalN": 5,
+        "baselineMedianMs": 2204.768,
+        "finalMedianMs": 1247.968,
+        "medianReductionMs": 956.8,
+        "medianReductionPercent": 43.397,
+        "baselineMedianResponseBytes": 2254802,
+        "finalMedianResponseBytes": 995
+      },
+      {
+        "action": "delete",
+        "baselineN": 5,
+        "finalN": 5,
+        "baselineMedianMs": 2086.355,
+        "finalMedianMs": 1264.23,
+        "medianReductionMs": 822.125,
+        "medianReductionPercent": 39.405,
+        "baselineMedianResponseBytes": 2254578,
+        "finalMedianResponseBytes": 682
+      }
+    ],
+    "variants": [
+      {
+        "variant": "baseline",
+        "implementation": "baseline commit",
+        "compactReceipt": false,
+        "deferredIndex": false,
+        "warmupPairsExcluded": 1,
+        "measuredPairs": 5,
+        "actions": [
+          {
+            "action": "create",
+            "n": 5,
+            "totalResponseTimeMs": {
+              "n": 5,
+              "median": 2204.768,
+              "min": 1921.999,
+              "max": 2459.712,
+              "values": [
+                2245.499,
+                2204.768,
+                1921.999,
+                2459.712,
+                2125.142
+              ]
+            },
+            "responseHeadersTimeMs": {
+              "n": 5,
+              "median": 2203.659,
+              "min": 1920.398,
+              "max": 2447.575,
+              "values": [
+                2242.903,
+                2203.659,
+                1920.398,
+                2447.575,
+                2123.621
+              ]
+            },
+            "processCpuTimeMs": {
+              "n": 5,
+              "median": 2537.832,
+              "min": 2135.669,
+              "max": 2870.888,
+              "values": [
+                2751.374,
+                2537.832,
+                2135.669,
+                2870.888,
+                2416.648
+              ]
+            },
+            "requestBodyBytes": {
+              "n": 5,
+              "median": 417,
+              "min": 417,
+              "max": 417,
+              "values": [
+                417,
+                417,
+                417,
+                417,
+                417
+              ]
+            },
+            "responseBodyBytes": {
+              "n": 5,
+              "median": 2254802,
+              "min": 2254802,
+              "max": 2254803,
+              "values": [
+                2254802,
+                2254802,
+                2254802,
+                2254803,
+                2254803
+              ]
+            },
+            "changedSourceFileCount": {
+              "n": 5,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "values": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "changedSourceFilesAfterContentBytes": {
+              "n": 5,
+              "median": 99881,
+              "min": 99881,
+              "max": 99881,
+              "values": [
+                99881,
+                99881,
+                99881,
+                99881,
+                99881
+              ]
+            },
+            "receiptIndexStateCounts": {
+              "fresh": 5
+            },
+            "receiptFormCounts": {
+              "compactDelta": 0,
+              "fullSnapshot": 5
+            },
+            "stageTimingsInclusiveMs": {
+              "index.native": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 38.204,
+                "min": 34.788,
+                "max": 40.548
+              },
+              "index.sync": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 298.427,
+                "min": 259.418,
+                "max": 351.586
+              },
+              "model.apply": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 72.065,
+                "min": 64.292,
+                "max": 90.956
+              },
+              "model.commit": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 2192.339,
+                "min": 1904.879,
+                "max": 2423.736
+              },
+              "model.profile": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 13.395,
+                "min": 10.991,
+                "max": 17.566
+              },
+              "model.queue": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 0.038,
+                "min": 0.033,
+                "max": 0.038
+              },
+              "observe": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 1424.186,
+                "min": 1224.564,
+                "max": 1591.344
+              },
+              "observe.diagram-files": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 98.216,
+                "min": 91.608,
+                "max": 123.19
+              },
+              "observe.manifest": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 9.749,
+                "min": 7.504,
+                "max": 16.492
+              },
+              "observe.native": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 1201.919,
+                "min": 1029.355,
+                "max": 1376.739
+              },
+              "projection": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 248.864,
+                "min": 236.711,
+                "max": 257.004
+              },
+              "projection.profile": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 23.808,
+                "min": 23.277,
+                "max": 24.537
+              },
+              "projection.reuse": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 0.007,
+                "min": 0.003,
+                "max": 0.009
+              },
+              "projection.validate": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 59.275,
+                "min": 53.747,
+                "max": 62.345
+              },
+              "publication.repository": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 43.222,
+                "min": 39.807,
+                "max": 51.687
+              },
+              "publication.service": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 24.037,
+                "min": 22.885,
+                "max": 28.557
+              },
+              "repository": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 2192.321,
+                "min": 1904.865,
+                "max": 2423.696
+              },
+              "source.commit": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 328.65,
+                "min": 293.156,
+                "max": 427.61
+              },
+              "source.finish": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 21.579,
+                "min": 19.149,
+                "max": 27.784
+              },
+              "source.journal": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 2.309,
+                "min": 2.137,
+                "max": 3.353
+              },
+              "source.lease": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 3.456,
+                "min": 2.973,
+                "max": 13.199
+              },
+              "source.parse": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 43.744,
+                "min": 37.925,
+                "max": 45.214
+              },
+              "source.prepare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 307.136,
+                "min": 262.876,
+                "max": 396.79
+              },
+              "transaction.plan": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 172.631,
+                "min": 151.06,
+                "max": 202.925
+              },
+              "transaction.prepare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 341.308,
+                "min": 325.642,
+                "max": 386.158
+              },
+              "transaction.project-changes": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 166.408,
+                "min": 154.856,
+                "max": 177.549
+              },
+              "transaction.read-set": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 596.374,
+                "min": 566.153,
+                "max": 734.274
+              },
+              "transaction.read-set.compare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 5.579,
+                "min": 4.599,
+                "max": 5.968
+              },
+              "transaction.serialize": {
+                "observedSampleCount": 5,
+                "callsMedian": 3,
+                "median": 21.755,
+                "min": 20.356,
+                "max": 26.618
+              },
+              "transaction.validate": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 8.997,
+                "min": 7.786,
+                "max": 10.534
+              }
+            }
+          },
+          {
+            "action": "delete",
+            "n": 5,
+            "totalResponseTimeMs": {
+              "n": 5,
+              "median": 2086.355,
+              "min": 1970.125,
+              "max": 2454.984,
+              "values": [
+                1971.264,
+                2125.231,
+                2086.355,
+                2454.984,
+                1970.125
+              ]
+            },
+            "responseHeadersTimeMs": {
+              "n": 5,
+              "median": 2084.77,
+              "min": 1962.417,
+              "max": 2451.547,
+              "values": [
+                1962.417,
+                2123.203,
+                2084.77,
+                2451.547,
+                1965.534
+              ]
+            },
+            "processCpuTimeMs": {
+              "n": 5,
+              "median": 2475.383,
+              "min": 2387.288,
+              "max": 2782.6,
+              "values": [
+                2417.922,
+                2519.949,
+                2475.383,
+                2782.6,
+                2387.288
+              ]
+            },
+            "requestBodyBytes": {
+              "n": 5,
+              "median": 210,
+              "min": 210,
+              "max": 210,
+              "values": [
+                210,
+                210,
+                210,
+                210,
+                210
+              ]
+            },
+            "responseBodyBytes": {
+              "n": 5,
+              "median": 2254578,
+              "min": 2254578,
+              "max": 2254579,
+              "values": [
+                2254578,
+                2254578,
+                2254578,
+                2254579,
+                2254579
+              ]
+            },
+            "changedSourceFileCount": {
+              "n": 5,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "values": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "changedSourceFilesAfterContentBytes": {
+              "n": 5,
+              "median": 99694,
+              "min": 99694,
+              "max": 99694,
+              "values": [
+                99694,
+                99694,
+                99694,
+                99694,
+                99694
+              ]
+            },
+            "receiptIndexStateCounts": {
+              "fresh": 5
+            },
+            "receiptFormCounts": {
+              "compactDelta": 0,
+              "fullSnapshot": 5
+            },
+            "stageTimingsInclusiveMs": {
+              "index.native": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 34.73,
+                "min": 33.807,
+                "max": 38.199
+              },
+              "index.sync": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 291.934,
+                "min": 219.81,
+                "max": 315.858
+              },
+              "model.apply": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 74.888,
+                "min": 67.112,
+                "max": 167.231
+              },
+              "model.commit": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 2065.916,
+                "min": 1942.168,
+                "max": 2436.803
+              },
+              "model.profile": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 12.69,
+                "min": 11.34,
+                "max": 89.938
+              },
+              "model.queue": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 0.036,
+                "min": 0.035,
+                "max": 0.045
+              },
+              "observe": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 1365.471,
+                "min": 1293.864,
+                "max": 1607.519
+              },
+              "observe.diagram-files": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 109.348,
+                "min": 96.745,
+                "max": 118.602
+              },
+              "observe.manifest": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 9.784,
+                "min": 8.198,
+                "max": 12.749
+              },
+              "observe.native": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 1144.764,
+                "min": 1072.583,
+                "max": 1387.586
+              },
+              "projection": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 248.748,
+                "min": 215.835,
+                "max": 255.999
+              },
+              "projection.profile": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 24.027,
+                "min": 22.867,
+                "max": 27.42
+              },
+              "projection.reuse": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 0.006,
+                "min": 0.002,
+                "max": 0.007
+              },
+              "projection.validate": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 60.81,
+                "min": 59.066,
+                "max": 64.808
+              },
+              "publication.repository": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 44.592,
+                "min": 40.938,
+                "max": 47.488
+              },
+              "publication.service": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 25.113,
+                "min": 23.214,
+                "max": 26.994
+              },
+              "repository": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 2065.899,
+                "min": 1942.117,
+                "max": 2436.787
+              },
+              "source.commit": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 344.52,
+                "min": 254.869,
+                "max": 359.463
+              },
+              "source.finish": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 18.084,
+                "min": 16.502,
+                "max": 21.667
+              },
+              "source.journal": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 2.768,
+                "min": 2.382,
+                "max": 3.446
+              },
+              "source.lease": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 3.558,
+                "min": 3.263,
+                "max": 3.617
+              },
+              "source.prepare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 320.986,
+                "min": 234.405,
+                "max": 340.08
+              },
+              "transaction.plan": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 179.091,
+                "min": 154.555,
+                "max": 286.507
+              },
+              "transaction.prepare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 306.042,
+                "min": 269.639,
+                "max": 426.369
+              },
+              "transaction.project-changes": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 124.109,
+                "min": 106.925,
+                "max": 131.483
+              },
+              "transaction.read-set": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 614.787,
+                "min": 552.887,
+                "max": 766.156
+              },
+              "transaction.read-set.compare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 5.247,
+                "min": 4.386,
+                "max": 5.963
+              },
+              "transaction.serialize": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 22.754,
+                "min": 21.334,
+                "max": 24.984
+              },
+              "transaction.validate": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 8.597,
+                "min": 8.133,
+                "max": 12.041
+              }
+            }
+          }
+        ],
+        "postPairIndexBarrier": null,
+        "verification": {
+          "protectedInputUnchanged": true,
+          "codeUnchangedDuringRun": true,
+          "shutdownReopenChecksumMatched": true,
+          "shutdownReopenRevisionMatched": true,
+          "temporaryNodesAbsent": true,
+          "temporaryRelationshipsAbsent": true,
+          "finalCountsMatchInitial": true
+        }
+      },
+      {
+        "variant": "deferred-compact-v2",
+        "implementation": "working-tree improvements",
+        "compactReceipt": true,
+        "deferredIndex": true,
+        "warmupPairsExcluded": 1,
+        "measuredPairs": 5,
+        "actions": [
+          {
+            "action": "create",
+            "n": 5,
+            "totalResponseTimeMs": {
+              "n": 5,
+              "median": 1247.968,
+              "min": 1231.78,
+              "max": 1268.649,
+              "values": [
+                1268.649,
+                1247.37,
+                1247.968,
+                1252.156,
+                1231.78
+              ]
+            },
+            "responseHeadersTimeMs": {
+              "n": 5,
+              "median": 1247.962,
+              "min": 1231.775,
+              "max": 1268.643,
+              "values": [
+                1268.643,
+                1247.364,
+                1247.962,
+                1252.147,
+                1231.775
+              ]
+            },
+            "processCpuTimeMs": {
+              "n": 5,
+              "median": 1710.833,
+              "min": 1616.143,
+              "max": 1922.429,
+              "values": [
+                1922.429,
+                1616.143,
+                1758.148,
+                1710.833,
+                1702.56
+              ]
+            },
+            "requestBodyBytes": {
+              "n": 5,
+              "median": 417,
+              "min": 417,
+              "max": 417,
+              "values": [
+                417,
+                417,
+                417,
+                417,
+                417
+              ]
+            },
+            "responseBodyBytes": {
+              "n": 5,
+              "median": 995,
+              "min": 995,
+              "max": 995,
+              "values": [
+                995,
+                995,
+                995,
+                995,
+                995
+              ]
+            },
+            "changedSourceFileCount": {
+              "n": 5,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "values": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "changedSourceFilesAfterContentBytes": {
+              "n": 5,
+              "median": 99881,
+              "min": 99881,
+              "max": 99881,
+              "values": [
+                99881,
+                99881,
+                99881,
+                99881,
+                99881
+              ]
+            },
+            "receiptIndexStateCounts": {
+              "pending": 5
+            },
+            "receiptFormCounts": {
+              "compactDelta": 5,
+              "fullSnapshot": 0
+            },
+            "stageTimingsInclusiveMs": {
+              "index.native": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 36.723,
+                "min": 33.679,
+                "max": 41.433
+              },
+              "model.apply": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 72.808,
+                "min": 67.751,
+                "max": 122.977
+              },
+              "model.commit": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 1235.887,
+                "min": 1220.652,
+                "max": 1248.7
+              },
+              "model.profile": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 12.396,
+                "min": 11.768,
+                "max": 14.199
+              },
+              "model.queue": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 0.034,
+                "min": 0.031,
+                "max": 0.064
+              },
+              "observe": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 825.663,
+                "min": 749.52,
+                "max": 843.378
+              },
+              "observe.diagram-files": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 160.943,
+                "min": 158.812,
+                "max": 212.464
+              },
+              "observe.manifest": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 8.176,
+                "min": 3.324,
+                "max": 11.79
+              },
+              "observe.native": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 592.454,
+                "min": 552.724,
+                "max": 632.103
+              },
+              "projection": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 228.446,
+                "min": 217.404,
+                "max": 275.588
+              },
+              "projection.profile": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 24.431,
+                "min": 22.505,
+                "max": 28.885
+              },
+              "projection.reuse": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 0.005,
+                "min": 0.002,
+                "max": 0.008
+              },
+              "projection.validate": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 58.665,
+                "min": 50.934,
+                "max": 66.866
+              },
+              "publication.repository": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 67.73,
+                "min": 59.52,
+                "max": 69.447
+              },
+              "publication.service": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 24.795,
+                "min": 24.617,
+                "max": 25.396
+              },
+              "repository": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 1235.871,
+                "min": 1220.637,
+                "max": 1248.671
+              },
+              "source.commit": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 29.72,
+                "min": 21.717,
+                "max": 38.597
+              },
+              "source.finish": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 21.141,
+                "min": 16.994,
+                "max": 33.674
+              },
+              "source.journal": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 2.414,
+                "min": 2.237,
+                "max": 2.781
+              },
+              "source.lease": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 3.963,
+                "min": 3.056,
+                "max": 5.358
+              },
+              "source.prepare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 2.826,
+                "min": 2.196,
+                "max": 10.038
+              },
+              "source.prepared-value": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 0.784,
+                "min": 0.697,
+                "max": 0.876
+              },
+              "transaction.plan": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 174.616,
+                "min": 156.232,
+                "max": 261.812
+              },
+              "transaction.prepare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 296.927,
+                "min": 277.186,
+                "max": 398.7
+              },
+              "transaction.project-changes": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 112.2,
+                "min": 111.75,
+                "max": 123.309
+              },
+              "transaction.read-set": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 315.564,
+                "min": 263.564,
+                "max": 354.031
+              },
+              "transaction.read-set.compare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 5.045,
+                "min": 4.759,
+                "max": 5.35
+              },
+              "transaction.serialize": {
+                "observedSampleCount": 5,
+                "callsMedian": 3,
+                "median": 25.078,
+                "min": 20.454,
+                "max": 42.32
+              },
+              "transaction.validate": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 10.53,
+                "min": 7.453,
+                "max": 16.628
+              }
+            }
+          },
+          {
+            "action": "delete",
+            "n": 5,
+            "totalResponseTimeMs": {
+              "n": 5,
+              "median": 1264.23,
+              "min": 1207.528,
+              "max": 1369.753,
+              "values": [
+                1207.528,
+                1369.753,
+                1250.798,
+                1281.609,
+                1264.23
+              ]
+            },
+            "responseHeadersTimeMs": {
+              "n": 5,
+              "median": 1264.224,
+              "min": 1207.523,
+              "max": 1369.713,
+              "values": [
+                1207.523,
+                1369.713,
+                1250.787,
+                1281.604,
+                1264.224
+              ]
+            },
+            "processCpuTimeMs": {
+              "n": 5,
+              "median": 1741.961,
+              "min": 1686.072,
+              "max": 1912.347,
+              "values": [
+                1702.049,
+                1912.347,
+                1741.961,
+                1686.072,
+                1811.842
+              ]
+            },
+            "requestBodyBytes": {
+              "n": 5,
+              "median": 210,
+              "min": 210,
+              "max": 210,
+              "values": [
+                210,
+                210,
+                210,
+                210,
+                210
+              ]
+            },
+            "responseBodyBytes": {
+              "n": 5,
+              "median": 682,
+              "min": 682,
+              "max": 682,
+              "values": [
+                682,
+                682,
+                682,
+                682,
+                682
+              ]
+            },
+            "changedSourceFileCount": {
+              "n": 5,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "values": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "changedSourceFilesAfterContentBytes": {
+              "n": 5,
+              "median": 99694,
+              "min": 99694,
+              "max": 99694,
+              "values": [
+                99694,
+                99694,
+                99694,
+                99694,
+                99694
+              ]
+            },
+            "receiptIndexStateCounts": {
+              "pending": 5
+            },
+            "receiptFormCounts": {
+              "compactDelta": 5,
+              "fullSnapshot": 0
+            },
+            "stageTimingsInclusiveMs": {
+              "index.native": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 35.043,
+                "min": 33.876,
+                "max": 38.273
+              },
+              "model.apply": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 73.054,
+                "min": 69.639,
+                "max": 96.777
+              },
+              "model.commit": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 1251.793,
+                "min": 1195.193,
+                "max": 1358.059
+              },
+              "model.profile": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 12.947,
+                "min": 11.893,
+                "max": 20.088
+              },
+              "model.queue": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 0.035,
+                "min": 0.032,
+                "max": 0.041
+              },
+              "observe": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 753.879,
+                "min": 710.777,
+                "max": 893.351
+              },
+              "observe.diagram-files": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 178.167,
+                "min": 146.812,
+                "max": 224.002
+              },
+              "observe.manifest": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 9.427,
+                "min": 3.631,
+                "max": 13.056
+              },
+              "observe.native": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 567.448,
+                "min": 518.398,
+                "max": 692.117
+              },
+              "projection": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 220.332,
+                "min": 214.16,
+                "max": 272.362
+              },
+              "projection.profile": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 23.581,
+                "min": 22.664,
+                "max": 26.294
+              },
+              "projection.reuse": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 0.003,
+                "min": 0.002,
+                "max": 0.01
+              },
+              "projection.validate": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 58.69,
+                "min": 49.033,
+                "max": 83.504
+              },
+              "publication.repository": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 87.927,
+                "min": 59.427,
+                "max": 140.733
+              },
+              "publication.service": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 32.525,
+                "min": 24.661,
+                "max": 50.631
+              },
+              "repository": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 1251.778,
+                "min": 1195.168,
+                "max": 1358.042
+              },
+              "source.commit": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 31.115,
+                "min": 24.562,
+                "max": 138.055
+              },
+              "source.finish": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 24.711,
+                "min": 18.092,
+                "max": 122.248
+              },
+              "source.journal": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 3.191,
+                "min": 2.079,
+                "max": 4.854
+              },
+              "source.lease": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 3.74,
+                "min": 2.375,
+                "max": 4.017
+              },
+              "source.prepare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 3.224,
+                "min": 2.352,
+                "max": 9.572
+              },
+              "source.prepared-value": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 0.73,
+                "min": 0.724,
+                "max": 0.931
+              },
+              "transaction.plan": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 190.839,
+                "min": 168.516,
+                "max": 204.529
+              },
+              "transaction.prepare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 298.878,
+                "min": 287.792,
+                "max": 339.387
+              },
+              "transaction.project-changes": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 110.356,
+                "min": 100.659,
+                "max": 132.644
+              },
+              "transaction.read-set": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 296.939,
+                "min": 274.388,
+                "max": 311.364
+              },
+              "transaction.read-set.compare": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 5.85,
+                "min": 4.413,
+                "max": 6.263
+              },
+              "transaction.serialize": {
+                "observedSampleCount": 5,
+                "callsMedian": 2,
+                "median": 22.806,
+                "min": 20.259,
+                "max": 27.903
+              },
+              "transaction.validate": {
+                "observedSampleCount": 5,
+                "callsMedian": 1,
+                "median": 8.472,
+                "min": 7.349,
+                "max": 15.54
+              }
+            }
+          }
+        ],
+        "postPairIndexBarrier": {
+          "n": 5,
+          "elapsedMs": {
+            "n": 5,
+            "median": 398.792,
+            "min": 345.071,
+            "max": 468.342,
+            "values": [
+              468.342,
+              378.381,
+              430.763,
+              398.792,
+              345.071
+            ]
+          },
+          "stageTimingsInclusiveMs": {
+            "index.prepare": {
+              "observedSampleCount": 5,
+              "callsMedian": 1,
+              "median": 268.718,
+              "min": 216.254,
+              "max": 271.886
+            },
+            "index.sync": {
+              "observedSampleCount": 5,
+              "callsMedian": 1,
+              "median": 26.477,
+              "min": 18.77,
+              "max": 41.022
+            },
+            "projection.read": {
+              "observedSampleCount": 5,
+              "callsMedian": 1,
+              "median": 30.814,
+              "min": 23.764,
+              "max": 49.426
+            },
+            "publication.repository": {
+              "observedSampleCount": 5,
+              "callsMedian": 1,
+              "median": 33.247,
+              "min": 30.148,
+              "max": 40.677
+            },
+            "publication.service": {
+              "observedSampleCount": 5,
+              "callsMedian": 1,
+              "median": 13.136,
+              "min": 11.672,
+              "max": 13.376
+            },
+            "repository": {
+              "observedSampleCount": 5,
+              "callsMedian": 2,
+              "median": 398.623,
+              "min": 344.902,
+              "max": 468.16
+            },
+            "source.lease": {
+              "observedSampleCount": 5,
+              "callsMedian": 1,
+              "median": 4.068,
+              "min": 3.818,
+              "max": 4.964
+            }
+          },
+          "includes": "Explicit flush of the latest derived index followed by a fresh model read; measured after the create/delete pair, outside both mutation timers."
+        },
+        "verification": {
+          "protectedInputUnchanged": true,
+          "codeUnchangedDuringRun": true,
+          "shutdownReopenChecksumMatched": true,
+          "shutdownReopenRevisionMatched": true,
+          "temporaryNodesAbsent": true,
+          "temporaryRelationshipsAbsent": true,
+          "finalCountsMatchInitial": true
+        }
+      },
+      {
+        "variant": "eager-compact",
+        "implementation": "working-tree improvements",
+        "compactReceipt": true,
+        "deferredIndex": false,
+        "warmupPairsExcluded": 1,
+        "measuredPairs": 3,
+        "actions": [
+          {
+            "action": "create",
+            "n": 3,
+            "totalResponseTimeMs": {
+              "n": 3,
+              "median": 1420.336,
+              "min": 1314.683,
+              "max": 1639.621,
+              "values": [
+                1639.621,
+                1420.336,
+                1314.683
+              ]
+            },
+            "responseHeadersTimeMs": {
+              "n": 3,
+              "median": 1420.312,
+              "min": 1314.674,
+              "max": 1639.613,
+              "values": [
+                1639.613,
+                1420.312,
+                1314.674
+              ]
+            },
+            "processCpuTimeMs": {
+              "n": 3,
+              "median": 1953.366,
+              "min": 1899.935,
+              "max": 2308.194,
+              "values": [
+                2308.194,
+                1953.366,
+                1899.935
+              ]
+            },
+            "requestBodyBytes": {
+              "n": 3,
+              "median": 417,
+              "min": 417,
+              "max": 417,
+              "values": [
+                417,
+                417,
+                417
+              ]
+            },
+            "responseBodyBytes": {
+              "n": 3,
+              "median": 1104,
+              "min": 1104,
+              "max": 1104,
+              "values": [
+                1104,
+                1104,
+                1104
+              ]
+            },
+            "changedSourceFileCount": {
+              "n": 3,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "values": [
+                3,
+                3,
+                3
+              ]
+            },
+            "changedSourceFilesAfterContentBytes": {
+              "n": 3,
+              "median": 99881,
+              "min": 99881,
+              "max": 99881,
+              "values": [
+                99881,
+                99881,
+                99881
+              ]
+            },
+            "receiptIndexStateCounts": {
+              "fresh": 3
+            },
+            "receiptFormCounts": {
+              "compactDelta": 3,
+              "fullSnapshot": 0
+            },
+            "stageTimingsInclusiveMs": {
+              "index.native": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 34.477,
+                "min": 33.901,
+                "max": 36.243
+              },
+              "index.sync": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 203.438,
+                "min": 179.989,
+                "max": 303.099
+              },
+              "model.apply": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 74.301,
+                "min": 72.714,
+                "max": 76.333
+              },
+              "model.commit": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 1406.685,
+                "min": 1285.02,
+                "max": 1605.608
+              },
+              "model.profile": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 13.414,
+                "min": 11.291,
+                "max": 18.467
+              },
+              "model.queue": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.036,
+                "min": 0.035,
+                "max": 0.317
+              },
+              "observe": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 724.893,
+                "min": 717.705,
+                "max": 905.761
+              },
+              "observe.diagram-files": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 169.366,
+                "min": 154.301,
+                "max": 188.313
+              },
+              "observe.manifest": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 5.106,
+                "min": 2.954,
+                "max": 16.768
+              },
+              "observe.native": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 545.77,
+                "min": 527.041,
+                "max": 699.959
+              },
+              "projection": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 225.585,
+                "min": 214.276,
+                "max": 314.913
+              },
+              "projection.profile": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 22.702,
+                "min": 21.348,
+                "max": 24.989
+              },
+              "projection.reuse": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.007,
+                "min": 0.007,
+                "max": 0.008
+              },
+              "projection.validate": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 50.772,
+                "min": 49.182,
+                "max": 56.767
+              },
+              "publication.repository": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 44.514,
+                "min": 43.355,
+                "max": 45.061
+              },
+              "publication.service": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 26.5,
+                "min": 25.547,
+                "max": 26.502
+              },
+              "repository": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 1406.67,
+                "min": 1284.995,
+                "max": 1605.522
+              },
+              "source.commit": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 234.453,
+                "min": 211.637,
+                "max": 332.599
+              },
+              "source.finish": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 24.765,
+                "min": 18.586,
+                "max": 25.674
+              },
+              "source.journal": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 2.235,
+                "min": 1.958,
+                "max": 2.625
+              },
+              "source.lease": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 3.542,
+                "min": 3.419,
+                "max": 6.231
+              },
+              "source.prepare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 207.027,
+                "min": 183.919,
+                "max": 311.728
+              },
+              "source.prepared-value": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 0.708,
+                "min": 0.7,
+                "max": 0.758
+              },
+              "transaction.plan": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 181.045,
+                "min": 167.884,
+                "max": 183.651
+              },
+              "transaction.prepare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 309.673,
+                "min": 285.735,
+                "max": 398.489
+              },
+              "transaction.project-changes": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 115.854,
+                "min": 110.758,
+                "max": 203.106
+              },
+              "transaction.read-set": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 272.208,
+                "min": 262.354,
+                "max": 408.515
+              },
+              "transaction.read-set.compare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 4.883,
+                "min": 4.719,
+                "max": 4.922
+              },
+              "transaction.serialize": {
+                "observedSampleCount": 3,
+                "callsMedian": 3,
+                "median": 30.858,
+                "min": 20.871,
+                "max": 36.259
+              },
+              "transaction.validate": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 10.13,
+                "min": 7.068,
+                "max": 14.31
+              }
+            }
+          },
+          {
+            "action": "delete",
+            "n": 3,
+            "totalResponseTimeMs": {
+              "n": 3,
+              "median": 1389.48,
+              "min": 1363.538,
+              "max": 1462.668,
+              "values": [
+                1462.668,
+                1389.48,
+                1363.538
+              ]
+            },
+            "responseHeadersTimeMs": {
+              "n": 3,
+              "median": 1389.46,
+              "min": 1363.528,
+              "max": 1462.662,
+              "values": [
+                1462.662,
+                1389.46,
+                1363.528
+              ]
+            },
+            "processCpuTimeMs": {
+              "n": 3,
+              "median": 1876.18,
+              "min": 1828.847,
+              "max": 2046.837,
+              "values": [
+                2046.837,
+                1876.18,
+                1828.847
+              ]
+            },
+            "requestBodyBytes": {
+              "n": 3,
+              "median": 210,
+              "min": 210,
+              "max": 210,
+              "values": [
+                210,
+                210,
+                210
+              ]
+            },
+            "responseBodyBytes": {
+              "n": 3,
+              "median": 964,
+              "min": 964,
+              "max": 964,
+              "values": [
+                964,
+                964,
+                964
+              ]
+            },
+            "changedSourceFileCount": {
+              "n": 3,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "values": [
+                3,
+                3,
+                3
+              ]
+            },
+            "changedSourceFilesAfterContentBytes": {
+              "n": 3,
+              "median": 99694,
+              "min": 99694,
+              "max": 99694,
+              "values": [
+                99694,
+                99694,
+                99694
+              ]
+            },
+            "receiptIndexStateCounts": {
+              "fresh": 3
+            },
+            "receiptFormCounts": {
+              "compactDelta": 3,
+              "fullSnapshot": 0
+            },
+            "stageTimingsInclusiveMs": {
+              "index.native": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 36.978,
+                "min": 33.627,
+                "max": 39.629
+              },
+              "index.sync": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 222.937,
+                "min": 186.784,
+                "max": 279.347
+              },
+              "model.apply": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 76.263,
+                "min": 64.786,
+                "max": 86.53
+              },
+              "model.commit": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 1375.263,
+                "min": 1349.627,
+                "max": 1448.909
+              },
+              "model.profile": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 11.493,
+                "min": 10.804,
+                "max": 12.924
+              },
+              "model.queue": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.036,
+                "min": 0.033,
+                "max": 0.058
+              },
+              "observe": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 755.725,
+                "min": 714.521,
+                "max": 811.063
+              },
+              "observe.diagram-files": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 159.79,
+                "min": 145.765,
+                "max": 170.984
+              },
+              "observe.manifest": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 6.74,
+                "min": 6.378,
+                "max": 8.725
+              },
+              "observe.native": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 548.038,
+                "min": 519.885,
+                "max": 596.184
+              },
+              "projection": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 217.455,
+                "min": 211.877,
+                "max": 241.116
+              },
+              "projection.profile": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 23.297,
+                "min": 21.981,
+                "max": 24.915
+              },
+              "projection.reuse": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.009,
+                "min": 0.006,
+                "max": 0.01
+              },
+              "projection.validate": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 53.129,
+                "min": 52.119,
+                "max": 56.648
+              },
+              "publication.repository": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 42.882,
+                "min": 41.757,
+                "max": 45.332
+              },
+              "publication.service": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 23.856,
+                "min": 23.841,
+                "max": 26.06
+              },
+              "repository": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 1375.247,
+                "min": 1349.597,
+                "max": 1448.865
+              },
+              "source.commit": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 264.375,
+                "min": 217.812,
+                "max": 350.063
+              },
+              "source.finish": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 19.011,
+                "min": 18.113,
+                "max": 41.16
+              },
+              "source.journal": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 2.373,
+                "min": 2.27,
+                "max": 4.765
+              },
+              "source.lease": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 3.276,
+                "min": 2.93,
+                "max": 3.499
+              },
+              "source.prepare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 242.938,
+                "min": 197.376,
+                "max": 304.047
+              },
+              "source.prepared-value": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.788,
+                "min": 0.742,
+                "max": 1.605
+              },
+              "transaction.plan": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 175.931,
+                "min": 153.146,
+                "max": 193.112
+              },
+              "transaction.prepare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 300.93,
+                "min": 268.128,
+                "max": 328.607
+              },
+              "transaction.project-changes": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 117.356,
+                "min": 107.318,
+                "max": 127.152
+              },
+              "transaction.read-set": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 282.632,
+                "min": 281.481,
+                "max": 299.599
+              },
+              "transaction.read-set.compare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 4.26,
+                "min": 4.146,
+                "max": 7.237
+              },
+              "transaction.serialize": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 23.046,
+                "min": 20.008,
+                "max": 29.574
+              },
+              "transaction.validate": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 7.631,
+                "min": 7.619,
+                "max": 8.306
+              }
+            }
+          }
+        ],
+        "postPairIndexBarrier": {
+          "n": 3,
+          "elapsedMs": {
+            "n": 3,
+            "median": 24.376,
+            "min": 21.271,
+            "max": 24.984,
+            "values": [
+              21.271,
+              24.376,
+              24.984
+            ]
+          },
+          "stageTimingsInclusiveMs": {
+            "projection.read": {
+              "observedSampleCount": 3,
+              "callsMedian": 1,
+              "median": 24.129,
+              "min": 21.016,
+              "max": 24.76
+            },
+            "repository": {
+              "observedSampleCount": 3,
+              "callsMedian": 2,
+              "median": 24.26,
+              "min": 21.098,
+              "max": 24.878
+            }
+          },
+          "includes": "Explicit flush of the latest derived index followed by a fresh model read; measured after the create/delete pair, outside both mutation timers."
+        },
+        "verification": {
+          "protectedInputUnchanged": true,
+          "codeUnchangedDuringRun": true,
+          "shutdownReopenChecksumMatched": true,
+          "shutdownReopenRevisionMatched": true,
+          "temporaryNodesAbsent": true,
+          "temporaryRelationshipsAbsent": true,
+          "finalCountsMatchInitial": true
+        }
+      },
+      {
+        "variant": "deferred-full",
+        "implementation": "working-tree improvements",
+        "compactReceipt": false,
+        "deferredIndex": true,
+        "warmupPairsExcluded": 1,
+        "measuredPairs": 3,
+        "actions": [
+          {
+            "action": "create",
+            "n": 3,
+            "totalResponseTimeMs": {
+              "n": 3,
+              "median": 1328.408,
+              "min": 1249.331,
+              "max": 1331.174,
+              "values": [
+                1249.331,
+                1328.408,
+                1331.174
+              ]
+            },
+            "responseHeadersTimeMs": {
+              "n": 3,
+              "median": 1309.721,
+              "min": 1247.716,
+              "max": 1321.462,
+              "values": [
+                1247.716,
+                1321.462,
+                1309.721
+              ]
+            },
+            "processCpuTimeMs": {
+              "n": 3,
+              "median": 1846.178,
+              "min": 1779.573,
+              "max": 1950.807,
+              "values": [
+                1950.807,
+                1846.178,
+                1779.573
+              ]
+            },
+            "requestBodyBytes": {
+              "n": 3,
+              "median": 417,
+              "min": 417,
+              "max": 417,
+              "values": [
+                417,
+                417,
+                417
+              ]
+            },
+            "responseBodyBytes": {
+              "n": 3,
+              "median": 2254722,
+              "min": 2254722,
+              "max": 2254722,
+              "values": [
+                2254722,
+                2254722,
+                2254722
+              ]
+            },
+            "changedSourceFileCount": {
+              "n": 3,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "values": [
+                3,
+                3,
+                3
+              ]
+            },
+            "changedSourceFilesAfterContentBytes": {
+              "n": 3,
+              "median": 99881,
+              "min": 99881,
+              "max": 99881,
+              "values": [
+                99881,
+                99881,
+                99881
+              ]
+            },
+            "receiptIndexStateCounts": {
+              "pending": 3
+            },
+            "receiptFormCounts": {
+              "compactDelta": 0,
+              "fullSnapshot": 3
+            },
+            "stageTimingsInclusiveMs": {
+              "index.native": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 35.587,
+                "min": 34.903,
+                "max": 50.443
+              },
+              "model.apply": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 77.087,
+                "min": 64.767,
+                "max": 82.663
+              },
+              "model.commit": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 1277.551,
+                "min": 1237.939,
+                "max": 1308.785
+              },
+              "model.profile": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 13.497,
+                "min": 12.279,
+                "max": 15.265
+              },
+              "model.queue": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.038,
+                "min": 0.036,
+                "max": 0.038
+              },
+              "observe": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 832.993,
+                "min": 820.618,
+                "max": 880.562
+              },
+              "observe.diagram-files": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 181.484,
+                "min": 131.234,
+                "max": 183.987
+              },
+              "observe.manifest": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 9.809,
+                "min": 3.9,
+                "max": 10.036
+              },
+              "observe.native": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 623.564,
+                "min": 620.757,
+                "max": 655.763
+              },
+              "projection": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 232.051,
+                "min": 228.698,
+                "max": 235.137
+              },
+              "projection.profile": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 26.761,
+                "min": 25.044,
+                "max": 30.755
+              },
+              "projection.reuse": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.009,
+                "min": 0.007,
+                "max": 0.043
+              },
+              "projection.validate": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 54.935,
+                "min": 53.169,
+                "max": 64.88
+              },
+              "publication.repository": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 85.85,
+                "min": 67.376,
+                "max": 90.488
+              },
+              "publication.service": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 33.425,
+                "min": 31.242,
+                "max": 35.516
+              },
+              "repository": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 1277.526,
+                "min": 1237.918,
+                "max": 1308.766
+              },
+              "source.commit": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 28.255,
+                "min": 25.713,
+                "max": 28.451
+              },
+              "source.finish": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 22.24,
+                "min": 20.175,
+                "max": 23.422
+              },
+              "source.journal": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 2.642,
+                "min": 2.431,
+                "max": 3.098
+              },
+              "source.lease": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 4.088,
+                "min": 3.4,
+                "max": 4.32
+              },
+              "source.prepare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 2.844,
+                "min": 2.356,
+                "max": 3.048
+              },
+              "source.prepared-value": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 0.84,
+                "min": 0.747,
+                "max": 0.876
+              },
+              "transaction.plan": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 185.987,
+                "min": 178.728,
+                "max": 192.674
+              },
+              "transaction.prepare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 314.944,
+                "min": 305.519,
+                "max": 315.222
+              },
+              "transaction.project-changes": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 116.157,
+                "min": 113.037,
+                "max": 120.681
+              },
+              "transaction.read-set": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 300.733,
+                "min": 282.998,
+                "max": 370.956
+              },
+              "transaction.read-set.compare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 5.252,
+                "min": 5.123,
+                "max": 19.441
+              },
+              "transaction.serialize": {
+                "observedSampleCount": 3,
+                "callsMedian": 3,
+                "median": 25.796,
+                "min": 23.385,
+                "max": 25.956
+              },
+              "transaction.validate": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 9.197,
+                "min": 8.519,
+                "max": 10.586
+              }
+            }
+          },
+          {
+            "action": "delete",
+            "n": 3,
+            "totalResponseTimeMs": {
+              "n": 3,
+              "median": 1226.195,
+              "min": 1102.991,
+              "max": 1312.399,
+              "values": [
+                1226.195,
+                1312.399,
+                1102.991
+              ]
+            },
+            "responseHeadersTimeMs": {
+              "n": 3,
+              "median": 1225.018,
+              "min": 1100.953,
+              "max": 1311.343,
+              "values": [
+                1225.018,
+                1311.343,
+                1100.953
+              ]
+            },
+            "processCpuTimeMs": {
+              "n": 3,
+              "median": 1802.647,
+              "min": 1423.319,
+              "max": 1880.658,
+              "values": [
+                1802.647,
+                1880.658,
+                1423.319
+              ]
+            },
+            "requestBodyBytes": {
+              "n": 3,
+              "median": 210,
+              "min": 210,
+              "max": 210,
+              "values": [
+                210,
+                210,
+                210
+              ]
+            },
+            "responseBodyBytes": {
+              "n": 3,
+              "median": 2254498,
+              "min": 2254498,
+              "max": 2254498,
+              "values": [
+                2254498,
+                2254498,
+                2254498
+              ]
+            },
+            "changedSourceFileCount": {
+              "n": 3,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "values": [
+                3,
+                3,
+                3
+              ]
+            },
+            "changedSourceFilesAfterContentBytes": {
+              "n": 3,
+              "median": 99694,
+              "min": 99694,
+              "max": 99694,
+              "values": [
+                99694,
+                99694,
+                99694
+              ]
+            },
+            "receiptIndexStateCounts": {
+              "pending": 3
+            },
+            "receiptFormCounts": {
+              "compactDelta": 0,
+              "fullSnapshot": 3
+            },
+            "stageTimingsInclusiveMs": {
+              "index.native": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 34.046,
+                "min": 33.559,
+                "max": 39.011
+              },
+              "model.apply": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 71.411,
+                "min": 68.775,
+                "max": 73.68
+              },
+              "model.commit": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 1214.731,
+                "min": 1090.122,
+                "max": 1302.096
+              },
+              "model.profile": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 13.153,
+                "min": 12.317,
+                "max": 13.578
+              },
+              "model.queue": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.035,
+                "min": 0.035,
+                "max": 0.039
+              },
+              "observe": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 785.998,
+                "min": 683.824,
+                "max": 864.807
+              },
+              "observe.diagram-files": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 155.943,
+                "min": 132.98,
+                "max": 249.297
+              },
+              "observe.manifest": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 6.52,
+                "min": 6.306,
+                "max": 9.3
+              },
+              "observe.native": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 599.749,
+                "min": 484.084,
+                "max": 674.973
+              },
+              "projection": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 224.647,
+                "min": 213.715,
+                "max": 230.571
+              },
+              "projection.profile": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 23.93,
+                "min": 23.188,
+                "max": 23.986
+              },
+              "projection.reuse": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.006,
+                "min": 0.006,
+                "max": 0.007
+              },
+              "projection.validate": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 58.282,
+                "min": 53.516,
+                "max": 63.51
+              },
+              "publication.repository": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 72.171,
+                "min": 66.597,
+                "max": 80.309
+              },
+              "publication.service": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 27.242,
+                "min": 27.224,
+                "max": 33.938
+              },
+              "repository": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 1214.714,
+                "min": 1090.104,
+                "max": 1302.07
+              },
+              "source.commit": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 23.825,
+                "min": 20.658,
+                "max": 27.457
+              },
+              "source.finish": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 18.309,
+                "min": 15.472,
+                "max": 21.439
+              },
+              "source.journal": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 2.654,
+                "min": 2.253,
+                "max": 2.941
+              },
+              "source.lease": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 3.44,
+                "min": 3.077,
+                "max": 3.819
+              },
+              "source.prepare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 2.851,
+                "min": 2.533,
+                "max": 3.304
+              },
+              "source.prepared-value": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 0.784,
+                "min": 0.739,
+                "max": 0.98
+              },
+              "transaction.plan": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 193.032,
+                "min": 173.351,
+                "max": 195.769
+              },
+              "transaction.prepare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 322.108,
+                "min": 303.237,
+                "max": 322.296
+              },
+              "transaction.project-changes": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 119.111,
+                "min": 113.19,
+                "max": 120.245
+              },
+              "transaction.read-set": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 335.146,
+                "min": 240.576,
+                "max": 426.854
+              },
+              "transaction.read-set.compare": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 5.485,
+                "min": 4.975,
+                "max": 5.623
+              },
+              "transaction.serialize": {
+                "observedSampleCount": 3,
+                "callsMedian": 2,
+                "median": 21.869,
+                "min": 20.551,
+                "max": 23.388
+              },
+              "transaction.validate": {
+                "observedSampleCount": 3,
+                "callsMedian": 1,
+                "median": 9.61,
+                "min": 7.39,
+                "max": 15.844
+              }
+            }
+          }
+        ],
+        "postPairIndexBarrier": {
+          "n": 3,
+          "elapsedMs": {
+            "n": 3,
+            "median": 368.3,
+            "min": 335.853,
+            "max": 370.616,
+            "values": [
+              370.616,
+              368.3,
+              335.853
+            ]
+          },
+          "stageTimingsInclusiveMs": {
+            "index.prepare": {
+              "observedSampleCount": 3,
+              "callsMedian": 1,
+              "median": 205.002,
+              "min": 204.593,
+              "max": 232.31
+            },
+            "index.sync": {
+              "observedSampleCount": 3,
+              "callsMedian": 1,
+              "median": 33.168,
+              "min": 18.358,
+              "max": 37.711
+            },
+            "projection.read": {
+              "observedSampleCount": 3,
+              "callsMedian": 1,
+              "median": 27.767,
+              "min": 23.282,
+              "max": 50.704
+            },
+            "publication.repository": {
+              "observedSampleCount": 3,
+              "callsMedian": 1,
+              "median": 34.152,
+              "min": 33.853,
+              "max": 34.425
+            },
+            "publication.service": {
+              "observedSampleCount": 3,
+              "callsMedian": 1,
+              "median": 13.299,
+              "min": 12.901,
+              "max": 14.341
+            },
+            "repository": {
+              "observedSampleCount": 3,
+              "callsMedian": 2,
+              "median": 368.149,
+              "min": 335.707,
+              "max": 370.42
+            },
+            "source.lease": {
+              "observedSampleCount": 3,
+              "callsMedian": 1,
+              "median": 3.889,
+              "min": 3.442,
+              "max": 17.917
+            }
+          },
+          "includes": "Explicit flush of the latest derived index followed by a fresh model read; measured after the create/delete pair, outside both mutation timers."
+        },
+        "verification": {
+          "protectedInputUnchanged": true,
+          "codeUnchangedDuringRun": true,
+          "shutdownReopenChecksumMatched": true,
+          "shutdownReopenRevisionMatched": true,
+          "temporaryNodesAbsent": true,
+          "temporaryRelationshipsAbsent": true,
+          "finalCountsMatchInitial": true
+        }
+      }
+    ],
+    "criticalPathExample": {
+      "variant": "deferred-compact-v2",
+      "action": "create",
+      "sampleNumber": 3,
+      "sampleCount": 1,
+      "selection": "The measured creation sample whose complete-response duration is the median of the five measured creation samples.",
+      "totalResponseTimeMs": 1247.968,
+      "segments": [
+        {
+          "phase": "first authoritative observation",
+          "durationMs": 511.165
+        },
+        {
+          "phase": "transaction preparation",
+          "durationMs": 285.789
+        },
+        {
+          "phase": "verification authoritative observation",
+          "durationMs": 332.213
+        },
+        {
+          "phase": "durable source commit",
+          "durationMs": 32.618
+        },
+        {
+          "phase": "repository publication",
+          "durationMs": 67.73
+        },
+        {
+          "phase": "other request, queue, boundary and response work",
+          "durationMs": 18.454
+        }
+      ],
+      "method": "Selected stage intervals were verified not to overlap. Other work is the total request duration minus their unrounded durations. These phases partition this one sample; they are not sums of stage medians.",
+      "rounding": "Separately rounded components can differ from the rounded total by 0.001 ms."
+    }
+  },
+  "nativeReadConcurrency": {
+    "methodology": {
+      "workload": "Read-only FileStore scan plus public-object and source-graph projection using the actual registry and configuration.",
+      "controls": "One warmup per concurrency limit, then four measured serial rounds with limit order rotated. Parse caches reused; every pass freshly reads source bytes. No server, watcher, mutation or index work.",
+      "scanTime": "FileStore scan duration. Complete observation includes this scan plus public-object and source-graph projection; the two durations overlap.",
+      "readCount": "Underlying FileHandle.read calls, including EOF reads; not a count of distinct documents."
+    },
+    "perObservation": {
+      "documents": 726,
+      "graphNodes": 726,
+      "scannedDocuments": 726,
+      "issues": 0,
+      "sourceContentBytesRead": 1066237,
+      "fileReadCalls": 1452
+    },
+    "configuredDefaultConcurrency": 4,
+    "results": [
+      {
+        "concurrencyLimit": 1,
+        "warmupsExcluded": 1,
+        "n": 4,
+        "scanTimeMs": {
+          "n": 4,
+          "median": 544.54,
+          "min": 480.741,
+          "max": 612.746,
+          "values": [
+            532.67,
+            612.746,
+            556.41,
+            480.741
+          ]
+        },
+        "completeObservationTimeMs": {
+          "n": 4,
+          "median": 547.443,
+          "min": 483.598,
+          "max": 615.902,
+          "values": [
+            535.603,
+            615.902,
+            559.283,
+            483.598
+          ]
+        },
+        "processCpuTimeMs": {
+          "n": 4,
+          "median": 619.141,
+          "min": 517.253,
+          "max": 659.278,
+          "values": [
+            604.858,
+            659.278,
+            633.424,
+            517.253
+          ]
+        },
+        "maximumActiveReadsObserved": 1
+      },
+      {
+        "concurrencyLimit": 2,
+        "warmupsExcluded": 1,
+        "n": 4,
+        "scanTimeMs": {
+          "n": 4,
+          "median": 321.743,
+          "min": 297.687,
+          "max": 360.138,
+          "values": [
+            333.291,
+            310.195,
+            360.138,
+            297.687
+          ]
+        },
+        "completeObservationTimeMs": {
+          "n": 4,
+          "median": 324.643,
+          "min": 300.587,
+          "max": 363.461,
+          "values": [
+            336.175,
+            313.111,
+            363.461,
+            300.587
+          ]
+        },
+        "processCpuTimeMs": {
+          "n": 4,
+          "median": 486.383,
+          "min": 399.561,
+          "max": 540.776,
+          "values": [
+            526.827,
+            445.939,
+            540.776,
+            399.561
+          ]
+        },
+        "maximumActiveReadsObserved": 2
+      },
+      {
+        "concurrencyLimit": 4,
+        "warmupsExcluded": 1,
+        "n": 4,
+        "scanTimeMs": {
+          "n": 4,
+          "median": 219.654,
+          "min": 205.795,
+          "max": 244.651,
+          "values": [
+            205.795,
+            244.651,
+            218.748,
+            220.56
+          ]
+        },
+        "completeObservationTimeMs": {
+          "n": 4,
+          "median": 222.688,
+          "min": 208.993,
+          "max": 247.256,
+          "values": [
+            208.993,
+            247.256,
+            221.497,
+            223.88
+          ]
+        },
+        "processCpuTimeMs": {
+          "n": 4,
+          "median": 358.348,
+          "min": 329.534,
+          "max": 411.123,
+          "values": [
+            371.232,
+            411.123,
+            329.534,
+            345.463
+          ]
+        },
+        "maximumActiveReadsObserved": 4
+      },
+      {
+        "concurrencyLimit": 8,
+        "warmupsExcluded": 1,
+        "n": 4,
+        "scanTimeMs": {
+          "n": 4,
+          "median": 195.159,
+          "min": 193.041,
+          "max": 198.783,
+          "values": [
+            196.275,
+            198.783,
+            194.044,
+            193.041
+          ]
+        },
+        "completeObservationTimeMs": {
+          "n": 4,
+          "median": 198.143,
+          "min": 196.448,
+          "max": 201.463,
+          "values": [
+            199.397,
+            201.463,
+            196.889,
+            196.448
+          ]
+        },
+        "processCpuTimeMs": {
+          "n": 4,
+          "median": 333.211,
+          "min": 323.477,
+          "max": 353.604,
+          "values": [
+            323.477,
+            340.739,
+            353.604,
+            325.682
+          ]
+        },
+        "maximumActiveReadsObserved": 8
+      }
+    ],
+    "verification": {
+      "allOutputSignaturesEqual": true,
+      "protectedInputUnchanged": true,
+      "disposableCopyUnchanged": true
+    }
+  },
+  "browser": {
+    "environment": {
+      "browser": "headless Chromium",
+      "version": "158.0.8127.0",
+      "localRuntime": true
+    },
+    "methodology": {
+      "workload": "Real General canvas gestures: first pair creates through the GLSP palette, two later pairs use HTTP double-click creation; all deletions use HTTP Delete from model.",
+      "baselineSelection": "Use the original two HTTP creations and three confirmation-anchored HTTP deletions. Substitute exactly one corrected GLSP creation from its separate run. Do not pool the extra deletion from that corrected run.",
+      "exclusions": [
+        {
+          "run": "original browser baseline",
+          "action": "GLSP creation",
+          "count": 1,
+          "reason": "Clock origin was click, although creation started on pointerdown, invalidating input-relative timings."
+        },
+        {
+          "run": "corrected GLSP baseline",
+          "action": "HTTP deletion",
+          "count": 1,
+          "reason": "Supplemental deletion excluded to keep the baseline deletion group at the original three valid samples."
+        }
+      ],
+      "warmup": "Initial canvas load settled; all listed operation samples retained. There is no separately discarded mutation warmup.",
+      "timeOrigins": "Create durations start at the delivered double-click or pointerdown event. Delete durations start at native confirmation return, excluding user decision time.",
+      "dom": "MutationObserver detects preview insertion, computed-style hiding and canonical SVG insertion/removal. These are DOM observations, not measured screen paint.",
+      "raf": "The next requestAnimationFrame callback is a rendering opportunity, not proof that pixels were painted.",
+      "receipt": "HTTP receipt means Response.json resolved; GLSP receipt means the matching mutation acknowledgement was observed. Neither is the pending preview time.",
+      "canonicalOrdering": "Canonical graph DOM can update before the HTTP JSON receipt because WebSocket publication is a separate channel.",
+      "jsonAwait": "HTTP JSON-await time includes response-body availability, parsing and main-thread scheduling; it is not isolated JSON parse CPU.",
+      "visibility": "Baseline deletion has no visibility-overlay measurement. Compare its actualRemovalDomMs with final hiddenDomMs only as a change in feedback behavior, not as equivalent authoritative completion.",
+      "wire": "HTTP response sizes are byte counts from the response header. WebSocket delta, full-graph and acknowledgement sizes are UTF-16 code units and are reported separately.",
+      "graphWindow": "Graph message totals are per operation observation window and include later same-checksum index metadata publications when observed.",
+      "longTasks": "PerformanceObserver long tasks are collected from input until the sample finishes after canonical DOM/receipt checks plus a 650 ms wait. Window lengths vary. No constant-window rate or CPU profile claim is made.",
+      "readCounts": "Full-model/profile GET counting exists only in the final harness; baseline is null rather than an assumed zero.",
+      "backgroundControls": "Native source watch/rescan and embeddings disabled. Repository watchers and the dynamic-view scheduler otherwise enabled.",
+      "overhead": "MutationObserver and transport wrappers add observation overhead."
+    },
+    "cohorts": [
+      {
+        "implementation": "baseline",
+        "sourceRun": "original baseline: valid HTTP samples",
+        "action": "create",
+        "transport": "http",
+        "n": 2,
+        "timeOrigin": "delivered double-click event",
+        "snapshotDeltaReceiptCount": 0,
+        "metrics": {
+          "requestDispatchMs": {
+            "n": 2,
+            "median": 29.4,
+            "min": 28.1,
+            "max": 30.7,
+            "values": [
+              30.7,
+              28.1
+            ]
+          },
+          "previewDomMs": {
+            "n": 2,
+            "median": 29.2,
+            "min": 27.9,
+            "max": 30.5,
+            "values": [
+              30.5,
+              27.9
+            ]
+          },
+          "previewNextRafMs": {
+            "n": 2,
+            "median": 117.85,
+            "min": 108.4,
+            "max": 127.3,
+            "values": [
+              127.3,
+              108.4
+            ]
+          },
+          "hiddenDomMs": null,
+          "hiddenNextRafMs": null,
+          "canonicalCreateDomMs": {
+            "n": 2,
+            "median": 3250.05,
+            "min": 3131.2,
+            "max": 3368.9,
+            "values": [
+              3131.2,
+              3368.9
+            ]
+          },
+          "canonicalCreateNextRafMs": {
+            "n": 2,
+            "median": 3347.15,
+            "min": 3217.7,
+            "max": 3476.6,
+            "values": [
+              3217.7,
+              3476.6
+            ]
+          },
+          "actualRemovalDomMs": null,
+          "actualRemovalNextRafMs": null,
+          "receiptMs": {
+            "n": 2,
+            "median": 3375.55,
+            "min": 3238.2,
+            "max": 3512.9,
+            "values": [
+              3238.2,
+              3512.9
+            ]
+          },
+          "httpHeadersMs": {
+            "n": 2,
+            "median": 2572.5,
+            "min": 2562.0,
+            "max": 2583.0,
+            "values": [
+              2583.0,
+              2562.0
+            ]
+          },
+          "httpJsonAwaitMs": {
+            "n": 2,
+            "median": 803.0,
+            "min": 655.2,
+            "max": 950.8,
+            "values": [
+              655.2,
+              950.8
+            ]
+          },
+          "requestToReceiptMs": {
+            "n": 2,
+            "median": 3346.15,
+            "min": 3207.5,
+            "max": 3484.8,
+            "values": [
+              3207.5,
+              3484.8
+            ]
+          },
+          "saveIndicatorSettledMs": {
+            "n": 2,
+            "median": 3411.75,
+            "min": 3265.6,
+            "max": 3557.9,
+            "values": [
+              3265.6,
+              3557.9
+            ]
+          },
+          "observationWindowMs": {
+            "n": 2,
+            "median": 4148.1,
+            "min": 3980.9,
+            "max": 4315.3,
+            "values": [
+              3980.9,
+              4315.3
+            ]
+          },
+          "httpResponseBodyBytes": {
+            "n": 2,
+            "median": 2254820.0,
+            "min": 2254820,
+            "max": 2254820,
+            "values": [
+              2254820,
+              2254820
+            ]
+          },
+          "glspReceiptUtf16Units": null,
+          "graphDeltaMessageUtf16Units": {
+            "n": 2,
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0
+            ]
+          },
+          "fullGraphMessageUtf16Units": {
+            "n": 2,
+            "median": 5040154.0,
+            "min": 5040154,
+            "max": 5040154,
+            "values": [
+              5040154,
+              5040154
+            ]
+          },
+          "graphDeltaMessageCount": {
+            "n": 2,
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0
+            ]
+          },
+          "fullGraphMessageCount": {
+            "n": 2,
+            "median": 1.0,
+            "min": 1,
+            "max": 1,
+            "values": [
+              1,
+              1
+            ]
+          },
+          "fullModelReadCount": null,
+          "longTaskCount": {
+            "n": 2,
+            "median": 8.0,
+            "min": 8,
+            "max": 8,
+            "values": [
+              8,
+              8
+            ]
+          },
+          "maximumLongTaskMs": {
+            "n": 2,
+            "median": 652.0,
+            "min": 532,
+            "max": 772,
+            "values": [
+              532,
+              772
+            ]
+          },
+          "totalLongTaskDurationMs": {
+            "n": 2,
+            "median": 1211.5,
+            "min": 978,
+            "max": 1445,
+            "values": [
+              978,
+              1445
+            ]
+          }
+        },
+        "verification": {
+          "browserPageErrorCount": 0,
+          "browserConsoleErrorCount": 0,
+          "temporaryObjectsRemovedAtEnd": true
+        }
+      },
+      {
+        "implementation": "baseline",
+        "sourceRun": "corrected baseline: one GLSP creation only",
+        "action": "create",
+        "transport": "glsp",
+        "n": 1,
+        "timeOrigin": "delivered pointerdown event",
+        "snapshotDeltaReceiptCount": 0,
+        "metrics": {
+          "requestDispatchMs": {
+            "n": 1,
+            "median": 40.9,
+            "min": 40.9,
+            "max": 40.9,
+            "values": [
+              40.9
+            ]
+          },
+          "previewDomMs": {
+            "n": 1,
+            "median": 45.2,
+            "min": 45.2,
+            "max": 45.2,
+            "values": [
+              45.2
+            ]
+          },
+          "previewNextRafMs": {
+            "n": 1,
+            "median": 551.9,
+            "min": 551.9,
+            "max": 551.9,
+            "values": [
+              551.9
+            ]
+          },
+          "hiddenDomMs": null,
+          "hiddenNextRafMs": null,
+          "canonicalCreateDomMs": {
+            "n": 1,
+            "median": 3390.3,
+            "min": 3390.3,
+            "max": 3390.3,
+            "values": [
+              3390.3
+            ]
+          },
+          "canonicalCreateNextRafMs": {
+            "n": 1,
+            "median": 3484.1,
+            "min": 3484.1,
+            "max": 3484.1,
+            "values": [
+              3484.1
+            ]
+          },
+          "actualRemovalDomMs": null,
+          "actualRemovalNextRafMs": null,
+          "receiptMs": {
+            "n": 1,
+            "median": 2657.5,
+            "min": 2657.5,
+            "max": 2657.5,
+            "values": [
+              2657.5
+            ]
+          },
+          "httpHeadersMs": null,
+          "httpJsonAwaitMs": null,
+          "requestToReceiptMs": {
+            "n": 1,
+            "median": 2616.6,
+            "min": 2616.6,
+            "max": 2616.6,
+            "values": [
+              2616.6
+            ]
+          },
+          "saveIndicatorSettledMs": {
+            "n": 1,
+            "median": 2691.0,
+            "min": 2691.0,
+            "max": 2691.0,
+            "values": [
+              2691.0
+            ]
+          },
+          "observationWindowMs": {
+            "n": 1,
+            "median": 4142.0,
+            "min": 4142.0,
+            "max": 4142.0,
+            "values": [
+              4142.0
+            ]
+          },
+          "httpResponseBodyBytes": null,
+          "glspReceiptUtf16Units": {
+            "n": 1,
+            "median": 2253879,
+            "min": 2253879,
+            "max": 2253879,
+            "values": [
+              2253879
+            ]
+          },
+          "graphDeltaMessageUtf16Units": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0
+            ]
+          },
+          "fullGraphMessageUtf16Units": {
+            "n": 1,
+            "median": 5040154,
+            "min": 5040154,
+            "max": 5040154,
+            "values": [
+              5040154
+            ]
+          },
+          "graphDeltaMessageCount": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0
+            ]
+          },
+          "fullGraphMessageCount": {
+            "n": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "values": [
+              1
+            ]
+          },
+          "fullModelReadCount": null,
+          "longTaskCount": {
+            "n": 1,
+            "median": 7,
+            "min": 7,
+            "max": 7,
+            "values": [
+              7
+            ]
+          },
+          "maximumLongTaskMs": {
+            "n": 1,
+            "median": 536,
+            "min": 536,
+            "max": 536,
+            "values": [
+              536
+            ]
+          },
+          "totalLongTaskDurationMs": {
+            "n": 1,
+            "median": 1352,
+            "min": 1352,
+            "max": 1352,
+            "values": [
+              1352
+            ]
+          }
+        },
+        "verification": {
+          "browserPageErrorCount": 0,
+          "browserConsoleErrorCount": 0,
+          "temporaryObjectsRemovedAtEnd": true
+        }
+      },
+      {
+        "implementation": "baseline",
+        "sourceRun": "original baseline: confirmation-anchored HTTP deletion samples",
+        "action": "delete",
+        "transport": "http",
+        "n": 3,
+        "timeOrigin": "native confirmation return",
+        "snapshotDeltaReceiptCount": 0,
+        "metrics": {
+          "requestDispatchMs": {
+            "n": 3,
+            "median": 5.4,
+            "min": 5.4,
+            "max": 5.7,
+            "values": [
+              5.4,
+              5.4,
+              5.7
+            ]
+          },
+          "previewDomMs": null,
+          "previewNextRafMs": null,
+          "hiddenDomMs": null,
+          "hiddenNextRafMs": null,
+          "canonicalCreateDomMs": null,
+          "canonicalCreateNextRafMs": null,
+          "actualRemovalDomMs": {
+            "n": 3,
+            "median": 3066.3,
+            "min": 2887.2,
+            "max": 3428.7,
+            "values": [
+              3066.3,
+              2887.2,
+              3428.7
+            ]
+          },
+          "actualRemovalNextRafMs": {
+            "n": 3,
+            "median": 3154.3,
+            "min": 2972.4,
+            "max": 3520.1,
+            "values": [
+              3154.3,
+              2972.4,
+              3520.1
+            ]
+          },
+          "receiptMs": {
+            "n": 3,
+            "median": 3154.5,
+            "min": 2996.0,
+            "max": 3544.6,
+            "values": [
+              3154.5,
+              2996.0,
+              3544.6
+            ]
+          },
+          "httpHeadersMs": {
+            "n": 3,
+            "median": 2504.6,
+            "min": 2317.3,
+            "max": 2802.1,
+            "values": [
+              2504.6,
+              2317.3,
+              2802.1
+            ]
+          },
+          "httpJsonAwaitMs": {
+            "n": 3,
+            "median": 678.6,
+            "min": 649.8,
+            "max": 742.4,
+            "values": [
+              649.8,
+              678.6,
+              742.4
+            ]
+          },
+          "requestToReceiptMs": {
+            "n": 3,
+            "median": 3149.1,
+            "min": 2990.6,
+            "max": 3538.9,
+            "values": [
+              3149.1,
+              2990.6,
+              3538.9
+            ]
+          },
+          "saveIndicatorSettledMs": {
+            "n": 3,
+            "median": 3202.5,
+            "min": 3022.7,
+            "max": 3580.2,
+            "values": [
+              3202.5,
+              3022.7,
+              3580.2
+            ]
+          },
+          "observationWindowMs": {
+            "n": 3,
+            "median": 3904.0,
+            "min": 3728.4,
+            "max": 4348.3,
+            "values": [
+              3904.0,
+              3728.4,
+              4348.3
+            ]
+          },
+          "httpResponseBodyBytes": {
+            "n": 3,
+            "median": 2254578,
+            "min": 2254578,
+            "max": 2254578,
+            "values": [
+              2254578,
+              2254578,
+              2254578
+            ]
+          },
+          "glspReceiptUtf16Units": null,
+          "graphDeltaMessageUtf16Units": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fullGraphMessageUtf16Units": {
+            "n": 3,
+            "median": 5039593,
+            "min": 5039593,
+            "max": 5039593,
+            "values": [
+              5039593,
+              5039593,
+              5039593
+            ]
+          },
+          "graphDeltaMessageCount": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fullGraphMessageCount": {
+            "n": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "values": [
+              1,
+              1,
+              1
+            ]
+          },
+          "fullModelReadCount": null,
+          "longTaskCount": {
+            "n": 3,
+            "median": 6,
+            "min": 6,
+            "max": 8,
+            "values": [
+              8,
+              6,
+              6
+            ]
+          },
+          "maximumLongTaskMs": {
+            "n": 3,
+            "median": 528,
+            "min": 520,
+            "max": 589,
+            "values": [
+              520,
+              528,
+              589
+            ]
+          },
+          "totalLongTaskDurationMs": {
+            "n": 3,
+            "median": 1036,
+            "min": 958,
+            "max": 1086,
+            "values": [
+              1086,
+              958,
+              1036
+            ]
+          }
+        },
+        "verification": {
+          "browserPageErrorCount": 0,
+          "browserConsoleErrorCount": 0,
+          "temporaryObjectsRemovedAtEnd": true
+        }
+      },
+      {
+        "implementation": "final",
+        "sourceRun": "final browser run",
+        "action": "create",
+        "transport": "http",
+        "n": 2,
+        "timeOrigin": "delivered double-click event",
+        "snapshotDeltaReceiptCount": 2,
+        "metrics": {
+          "requestDispatchMs": {
+            "n": 2,
+            "median": 9.35,
+            "min": 9.3,
+            "max": 9.4,
+            "values": [
+              9.4,
+              9.3
+            ]
+          },
+          "previewDomMs": {
+            "n": 2,
+            "median": 7.9,
+            "min": 7.9,
+            "max": 7.9,
+            "values": [
+              7.9,
+              7.9
+            ]
+          },
+          "previewNextRafMs": {
+            "n": 2,
+            "median": 94.3,
+            "min": 91.0,
+            "max": 97.6,
+            "values": [
+              97.6,
+              91.0
+            ]
+          },
+          "hiddenDomMs": null,
+          "hiddenNextRafMs": null,
+          "canonicalCreateDomMs": {
+            "n": 2,
+            "median": 1716.4,
+            "min": 1616.1,
+            "max": 1816.7,
+            "values": [
+              1816.7,
+              1616.1
+            ]
+          },
+          "canonicalCreateNextRafMs": {
+            "n": 2,
+            "median": 1747.95,
+            "min": 1646.3,
+            "max": 1849.6,
+            "values": [
+              1849.6,
+              1646.3
+            ]
+          },
+          "actualRemovalDomMs": null,
+          "actualRemovalNextRafMs": null,
+          "receiptMs": {
+            "n": 2,
+            "median": 1813.5,
+            "min": 1727.4,
+            "max": 1899.6,
+            "values": [
+              1899.6,
+              1727.4
+            ]
+          },
+          "httpHeadersMs": {
+            "n": 2,
+            "median": 1806.65,
+            "min": 1720.6,
+            "max": 1892.7,
+            "values": [
+              1892.7,
+              1720.6
+            ]
+          },
+          "httpJsonAwaitMs": {
+            "n": 2,
+            "median": 6.8,
+            "min": 6.8,
+            "max": 6.8,
+            "values": [
+              6.8,
+              6.8
+            ]
+          },
+          "requestToReceiptMs": {
+            "n": 2,
+            "median": 1804.15,
+            "min": 1718.1,
+            "max": 1890.2,
+            "values": [
+              1890.2,
+              1718.1
+            ]
+          },
+          "saveIndicatorSettledMs": {
+            "n": 2,
+            "median": 2436.2,
+            "min": 2306.9,
+            "max": 2565.5,
+            "values": [
+              2565.5,
+              2306.9
+            ]
+          },
+          "observationWindowMs": {
+            "n": 2,
+            "median": 2588.95,
+            "min": 2523.5,
+            "max": 2654.4,
+            "values": [
+              2654.4,
+              2523.5
+            ]
+          },
+          "httpResponseBodyBytes": {
+            "n": 2,
+            "median": 1013.0,
+            "min": 1013,
+            "max": 1013,
+            "values": [
+              1013,
+              1013
+            ]
+          },
+          "glspReceiptUtf16Units": null,
+          "graphDeltaMessageUtf16Units": {
+            "n": 2,
+            "median": 1847.5,
+            "min": 1847,
+            "max": 1848,
+            "values": [
+              1847,
+              1848
+            ]
+          },
+          "fullGraphMessageUtf16Units": {
+            "n": 2,
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0
+            ]
+          },
+          "graphDeltaMessageCount": {
+            "n": 2,
+            "median": 2.0,
+            "min": 2,
+            "max": 2,
+            "values": [
+              2,
+              2
+            ]
+          },
+          "fullGraphMessageCount": {
+            "n": 2,
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0
+            ]
+          },
+          "fullModelReadCount": {
+            "n": 2,
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0
+            ]
+          },
+          "longTaskCount": {
+            "n": 2,
+            "median": 5.0,
+            "min": 5,
+            "max": 5,
+            "values": [
+              5,
+              5
+            ]
+          },
+          "maximumLongTaskMs": {
+            "n": 2,
+            "median": 217.0,
+            "min": 196,
+            "max": 238,
+            "values": [
+              238,
+              196
+            ]
+          },
+          "totalLongTaskDurationMs": {
+            "n": 2,
+            "median": 669.0,
+            "min": 614,
+            "max": 724,
+            "values": [
+              724,
+              614
+            ]
+          }
+        },
+        "verification": {
+          "browserPageErrorCount": 0,
+          "browserConsoleErrorCount": 0,
+          "temporaryObjectsRemovedAtEnd": true
+        }
+      },
+      {
+        "implementation": "final",
+        "sourceRun": "final browser run",
+        "action": "create",
+        "transport": "glsp",
+        "n": 1,
+        "timeOrigin": "delivered pointerdown event",
+        "snapshotDeltaReceiptCount": 1,
+        "metrics": {
+          "requestDispatchMs": {
+            "n": 1,
+            "median": 33.6,
+            "min": 33.6,
+            "max": 33.6,
+            "values": [
+              33.6
+            ]
+          },
+          "previewDomMs": {
+            "n": 1,
+            "median": 33.1,
+            "min": 33.1,
+            "max": 33.1,
+            "values": [
+              33.1
+            ]
+          },
+          "previewNextRafMs": {
+            "n": 1,
+            "median": 236.3,
+            "min": 236.3,
+            "max": 236.3,
+            "values": [
+              236.3
+            ]
+          },
+          "hiddenDomMs": null,
+          "hiddenNextRafMs": null,
+          "canonicalCreateDomMs": {
+            "n": 1,
+            "median": 1911.1,
+            "min": 1911.1,
+            "max": 1911.1,
+            "values": [
+              1911.1
+            ]
+          },
+          "canonicalCreateNextRafMs": {
+            "n": 1,
+            "median": 1936.5,
+            "min": 1936.5,
+            "max": 1936.5,
+            "values": [
+              1936.5
+            ]
+          },
+          "actualRemovalDomMs": null,
+          "actualRemovalNextRafMs": null,
+          "receiptMs": {
+            "n": 1,
+            "median": 1700.0,
+            "min": 1700.0,
+            "max": 1700.0,
+            "values": [
+              1700.0
+            ]
+          },
+          "httpHeadersMs": null,
+          "httpJsonAwaitMs": null,
+          "requestToReceiptMs": {
+            "n": 1,
+            "median": 1666.4,
+            "min": 1666.4,
+            "max": 1666.4,
+            "values": [
+              1666.4
+            ]
+          },
+          "saveIndicatorSettledMs": {
+            "n": 1,
+            "median": 1728.7,
+            "min": 1728.7,
+            "max": 1728.7,
+            "values": [
+              1728.7
+            ]
+          },
+          "observationWindowMs": {
+            "n": 1,
+            "median": 2855.7,
+            "min": 2855.7,
+            "max": 2855.7,
+            "values": [
+              2855.7
+            ]
+          },
+          "httpResponseBodyBytes": null,
+          "glspReceiptUtf16Units": {
+            "n": 1,
+            "median": 1309,
+            "min": 1309,
+            "max": 1309,
+            "values": [
+              1309
+            ]
+          },
+          "graphDeltaMessageUtf16Units": {
+            "n": 1,
+            "median": 1847,
+            "min": 1847,
+            "max": 1847,
+            "values": [
+              1847
+            ]
+          },
+          "fullGraphMessageUtf16Units": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0
+            ]
+          },
+          "graphDeltaMessageCount": {
+            "n": 1,
+            "median": 2,
+            "min": 2,
+            "max": 2,
+            "values": [
+              2
+            ]
+          },
+          "fullGraphMessageCount": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0
+            ]
+          },
+          "fullModelReadCount": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0
+            ]
+          },
+          "longTaskCount": {
+            "n": 1,
+            "median": 6,
+            "min": 6,
+            "max": 6,
+            "values": [
+              6
+            ]
+          },
+          "maximumLongTaskMs": {
+            "n": 1,
+            "median": 318,
+            "min": 318,
+            "max": 318,
+            "values": [
+              318
+            ]
+          },
+          "totalLongTaskDurationMs": {
+            "n": 1,
+            "median": 728,
+            "min": 728,
+            "max": 728,
+            "values": [
+              728
+            ]
+          }
+        },
+        "verification": {
+          "browserPageErrorCount": 0,
+          "browserConsoleErrorCount": 0,
+          "temporaryObjectsRemovedAtEnd": true
+        }
+      },
+      {
+        "implementation": "final",
+        "sourceRun": "final browser run",
+        "action": "delete",
+        "transport": "http",
+        "n": 3,
+        "timeOrigin": "native confirmation return",
+        "snapshotDeltaReceiptCount": 3,
+        "metrics": {
+          "requestDispatchMs": {
+            "n": 3,
+            "median": 56.1,
+            "min": 53.2,
+            "max": 70.3,
+            "values": [
+              70.3,
+              53.2,
+              56.1
+            ]
+          },
+          "previewDomMs": null,
+          "previewNextRafMs": null,
+          "hiddenDomMs": {
+            "n": 3,
+            "median": 52.1,
+            "min": 49.3,
+            "max": 61.9,
+            "values": [
+              61.9,
+              49.3,
+              52.1
+            ]
+          },
+          "hiddenNextRafMs": {
+            "n": 3,
+            "median": 112.6,
+            "min": 55.1,
+            "max": 152.4,
+            "values": [
+              152.4,
+              55.1,
+              112.6
+            ]
+          },
+          "canonicalCreateDomMs": null,
+          "canonicalCreateNextRafMs": null,
+          "actualRemovalDomMs": {
+            "n": 3,
+            "median": 1736.5,
+            "min": 1536.4,
+            "max": 1803.7,
+            "values": [
+              1803.7,
+              1536.4,
+              1736.5
+            ]
+          },
+          "actualRemovalNextRafMs": {
+            "n": 3,
+            "median": 1765.2,
+            "min": 1561.0,
+            "max": 1877.6,
+            "values": [
+              1877.6,
+              1561.0,
+              1765.2
+            ]
+          },
+          "receiptMs": {
+            "n": 3,
+            "median": 1906.6,
+            "min": 1674.5,
+            "max": 1982.5,
+            "values": [
+              1982.5,
+              1674.5,
+              1906.6
+            ]
+          },
+          "httpHeadersMs": {
+            "n": 3,
+            "median": 1863.2,
+            "min": 1667.7,
+            "max": 1974.2,
+            "values": [
+              1974.2,
+              1667.7,
+              1863.2
+            ]
+          },
+          "httpJsonAwaitMs": {
+            "n": 3,
+            "median": 8.2,
+            "min": 6.8,
+            "max": 43.1,
+            "values": [
+              8.2,
+              6.8,
+              43.1
+            ]
+          },
+          "requestToReceiptMs": {
+            "n": 3,
+            "median": 1850.5,
+            "min": 1621.3,
+            "max": 1912.2,
+            "values": [
+              1912.2,
+              1621.3,
+              1850.5
+            ]
+          },
+          "saveIndicatorSettledMs": {
+            "n": 3,
+            "median": 2491.8,
+            "min": 2269.3,
+            "max": 2561.2,
+            "values": [
+              2491.8,
+              2269.3,
+              2561.2
+            ]
+          },
+          "observationWindowMs": {
+            "n": 3,
+            "median": 2735.8,
+            "min": 2500.7,
+            "max": 2770.6,
+            "values": [
+              2770.6,
+              2500.7,
+              2735.8
+            ]
+          },
+          "httpResponseBodyBytes": {
+            "n": 3,
+            "median": 875,
+            "min": 875,
+            "max": 875,
+            "values": [
+              875,
+              875,
+              875
+            ]
+          },
+          "glspReceiptUtf16Units": null,
+          "graphDeltaMessageUtf16Units": {
+            "n": 3,
+            "median": 1312,
+            "min": 1312,
+            "max": 1316,
+            "values": [
+              1312,
+              1312,
+              1316
+            ]
+          },
+          "fullGraphMessageUtf16Units": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0,
+              0
+            ]
+          },
+          "graphDeltaMessageCount": {
+            "n": 3,
+            "median": 2,
+            "min": 2,
+            "max": 2,
+            "values": [
+              2,
+              2,
+              2
+            ]
+          },
+          "fullGraphMessageCount": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fullModelReadCount": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "values": [
+              0,
+              0,
+              0
+            ]
+          },
+          "longTaskCount": {
+            "n": 3,
+            "median": 5,
+            "min": 5,
+            "max": 7,
+            "values": [
+              5,
+              5,
+              7
+            ]
+          },
+          "maximumLongTaskMs": {
+            "n": 3,
+            "median": 131,
+            "min": 125,
+            "max": 170,
+            "values": [
+              170,
+              125,
+              131
+            ]
+          },
+          "totalLongTaskDurationMs": {
+            "n": 3,
+            "median": 598,
+            "min": 455,
+            "max": 654,
+            "values": [
+              598,
+              455,
+              654
+            ]
+          }
+        },
+        "verification": {
+          "browserPageErrorCount": 0,
+          "browserConsoleErrorCount": 0,
+          "temporaryObjectsRemovedAtEnd": true
+        }
+      }
+    ],
+    "verification": {
+      "finalProtectedInputUnchanged": true,
+      "allRunsCompleted": true,
+      "allTemporaryCreatedObjectsRemoved": true
+    }
+  },
+  "validation": {
+    "aggregatesRecomputedFromRawSamples": true,
+    "providedBackendAndFinalBrowserSummariesCrossChecked": true,
+    "rawModelIdentifiersIncluded": false,
+    "sourceTitlesOrContentIncluded": false,
+    "privatePathsIncluded": false,
+    "cpuProfilesOrScreenshotsIncluded": false
+  }
+}

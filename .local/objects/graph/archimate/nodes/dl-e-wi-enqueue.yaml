@@ -1,0 +1,10 @@
+id: dl-e-wi-enqueue
+type: archimate4:event
+label: Task created
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/queue/mutations.ts#createTask
+  description: Successful state change only. Create a planned work item in a queue with an embedded
+    task contract and definition of done. No independent task record.
+  basis: Domain outcome, not a message or delivery guarantee.

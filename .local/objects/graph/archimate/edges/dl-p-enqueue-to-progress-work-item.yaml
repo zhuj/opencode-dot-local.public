@@ -1,0 +1,12 @@
+id: dl-p-enqueue-to-progress-work-item
+type: archimate4:access
+sourceId: dl-p-enqueue
+targetId: progress-work-item
+label: writes
+properties:
+  accessMode: write
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/queue/mutations.ts#createTask
+  nativeType: work_item
+  schema: WorkItemSchema

@@ -1,0 +1,8 @@
+id: dl-r-semantic-to-dl-p-statements
+type: archimate4:assignment
+sourceId: dl-r-semantic
+targetId: dl-p-statements
+properties: {}
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/app/semantic-service.ts#SemanticService.query

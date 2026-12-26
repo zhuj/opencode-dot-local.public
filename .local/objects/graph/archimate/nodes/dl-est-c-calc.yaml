@@ -1,0 +1,9 @@
+id: dl-est-c-calc
+type: archimate4:applicationComponent
+label: Estimation engine
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#calculateEstimation
+  description: Build semantic trees and calculate coverage, rollups and portable output from graph snapshots.
+  scope: Logical software module, not a separately deployed service.

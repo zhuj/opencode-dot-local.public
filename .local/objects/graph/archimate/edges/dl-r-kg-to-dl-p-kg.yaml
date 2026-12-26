@@ -1,0 +1,8 @@
+id: dl-r-kg-to-dl-p-kg
+type: archimate4:assignment
+sourceId: dl-r-kg
+targetId: dl-p-kg
+properties: {}
+metadata:
+  source: src/subsystems/knowledge-graph/service.ts#addObservations
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

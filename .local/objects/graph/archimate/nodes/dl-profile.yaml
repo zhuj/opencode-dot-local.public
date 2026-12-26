@@ -1,0 +1,9 @@
+id: dl-profile
+type: archimate4:dataObject
+label: Composed model profile
+properties: {}
+metadata:
+  source: src/diagrams/composition.ts#composeModelProfile
+  description: Pinned systems determine available types and endpoint rules. A profile is not a native
+    object instance.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

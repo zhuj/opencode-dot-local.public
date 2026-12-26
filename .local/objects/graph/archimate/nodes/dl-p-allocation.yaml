@@ -1,0 +1,9 @@
+id: dl-p-allocation
+type: archimate4:process
+label: Validate work assignments
+properties: {}
+metadata:
+  source: src/subsystems/safe/validation.ts#inspectSafeRelations
+  description: Check PI placement and cross-references. Each assignment identifies a feature or a
+    canonical work item, not both.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

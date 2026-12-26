@@ -1,0 +1,12 @@
+id: dl-wi-ref-observation
+type: archimate4:association
+sourceId: dl-safe_observation
+targetId: progress-work-item
+label: followUpWorkItems[]
+properties:
+  directed: true
+metadata:
+  source: src/subsystems/safe/registry.ts#safeDefinitions
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: A SAFe observation can reference existing work through relations.followUpWorkItems[].
+  path: relations.followUpWorkItems[]

@@ -1,0 +1,8 @@
+id: dl-p-pm-new
+type: archimate4:process
+label: Create a PM record
+properties: {}
+metadata:
+  source: src/subsystems/memory/files/lifecycle.ts#memoryCreate
+  description: Scaffold a file in the configured category and topic.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

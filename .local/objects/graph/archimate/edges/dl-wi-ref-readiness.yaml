@@ -1,0 +1,12 @@
+id: dl-wi-ref-readiness
+type: archimate4:association
+sourceId: dl-planning_sync_point
+targetId: progress-work-item
+label: readinessInputs[]
+properties:
+  directed: true
+metadata:
+  source: src/subsystems/progress/schemas.ts#ReadinessInputSchema
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: A sync point can use a work item as a readiness input. This is not a dependency entry.
+  path: readinessInputs[]

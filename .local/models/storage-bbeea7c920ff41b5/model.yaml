@@ -1,0 +1,67 @@
+sqlite:
+  path: .cache/index.sqlite
+  driver: bun
+  lockPath: .cache/objects-lock.sqlite
+embeddings:
+  provider: disabled
+writes:
+  checksumGuard: true
+modeler:
+  schemaVersion: 1
+  id: storage-bbeea7c920ff41b5
+  name: .diagram
+  revision: 79
+  profile:
+    id: universal
+    version: 1.0.0
+  format: yaml
+  debounceMs: 150
+  rescanIntervalMs: 60000
+  systems:
+    - id: universal
+      version: 1.0.0
+    - id: archimate4
+      version: 4.0.0
+    - id: bpmn
+      version: 1.0.0
+    - id: dfd
+      version: 1.0.0
+    - id: memory
+      version: 1.0.0
+    - id: mindmap
+      version: 1.0.0
+    - id: progress
+      version: 1.0.0
+    - id: safe
+      version: 1.0.0
+    - id: structree
+      version: 2.0.0
+    - id: tasks
+      version: 1.0.0
+    - id: wbs
+      version: 1.0.0
+    - id: estimation
+      version: 1.0.0
+    - id: planning
+      version: 1.0.0
+    - id: class
+      version: 0.1.0
+    - id: data-type
+      version: 0.1.0
+    - id: er
+      version: 0.1.0
+    - id: integration
+      version: 0.1.0
+    - id: sequence
+      version: 0.1.0
+    - id: use-case
+      version: 0.1.0
+git:
+  commit:
+    enabled: false
+    idleMs: 60000
+    maxIntervalMs: 900000
+  push:
+    enabled: false
+    idleMs: 900000
+    maxIntervalMs: 3600000

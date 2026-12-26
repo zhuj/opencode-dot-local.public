@@ -1,0 +1,372 @@
+{
+  "source_manifest": {
+    ".gitignore": "d38062f277395dc055e954ad7e9de9b49ca385ff4a81082ea85ff4f55d5bac63",
+    "README.md": "02f84b3ef4e76f16b72d7121baaae53261909881ab315ef0f8b1d158eab68d51",
+    "biome.json": "0a9c43b453e6874782c976d5b29b957bf29892db0ef1fa28f5a08e3a2321f7ed",
+    "bun.lock": "dd16a9c062c78c31c2121310b25188ff5ef103f6dfc51af0d179f43b43919c5c",
+    "docs/configuration.md": "ce61a0c3dd3759bea1c992c23821aeb7e25bef6244d6a535510c1df85438bff6",
+    "docs/core-schemas.md": "a2cb6624c0454b7c5bb6713f153512a2864d61c5945c2e8938572367a17acc57",
+    "docs/database.md": "99d8111084543104d302e00d67a99f2ec0d51e9ca822887d7421410c8020ac45",
+    "docs/decisions/0001-filesystem-commit-and-reconciliation.md": "329a8457aa800e2ba18c1d07ade693781c0593c67349020da097f5f0e892b814",
+    "docs/decisions/0002-sqlite-search.md": "44d2ac996a15a0ebcc063df447c2256d0f0db33303a4abcbd39f03ebfa4d2036",
+    "docs/decisions/0003-embedding-windows.md": "19ecdfb90fe0fc7d1fd0bc60e9c9c0bf977edd82a24e14b67576c9f179cc1ac7",
+    "docs/decisions/0004-adopt-database-table-abstractions.md": "3ff4e87be39577a19438e4211a8a535e9355ea8b3bde6bfcba3a8a4bea637791",
+    "docs/decisions/0005-repair-mcp-inputs-before-effect-validation.md": "79dee2fdf9511c3a5bc0107700a6c4c5cf962c2a75cb1bf7340e22ac14460245",
+    "docs/decisions/0006-extract-library-and-adopt-vault.md": "0a2cc30a1e40dc805db10d0f655e75d5103f4aebc21ab4fd1e4edbd24344cbb0",
+    "docs/decisions/README.md": "df61c3fdd844460e370fc3ec3fab1b1d81e2eb6444f3079fa0d09cb721e80d5c",
+    "docs/embeddings.md": "999dc3f5757b373e3eb35c7f61c7aeaff78367e02677b7f08c5b507ade04e0ba",
+    "docs/library.md": "7a1c4fc18a337e6152c9d89acebc531c9bf562c8ddbe2204257853f1abbcc861",
+    "docs/relaxed-json.md": "c09c0ecc853600a1caaa864d732366164438cca617f164bc4afd4599cd4fc962",
+    "docs/validation.md": "c9789c8f06a1470b0e2bdb51aafca6988cb1a15aaa7c46b8e35572e93fb77a5c",
+    "docs/vault.md": "dfec65504fae91ea754849457256c0a0bf8f89e68d483bd8bc57eabba0023dd1",
+    "examples/database.ts": "e46c269bb9fdbde9b6a116770a583f44ecf4752f7ee51f3bfb17aca2820440e1",
+    "examples/fulltext.config.json": "c6f3fb2e2f7eed0444ae385fbe2619dde26f3c129dc02ae309cce1fb50ec8fa5",
+    "examples/notes-library.ts": "a1a2ffd85293a95747dcb392102941b72bb2687a7e630138ba597b19824d0b11",
+    "examples/openai.config.json": "411d23d9ba16506f6161a39f8ab319ee8cfbe578ed9b7b6f10f07dbd6ccf525a",
+    "examples/plugin.ts": "f5e7bb58f6a34b3508d46d85a45202e397865346b38b4ecb6d2af4f888fdfddc",
+    "examples/sample-data.ts": "1873661811000e168b6ce41ff913de243ebe17839947a96ce68f2564fbdd08f7",
+    "examples/vault.ts": "4df9a238889ae507b5cfe77ed6ba783965b1ea1b2810eea45f9f654e256abe5f",
+    "object-mcp.config.json": "d46baef0ed3ebe91302a5c10a6d2699b37d585ef86be35d48ac6ade37cf2e453",
+    "package-lock.json": "afdf1baf9d9f09e0132abda3a258cae5b0048829dd65333e56343f65fa21ab90",
+    "package.json": "860b1a0ace70cfd85284c104276dc404c2fadf6c52864277499f94a16ab9abf6",
+    "scripts/prepare-model.ts": "9e9ce66ad7d2c20a83bc3af07e0d877a7e6e71db5f7fe23355297efbb78d1db2",
+    "scripts/seed-example.ts": "ff11c4318ec9d21cc1d5de253da9547de1ec3c8acb69669786e95a1b97e68ba8",
+    "scripts/smoke-stdio.py": "0bf8ba5d5df93543118c025d6d508582953f6b5c10889764516d6150c8bac83b",
+    "src/cli.ts": "77466a7037c996a509ecb265b6d741bb27db830b41d09b15aba45e6bc2c7c5ff",
+    "src/framework.ts": "95505bf0b5fd68e34a0da1c2ff2d755690933528c02b8f2cd11ba8c33e236ab9",
+    "src/index.ts": "c14be15a32fe056b0c593961e9a24ca6fbaf2f687b0c8bd26f5e14237d204416",
+    "src/lib/base-schema.ts": "401ec89334932fcd5ecbdb57bb77c7375a3a0c8ee46f2ee4dba8419d04922d61",
+    "src/lib/chunking.ts": "d4e8838f24f52b21c6d29faf6223907f0138cf4a50100afe174b749b80786cbc",
+    "src/lib/config.ts": "9d008532a68b2bfc3993f8e4e936377e693e2c5b197afab3b0f8e52a9ad9416e",
+    "src/lib/embeddings/common.ts": "90ddd9168dde3528ecebf90926af71fc62c032ac960b3557d142fac34b4a59f1",
+    "src/lib/embeddings/index.ts": "aaae4d5d8180d47902e48bd529e4abd8981be658a7db7be271f8994989b4728e",
+    "src/lib/embeddings/model-cache.ts": "4b3481aa236a5ca04588c14784c8db061afdf2f712582a198adfb923ac0637f4",
+    "src/lib/embeddings/onnx.ts": "b7f8b4d964a24e51e2e8f3189e083383c2b9a359806affa507128373a46cbaf0",
+    "src/lib/embeddings/openai.ts": "98925afe0702f5bc3bfeeb8bc396b99f82e39761c1f06400e82f8aff785147df",
+    "src/lib/errors.ts": "2b41d4a5eebcf0eaaaf31dd4dd448db5a9bbb3da44254723598fbae3bc805ede",
+    "src/lib/filesystem.ts": "725a37b4b465c686e21be1629057d54136d5bfcab7120e1fae0cea84a36ea24e",
+    "src/lib/framework.ts": "dbca165b5ec70010e36d7591f004fcf9f0167f603f1687e7d75de75d838f3279",
+    "src/lib/index.ts": "bda6eff3f5d3f44758ea52d504d27fe1994de875ad597084bf620c154e30cd8c",
+    "src/lib/json-repair/index.ts": "4f7553e06660b8a524984e32a5004703bf1f8167b79c140e9f78cc418ec8edb0",
+    "src/lib/json-repair/key-matcher.ts": "ccc65f56756b82d3962201ea996ad0da64dae7feabf1301fda05412312664995",
+    "src/lib/json-repair/name-mapper.ts": "1616f57db86dd70b6310a5e83780efedc52505874243aa670123fdd93cb6198f",
+    "src/lib/json-repair/pipeline.ts": "f0dc86e69c8628912ba2f2b7afe17c974bdf3a41bb2534a37b157f84f3fbd8c2",
+    "src/lib/json-repair/property-safety.ts": "b8fe2741b4dd34537c1b103e91700df980eecc7669db6675eae831c14bd2142f",
+    "src/lib/json-repair/schema-adapter.ts": "d54b0111a57a4531d962583427ac8809e8010b09c19571a6aced5ea2548609b4",
+    "src/lib/json-repair/syntax.ts": "ac3fec549aafe8942214474bb8f346c00c005c02308e0b8e60e66b8d1a6f1887",
+    "src/lib/json-repair/types.ts": "01093decd269fef55772d4655d302ef248e321a9015b18b588979765b7c7658c",
+    "src/lib/mcp-input.ts": "78891d35189d8aced275c0ca7702479b489e18c65b12572e8378108a66c30aa4",
+    "src/lib/mcp.ts": "2da946e38955aac5249a0558d4c8dcdbf751068b7009f38822bae5254bd65247",
+    "src/lib/registry.ts": "da6c1bbe912ed537252c44dad23f046482b161cf09d74d8328f8f2776ec01803",
+    "src/lib/sqlite/cache-database.ts": "5d77dc16e7f4fe7e4e7aa6dcd2130d97c5d896c6a9d4b515472c4333f5c0b658",
+    "src/lib/sqlite/column.ts": "a68724cf0a401787a5533a426afba40eb0c942e0f55759f3348ff4a10c8ff26e",
+    "src/lib/sqlite/database.ts": "94890493fabd22f1c90256c5b40a57d9af2f2af5f8e395acb1097df153fd9ca8",
+    "src/lib/sqlite/driver.ts": "a5c134c7b15a21c8f629563c9c3e46fa530f8d6ad3cb6a464cec9b27597cc63c",
+    "src/lib/sqlite/embeddings.ts": "4aca7792a87663f27a8464ab49b6699ff9755642a088002230dbf135a6750bc7",
+    "src/lib/sqlite/errors.ts": "8ed0546024c8b57c3483ee0f804346c6b25371d73675b9a3ce8223f695801540",
+    "src/lib/sqlite/filter.ts": "ad0dd8299c8d783eb48379d2f645e750c73b7a5c7014ae59ef1c0bf7df02143e",
+    "src/lib/sqlite/fts-index.ts": "4149f15b72fc65e08e9d897a4b3259af7ceb96d9dd0586e5c5230eaf98ffd36d",
+    "src/lib/sqlite/index-table.ts": "6543bc9c8b9e218fa5058039a5325b366cdcfc1b5d5fa7100e1eca27aa520229",
+    "src/lib/sqlite/index.ts": "0b7c2a65b7c0de91ab18689b4dd99e318cc256cd47b1f4dcc975397afc7c3992",
+    "src/lib/sqlite/migrator.ts": "ecffe5dfb545a5cdfb269c924e5ddc424d44689b15dd7c8babf5e3fd289cc42d",
+    "src/lib/sqlite/prepared-mutation.ts": "cc601bf4fd746831ae03a0b0ae76822e13b207494689a7bda341fbce806fefca",
+    "src/lib/sqlite/process-lock.ts": "35744eeb8d467a863f1e1a3de45da86778a26fbde48f3105d1c5bdd3e1d907cc",
+    "src/lib/sqlite/public.ts": "5fefe00c55d0dccaec41d65f696a3b0d0dd2250f5f678d86f7f7509821010d4f",
+    "src/lib/sqlite/regexp-function.ts": "777863e97df5c361ed72a5252aeb558a10a0919ed89c90be69627b38e4958326",
+    "src/lib/sqlite/table.ts": "dd91482fee7c9f5ad17bdd2bfe8678d5f0d440f121beb83860bf7dc99e8b0dd5",
+    "src/lib/sqlite/vector-index.ts": "7143d6e1861c1c212ac9a875c8a20d029031a0ef62cebbf56d49f69d68feab4e",
+    "src/lib/types.ts": "e35878b10ebcd571559c531f0013fd8d629154796f5d9e60f52873d7414dad0c",
+    "src/lib/vault/checksums.ts": "ac25490e7d8ed9162d075a30e9665f7988d300cd4c20d6011d2f666516ee091f",
+    "src/lib/vault/codec.ts": "962d2011727eb56d785b5e69b10c2bc0046a7d8369b8ce791dd851fdd9be81c2",
+    "src/lib/vault/confined-directory.ts": "6e6717ec3cf093f13625964d28176110d3b0e5ce8376398897daf3387e0ce5ff",
+    "src/lib/vault/confined-filesystem.ts": "101e23fc0c98565a6ccbcbec423d035e32c8d5588994c2db1c136f4d754fc56a",
+    "src/lib/vault/index.ts": "635621a89087bcf8264744c7ea64fcd9dfbf2585eed5e8f9d1998dbbe9dd82bd",
+    "src/lib/vault/owned-stage.ts": "ce4cefcad19c3d2715027736c76ff36fe28a052b2d3b32061efba98d6c15c609",
+    "src/lib/vault/reconciliation.ts": "0d995d5bb90498f5f53fdc424210e61ee9943834234c7cabb7851df1e88e9c29",
+    "src/lib/vault/utf8.ts": "2e6c73f26a0c0b971302b17c9cfd21cdb0aeba63e20b3656c0bb10c091ce646f",
+    "src/lib/vault/vault.ts": "d7db7a8d001e441e362712ed805ccf8b1504cba1391f684f9a44fee6bb16ca1a",
+    "src/lib/vault/watch-lifecycle.ts": "f5e7e9a31ffdf0ccac4aed4674948286a495c5199ab71c4af37655ea83dd0146",
+    "src/lib/vault/watcher.ts": "d7e3b32cb193a4f90a6880e746f72eac55b334f007882e9f3a000c8744cd2c99",
+    "src/registry.ts": "08094a9643bc90e0cbb1bcb1815281cd698d510c9bfa0c1f813b86c83a9b3c2b",
+    "src/schemas/adr.ts": "98d29d84455100db7d156478eae9d0b20d05904c6ab19e129bf343e870cfba8e",
+    "src/schemas/base.ts": "a0f03d68d7b57955202273817742291ad030c394f871c0d05fc4f82fbe2c6bbf",
+    "src/schemas/contract.ts": "9ec4a8eeff80240f670910397822562871ae9a30c6559c32d2ae62b0329f607f",
+    "src/schemas/entity.ts": "853a13b0d12163dfba137bbcd6a1e30fc81ecc7b950703a8b2315e2d5a743b19",
+    "src/schemas/feature.ts": "f43839155395b41bc278d2220c7a31935ee32c8b5ff3118523034a233b96bc1d",
+    "src/schemas/index.ts": "73ef4282b8cb33568c05d7070c6e858cc3b3b0a3ac76c77a48863fe76ec90814",
+    "src/schemas/interface.ts": "e65a8a74cdb5b79b2ed3e6b99d2c38644fb8f558083c2709af3b57f6147009c9",
+    "src/schemas/project.ts": "88fe63fde33bb0a6a668464bc8c35958b5209fcc62c02aa62456b3fcc03ee74f",
+    "src/schemas/scenario.ts": "3206210bea892e66d487f9bea0996e2d59bf9980a7b54a861cbe4e8fa4afe95e",
+    "src/schemas/test-objects.ts": "73289775fcc02f12e4c10858a31e2f3fd7a793ffbc466cbb9d887947f720ce2c",
+    "test/cache-abstraction.test.ts": "f016ac50d1963e497e71a803ae31ed318411bafca3dcc15b60da900b0be83909",
+    "test/chunking.test.ts": "69fe899dc9cc05de27746bacc00ee8953341fa725177c47522af450eb999b337",
+    "test/config.test.ts": "687b29a47c5b058573160bbfc3e049343ff3bc2f064e1a740020a57ef1559450",
+    "test/database.test.ts": "34c4b86bf48325285571f886f4b238466ea69816ad596488afbc9c813e753c81",
+    "test/embeddings.test.ts": "3518ad02d78821f7694865312dffaee55d887f56d2acc41508c57d8de3f49970",
+    "test/fixtures/cache-v2.sql": "66ffc0289714053c40c53253e9d01db43e83dbcd6293f263b469af2c098cdbc8",
+    "test/framework.test.ts": "d96bfa0bb89ae6479905281b642de3cfd676c9679b670811604173ec88e1b087",
+    "test/json-repair-routing.test.ts": "0ca74e464e86bbefbb1a3cfb3f0443c82ff6be588792fabfbd06847653d44220",
+    "test/json-repair-safety.test.ts": "1c98857f1f1a677a1bcfaf2d20f3d95aae06a9620cbced7f9d0c098c9c5372cc",
+    "test/json-repair-schema.test.ts": "b20375ab63a6025a2097396e3e84e47941b8e68cc540f6c59e3073efb0bea55a",
+    "test/json-repair.test.ts": "541d482b1f5bb22dd04414a36c33d8192ad167dd7251265d70c517676e8af597",
+    "test/json-syntax.test.ts": "f28417280d212606d2254b8444e75d992d913ead90b12c0a3fbb87dcb99bcd95",
+    "test/library-boundary.test.ts": "d032c95c8afc35ad380660037945b80f25434b2ca43baabddf0668b1237f5d02",
+    "test/lifecycle.test.ts": "882fbaa400f334c66761520d67522fd9bc37f4deaed329452c0ed7d6decdf5bc",
+    "test/mcp-repair-filesystem.test.ts": "d284c45f471aaaffa02fecad58912b88b035a50dae56c9c0a7a83c19382df7d7",
+    "test/mcp.test.ts": "f60ac5398fc3a842b51d56ed800f6071614a0d73d586a87a0a49e8c5f168b6d4",
+    "test/onnx-integration.test.ts": "45564ba2b06864046058cbc79a43c70057529af1598ef1ca89be9306477f4199",
+    "test/process-lock.test.ts": "2d757a74ca2f28a068673935b4341f07db57cbbee613e7a3657356e9791caf9b",
+    "test/schemas.test.ts": "d1720d834a36cd14d915e6b72e0f36ec73544c23910a61bbc022bdcfa195b875",
+    "test/search-abstraction.test.ts": "4984cae1d9a28554a599bd20750403e7aad4d75cf2c64fc461734707cd9aff39",
+    "test/sqlite.test.ts": "b30f9a9220aa47694e0c7ac094b1962bd03f94278f20ef72937300122a10d3f1",
+    "test/vault-sync.test.ts": "ef7a9478562faa1933d66bf7c3ebfeb34ec8e06029e8d0ae889287837bc8a032",
+    "test/vault.test.ts": "e85184048a06d79911f05d466f2eeeedff148c8e3fa1d449cf8f67ecdb01eb43",
+    "tsconfig.json": "09a9b4f1a3220e78cdb03783eb30930a92421e822835dcaebb91743c9edc0eda"
+  },
+  "static_checks": {
+    "json_files_parsed": 7,
+    "python_smoke_syntax": "passed",
+    "npm_root_manifest_matches": {
+      "dependencies": true,
+      "devDependencies": true,
+      "engines": true
+    }
+  },
+  "scope": "First-party files; excludes .local, .tmp, node_modules, .git, dist, coverage. Manifest captured before review-only artifact drafting; source was not edited.",
+  "runtime_checks": [
+    {
+      "id": "P-01",
+      "command": "node --input-type=module -e 'const values=[\"1.0000000000000001\",\"1e-400\",\"9007199254740990.5\",\"1.4\",\"9007199254740993\"]; for(const text of values){const value=Number(text); console.log(JSON.stringify({text,value,finite:Number.isFinite(value),integer:Number.isInteger(value),safeInteger:Number.isSafeInteger(value)}));}'",
+      "exit_code": 0,
+      "result": {
+        "rounded_safe_integers": {
+          "1.0000000000000001": 1,
+          "1e-400": 0,
+          "9007199254740990.5": 9007199254740990
+        },
+        "controls": {
+          "1.4_safe": false,
+          "9007199254740993_safe": false
+        }
+      },
+      "limitation": "JavaScript conversion primitive, not the full Effect parser or MCP boundary."
+    },
+    {
+      "id": "P-02",
+      "command": "bun --eval 'import { WatchLifecycle } from \"./src/lib/vault/watch-lifecycle.ts\"; let passes = 0; const lifecycle = new WatchLifecycle(async () => ++passes, { debounceMs: 100, rescanIntervalMs: 10 }); await lifecycle.start(); await new Promise(resolve => setTimeout(resolve, 180)); const observed = { startupPasses: 1, passesAfter180ms: passes, dirty: lifecycle.dirty, expectedPeriodicProgress: passes > 1 }; await lifecycle.shutdown(); console.log(JSON.stringify(observed));'",
+      "exit_code": 0,
+      "result": {
+        "startupPasses": 1,
+        "passesAfter180ms": 1,
+        "dirty": true,
+        "expectedPeriodicProgress": false
+      },
+      "limitation": "Actual scheduler class, synthetic callback; no filesystem watcher or full application."
+    },
+    {
+      "id": "P-03",
+      "command": "bun --eval 'import { WatchLifecycle } from \"./src/lib/vault/watch-lifecycle.ts\"; let passes = 0; const lifecycle = new WatchLifecycle(async () => ++passes, { debounceMs: 0, rescanIntervalMs: 10 }); await lifecycle.start(); await new Promise(resolve => setTimeout(resolve, 80)); const observed = { passesAfter80ms: passes, periodicProgress: passes > 1 }; await lifecycle.shutdown(); console.log(JSON.stringify(observed));'",
+      "exit_code": 0,
+      "result": {
+        "passesAfter80ms": 8,
+        "periodicProgress": true
+      },
+      "limitation": "Control for P-02; exact timer counts may vary with scheduling."
+    },
+    {
+      "id": "P-04",
+      "command": "bun --eval 'import { Database } from \"bun:sqlite\"; import { Migrator } from \"./src/lib/sqlite/migrator.ts\"; const raw = new Database(\":memory:\"); try { raw.exec(\"CREATE TABLE plugin_rows (id TEXT NOT NULL, label TEXT UNIQUE ON CONFLICT REPLACE, PRIMARY KEY (id))\"); raw.prepare(\"INSERT INTO plugin_rows (id, label) VALUES (?, ?)\").run(\"original\", \"shared\"); const columns = [{ name: \"id\", sqlType: \"TEXT\", constraints: \"NOT NULL\" }, { name: \"label\", sqlType: \"TEXT\", constraints: \"UNIQUE\" }]; const actions = new Migrator({ raw }).sync(\"plugin_rows\", columns); const before = raw.prepare(\"SELECT id, label FROM plugin_rows\").all(); raw.prepare(\"INSERT INTO plugin_rows (id, label) VALUES (?, ?)\").run(\"replacement\", \"shared\"); const after = raw.prepare(\"SELECT id, label FROM plugin_rows\").all(); console.log(JSON.stringify({ acceptedByMigrator: true, actions, before, after, originalRowSurvived: after.some(row => row.id === \"original\") })); } finally { raw.close(); }'",
+      "exit_code": 0,
+      "result": {
+        "acceptedByMigrator": true,
+        "actions": [],
+        "before": [
+          {
+            "id": "original",
+            "label": "shared"
+          }
+        ],
+        "after": [
+          {
+            "id": "replacement",
+            "label": "shared"
+          }
+        ],
+        "originalRowSurvived": false
+      },
+      "limitation": "Actual Migrator and in-memory Bun SQLite with minimal raw facade; not full Database lifecycle, better-sqlite3, or cascade test."
+    },
+    {
+      "id": "P-05",
+      "command": "bun --eval 'import { Database } from \"bun:sqlite\"; import { Table } from \"./src/lib/sqlite/table.ts\"; import { FTSIndex } from \"./src/lib/sqlite/fts-index.ts\"; const raw = new Database(\":memory:\"); const db = { raw, assertOpen() {} }; class Source extends Table { tableName = \"source_rows\"; constructor() { super(db, [{ name: \"id\", sqlType: \"TEXT\", constraints: \"NOT NULL\" }, { name: \"text\", sqlType: \"TEXT\", constraints: \"NOT NULL\" }, { name: \"lexical_score\", sqlType: \"TEXT\", constraints: \"NOT NULL\" }]); } } try { const source = new Source(); source.initialize(); source.create({ id: \"item\", text: \"needle\", lexical_score: \"preserve-source-value\" }); const fts = new FTSIndex(source, { columns: [\"text\"] }); fts.initialize(); const stored = source.read(\"item\"); const [hit] = fts.searchRows(\"needle\"); console.log(JSON.stringify({ stored, hit, sourceValuePreserved: hit?.lexical_score === stored?.lexical_score })); } finally { raw.close(); }'",
+      "exit_code": 0,
+      "result": {
+        "stored_lexical_score": "preserve-source-value",
+        "hit_lexical_score": -1e-06,
+        "sourceValuePreserved": false
+      },
+      "limitation": "Actual Table/FTSIndex with in-memory Bun SQLite and minimal Database facade; no Effect converter, vector distance, or second driver exercised."
+    },
+    {
+      "id": "P-06",
+      "command": "bun --eval 'import { Database } from \"bun:sqlite\"; import { Table } from \"./src/lib/sqlite/table.ts\"; import { VectorIndex } from \"./src/lib/sqlite/vector-index.ts\"; const raw = new Database(\":memory:\"); const db = { raw, assertOpen() {} }; class Source extends Table { tableName = \"vector_sources\"; constructor() { super(db, [{name:\"id\",sqlType:\"TEXT\",constraints:\"NOT NULL\"},{name:\"text\",sqlType:\"TEXT\",constraints:\"NOT NULL\"},{name:\"checksum\",sqlType:\"TEXT\",constraints:\"NOT NULL\"},{name:\"fp\",sqlType:\"TEXT\"},{name:\"dims\",sqlType:\"INTEGER\"},{name:\"embedded_checksum\",sqlType:\"TEXT\"}]); } } try { const source = new Source(); source.initialize(); const row = source.create({id:\"item\",text:\"synthetic\",checksum:\"revision-1\",fp:null,dims:null,embedded_checksum:null}); const index = new VectorIndex(source,{extractor:row=>row.text,embedder:async()=>new Float32Array([1,0]),fingerprint:\"synthetic-provider\",dimensions:2,freshness:{checksum:\"checksum\",fingerprint:\"fp\",dimensions:\"dims\",embeddingChecksum:\"embedded_checksum\"}}); index.initialize(); await index.insertRow(row); const markers = source.read(\"item\"); const vectors = raw.prepare(\"SELECT COUNT(*) AS count FROM vector_sources_vec\").get(); const eligible = raw.prepare(\"SELECT COUNT(*) AS count FROM vector_sources_vec v JOIN vector_sources m ON m.id = v.object_key WHERE v.checksum = m.checksum AND m.fp = v.fingerprint AND m.dims = v.dimensions AND m.embedded_checksum = m.checksum\").get(); console.log(JSON.stringify({ insertSucceeded:true, markers, vectors, freshnessEligible:eligible })); } finally { raw.close(); }'",
+      "exit_code": 0,
+      "result": {
+        "insertSucceeded": true,
+        "markers": {
+          "fp": null,
+          "dims": null,
+          "embedded_checksum": null
+        },
+        "vectors": {
+          "count": 2
+        },
+        "freshnessEligible": {
+          "count": 0
+        }
+      },
+      "limitation": "Actual direct insertion with synthetic vectors; eligibility predicate queried without sqlite-vec scoring, full native search and provider changes not exercised."
+    },
+    {
+      "id": "P-07",
+      "command": "bun --eval 'import { VectorIndex } from \"./src/lib/sqlite/vector-index.ts\"; const table = {primaryKey:[\"id\"],columnNames:[\"id\",\"text\"],tableName:\"synthetic\",db:{}}; let active=0,peak=0,calls=0; const index = new VectorIndex(table,{extractor:row=>row.text,embedder:async()=>{calls++;active++;peak=Math.max(peak,active);await Promise.resolve();active--;return new Float32Array([1,0]);},dimensions:2,fingerprint:\"synthetic\",chunks:{size:1,overlap:0}}); const text=Array.from({length:200},(_,i)=>String.fromCodePoint(0x1000+i)).join(\"\"); await index.prepareRow({id:\"item\",text}); console.log(JSON.stringify({inputCodePoints:200,callbacks:calls,peakConcurrentCallbacks:peak,activeAfterCompletion:active,externalCalls:0}));'",
+      "exit_code": 0,
+      "result": {
+        "inputCodePoints": 200,
+        "callbacks": 201,
+        "peakConcurrentCallbacks": 201,
+        "activeAfterCompletion": 0,
+        "externalCalls": 0
+      },
+      "limitation": "Synthetic callback admission measurement only; no load test, production latency/memory, or actual external work."
+    },
+    {
+      "id": "T-01",
+      "command": "bun test test/chunking.test.ts",
+      "exit_code": 0,
+      "result": {
+        "passed": 4,
+        "failed": 0,
+        "expect_calls": 36,
+        "files": 1
+      },
+      "limitation": "Only this dependency-free unit file; not the full suite."
+    }
+  ],
+  "review_checks": [
+    {
+      "command": "git status --short --branch",
+      "status": "blocked",
+      "exit_code": 128,
+      "reason": "Git metadata unavailable"
+    },
+    {
+      "command": "bun run typecheck",
+      "status": "blocked",
+      "exit_code": 2,
+      "reason": "TS2688: Bun and Node type libraries absent"
+    },
+    {
+      "command": "bun run biome:check",
+      "status": "blocked",
+      "exit_code": 127,
+      "reason": "Biome executable absent"
+    },
+    {
+      "check": "Local Markdown target scan",
+      "status": "passed",
+      "files": 16,
+      "targets": 95,
+      "limitation": "No anchor or external-link check"
+    },
+    {
+      "check": "TODO/FIXME/HACK/XXX/TBD/placeholder/not implemented source/docs scan",
+      "status": "no matches",
+      "limitation": "Text scan does not establish functional completeness"
+    }
+  ],
+  "source_recheck": {
+    "checked_at": "2026-10-19T12:31:28.770345+00:00",
+    "baseline_files": 122,
+    "current_files": 124,
+    "added": [
+      ".codegraph/.gitignore",
+      ".codegraph/codegraph.db"
+    ],
+    "removed": [],
+    "changed": [
+      ".gitignore"
+    ],
+    "unchanged": false
+  },
+  "artifact_checks": {
+    "memory_refresh": "passed",
+    "memory_check": "passed, 1 valid entry",
+    "memory_doctor": "passed, no unresolved links",
+    "progress_closure": "passed: completed review only; all 11 actions pending and unapproved",
+    "metadata_first_check": "failed: documentation timestamp omitted HHmm; corrected to contract",
+    "progress_links_first_check": "failed: 53 host-style colon line targets unsupported by progress doctor; converted to relative #L line fragments after all file/line targets verified",
+    "progress_status_after_corrections": "passed: valid active metadata, healthy routing",
+    "progress_doctor_after_corrections": "passed: 58 targets, 0 unresolved, fix:false",
+    "progress_status_final": "passed: completed, valid metadata, healthy routing",
+    "progress_doctor_final": "passed: 64 targets, 0 unresolved, fix:false",
+    "memory_check_final": "passed: 1 valid entry",
+    "memory_doctor_final": "passed: 0 unresolved, fix:false"
+  },
+  "source_drift": {
+    "observed": true,
+    "provenance": "unknown; not attributed to any actor",
+    "root_gitignore_only_appended_codegraph_line": false,
+    "codegraph_directory_created_utc": "2026-10-19T12:18:23+00:00",
+    "root_gitignore_modified_utc": "2026-10-19T12:18:36+00:00",
+    "first_party_source_code_hashes_unchanged": true,
+    "handling": "Preserved unmodified; no indexing, deletion, revert, or codegraph query by parent; generated index outside original source scope."
+  },
+  "final_artifact_preclosure_check": {
+    "checked_at": "2026-10-19T13:34:55.419522+00:00",
+    "unique_findings": 9,
+    "confirmed_issues": 8,
+    "optional_hardening": 1,
+    "finding_option_tables": 9,
+    "pending_action_items": 11,
+    "review_links_checked": 57,
+    "source_line_links_checked": 53,
+    "original_baseline_files": 122,
+    "matching_original_files": 121,
+    "changed_original_files": [
+      ".gitignore"
+    ],
+    "code_test_doc_manifest_baseline_unchanged": true,
+    "owned_memory_lock_absent": true
+  },
+  "final_report_check": {
+    "checked_at": "2026-10-19T13:36:28.881304+00:00",
+    "status": "passed",
+    "unique_findings": 9,
+    "confirmed_issues": 8,
+    "optional_improvements": 1,
+    "option_tables": 9,
+    "pending_actions": 11,
+    "acceptance_criteria_completed": 4,
+    "review_links_checked": 63,
+    "source_line_links_checked": 57,
+    "original_files_matching": 121,
+    "original_files_changed": [
+      ".gitignore"
+    ],
+    "all_code_test_doc_manifest_hashes_match": true
+  },
+  "closure": {
+    "recorded_at": "2026-10-19T13:37:42.992270+00:00",
+    "review_status": "completed",
+    "remediation_status": "pending and unapproved",
+    "pending_action_count": 11,
+    "release_assurance": "incomplete; blocked/unrun gates retained",
+    "source_drift_provenance": "unknown; preserved",
+    "artifact_sha256": {
+      ".local/.progress/2026-10-19-1148-review.md": "c81fc3596dc50c6b249a6b8e5389cc22af6c8dd0980a3d38b4862f2ad808c62a",
+      ".local/.progress/index.md": "a73f6e8300528eef6fa915f8220c84edc7f20708d9676d0c1b868bc49527cdc0",
+      ".local/.memory/lessons/20261019-122811-periodic-rescan-debounce.md": "916ccaa3e7a86723606e7333da1e5e876e76102d3a56eea2febf9219e8fe1753"
+    }
+  }
+}

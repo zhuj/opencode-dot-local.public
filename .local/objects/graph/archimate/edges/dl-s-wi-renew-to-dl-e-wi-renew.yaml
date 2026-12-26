@@ -1,0 +1,8 @@
+id: dl-s-wi-renew-to-dl-e-wi-renew
+type: archimate4:triggering
+sourceId: dl-s-wi-renew
+targetId: dl-e-wi-renew
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/claims.ts#renewClaim

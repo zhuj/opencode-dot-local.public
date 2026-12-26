@@ -1,0 +1,20 @@
+id: dl-wi-identity
+type: archimate4:dataObject
+label: Identity and timestamps
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/schemas.ts#WorkItemSchema
+  description: Stable work-item ID, descriptive text and lifecycle timestamps. retiredAt may be null;
+    archivedAt and deletedAt are optional.
+  embeddedIn: work_item
+  fields:
+    - id
+    - name
+    - title
+    - description
+    - createdAt
+    - updatedAt
+    - retiredAt
+    - archivedAt
+    - deletedAt

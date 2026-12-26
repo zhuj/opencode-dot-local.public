@@ -1,0 +1,373 @@
+id: dl-architecture
+name: Dot-local | Subsystems, processes and data
+viewTypeId: archimate4:application
+nodes:
+  n-dl-c-intent:
+    x: 36
+    y: 32
+    width: 220
+    height: 76
+    id: n-dl-c-intent
+    entityId: dl-c-intent
+  n-dl-r-intent:
+    x: 335
+    y: 32
+    width: 222
+    height: 76
+    id: n-dl-r-intent
+    entityId: dl-r-intent
+  n-dl-p-intent:
+    x: 630
+    y: 32
+    width: 246
+    height: 76
+    id: n-dl-p-intent
+    entityId: dl-p-intent
+  n-dl-prr:
+    x: 1020
+    y: 32
+    width: 240
+    height: 76
+    id: n-dl-prr
+    entityId: dl-prr
+  n-dl-c-work:
+    x: 36
+    y: 134
+    width: 220
+    height: 76
+    id: n-dl-c-work
+    entityId: dl-c-work
+  n-dl-r-work:
+    x: 335
+    y: 134
+    width: 222
+    height: 76
+    id: n-dl-r-work
+    entityId: dl-r-work
+  n-dl-p-work:
+    x: 630
+    y: 134
+    width: 246
+    height: 76
+    id: n-dl-p-work
+    entityId: dl-p-work
+  n-progress-work-item:
+    x: 1020
+    y: 134
+    width: 240
+    height: 76
+    id: n-progress-work-item
+    entityId: progress-work-item
+  n-dl-c-flow:
+    x: 36
+    y: 236
+    width: 220
+    height: 76
+    id: n-dl-c-flow
+    entityId: dl-c-flow
+  n-dl-r-flow:
+    x: 335
+    y: 236
+    width: 222
+    height: 76
+    id: n-dl-r-flow
+    entityId: dl-r-flow
+  n-dl-p-flow:
+    x: 630
+    y: 236
+    width: 246
+    height: 76
+    id: n-dl-p-flow
+    entityId: dl-p-flow
+  n-progress-observations:
+    x: 1020
+    y: 236
+    width: 240
+    height: 76
+    id: n-progress-observations
+    entityId: progress-observations
+  n-dl-c-safe:
+    x: 36
+    y: 338
+    width: 220
+    height: 76
+    id: n-dl-c-safe
+    entityId: dl-c-safe
+  n-dl-r-safe:
+    x: 335
+    y: 338
+    width: 222
+    height: 76
+    id: n-dl-r-safe
+    entityId: dl-r-safe
+  n-dl-p-safe:
+    x: 630
+    y: 338
+    width: 246
+    height: 76
+    id: n-dl-p-safe
+    entityId: dl-p-safe
+  n-dl-safe_pi:
+    x: 1020
+    y: 338
+    width: 240
+    height: 76
+    id: n-dl-safe_pi
+    entityId: dl-safe_pi
+  n-dl-c-memory:
+    x: 36
+    y: 440
+    width: 220
+    height: 76
+    id: n-dl-c-memory
+    entityId: dl-c-memory
+  n-dl-r-memory:
+    x: 335
+    y: 440
+    width: 222
+    height: 76
+    id: n-dl-r-memory
+    entityId: dl-r-memory
+  n-dl-p-memory:
+    x: 630
+    y: 440
+    width: 246
+    height: 76
+    id: n-dl-p-memory
+    entityId: dl-p-memory
+  n-dl-memory:
+    x: 1020
+    y: 440
+    width: 240
+    height: 76
+    id: n-dl-memory
+    entityId: dl-memory
+  n-dl-c-kg:
+    x: 36
+    y: 542
+    width: 220
+    height: 76
+    id: n-dl-c-kg
+    entityId: dl-c-kg
+  n-dl-r-kg:
+    x: 335
+    y: 542
+    width: 222
+    height: 76
+    id: n-dl-r-kg
+    entityId: dl-r-kg
+  n-dl-p-kg:
+    x: 630
+    y: 542
+    width: 246
+    height: 76
+    id: n-dl-p-kg
+    entityId: dl-p-kg
+  n-dl-annotations:
+    x: 1020
+    y: 542
+    width: 240
+    height: 76
+    id: n-dl-annotations
+    entityId: dl-annotations
+  n-dl-c-store:
+    x: 36
+    y: 644
+    width: 220
+    height: 76
+    id: n-dl-c-store
+    entityId: dl-c-store
+  n-dl-r-store:
+    x: 335
+    y: 644
+    width: 222
+    height: 76
+    id: n-dl-r-store
+    entityId: dl-r-store
+  n-dl-p-store:
+    x: 630
+    y: 644
+    width: 246
+    height: 76
+    id: n-dl-p-store
+    entityId: dl-p-store
+  n-dl-documents:
+    x: 1020
+    y: 644
+    width: 240
+    height: 76
+    id: n-dl-documents
+    entityId: dl-documents
+  n-dl-c-model:
+    x: 36
+    y: 746
+    width: 220
+    height: 76
+    id: n-dl-c-model
+    entityId: dl-c-model
+  n-dl-r-model:
+    x: 335
+    y: 746
+    width: 222
+    height: 76
+    id: n-dl-r-model
+    entityId: dl-r-model
+  n-dl-p-model:
+    x: 630
+    y: 746
+    width: 246
+    height: 76
+    id: n-dl-p-model
+    entityId: dl-p-model
+  n-dl-views:
+    x: 1020
+    y: 746
+    width: 240
+    height: 76
+    id: n-dl-views
+    entityId: dl-views
+edges:
+  e-dl-c-intent-to-dl-r-intent:
+    routing: polyline
+    id: e-dl-c-intent-to-dl-r-intent
+    relationshipId: dl-c-intent-to-dl-r-intent
+    sourceOccurrenceId: n-dl-c-intent
+    targetOccurrenceId: n-dl-r-intent
+  e-dl-r-intent-to-dl-p-intent:
+    routing: polyline
+    id: e-dl-r-intent-to-dl-p-intent
+    relationshipId: dl-r-intent-to-dl-p-intent
+    sourceOccurrenceId: n-dl-r-intent
+    targetOccurrenceId: n-dl-p-intent
+  e-dl-p-intent-to-dl-prr:
+    routing: polyline
+    id: e-dl-p-intent-to-dl-prr
+    relationshipId: dl-p-intent-to-dl-prr
+    sourceOccurrenceId: n-dl-p-intent
+    targetOccurrenceId: n-dl-prr
+  e-dl-c-work-to-dl-r-work:
+    routing: polyline
+    id: e-dl-c-work-to-dl-r-work
+    relationshipId: dl-c-work-to-dl-r-work
+    sourceOccurrenceId: n-dl-c-work
+    targetOccurrenceId: n-dl-r-work
+  e-dl-r-work-to-dl-p-work:
+    routing: polyline
+    id: e-dl-r-work-to-dl-p-work
+    relationshipId: dl-r-work-to-dl-p-work
+    sourceOccurrenceId: n-dl-r-work
+    targetOccurrenceId: n-dl-p-work
+  e-dl-p-work-to-progress-work-item:
+    routing: polyline
+    id: e-dl-p-work-to-progress-work-item
+    relationshipId: dl-p-work-to-progress-work-item
+    sourceOccurrenceId: n-dl-p-work
+    targetOccurrenceId: n-progress-work-item
+  e-dl-c-flow-to-dl-r-flow:
+    routing: polyline
+    id: e-dl-c-flow-to-dl-r-flow
+    relationshipId: dl-c-flow-to-dl-r-flow
+    sourceOccurrenceId: n-dl-c-flow
+    targetOccurrenceId: n-dl-r-flow
+  e-dl-r-flow-to-dl-p-flow:
+    routing: polyline
+    id: e-dl-r-flow-to-dl-p-flow
+    relationshipId: dl-r-flow-to-dl-p-flow
+    sourceOccurrenceId: n-dl-r-flow
+    targetOccurrenceId: n-dl-p-flow
+  e-dl-p-flow-to-progress-observations:
+    routing: polyline
+    id: e-dl-p-flow-to-progress-observations
+    relationshipId: dl-p-flow-to-progress-observations
+    sourceOccurrenceId: n-dl-p-flow
+    targetOccurrenceId: n-progress-observations
+  e-dl-c-safe-to-dl-r-safe:
+    routing: polyline
+    id: e-dl-c-safe-to-dl-r-safe
+    relationshipId: dl-c-safe-to-dl-r-safe
+    sourceOccurrenceId: n-dl-c-safe
+    targetOccurrenceId: n-dl-r-safe
+  e-dl-r-safe-to-dl-p-safe:
+    routing: polyline
+    id: e-dl-r-safe-to-dl-p-safe
+    relationshipId: dl-r-safe-to-dl-p-safe
+    sourceOccurrenceId: n-dl-r-safe
+    targetOccurrenceId: n-dl-p-safe
+  e-dl-p-safe-to-dl-safe_pi:
+    routing: polyline
+    id: e-dl-p-safe-to-dl-safe_pi
+    relationshipId: dl-p-safe-to-dl-safe_pi
+    sourceOccurrenceId: n-dl-p-safe
+    targetOccurrenceId: n-dl-safe_pi
+  e-dl-c-memory-to-dl-r-memory:
+    routing: polyline
+    id: e-dl-c-memory-to-dl-r-memory
+    relationshipId: dl-c-memory-to-dl-r-memory
+    sourceOccurrenceId: n-dl-c-memory
+    targetOccurrenceId: n-dl-r-memory
+  e-dl-r-memory-to-dl-p-memory:
+    routing: polyline
+    id: e-dl-r-memory-to-dl-p-memory
+    relationshipId: dl-r-memory-to-dl-p-memory
+    sourceOccurrenceId: n-dl-r-memory
+    targetOccurrenceId: n-dl-p-memory
+  e-dl-p-memory-to-dl-memory:
+    routing: polyline
+    id: e-dl-p-memory-to-dl-memory
+    relationshipId: dl-p-memory-to-dl-memory
+    sourceOccurrenceId: n-dl-p-memory
+    targetOccurrenceId: n-dl-memory
+  e-dl-c-kg-to-dl-r-kg:
+    routing: polyline
+    id: e-dl-c-kg-to-dl-r-kg
+    relationshipId: dl-c-kg-to-dl-r-kg
+    sourceOccurrenceId: n-dl-c-kg
+    targetOccurrenceId: n-dl-r-kg
+  e-dl-r-kg-to-dl-p-kg:
+    routing: polyline
+    id: e-dl-r-kg-to-dl-p-kg
+    relationshipId: dl-r-kg-to-dl-p-kg
+    sourceOccurrenceId: n-dl-r-kg
+    targetOccurrenceId: n-dl-p-kg
+  e-dl-p-kg-to-dl-annotations:
+    routing: polyline
+    id: e-dl-p-kg-to-dl-annotations
+    relationshipId: dl-p-kg-to-dl-annotations
+    sourceOccurrenceId: n-dl-p-kg
+    targetOccurrenceId: n-dl-annotations
+  e-dl-c-store-to-dl-r-store:
+    routing: polyline
+    id: e-dl-c-store-to-dl-r-store
+    relationshipId: dl-c-store-to-dl-r-store
+    sourceOccurrenceId: n-dl-c-store
+    targetOccurrenceId: n-dl-r-store
+  e-dl-r-store-to-dl-p-store:
+    routing: polyline
+    id: e-dl-r-store-to-dl-p-store
+    relationshipId: dl-r-store-to-dl-p-store
+    sourceOccurrenceId: n-dl-r-store
+    targetOccurrenceId: n-dl-p-store
+  e-dl-p-store-to-dl-documents:
+    routing: polyline
+    id: e-dl-p-store-to-dl-documents
+    relationshipId: dl-p-store-to-dl-documents
+    sourceOccurrenceId: n-dl-p-store
+    targetOccurrenceId: n-dl-documents
+  e-dl-c-model-to-dl-r-model:
+    routing: polyline
+    id: e-dl-c-model-to-dl-r-model
+    relationshipId: dl-c-model-to-dl-r-model
+    sourceOccurrenceId: n-dl-c-model
+    targetOccurrenceId: n-dl-r-model
+  e-dl-r-model-to-dl-p-model:
+    routing: polyline
+    id: e-dl-r-model-to-dl-p-model
+    relationshipId: dl-r-model-to-dl-p-model
+    sourceOccurrenceId: n-dl-r-model
+    targetOccurrenceId: n-dl-p-model
+  e-dl-p-model-to-dl-views:
+    routing: polyline
+    id: e-dl-p-model-to-dl-views
+    relationshipId: dl-p-model-to-dl-views
+    sourceOccurrenceId: n-dl-p-model
+    targetOccurrenceId: n-dl-views

@@ -1,0 +1,8 @@
+id: dl-p-team
+type: archimate4:process
+label: Validate team alignment
+properties: {}
+metadata:
+  source: src/subsystems/safe/validation.ts#inspectSafeRelations
+  description: Inspect ownership and linked task queues for the train and team.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

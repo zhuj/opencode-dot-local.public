@@ -1,0 +1,100 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "*.json",
+      "src/**/*.ts",
+      "src/diagrams/mcp*.ts",
+      "src/diagrams/dot-local/native.ts",
+      "test/**/*.ts",
+      "scripts/**/*.ts",
+      "examples/**/*.ts",
+      "examples/**/*.json",
+      "!!**/node_modules",
+      "!!**/.object-mcp",
+      "!!**/objects",
+      "!!**/models",
+      "!!**/dist",
+      "!!**/coverage",
+      "!!package-lock.json",
+      "!!bun.lock"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    },
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["examples/editor-agent.config.json"],
+      "json": {
+        "parser": {
+          "allowComments": true,
+          "allowTrailingCommas": true
+        }
+      },
+      "formatter": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": ["src/diagrams/**/*.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noNonNullAssertion": "off"
+          },
+          "suspicious": {
+            "noAssignInExpressions": "off",
+            "noConfusingVoidType": "off",
+            "noControlCharactersInRegex": "off",
+            "useIterableCallbackReturn": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "test/**/*.ts",
+        "src/**/__tests__/**/*.ts",
+        "scripts/**/__tests__/**/*.ts",
+        "examples/**/__tests__/**/*.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noNonNullAssertion": "off"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Generated TypeScript declarations: raw compiler output may contain
+# trailing whitespace (e.g. wrapped parameter lists); do not flag it.
+.gen/** whitespace=-trailing-space

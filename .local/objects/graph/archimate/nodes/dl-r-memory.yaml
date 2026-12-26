@@ -1,0 +1,10 @@
+id: dl-r-memory
+type: archimate4:role
+label: Knowledge curator
+properties: {}
+metadata:
+  description: "Software responsibility: Read the existing structured memory and apply a guarded
+    revision. Independent of PM files."
+  source: src/subsystems/index.ts#memorySubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Responsibility inferred from implementation, not an access-control role.

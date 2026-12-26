@@ -1,0 +1,9 @@
+id: dl-p-flow
+type: archimate4:process
+label: Assess current evidence
+properties: {}
+metadata:
+  description: Compare recorded observations with the current work, criteria and file inputs. This
+    does not run checks or accept work. No independent registry.
+  source: src/subsystems/workflows/verification.ts#assessVerification
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

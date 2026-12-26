@@ -1,0 +1,6 @@
+id: progress-assess-to-observations
+type: archimate4:access
+sourceId: progress-assess
+targetId: progress-observations
+properties:
+  accessMode: read

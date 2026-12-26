@@ -1,0 +1,9 @@
+id: dl-est-r-lens
+type: archimate4:role
+label: Allocation analyst
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/lens-model.ts#buildLensModel
+  description: Read estimate mappings and distinguish scope totals from explicit shares in the estimate pivot.
+  basis: Software responsibility, not a user permission.

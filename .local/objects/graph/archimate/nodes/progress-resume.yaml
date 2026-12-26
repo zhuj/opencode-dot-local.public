@@ -1,0 +1,9 @@
+id: progress-resume
+type: archimate4:service
+label: Resume work
+properties: {}
+metadata:
+  description: Read the objective, blockers, next action, readiness and latest five checkpoints plus
+    total count. Does not activate the item.
+  source: src/subsystems/progress/reads.ts#resumeProgress
+  tool: progress_resume

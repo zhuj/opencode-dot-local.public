@@ -1,0 +1,12 @@
+id: dl-wi-ref-risk
+type: archimate4:association
+sourceId: dl-safe_risk
+targetId: progress-work-item
+label: mitigationWorkItems[]
+properties:
+  directed: true
+metadata:
+  source: src/subsystems/safe/registry.ts#safeDefinitions
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: A SAFe risk can reference existing work through relations.mitigationWorkItems[].
+  path: relations.mitigationWorkItems[]

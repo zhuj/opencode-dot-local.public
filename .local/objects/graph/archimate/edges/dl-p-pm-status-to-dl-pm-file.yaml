@@ -1,0 +1,10 @@
+id: dl-p-pm-status-to-dl-pm-file
+type: archimate4:access
+sourceId: dl-p-pm-status
+targetId: dl-pm-file
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/memory/files/lifecycle.ts#memoryTransition

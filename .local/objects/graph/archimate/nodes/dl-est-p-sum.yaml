@@ -1,0 +1,9 @@
+id: dl-est-p-sum
+type: archimate4:process
+label: Aggregate unique estimates
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#calculateEstimationTree
+  description: Traverse the hierarchy bottom-up. Use (O + 4M + P) / 6 in SP. Cross-links and hidden
+    branches do not change contributions. No conversion to hours.

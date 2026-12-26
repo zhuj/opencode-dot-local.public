@@ -1,0 +1,10 @@
+id: dl-est-coverage
+type: archimate4:dataObject
+label: Coverage and diagnostics
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#calculateEstimationTree
+  description: Validity and completeness are separate. Blank estimates, leaf tasks without estimates
+    and roles without estimates prevent a complete total.
+  storage: Derived validation response

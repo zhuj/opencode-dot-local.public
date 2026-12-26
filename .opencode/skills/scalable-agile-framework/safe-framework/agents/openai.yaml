@@ -1,0 +1,14 @@
+interface:
+  display_name: SAFe Framework
+  short_description: Choose, read, tailor, and adopt SAFe
+  default_prompt: Use $safe-framework to select and tailor a SAFe operating model
+    for our organization.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

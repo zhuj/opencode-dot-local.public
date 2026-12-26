@@ -1,0 +1,10 @@
+id: dl-s-wi-complete
+type: archimate4:service
+label: Complete queued work
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/queue/mutations.ts#transitionTask
+  description: "Completion path only: require the saved completion prerequisites and change the work
+    item status. A rejected or replayed request does not newly complete work."
+  tool: tasks_transition

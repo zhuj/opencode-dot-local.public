@@ -1,0 +1,8 @@
+id: progress-work-item-to-dl-wi-criteria
+type: archimate4:composition
+sourceId: progress-work-item
+targetId: dl-wi-criteria
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/verification.ts#withAcceptanceItems

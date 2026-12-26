@@ -1,0 +1,9 @@
+id: dl-p-work
+type: archimate4:process
+label: Update progress records
+properties: {}
+metadata:
+  description: Check the current work item, revise its lifecycle and append a checkpoint. Task
+    contracts extend the same source.
+  source: src/subsystems/progress/mutations.ts#updateProgress
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

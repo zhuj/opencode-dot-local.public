@@ -1,0 +1,51 @@
+feature,area,priority,original,clone,notes
+Seven explicit estimation node types,domain,must,general/role/estimate/comment taxonomy; source categories partly inferred,yes,Domain tests and HTTP storage-reopen test; seven authored types use canonical entities
+Persistent role/estimate/note graph entities,domain,must,original topics; attached replacement proposed projections,yes,Domain tests and HTTP reopen verify role/estimate/note records and numeric identity
+Generic and @all graph visibility,integration,must,not applicable to standalone converter,yes,Domain ID assertions and official browser General/All transitions pass; same canonical records
+Specialized estimation view,editor,must,reference image and attached proposal,yes,Official browser smoke opens semantic tree and verifies authoring lifecycle; no console/page errors
+Parent-of ordered forest,domain,must,mindmap hierarchy,yes,Domain tests reject second parent/cycle and verify reparent/reorder/relative insertion
+Depends-on edge,domain,must,legacy arrowlinks had limited report treatment,yes,Domain tests create typed edge and verify unchanged totals
+Requires edge,domain,must,legacy Requires report comments,yes,Domain tests create typed edge and verify unchanged totals and @all relation identity
+Relates edge,domain,must,cross-topic context,yes,Domain tests create typed edge and preserve universal external relation context
+Three-point SP input,calculation,must,common unit allowed SP,yes,Domain and MCP/HTTP tests reject malformed triples atomically
+Weighted SP mean,calculation,must,legacy PERT-like mean,yes,Domain arithmetic fixtures and generated example parity pass
+Explicit zero distinct from unknown,calculation,must,source permits zero,yes,Domain tests verify complete zero versus blank/unallocated work
+Missing task/role work diagnostics,calculation,must,replacement audit highlights missing work risk,yes,Domain tests verify missing estimate/task/role counts and incomplete total
+No duplicate counting,calculation,must,tree-only converter; mixed-source defects audited,yes,Domain test counts unique estimates once despite roles/views/cross-links/notes
+View-independent totals,calculation,must,attached replacement rule,yes,Domain/layout tests and browser fold/filter-membership flows preserve canonical calculation scope
+Root and subtree scope,domain,must,original whole mindmap,yes,Domain/MCP/HTTP tests verify root/subtree reads and missing scope errors
+Deterministic left/right layout,editor,must,supplied visual composition,yes,Four layout tests verify deterministic two-sided nonoverlap/deep chains; browser startup and narrow layouts pass
+Independent general-view geometry,integration,must,not applicable upstream,yes,Pure layout test plus official General/All transitions and existing workspace 40px-to-40-unit drag regression pass
+Collapse and expand,editor,must,XMind docs; attached proposal,yes,Official browser Ctrl+/ collapse/unfold asserts visibility with unchanged checksum and subtotal
+Diagram and outline modes,editor,should,official XMind alternative presentation,yes,Official browser verifies mode transition and Outline ArrowRight child selection; other handlers source-inspected
+Typed edit dialog,editor,must,legacy title parsing; attached typed-input proposal,yes,"Official browser F2/doubleclick, invalid SP, valid/zero SP, note kind and narrow dialog flows pass"
+Add child and sibling with keyboard,editor,must,XMind rapid creation,yes,Official browser Insert and Enter persist typed nodes/parent links; Shift+Enter/root sibling behavior source-inspected
+Normal form and tree Tab behavior,accessibility,must,WAI keyboard principles,yes,Official browser asserts native field Tab and tree Tab exit; IME/editable-target guards source-inspected; no AT certification
+Arrow/Home/End/typeahead navigation,editor,must,WAI tree pattern; spatial diagram design,yes,Official browser asserts outline child navigation; visible-order/Home/End/typeahead and mirrored handlers source-inspected
+Keyboard sibling reorder,editor,should,XMind Alt+Up/Down,yes,Official browser Alt+Up changes canonical sibling order; domain order and relative insertion tests pass
+Drag reparent with cycle validation,editor,should,XMind hierarchy drag,yes,Official pointer drag reparents intended node; domain tests reject cycle; destination highlighting source-inspected; richer preview optional
+Click-based Move alternative,accessibility,must,WCAG dragging movements,yes,Official browser searchable Move dialog reparents branch; preserves IDs/values; domain guards pass
+Typed Link picker and relation list,editor,must,source cross-link context,yes,Official browser creates cross-link and verifies unchanged totals; domain tests cover all three types; relation navigation source-inspected
+Shared undo/redo,editor,should,XMind and host conventions,yes,Official browser Ctrl+Z/Shift+Z undo/redo cross-link in shared model; Ctrl/Cmd+Y handler source-inspected
+Guarded domain mutations,mcp,must,existing host graph contract,yes,MCP and HTTP tests verify stale guards and atomic invalid mutations
+MCP create/read/add/update/estimate/move/reorder/link,mcp,must,new integration requirement,yes,Registered tools source-inspected; MCP test exercises creation/add/set/stale update and domain tests exercise move/reorder/link
+MCP calculate and export,mcp,must,new integration requirement,yes,"MCP tests verify read results, byte-limit rejection, format equality and no mutation"
+JSON export,export,must,new requested format,yes,Domain/MCP/HTTP export tests and generated example schema/parity pass
+YAML export,export,must,new requested format,yes,Domain/MCP/HTTP tests parse equivalently to JSON; generated example parity passes
+Flat spreadsheet rows with contribution distinction,export,must,source workbook decomposition,yes,"Domain export test checks isContribution, typed inputs, owner context and null group inputs"
+External cross-link endpoint context,export,should,source arrowlink comments,yes,Domain scoped export verifies external parent/cross-link endpoints and boundaryEdgeIds
+Stable export revision and schema,export,must,attached versioned format proposal,yes,Domain/HTTP guards and generated schema parity pass; schema dot-local.estimation version 1
+Diagnostics in export,export,must,attached preservation rules,yes,Domain overflow/invalid graph and HTTP validation tests pass
+Shared source record and no second database,integration,must,host architecture contract,yes,HTTP test reopens dot-local storage and compares entities/relationships/view and calculations
+Default factor 1.5 or P95/P99 bounds,calculation,could,legacy workbook behavior,skip,Outside requested SP baseline; no implicit activation
+Direct XLSX writer,export,could,original core output,skip,User requests JSON/YAML for external tools; no internal writer required
+SP-to-hours or dependency scheduling,calculation,could,not established by requested design,skip,No implicit time conversion or schedule
+Legacy mindmap import and syntax roundtrip,interchange,could,original converter input,skip,Separate future capability; no implied parser adoption
+Estimate-attached note preservation,domain,must,some original estimate callouts lost by parser,yes,Domain test verifies note under estimate is retained and noncontributing
+Aggregate overflow diagnostics,calculation,must,new numeric integrity requirement,yes,Domain test verifies estimation_total_overflow and null knownSubtotal/total
+Include existing subtree in saved view,editor,must,new shared-graph integration requirement,yes,Official browser external generic edit followed by Include subtree verifies shared ID and membership warning clears
+Standard strict-read-only host boundary,mcp,must,existing host omits all diagram tools,yes,src/mcp.ts source confirms no diagram registration; direct adapter read-only test is defensive and does not claim standard host diagram reads
+Readable focus and explicit overview,editor,must,new adaptation usability decision,yes,"Desktop 100% initial root, Space/Focus selection and separate Fit overview source-inspected; official browser lifecycle passes"
+Initial narrow Outline and dialog fit,editor,should,browser adaptation,yes,Initial <=550px Outline source-inspected; official 390px dialog/reload and workspace700/390 no-overflow checks pass
+Find from tree focus,editor,must,shared host Find pattern,yes,Official browser Ctrl+F explicitly asserts shared #find-query receives focus; Cmd handler source-inspected
+Stable drag source and passive refresh scroll,editor,must,new shared-editor integrity behavior,yes,Pointerdown source anchor and non-revealing passive focus restoration source-inspected; official drag/external-refresh flows pass

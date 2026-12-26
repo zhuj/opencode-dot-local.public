@@ -1,0 +1,7 @@
+id: progress-work-planned
+type: archimate4:event
+label: Work item planned
+properties: {}
+metadata:
+  description: A new work item has planned status and empty checkpoint history.
+  source: src/subsystems/progress/mutations.ts#planProgress

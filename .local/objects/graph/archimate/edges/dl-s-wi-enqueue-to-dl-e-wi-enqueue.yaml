@@ -1,0 +1,8 @@
+id: dl-s-wi-enqueue-to-dl-e-wi-enqueue
+type: archimate4:triggering
+sourceId: dl-s-wi-enqueue
+targetId: dl-e-wi-enqueue
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/queue/mutations.ts#createTask

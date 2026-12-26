@@ -1,0 +1,10 @@
+id: dl-wi-ref-task-stages
+type: archimate4:composition
+sourceId: dl-task-contract
+targetId: dl-wi-stages
+label: stages[]
+properties: {}
+metadata:
+  source: src/subsystems/progress/queue/contracts.ts#TaskContractSchema
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: Stage entries belong to this embedded task contract.

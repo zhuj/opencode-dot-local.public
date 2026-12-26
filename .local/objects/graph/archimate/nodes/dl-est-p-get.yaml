@@ -1,0 +1,9 @@
+id: dl-est-p-get
+type: archimate4:process
+label: Assemble a scoped tree
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#buildEstimationTree
+  description: Project a forest or subtree from canonical graph content. Return the tree and its
+    calculation without changing the source.

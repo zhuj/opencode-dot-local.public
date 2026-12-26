@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One object, many views | dot-local storage proposal</title>
+  <style>
+    :root { font: 16px/1.55 Inter, system-ui, sans-serif; color: #202b3c; background: #f7f8fb;
+      --muted: #53627a; --line: #dbe3ee; --blue: #2458bf; --soft: #edf3ff; --green: #146346; }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p, figure, ol, dl, dd { margin: 0; }
+    main { width: min(1120px, 92%); margin: 0 auto; padding: 2rem 0 4rem; }
+    nav, .row { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1.25rem; }
+    nav { padding-bottom: 1rem; border-bottom: 1px solid var(--line); font-size: .88rem; }
+    nav strong { margin-right: auto; font-size: 1.05rem; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    header, section { margin-top: 2.6rem; scroll-margin-top: 1.5rem; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.03em; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .5rem 0 .75rem; }
+    h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); margin-bottom: .55rem; }
+    h3 { font-size: 1.12rem; }
+    header p { max-width: 65ch; font-size: 1.13rem; }
+    p, dd, figcaption, footer { color: var(--muted); }
+    code, pre { font: .89em/1.65 ui-monospace, 'SFMono-Regular', Consolas, monospace; }
+    code { overflow-wrap: anywhere; }
+    .label { color: var(--blue); font-weight: 750; font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; }
+    .pair, .flow { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; }
+    article, figure, details { border: 1px solid var(--line); background: white; border-radius: 9px; }
+    article, figure { padding: clamp(1rem, 2.3vw, 1.5rem); }
+    article p, figcaption { font-size: .93rem; margin-top: .65rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(.75rem, 1.35vw, .9rem); margin: 1rem 0; }
+    pre b { color: var(--blue); }
+    .target { border-top: 4px solid var(--green); }
+    .target b, .target .label { color: var(--green); }
+    .current { border-top: 4px solid #889ab3; }
+    .current .label { color: var(--muted); }
+    .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; }
+    .flow li { background: var(--soft); padding: 1rem; border-radius: 7px; }
+    .flow strong { display: block; margin: .4rem 0; }
+    .flow p, dd { font-size: .92rem; }
+    figure { margin-top: 1rem; }
+    .trace { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .75rem; align-items: center; }
+    .trace div { padding: 1rem; border-radius: 6px; background: #f2f5fa; }
+    .trace div:first-child { grid-row: span 2; background: #e6f4ed; }
+    .trace code { display: block; margin-top: .2rem; }
+    .trace span { color: var(--blue); font-size: .85rem; font-weight: 650; }
+    details { margin-top: .7rem; }
+    summary { padding: .9rem 1.1rem; color: var(--blue); cursor: pointer; font-weight: 650; }
+    summary:hover { text-decoration: underline; }
+    dl { padding: 0 1.1rem .7rem; }
+    dl > div { display: grid; grid-template-columns: minmax(9rem, 24%) 1fr; gap: .5rem; padding: .62rem 0; border-top: 1px solid var(--line); }
+    dt { font-weight: 650; }
+    dd { overflow-wrap: anywhere; }
+    .note { background: var(--soft); padding: 1rem 1.25rem; margin-top: 1rem; border-left: 3px solid var(--blue); }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; }
+    @media (max-width: 850px) { .pair { grid-template-columns: 1fr; } .flow { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) {
+      .flow, .trace, dl > div { grid-template-columns: 1fr; }
+      .trace div:first-child { grid-row: auto; }
+      nav strong { width: 100%; }
+      dl > div { gap: .2rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="On this page">
+    <strong>dot-local / Storage</strong>
+    <a href="#paths">Paths</a><a href="#links">Symlinks</a><a href="#catalog">Catalog</a><a href="#compatibility">Compatibility</a>
+  </nav>
+  <header>
+    <div class="label">Next major version · Design proposal</div>
+    <h1>One object, many views</h1>
+    <p>Keep the rules in the subsystem, the facts in one source file and the layout in each view. Give the editor and the object tools the same path to the facts.</p>
+  </header>
+  <ol class="flow">
+    <li><span class="label">01 / Subsystem</span><strong>Who can change it?</strong><p>Progress enforces the rules for completing a work item.</p></li>
+    <li><span class="label">02 / Object</span><strong>What is stored?</strong><p>One Markdown record holds the work item’s identity, status and dates.</p></li>
+    <li><span class="label">03 / Notation</span><strong>How is it shown?</strong><p>Planning interprets schedule data. Integration can show the same task on a board.</p></li>
+    <li><span class="label">04 / View</span><strong>What does the user see?</strong><p>A saved Gantt or board selects records and stores its own presentation.</p></li>
+  </ol>
+  <section id="paths">
+    <h2>From parallel paths to direct access</h2>
+    <p>Selected paths relative to <code>.local/</code>. The left side is this checkout, not a fresh installation.</p>
+    <div class="pair">
+      <article class="current">
+        <div class="label">Today · 32 directory links</div>
+        <pre>.local/
+├── <b>.structree/</b>
+│   ├── projects/   work-items/   memories/
+│   ├── planning-*/   safe-*/
+│   └── .domains/   <b>aliases to other folders</b>
+├── .archimate/   .bpmn/   .estimation/   …
+│   └── nodes/   edges/
+├── .objects/   .relations/   .annotations/
+├── <b>.diagram/</b>
+│   ├── .local.yaml
+│   ├── views/
+│   └── diagram/   <b>older records</b>
+│       ├── entities/
+│       └── relationships/
+├── .memory/   .progress/
+└── .cache/   .transactions/</pre>
+        <p>The diagram directory still holds 9 older entities and 7 relationships. The newer graph collections in this checkout are empty.</p>
+      </article>
+      <article class="target">
+        <div class="label">Proposed · 0 generated links</div>
+        <pre>.local/
+├── <b>objects/</b>   <b>one project source root</b>
+│   ├── projects/   work-items/   memories/
+│   ├── planning-*/   safe-*/   …
+│   └── <b>graph/</b>
+│       ├── archimate/   bpmn/   estimation/   …
+│       │   └── nodes/   edges/
+│       └── shared/
+│           ├── nodes/   edges/
+│           └── annotations/   edge-attributes/
+├── <b>models/&lt;model-id&gt;/</b>
+│   ├── model.yaml
+│   └── views/&lt;view-id&gt;.yaml
+├── .memory/   .progress/
+└── .cache/   .transactions/</pre>
+        <p>Use the existing native collection names. Give every model the same structure, including the primary model. A notation does not need a top-level folder.</p>
+      </article>
+    </div>
+    <figure>
+      <div class="trace">
+        <div><strong>One estimation root</strong><code>estimation:root · est-48b0b74c…</code></div>
+        <span>appears in</span><div><strong>test-estimation-tree</strong><code>estimation:tree · 8 nodes, 7 edges</code></div>
+        <span>also appears in</span><div><strong>All model</strong><code>@all · automatic projection</code></div>
+      </div>
+      <figcaption>Actual example: both view files refer to this root. In the proposal, changing its name edits the shared record. Moving it on the tree edits only that view. Removing it from the tree does not delete it.</figcaption>
+    </figure>
+  </section>
+  <section id="links">
+    <h2>Why not just remove the symlinks?</h2>
+    <div class="pair">
+      <article>
+        <h3>Graph aliases · 32 here</h3>
+        <pre>.structree/.domains/archimate/nodes
+  → .archimate/nodes
+  <b>proposed: objects/graph/archimate/nodes</b></pre>
+        <p>These links expose the graph through the vault. Diagram writes already use the owner directory. Direct paths would replace the alias, but external tools using the old path would need notice.</p>
+      </article>
+      <article>
+        <h3>Native routes · 18 more on a fresh install</h3>
+        <pre>.structree/work-items
+  → .tasks/work-items
+  <b>proposed: objects/work-items</b></pre>
+        <p>Native scans and writes start at the configured vault root. Removing these links alone could split reads and writes across directories. Change the root and all its consumers together.</p>
+      </article>
+    </div>
+    <details>
+      <summary>All 32 existing links, grouped by destination</summary>
+      <dl>
+        <div><dt>28 paired links</dt><dd><code>.structree/.domains/&lt;owner&gt;/{nodes,edges} → .&lt;owner&gt;/{nodes,edges}</code><br>archimate, bpmn, class, data-type, dependencies, dfd, er, estimation, mindmap, planning, safe, sequence, use-case, wbs</dd></div>
+        <div><dt>4 shared links</dt><dd><code>.structree/.domains/annotations/nodes → .annotations/nodes</code><br><code>.structree/.domains/objects/nodes → .objects/nodes</code><br><code>.structree/.domains/relations/edges → .relations/edges</code><br><code>.structree/.domains/relations/annotations → .relations/annotations</code></dd></div>
+        <div><dt>Retired system</dt><dd>Move existing <code>.dependencies/</code> data to <code>objects/graph/dependencies/</code> during the offline migration. Do not create an empty collection in new projects. The dependency matrix is a view under <code>integration</code>.</dd></div>
+      </dl>
+    </details>
+  </section>
+  <section id="catalog">
+    <h2>Six subsystems, 19 composed systems, 117 view types</h2>
+    <p>These counts describe different things. A system can contribute a vocabulary without a specialized view, and a view can span multiple subsystems.</p>
+    <details>
+      <summary>6 application subsystems · 33 native types</summary>
+      <dl>
+        <div><dt>Structree · 15</dt><dd>Projects, requirements, specifications, decisions, evidence and tests.</dd></div>
+        <div><dt>Memory · 1</dt><dd>Native memory objects. File-based project knowledge stays independent in <code>.memory/</code>.</dd></div>
+        <div><dt>Progress · 6</dt><dd>Work items, queues, planning scopes, phases, milestones and sync points. File-based progress stays in <code>.progress/</code>.</dd></div>
+        <div><dt>SAFe · 11</dt><dd>Portfolio and delivery records. Graph records remain distinct from native lifecycle records.</dd></div>
+        <div><dt>Workflows · 0</dt><dd>Coordinates operations on existing records.</dd></div>
+        <div><dt>Knowledge Graph · 0</dt><dd>Queries connections across sources without creating new object types.</dd></div>
+      </dl>
+    </details>
+    <details>
+      <summary>All 117 view types by system</summary>
+      <dl>
+        <div><dt>Shared · 1</dt><dd><code>general</code> is available across the model. <code>universal</code> and <code>mindmap</code> add no specialized types. <code>@all</code> is a projection, not another type.</dd></div>
+        <div><dt>archimate4 · 14</dt><dd>business, application, technology, motivation, strategy, implementation, organization, process, service-realization, application-usage, application-cooperation, technology-usage, deployment, capability-realization</dd></div>
+        <div><dt>bpmn · 4</dt><dd>swimlanes, process, collaboration, data</dd></div>
+        <div><dt>dfd · 3</dt><dd>context, overview, detail</dd></div>
+        <div><dt>wbs · 2</dt><dd>scope, control</dd></div>
+        <div><dt>estimation · 1</dt><dd>tree</dd></div>
+        <div><dt>planning · 1</dt><dd>gantt</dd></div>
+        <div><dt>use-case · 2</dt><dd>actor-map, coverage</dd></div>
+        <div><dt>class · 2</dt><dd>diagram, contract</dd></div>
+        <div><dt>data-type · 2</dt><dd>schema, dictionary</dd></div>
+        <div><dt>sequence · 2</dt><dd>interaction, ledger</dd></div>
+        <div><dt>er · 2</dt><dd>diagram, keys</dd></div>
+        <div><dt>memory · 1</dt><dd>memory</dd></div>
+        <div><dt>progress · 1</dt><dd>progress</dd></div>
+        <div><dt>tasks · 1</dt><dd>tasks</dd></div>
+        <div><dt>structree · 9</dt><dd>structree, project-overview, feature-traceability, requirements-coverage, scenario-verification, contracts-interfaces, change-impact, decisions-evidence, experiment-evidence</dd></div>
+        <div><dt>integration · 19</dt><dd>design-delivery, objects, relationships, traceability, dependencies, task-board, swimlanes, wbs-dictionary, program-board, delivery-roadmap, estimate-pivot, synchronization, verification, decisions, experiments, outcomes, view-catalog, changes, responsibilities</dd></div>
+        <div><dt>safe · 50</dt><dd>core-big-picture, ai-native-big-picture, lean-portfolio-management, team-and-technical-agility, product-development-flow, large-solution-integration-and-delivery, leadership-and-culture, organizing-portfolios, lean-agile-procurement, validating-investment-opportunities, enabling-agility-with-enterprise-architecture, managing-a-balanced-portfolio, transitioning-to-value-stream-funding, creating-great-agile-teams, developing-quality-software, launching-agile-business-teams-and-trains, continuously-delivering-value, marketing-with-agility, implementing-the-architectural-runway, organizing-teams-and-arts-around-value, measuring-product-performance, accelerating-product-flow, harnessing-customer-feedback, creating-responsive-roadmaps, integrating-product-design, scaling-agile-requirements, coordinating-large-solution-delivery, organizing-around-value-for-large-solutions, lean-systems-engineering, large-solution-roadmapping, building-an-ai-organization, leading-change, transforming-people-development, operating-agile-management-teams, ai-outcomes, ai-innovation-pipeline, ai-governance, ai-native-arts-and-teams, ai-grounding, ai-implementation, go-to-market, ai-investment-and-roi, ai-planning-and-sense-respond, core-implementation, essential-configuration, large-solution-configuration, portfolio-configuration, full-configuration, work, planning</dd></div>
+      </dl>
+      <p class="note">Use the system prefix, for example <code>planning:gantt</code>. This model pins 13 systems and composition adds six. The registry also includes <code>safe-core</code> and <code>safe-ai</code> for older models.</p>
+    </details>
+    <details>
+      <summary>3 saved views and the automatic projection</summary>
+      <dl>
+        <div><dt>All model copy</dt><dd><code>general · view-71fc0242-906.yaml</code></dd></div>
+        <div><dt>empty</dt><dd><code>general · view-ea7a0dae-aaa.yaml</code></dd></div>
+        <div><dt>test-estimation-tree</dt><dd><code>estimation:tree · view-fe7e0c9b-c38.yaml</code></dd></div>
+        <div><dt>All model</dt><dd><code>@all · %40all.yaml</code> stores presentation for the projection.</dd></div>
+      </dl>
+    </details>
+  </section>
+  <section id="compatibility">
+    <h2>Clean break in production</h2>
+    <p>The v3 runtime uses only the new layout. It refuses old project layouts rather than creating compatibility links or migrating on startup. Each supported transition has its own offline script, named by date and storage versions.</p>
+    <div class="note"><strong>v2 to v3:</strong> Stop writers, then preview with <code>bun dist/migration/261217-v2-to-v3.mjs /path/to/.local</code> from a checkout with dependencies installed. Add <code>--apply</code> to stage in <code>.local.v3</code>, move the original to <code>.local.old</code> and activate the migrated <code>.local</code>. Keep the backup for rollback. Custom roots and isolated models require separate handling.</div>
+    <p class="note"><strong>Before switching defaults:</strong> verify that object tools and the editor update one record, views stay independent, invalid paths are rejected, read-only access creates nothing, and interrupted writes recover with their original checksums. Keep journals and locks separate from source records.</p>
+  </section>
+  <footer>V2 inspection snapshot · <code>b35dffc</code> plus local data. See the <a href="../../README.md#upgrade-a-v2-project-to-storage-layout-v3">v3 upgrade and rollback instructions</a>.
+    <div class="row"><a href="../decisions/0002-unified-subsystem-objects.md">Existing design</a><a href="../../src/subsystems/layout.ts">Layout initialization</a><a href="../../src/subsystems/domain-objects/storage.ts">Source routing</a><a href="../../src/diagrams/composition.ts">Profile composition</a></div>
+  </footer>
+</main>
+</body>
+</html>

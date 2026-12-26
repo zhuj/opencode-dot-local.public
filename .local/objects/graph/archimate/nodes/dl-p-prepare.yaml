@@ -1,0 +1,9 @@
+id: dl-p-prepare
+type: archimate4:process
+label: Preview a model edit
+properties: {}
+metadata:
+  source: src/diagrams/service.ts#ModelService.prepareChanges
+  description: Evaluate operations against the snapshot and profile. Retain a prepared change only
+    when supported and valid.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

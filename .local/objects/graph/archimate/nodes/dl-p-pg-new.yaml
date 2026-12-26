@@ -1,0 +1,8 @@
+id: dl-p-pg-new
+type: archimate4:process
+label: Create a PG record
+properties: {}
+metadata:
+  source: src/subsystems/progress/files/lifecycle.ts#progressCreate
+  description: Create a timestamped Markdown record and update routing in its topic index.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

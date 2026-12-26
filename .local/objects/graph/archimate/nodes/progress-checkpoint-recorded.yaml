@@ -1,0 +1,7 @@
+id: progress-checkpoint-recorded
+type: archimate4:event
+label: Checkpoint recorded
+properties: {}
+metadata:
+  description: A successful progress_update appends one entry. A checkpoint need not change status.
+  source: src/subsystems/progress/mutations.ts#reviseProgress

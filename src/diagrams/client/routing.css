@@ -1,0 +1,111 @@
+.workspace-node .node-detail { fill: none; stroke: #c6d4e7; stroke-width: 1.35; pointer-events: none; }
+.workspace-node .node-tab { fill: white; stroke: #c6d4e7; stroke-width: 1.25; }
+.workspace-node[data-shape="group"]:not([data-node-notation]) .node-shell { fill: #f4f8fc; stroke-dasharray: 5 3; }
+.workspace-node[data-junction="and"]:not([data-node-notation]) .node-shell { fill: #334b66; stroke: #334b66; }
+.workspace-node[data-junction="or"]:not([data-node-notation]) .node-shell { fill: #fff; stroke: #334b66; stroke-width: 1.8; }
+.node-symbol { fill: none; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.node-symbol-text { font: 750 8px Inter, system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+.workspace-port { cursor: crosshair; }
+.workspace-port .port-hit { fill: transparent; stroke: transparent; stroke-width: 5; pointer-events: all; }
+.workspace-port .port-shell { fill: #d6f5c8; stroke: #52725b; stroke-width: 1.1; stroke-linejoin: round; pointer-events: none; }
+.workspace-port .port-leader { fill: none; stroke: #52725b; stroke-width: 1; pointer-events: none; }
+.workspace-port:hover .port-shell, .workspace-port.selected .port-shell { stroke: #285bbc; fill: #c5edb4; stroke-width: 1.8; }
+.workspace-port .port-label {
+  fill: #244530; stroke: none; font: 500 11px Inter, system-ui, sans-serif;
+  text-anchor: middle; dominant-baseline: central; pointer-events: none;
+}
+.route-label {
+  fill: #435674; stroke: #f8faff; paint-order: stroke; stroke-width: 2.8; stroke-linejoin: round;
+  font: 650 9px Inter, system-ui, sans-serif; pointer-events: none;
+}
+/* GLSP's hover rule targets every edge path. Keep the transparent hit area
+   wider than the visible route in every state, so hover cannot remove itself. */
+.link-line .link-hit,
+.sprotty-edge:is(.mouseover, .selected) .link-line .link-hit {
+  stroke-width: 14;
+  vector-effect: non-scaling-stroke;
+}
+.link-line .route-marker { stroke-width: 1.55; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.workspace-node.find-highlight[data-node-id]:not([data-node-notation]) .node-shell { stroke: #a65c05; stroke-width: 2.5; filter: drop-shadow(0 0 4px #e9a63599); }
+.link-line.find-highlight[data-edge-id] .link-route { stroke: #a65c05; stroke-width: 3; }
+
+.connection-candidate {
+  fill: #eafff8; stroke: #13795f; stroke-width: 1.6; vector-effect: non-scaling-stroke;
+  visibility: hidden; pointer-events: none;
+}
+.workspace-node:is(:hover, .mouseover, .selected, [data-connection-feedback]) .connection-candidate { visibility: visible; }
+[data-palette-tool] .workspace-node .connection-candidate, .gesture-layer .connection-candidate { visibility: hidden; }
+[data-candidate-hover] { cursor: crosshair; }
+.workspace-node[data-connection-feedback="allowed"]:not([data-node-notation]) .node-shell { stroke: #13795f; stroke-width: 2.4; }
+.workspace-node[data-connection-feedback="disallowed"]:not([data-node-notation]) .node-shell { stroke: #c13e3d; stroke-width: 2.4; }
+.workspace-node[data-connection-feedback="checking"]:not([data-node-notation]) .node-shell { stroke: #3172be; stroke-dasharray: 4 2; }
+.workspace-port[data-connection-feedback="allowed"] .port-shell,
+.connection-candidate[data-connection-feedback="allowed"] { fill: #a4e9d3; stroke: #13795f; }
+.workspace-port[data-connection-feedback="disallowed"] .port-shell,
+.connection-candidate[data-connection-feedback="disallowed"] { fill: #ffd1d1; stroke: #c13e3d; }
+.workspace-node:is([data-connection-feedback="picked"], [data-connection-feedback="candidate"]):not([data-node-notation]) .node-shell { stroke: #3069d5; stroke-width: 2.4; }
+.workspace-port:is([data-connection-feedback="picked"], [data-connection-feedback="candidate"]) .port-shell,
+.connection-candidate:is([data-connection-feedback="picked"], [data-connection-feedback="candidate"]) { fill: #deecff; stroke: #3069d5; }
+.link-line .edge-caption { font-size: 11px; fill: #243c59; pointer-events: visiblePainted; cursor: move; }
+/* Caption blocks follow the same transient stroke colors as their edge. */
+.link-line [data-edge-caption-box] { pointer-events: visiblePainted; cursor: move; }
+.link-line:is(:hover, .link-selected) [data-edge-caption-box] { stroke: #316ad1; }
+.link-line.find-highlight[data-edge-id] [data-edge-caption-box] { stroke: #a65c05; }
+.link-line:is([data-sync-state="failed"], [data-sync-state="conflict"], [data-sync-state="blocked"]) [data-edge-caption-box] { stroke: #dc2626; }
+.link-line[data-sync-state="uncertain"] [data-edge-caption-box] { stroke: #b45309; }
+.link-line [data-edge-label-connect] { cursor: crosshair; pointer-events: all; }
+.link-line:is(:hover, .link-selected, [data-connection-feedback]) [data-edge-label-connect],
+.sprotty-edge:is(.mouseover, .selected) [data-edge-label-connect],
+.diagram-mount:is([data-gesture="auto-source"], [data-gesture="edge-draft"], [data-gesture="reconnect"]) [data-edge-label-connect] { visibility: visible; }
+.link-line[data-connection-feedback="allowed"] .edge-caption { fill: #13795f; }
+.link-line[data-connection-feedback="disallowed"] .edge-caption { fill: #c13e3d; }
+.link-line:is([data-connection-feedback="picked"], [data-connection-feedback="candidate"]) .edge-caption { fill: #3069d5; }
+.diagram-mount:is([data-gesture="auto-source"], [data-gesture="edge-draft"], [data-gesture="reconnect"]) :is(.edge-caption, [data-edge-caption-box]) { cursor: crosshair; }
+.sprotty-edge .sprotty-routing-handle { display: none; }
+.canvas-bend, .canvas-endpoint, .gesture-edge-bend, .gesture-edge-endpoint {
+  fill: white; stroke: #3069d5; stroke-width: 1.7; vector-effect: non-scaling-stroke;
+}
+.canvas-bend, .canvas-endpoint { cursor: grab; pointer-events: all; }
+.canvas-bend[data-bend-selected],
+.gesture-edge-bend[data-gesture-bend-active] { fill: #3069d5; stroke: #123e93; }
+.canvas-endpoint, .gesture-edge-endpoint { fill: #deecff; }
+.canvas-endpoint { cursor: crosshair; }
+.gesture-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.gesture-layer * { pointer-events: none !important; }
+.gesture-layer .sprotty-resize-handle { visibility: hidden; }
+.diagram-mount[data-gesture="pan"] { cursor: grabbing; }
+.diagram-mount:is([data-gesture="edge-draft"], [data-gesture="auto-source"]),
+.diagram-mount[data-gesture="auto-source"] .workspace-node { cursor: crosshair; }
+.diagram-mount[data-grid-visible] {
+  background-image: radial-gradient(circle, #b8cbe2 0.8px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: var(--grid-origin);
+}
+.diagram-mount [data-gesture-muted] { opacity: .22; }
+.diagram-mount [data-gesture-muted="hidden"] { visibility: hidden; }
+/* Drag copies can reference clip paths in the original card's SVG definitions.
+   Opacity hides the displaced card without hiding those clipping shapes. */
+.diagram-mount [data-gesture-muted="covered"] { opacity: 0; }
+.diagram-mount [data-gesture-muted="covered"],
+.diagram-mount [data-gesture-muted="covered"] * { pointer-events: none !important; }
+.gesture-marquee, .gesture-resize-preview {
+  fill: #347be118; stroke: #3779c7; stroke-width: 1.5; vector-effect: non-scaling-stroke;
+}
+.gesture-resize-preview { stroke-dasharray: 5 3; }
+.gesture-connector { fill: none; stroke: #3069d5; stroke-width: 2.1; vector-effect: non-scaling-stroke; }
+.gesture-connector[data-connection-feedback="allowed"] { stroke: #13795f; }
+.gesture-connector[data-connection-feedback="disallowed"] { stroke: #c13e3d; stroke-dasharray: 5 4; }
+.gesture-knot { fill: white; stroke: #3069d5; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+/* Interaction feedback surrounds the node; semantic fills and borders do not change. */
+.node-feedback-ring, .node-feedback-gap { display: none; pointer-events: none; }
+.workspace-node.find-highlight { --node-feedback-color: #a65c05; }
+.workspace-node[data-connection-feedback="allowed"] { --node-feedback-color: #13795f; }
+.workspace-node[data-connection-feedback="disallowed"] { --node-feedback-color: #c13e3d; }
+.workspace-node[data-connection-feedback="checking"] { --node-feedback-color: #3172be; }
+.workspace-node:is([data-connection-feedback="picked"], [data-connection-feedback="candidate"]) { --node-feedback-color: #3069d5; }
+.workspace-node:is(.find-highlight, [data-connection-feedback="allowed"], [data-connection-feedback="disallowed"], [data-connection-feedback="checking"], [data-connection-feedback="picked"], [data-connection-feedback="candidate"]) > .node-feedback-ring {
+  display: block; stroke: var(--node-feedback-color); filter: drop-shadow(0 0 2px #263f6730);
+}
+.workspace-node:is(.find-highlight, [data-connection-feedback="allowed"], [data-connection-feedback="disallowed"], [data-connection-feedback="checking"], [data-connection-feedback="picked"], [data-connection-feedback="candidate"]) > .node-feedback-gap { display: block; }
+.workspace-node[data-connection-feedback="checking"] > .node-feedback-ring { stroke-dasharray: 4 2; }

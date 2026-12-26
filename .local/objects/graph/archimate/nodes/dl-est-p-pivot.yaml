@@ -1,0 +1,10 @@
+id: dl-est-p-pivot
+type: archimate4:process
+label: Group estimates by target
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/lens-model.ts#buildLensModel
+  description: Use active sizing links and allocations to group contributions by target. A work item
+    is a possible target, not an estimate. Deduplicate IDs; never sum overlapping scope rows as a
+    grand total.

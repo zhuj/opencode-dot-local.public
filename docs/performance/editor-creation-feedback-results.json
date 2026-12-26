@@ -1,0 +1,49 @@
+{
+  "schema": "dot-local.optimistic-creation-smoke.v1",
+  "methodology": "Single-run small synthetic fixtures in Chromium158.0.8127.0; requests held. DOM observation and next requestAnimationFrame callback are measured from relevant input event. This is not a browser paint or production save-latency guarantee.",
+  "scope": "Pending state is local to the current view/session; writes retain guards and serialization.",
+  "ok": true,
+  "observations": {
+    "generalHttp": {
+      "id": "entity-eb6ea8d8-0898-4afb-befe-d45d71771b94",
+      "revision": 2,
+      "pendingPreview": true,
+      "caretPreserved": true,
+      "timing": {
+        "domMs": 3.400000000372529,
+        "frameOpportunityMs": 6.600000000093132
+      }
+    },
+    "generalGlsp": {
+      "id": "entity-7b8bc462-1ef0-4eda-9e2a-072b24908920",
+      "occurrenceId": "node-20374e96-5d49-4ef3-a171-6ccab1944a4d",
+      "sameIdsAfterConfirmation": true,
+      "timing": {
+        "domMs": 1.8999999999068677,
+        "frameOpportunityMs": 28.59999999962747
+      }
+    },
+    "estimation": {
+      "id": "est-b881160c-5f2c-44dd-bc02-8fc1db22d3e7",
+      "pendingPreview": true,
+      "canonicalUnchangedWhileHeld": true,
+      "inlineDomAndCaretPreserved": true,
+      "typingDuringSaveRetained": true,
+      "timing": {
+        "domMs": 6.800000000279397,
+        "frameOpportunityMs": 9.800000000279397
+      }
+    },
+    "failures": {
+      "unknownNotRetried": true,
+      "draftRetained": true,
+      "rejectedDialogDraftRetained": true,
+      "createDialogNonblocking": true
+    },
+    "generalStatusCheck": {
+      "noRetry": true,
+      "previewRetained": true
+    }
+  },
+  "posts": 7
+}

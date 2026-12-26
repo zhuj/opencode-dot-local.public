@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://casabre.github.io/agent-definition-protocol/schemas/flow.schema.json",
+  "title": "AFG Flow v0.3.0",
+  "type": "object",
+  "required": ["id", "graph"],
+  "properties": {
+    "id": {"type": "string"},
+    "graph": {
+      "type": "object",
+      "required": ["nodes", "edges", "start_nodes", "end_nodes"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/definitions/node"}
+        },
+        "edges": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/edge"},
+          "minItems": 0
+        },
+        "start_nodes": {
+          "type": "array",
+          "items": {"type": "string"},
+          "minItems": 1
+        },
+        "end_nodes": {
+          "type": "array",
+          "items": {"type": "string"},
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "loop_policy": {
+      "type": "object",
+      "description": "Flow-level fallback for v0.1.x manifests with implicit cycles.",
+      "properties": {
+        "default_max_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Applies to graph cycles without an explicit loop node"
+        },
+        "on_max_exceeded": {
+          "type": "string",
+          "enum": ["fail", "use_last", "escalate"],
+          "default": "fail"
+        },
+        "total_run_max_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Absolute cap across ALL loops in a single run"
+        }
+      },
+      "additionalProperties": false
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "ui": {
+      "type": "object",
+      "properties": {
+        "label": {"type": "string"},
+        "icon": {"type": "string"},
+        "color": {"type": "string"},
+        "position": {
+          "type": "object",
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "kind": {
+          "type": "string",
+          "enum": ["input", "output", "llm", "tool", "router", "retriever", "evaluator", "subflow", "loop"]
+        },
+        "label": {"type": "string"},
+        "model_ref": {"type": "string"},
+        "system_prompt_ref": {"type": "string"},
+        "prompt_ref": {"type": "string"},
+        "tool_ref": {"type": "string", "description": "References a tool ID from tools.* arrays. Normative in v0.2.0."},
+        "adp_ref": {"type": "string", "description": "For subflow nodes: references an external ADP manifest by id."},
+        "flow_ref": {"type": "string", "description": "For subflow nodes: references an inline flow section within the same manifest."},
+        "memory_ref": {"type": "string", "description": "Names the memory provider for retriever nodes"},
+        "suite_ref": {"type": "string", "description": "References an evaluation suite ID for evaluator nodes"},
+        "output_ref": {"type": "string", "description": "Names the context key to return as the run result for output nodes"},
+        "runtime_ref": {
+          "type": "string",
+          "description": "References a runtime.execution[].id to bind this node to a specific backend. If absent, the runner selects the first compatible backend per the binding matrix in spec/runtime-flow-binding.md.",
+          "$comment": "Optional in v0.1.1; required when multiple compatible backends are declared and explicit selection is needed."
+        },
+        "blocking": {"type": "boolean", "description": "If true, a failing evaluator node halts the flow (default: false)"},
+        "strategy": {
+          "type": "string",
+          "enum": ["sequence", "conditional", "parallel"],
+          "description": "Routing strategy for router nodes"
+        },
+        "body_nodes": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "For loop nodes: node IDs forming the loop body. body_nodes is a membership declaration, not an execution sequence. Execution order is determined by flow graph edge topology."
+        },
+        "termination": {
+          "type": "object",
+          "description": "For loop nodes: termination conditions.",
+          "properties": {
+            "condition": {
+              "type": "string",
+              "description": "Exit when true; same expression grammar as edge conditions"
+            },
+            "max_iterations": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Hard upper bound; runner MUST enforce"
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Exit when cumulative token usage across body nodes exceeds this"
+            },
+            "on_max_exceeded": {
+              "type": "string",
+              "enum": ["use_last", "fail", "escalate"],
+              "default": "fail",
+              "description": "Default 'fail' when absent"
+            },
+            "restart_context": {
+              "type": "boolean",
+              "default": false,
+              "description": "When working memory hits compaction_threshold_tokens, runner starts next iteration with fresh context window; state.memory and state.session persist across restart"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {"type": "object", "additionalProperties": true},
+        "ui": {"$ref": "#/definitions/ui"},
+        "extensions": {"type": "object", "additionalProperties": true}
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "condition": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

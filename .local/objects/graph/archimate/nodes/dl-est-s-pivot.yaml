@@ -1,0 +1,11 @@
+id: dl-est-s-pivot
+type: archimate4:service
+label: Inspect allocated points
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/lens-model.ts#buildLensModel
+  description: Provide known SP and separately weighted shares in the estimate pivot. Invalid or
+    missing allocation inputs keep allocated SP unknown. Does not change the work item.
+  viewType: integration:estimate-pivot
+  basis: Supported mapping, not a claim that any work item is currently mapped.

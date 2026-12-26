@@ -1,0 +1,11 @@
+id: dl-c-flow
+type: archimate4:applicationComponent
+label: Workflows
+properties: {}
+metadata:
+  description: Compare recorded observations with the current work, criteria and file inputs. This
+    does not run checks or accept work. No independent registry.
+  source: src/subsystems/index.ts#workflowsSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  scope: Core subsystem
+  subview: dl-flow

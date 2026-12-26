@@ -1,0 +1,13 @@
+interface:
+  display_name: "ArchiMate Tooling"
+  short_description: "Lay out, exchange, and validate ArchiMate model files"
+  default_prompt: "Use $archimate-tooling to inspect this model, preserve its semantics while laying out and routing views, and validate the output for the target tool."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

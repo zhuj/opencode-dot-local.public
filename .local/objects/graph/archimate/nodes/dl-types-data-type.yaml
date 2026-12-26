@@ -1,0 +1,31 @@
+id: dl-types-data-type
+type: archimate4:dataObject
+label: Data type (9 nodes, 9 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: Data type graph schema family. Counts describe qualified types, not instances. See
+    nodeTypes and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: data-type
+  version: 0.1.0
+  nodeTypes:
+    - node:data-type:scalar
+    - node:data-type:record
+    - node:data-type:field
+    - node:data-type:enum
+    - node:data-type:enum-value
+    - node:data-type:alias
+    - node:data-type:collection
+    - node:data-type:union
+    - node:data-type:variant
+  edgeTypes:
+    - edge:data-type:has-field
+    - edge:data-type:field-type
+    - edge:data-type:has-value
+    - edge:data-type:alias-of
+    - edge:data-type:item-type
+    - edge:data-type:key-type
+    - edge:data-type:value-type
+    - edge:data-type:has-variant
+    - edge:data-type:variant-type

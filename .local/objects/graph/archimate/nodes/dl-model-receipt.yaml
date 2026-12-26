@@ -1,0 +1,8 @@
+id: dl-model-receipt
+type: archimate4:dataObject
+label: Model change receipt
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/repository.ts#DotLocalRepository.applyPreparedChanges
+  description: Recorded request and committed revision, independent of the derived index and render.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

@@ -1,0 +1,8 @@
+id: dl-p-wi-plan-to-progress-plan
+type: archimate4:realization
+sourceId: dl-p-wi-plan
+targetId: progress-plan
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/mutations.ts#planProgress

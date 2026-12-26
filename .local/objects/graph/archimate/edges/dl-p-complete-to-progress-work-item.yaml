@@ -1,0 +1,12 @@
+id: dl-p-complete-to-progress-work-item
+type: archimate4:access
+sourceId: dl-p-complete
+targetId: progress-work-item
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/queue/guards.ts#guardTaskMutation
+  nativeType: work_item
+  schema: WorkItemSchema

@@ -1,0 +1,9 @@
+id: dl-est-p-check
+type: archimate4:process
+label: Check input and coverage
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#calculateEstimationTree
+  description: Distinguish malformed hierarchy or values from valid but incomplete coverage; report
+    missing contributions and unallocated tasks or roles.

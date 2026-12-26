@@ -1,0 +1,23 @@
+#show-existing-links[aria-pressed='true'] { border-color: #a8bfe7; background: var(--blue-soft); color: var(--blue); }
+.existing-links-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.existing-link-preview { opacity: .59; outline: none; }
+.existing-link-preview[data-eligible='false'] { opacity: .43; }
+.existing-link-preview:is(:hover, :focus-visible) { opacity: 1; }
+.existing-link-preview > path { pointer-events: none; }
+.existing-link-preview .existing-link-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+  cursor: copy;
+}
+.existing-link-preview[data-eligible='false'] .existing-link-hit { cursor: help; }
+.existing-link-preview:is(:hover, :focus-visible) .existing-link-hit { stroke: #4a7ac422; }
+.existing-link-preview > g[data-marker] { pointer-events: none; }
+.existing-link-overlap circle { fill: #f8faff; stroke: #46689b; stroke-width: 1.2; cursor: copy; }
+.existing-link-preview[data-eligible='false'] .existing-link-overlap circle { cursor: help; }
+.existing-link-overlap text { fill: #365681; font-size: 12px; font-weight: 750; pointer-events: none; }
+.diagram-mount:is([data-gesture], [data-palette-tool]) .existing-link-previews { pointer-events: none; }
+.diagram-mount:is([data-gesture], [data-palette-tool]) .existing-link-previews :is(.existing-link-hit, .existing-link-overlap circle) { pointer-events: none; }
+.diagram-mount:is([data-gesture='move'], [data-gesture='resize']) .existing-link-previews { opacity: .32; }

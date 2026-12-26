@@ -1,0 +1,10 @@
+id: dl-est-e-add
+type: archimate4:event
+label: Sizing node added
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationAddNodeOperations
+  description: Outcome of a committed change, not an event bus notification. Attach a typed child with
+    a parent-of edge and adjust sibling order. A standalone node need not have a parent.
+  entryPoint: src/diagrams/mcp-estimation.ts#registerEstimationTools

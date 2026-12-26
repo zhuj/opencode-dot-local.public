@@ -1,0 +1,10 @@
+id: dl-est-p-sum-to-dl-est-tree
+type: archimate4:access
+sourceId: dl-est-p-sum
+targetId: dl-est-tree
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#calculateEstimationTree

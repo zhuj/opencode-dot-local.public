@@ -1,0 +1,10 @@
+import type { ModelDocument, Profile } from "../contracts.js";
+import { classProfile } from "./class.js";
+import { dataTypeProfile } from "./data-type.js";
+import { erProfile } from "./er.js";
+import { sequenceProfile } from "./sequence.js";
+import { useCaseProfile } from "./use-case.js";
+export { classProfile, dataTypeProfile, erProfile, sequenceProfile, useCaseProfile };
+export declare const modelingProfiles: Profile[];
+export declare function validateModeling(document: ModelDocument, profile: Profile): import("../../subsystems/data-type/modeling-context.ts").ModelingDiagnostic[];
+export declare function isModelingView(profile: Profile, viewTypeId: string | undefined): boolean;

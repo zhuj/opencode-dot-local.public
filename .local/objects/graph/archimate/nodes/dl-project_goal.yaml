@@ -1,0 +1,14 @@
+id: dl-project_goal
+type: archimate4:dataObject
+label: project_goal
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#ProjectGoalSchema
+  description: Goals owned by projects.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: project_goal
+  schema: ProjectGoalSchema
+  directory: project-goals
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: project, partOf

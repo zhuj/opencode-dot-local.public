@@ -1,0 +1,15 @@
+id: dl-memory
+type: archimate4:dataObject
+label: Structured memory
+properties: {}
+metadata:
+  description: Reusable project knowledge in twelve categories. Narrative sections remain Markdown;
+    optional structured assertions preserve typed values, qualifiers and evidence. Status and
+    confidence are authored, not inferred truth.
+  source: src/subsystems/memory/registry.ts#MemorySchema
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: memory
+  schema: MemorySchema
+  directory: memories
+  fields: See MemorySchema variants
+  relationSlots: ""

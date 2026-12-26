@@ -1,0 +1,8 @@
+id: progress-checkpoints
+type: archimate4:dataObject
+label: Checkpoint history
+properties: {}
+metadata:
+  description: Ordered entries embedded in work_item.checkpoints, including the note, timestamp and
+    verification state.
+  source: src/subsystems/progress/schemas.ts#ProgressCheckpointsSchema

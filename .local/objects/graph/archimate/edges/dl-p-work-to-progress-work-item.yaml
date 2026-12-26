@@ -1,0 +1,12 @@
+id: dl-p-work-to-progress-work-item
+type: archimate4:access
+sourceId: dl-p-work
+targetId: progress-work-item
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  source: src/subsystems/progress/mutations.ts#updateProgress
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: work_item
+  schema: WorkItemSchema

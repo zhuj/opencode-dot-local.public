@@ -1,0 +1,11 @@
+id: dl-c-store
+type: archimate4:applicationComponent
+label: Object framework
+properties: {}
+metadata:
+  description: Serialize guarded writes under the store lock. Source and receipt can persist even if
+    indexing later fails.
+  source: src/lib/framework.ts#ObjectFramework
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  scope: Supporting component
+  subview: dl-store

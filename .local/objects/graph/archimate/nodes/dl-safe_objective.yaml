@@ -1,0 +1,17 @@
+id: dl-safe_objective
+type: archimate4:dataObject
+label: safe_objective
+properties: {}
+metadata:
+  source: src/subsystems/safe/registry.ts#SafeObjectiveSchema
+  description: PI objective, measurable outcome or key result referencing existing goals, work and
+    evidence sources.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_objective
+  schema: SafeObjectiveSchema
+  directory: safe-objectives
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, kind, commitment,
+    plannedBusinessValue, actualBusinessValue, metric, assessment, relations
+  relationSlots: pi, portfolio, art, team, parent, goals, features, workItems, decisions, unitTests,
+    scenarioTests, acceptanceTests

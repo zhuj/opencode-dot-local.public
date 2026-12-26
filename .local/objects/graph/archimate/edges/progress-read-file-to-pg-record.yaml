@@ -1,0 +1,6 @@
+id: progress-read-file-to-pg-record
+type: archimate4:access
+sourceId: progress-read-file
+targetId: progress-pg-record
+properties:
+  accessMode: read

@@ -1,0 +1,6 @@
+id: progress-transition-to-topic-index
+type: archimate4:access
+sourceId: progress-transition
+targetId: progress-topic-index
+properties:
+  accessMode: readWrite

@@ -1,0 +1,14 @@
+id: dl-scenario_test
+type: archimate4:dataObject
+label: scenario_test
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#ScenarioTestSchema
+  description: Scenario tests and their interface commitments.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: scenario_test
+  schema: ScenarioTestSchema
+  directory: scenario-tests
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: partOf, dependsOn, relatesTo, commitsTo

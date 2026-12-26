@@ -1,0 +1,10 @@
+id: dl-est-totals
+type: archimate4:dataObject
+label: Story-point rollups
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#calculateEstimationTree
+  description: "For each node and scope: sum unique estimate contributions and compute (O + 4M + P) /
+    6. A known subtotal does not turn an incomplete total into zero."
+  storage: Derived result, not a graph mutation

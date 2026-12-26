@@ -1,0 +1,9 @@
+id: dl-p-structure
+type: archimate4:process
+label: Describe static structure
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceSchema
+  description: Describe classifiers and operations or define record and scalar data shapes.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Authoring use inferred from the mounted type definitions, not an observed execution.

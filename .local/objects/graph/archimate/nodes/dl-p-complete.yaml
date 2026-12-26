@@ -1,0 +1,10 @@
+id: dl-p-complete
+type: archimate4:process
+label: Complete a queued task
+properties: {}
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/queue/guards.ts#guardTaskMutation
+  description: Only complete existing tasks after checking required stages, blockers, children,
+    prerequisites and current saved evidence. Do not change evidence in the completion request.
+  writer: src/subsystems/progress/queue/mutations.ts#transitionTask

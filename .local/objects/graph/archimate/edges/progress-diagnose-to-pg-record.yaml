@@ -1,0 +1,6 @@
+id: progress-diagnose-to-pg-record
+type: archimate4:access
+sourceId: progress-diagnose
+targetId: progress-pg-record
+properties:
+  accessMode: read

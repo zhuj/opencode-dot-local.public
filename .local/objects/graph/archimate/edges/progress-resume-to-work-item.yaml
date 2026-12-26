@@ -1,0 +1,6 @@
+id: progress-resume-to-work-item
+type: archimate4:access
+sourceId: progress-resume
+targetId: progress-work-item
+properties:
+  accessMode: read

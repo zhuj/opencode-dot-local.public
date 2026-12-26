@@ -1,0 +1,14 @@
+interface:
+  display_name: SAFe Architecture and Engineering
+  short_description: Design architecture and engineering for flow
+  default_prompt: Use $safe-architecture to connect solution architecture, runway,
+    and delivery evidence.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,160 @@
+id: dl-design
+name: 01.1 | Design decisions and contracts
+viewTypeId: archimate4:application
+parentViewId: dl-intent
+nodes:
+  n-1-dl-p-decisions:
+    x: 755
+    y: 143
+    width: 250
+    height: 74
+    id: n-1-dl-p-decisions
+    entityId: dl-p-decisions
+  n-2-dl-prr:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-dl-prr
+    entityId: dl-prr
+  n-3-dl-scenario:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-dl-scenario
+    entityId: dl-scenario
+  n-4-dl-adr:
+    x: 1245
+    y: 250
+    width: 267
+    height: 74
+    id: n-4-dl-adr
+    entityId: dl-adr
+  n-5-dl-p-contracts:
+    x: 755
+    y: 498
+    width: 250
+    height: 74
+    id: n-5-dl-p-contracts
+    entityId: dl-p-contracts
+  n-6-dl-contract:
+    x: 1245
+    y: 391
+    width: 267
+    height: 74
+    id: n-6-dl-contract
+    entityId: dl-contract
+  n-7-dl-interface:
+    x: 1245
+    y: 498
+    width: 267
+    height: 74
+    id: n-7-dl-interface
+    entityId: dl-interface
+  n-8-dl-entity:
+    x: 1245
+    y: 605
+    width: 267
+    height: 74
+    id: n-8-dl-entity
+    entityId: dl-entity
+  n-9-dl-c-intent:
+    x: 28
+    y: 498
+    width: 204
+    height: 74
+    id: n-9-dl-c-intent
+    entityId: dl-c-intent
+  n-10-dl-r-intent:
+    x: 342
+    y: 498
+    width: 204
+    height: 74
+    id: n-10-dl-r-intent
+    entityId: dl-r-intent
+edges:
+  e-dl-p-decisions-to-dl-prr:
+    routingPoints:
+      - x: 1041
+        y: 162
+      - x: 1175
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-decisions-to-dl-prr
+    relationshipId: dl-p-decisions-to-dl-prr
+    sourceOccurrenceId: n-1-dl-p-decisions
+    targetOccurrenceId: n-2-dl-prr
+  e-dl-p-decisions-to-dl-scenario:
+    routing: polyline
+    id: e-dl-p-decisions-to-dl-scenario
+    relationshipId: dl-p-decisions-to-dl-scenario
+    sourceOccurrenceId: n-1-dl-p-decisions
+    targetOccurrenceId: n-3-dl-scenario
+  e-dl-p-decisions-to-dl-adr:
+    routingPoints:
+      - x: 1041
+        y: 198
+      - x: 1175
+        y: 287
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-decisions-to-dl-adr
+    relationshipId: dl-p-decisions-to-dl-adr
+    sourceOccurrenceId: n-1-dl-p-decisions
+    targetOccurrenceId: n-4-dl-adr
+  e-dl-p-contracts-to-dl-contract:
+    routingPoints:
+      - x: 1041
+        y: 517
+      - x: 1175
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-contracts-to-dl-contract
+    relationshipId: dl-p-contracts-to-dl-contract
+    sourceOccurrenceId: n-5-dl-p-contracts
+    targetOccurrenceId: n-6-dl-contract
+  e-dl-p-contracts-to-dl-interface:
+    routing: polyline
+    id: e-dl-p-contracts-to-dl-interface
+    relationshipId: dl-p-contracts-to-dl-interface
+    sourceOccurrenceId: n-5-dl-p-contracts
+    targetOccurrenceId: n-7-dl-interface
+  e-dl-p-contracts-to-dl-entity:
+    routingPoints:
+      - x: 1041
+        y: 553
+      - x: 1175
+        y: 642
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-contracts-to-dl-entity
+    relationshipId: dl-p-contracts-to-dl-entity
+    sourceOccurrenceId: n-5-dl-p-contracts
+    targetOccurrenceId: n-8-dl-entity
+  e-dl-c-intent-to-dl-r-intent:
+    routing: polyline
+    id: e-dl-c-intent-to-dl-r-intent
+    relationshipId: dl-c-intent-to-dl-r-intent
+    sourceOccurrenceId: n-9-dl-c-intent
+    targetOccurrenceId: n-10-dl-r-intent
+  e-dl-r-intent-to-dl-p-decisions:
+    routingPoints:
+      - x: 582
+        y: 517
+      - x: 685
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-intent-to-dl-p-decisions
+    relationshipId: dl-r-intent-to-dl-p-decisions
+    sourceOccurrenceId: n-10-dl-r-intent
+    targetOccurrenceId: n-1-dl-p-decisions
+  e-dl-r-intent-to-dl-p-contracts:
+    routing: polyline
+    id: e-dl-r-intent-to-dl-p-contracts
+    relationshipId: dl-r-intent-to-dl-p-contracts
+    sourceOccurrenceId: n-10-dl-r-intent
+    targetOccurrenceId: n-5-dl-p-contracts

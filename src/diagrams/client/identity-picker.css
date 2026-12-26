@@ -1,0 +1,20 @@
+.identity-picker {box-sizing:border-box;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:22px;border:1px solid #c5d1e0;border-radius:12px;color:#24374f;background:#fff;box-shadow:0 12px 50px #12253e40;}
+.identity-picker::backdrop {background:#16283d55;}
+.identity-picker h2 {margin:0 0 8px;font-size:19px;}
+.identity-picker-help,.identity-picker-status {font-size:12px;line-height:1.5;color:#52647c;margin:8px 0;}
+.identity-picker input[type=search] {box-sizing:border-box;width:100%;padding:10px;border:1px solid #94a8c1;border-radius:5px;font:inherit;}
+.identity-picker-results {max-height:42dvh;overflow:auto;overscroll-behavior:contain;border-block:1px solid #dce5ef;}
+.identity-picker-row {display:flex;gap:12px;align-items:flex-start;padding:11px 6px;cursor:pointer;border-bottom:1px solid #eef2f6;}
+.identity-picker-row:focus-within,.identity-picker-row:has(input:checked) {background:#edf4ff;}
+.identity-picker-row input {width:16px;height:16px;min-height:16px;margin:4px 0 0;padding:0;flex-shrink:0;}
+.identity-picker-row strong,.identity-picker-row small {display:block;overflow-wrap:anywhere;}
+.identity-picker-row strong {font-size:13px;font-weight:600;}
+.identity-picker-row small {color:#52647c;font:11px/1.5 ui-monospace,monospace;margin-top:3px;}
+.identity-picker-selection {display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;max-height:100px;overflow:auto;}
+.identity-picker-chip {font:12px system-ui;color:#23436d;border:1px solid #aac2e1;background:#edf4ff;border-radius:15px;padding:5px 9px;max-width:100%;overflow-wrap:anywhere;cursor:pointer;}
+.identity-picker-pages,.identity-picker-footer {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:12px;}
+.identity-picker-footer {justify-content:flex-end;}
+.identity-picker button {min-height:32px;}
+.identity-picker :focus-visible {outline:2px solid #2563eb;outline-offset:2px;}
+.identity-browse {margin-top:6px;}
+@media(forced-colors:active) {.identity-picker-row:focus-within {outline:2px solid Highlight;}.identity-picker-row {border-color:CanvasText;}}

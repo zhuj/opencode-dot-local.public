@@ -1,0 +1,9 @@
+id: progress-update
+type: archimate4:service
+label: Update progress
+properties: {}
+metadata:
+  description: Append a checkpoint and optionally change status, blockers or next action. Blocked work
+    needs a reason and a next action.
+  source: src/subsystems/progress/mutations.ts#updateProgress
+  tool: progress_update

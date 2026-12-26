@@ -1,0 +1,45 @@
+.inspector-content { container: inspector / inline-size; }
+.inspector-scope-section { display: flex; flex-direction: column; min-width: 0; margin: 6px 0; padding-top: 6px; border-top: 1px solid var(--line); }
+.inspector-scope-section > header { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-bottom: 4px; }
+.inspector-scope-section h3.information-heading { margin: 0; color: #29486e; font: 700 12px/1.4 system-ui; }
+.inspector-identity { display: block; overflow-wrap: anywhere; color: #52647c; font: 10px/1.4 ui-monospace, monospace; }
+.inspector-scope-section header .inspector-identity { margin-inline-start: auto; }
+.inspector-form .property-constraints { display: block; margin-top: 3px; color: #52647c; font: 10px/1.5 system-ui; }
+.inspector-form .inspector-scope-section label { margin: 0; }
+.inspector-form :is(.inspector-scope-section, .route-editor) :is(input:not([type=checkbox], [type=radio]), select:not([multiple])) { padding: 4px 6px; min-height: 30px; margin: 0; }
+.inspector-form .inspector-scope-section select { text-overflow: ellipsis; }
+.inspector-form .port-card :is(input, select) { font-weight: 400; }
+.inspector-form .inspector-scope-section textarea { padding: 5px 6px; font-size: 13px; line-height: 1.35; }
+.inspector-form .inspector-scope-section > :is(textarea, select) + :is(.field-caption, .property-fields) { margin-top: 6px; }
+.inspector-form .inspector-scope-section .dialog-date-picker { min-height: 0; padding: 0; }
+.inspector-form :is(.node-layout-hints, .ports-editor, .inspector-endpoints) > summary { min-height: 30px; font-size: 12px; font-weight: 650; color: #344054; }
+.inspector-form .node-layout-hints { margin-top: 6px; }
+.inspector-form .node-layout-hints[open] > summary { margin-bottom: 4px; }
+.inspector-form .ports-editor > summary { min-height: 32px; }
+.inspector-form :is(.port-group, .node-layout-hints) :focus-visible { outline-offset: 0; }
+.inspector-form .check-label { margin-bottom: 4px; }
+.field-row, .property-fields, #node-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 6px 8px; }
+.field-group { min-width: 0; }
+.field-group > label { display: block; padding-bottom: 3px; }
+:is(#node-fields, .property-fields) > :not(.short-field), :is(#node-fields, .property-fields) > :only-child { grid-column: 1 / -1; }
+#node-fields :is(input, select) { margin-bottom: 0; }
+.field-row.endpoint-row { grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr); gap: 4px; }
+.endpoint-row + .endpoint-row { margin-top: 6px; }
+.inspector-content .endpoint-row .identity-browse { margin: 0; }
+.endpoint-scope-notice { margin: 6px 0 0; font: 11px/1.5 system-ui; color: #475569; background: #eef4fc; border-radius: 4px; padding: 6px; }
+.endpoint-occurrence { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; margin-bottom: 6px; }
+.endpoint-occurrence small { font-size: 11px; color: #52647c; overflow-wrap: anywhere; }
+@container inspector (min-width: 400px) {
+  .node-geometry .geometry-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .inspector-form .edge-caption-position-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .inspector-form .edge-caption-position-field:nth-of-type(3) { grid-column: auto; }
+}
+.diagnostic-row {margin-bottom:7px;padding:8px;border-radius:5px;font:11px/1.5 system-ui;background:#edf3fb;}
+.diagnostic-row .diagnostic-message {padding:0;margin:4px 0;background:none;color:inherit;}
+.diagnostic-row code {font-size:10px;overflow-wrap:anywhere;}
+.diagnostic-actions {display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.diagnostic-actions .button {font-size:10px;min-height:28px;padding:4px 7px;}
+.view-purpose-choices { margin: 0 0 10px; padding: 8px; border: 1px solid #d5e0ed; border-radius: 7px; background: #f7faff; }
+.view-purpose-choices h3 { margin: 0 0 4px; font: 650 12px/1.5 system-ui; color: #29486e; }
+.view-purpose-buttons {display:flex;flex-wrap:wrap;gap:6px;}
+.view-purpose-buttons .button {font-size:11px;}

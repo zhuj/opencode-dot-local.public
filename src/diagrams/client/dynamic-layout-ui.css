@@ -1,0 +1,49 @@
+.dynamic-layout-panel {
+  position: absolute; top: 12px; right: 12px; z-index: 22;
+  width: min(306px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto;
+  border: 1px solid #c6d7ec; border-radius: 12px; background: #fffffff2;
+  box-shadow: 0 8px 28px #1d3b6624; padding: 13px; color: var(--ink);
+}
+#canvas-wrap[data-live-layout-large="true"] .workspace-node .node-shell {filter: none;}
+.dynamic-layout-heading {display: flex; align-items: center; gap: 7px;}
+.dynamic-layout-heading h2 {margin: 0; font-size: 14px; font-weight: 750;}
+.dynamic-layout-heading > .icon-button {width: 27px; height: 27px;}
+.dynamic-layout-heading > .dynamic-layout-collapse {margin-left: auto;}
+.dynamic-layout-controls[hidden] {display: none;}
+.dynamic-layout-panel[data-collapsed="true"] {width: min(286px, calc(100% - 24px));}
+.dynamic-layout-description, .dynamic-layout-detail {margin: 5px 0 12px; color: var(--muted); font-size: 11px; line-height: 1.45;}
+.dynamic-layout-settings {display: grid; gap: 10px;}
+.dynamic-layout-caption {display: flex; gap: 5px; align-items: center;}
+.dynamic-layout-caption label {margin: 0; font-size: 11px; font-weight: 650;}
+.dynamic-layout-value {margin-left: auto; font-size: 11px; color: #345e8d; font-variant-numeric: tabular-nums;}
+.dynamic-layout-field input[type="range"] {width: 100%; min-height: 18px; height: 18px; padding: 0; margin: 3px 0 0; accent-color: #3e78c2;}
+.dynamic-layout-field > label {display: block; margin-bottom: 4px; font-size: 11px; font-weight: 650;}
+.dynamic-layout-field > select, .dynamic-layout-field > input[type="number"] {width: 100%; min-width: 0; min-height: 32px; padding: 5px 7px;
+  border: 1px solid #c6d7ec; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 12px;}
+.dynamic-layout-field[hidden], .dynamic-layout-hierarchy-note[hidden], .dynamic-layout-route-status[hidden] {display: none;}
+.dynamic-layout-hierarchy-note, .dynamic-layout-route-status {margin: 0; font-size: 11px; line-height: 1.45; color: var(--muted);}
+.dynamic-layout-route-status {margin-top: 6px;}
+.dynamic-layout-tuning {border-top: 1px solid #dce5f0; padding-top: 7px;}
+.dynamic-layout-tuning > summary {cursor: pointer; font-size: 11px; font-weight: 650;}
+.dynamic-layout-tuning > .dynamic-layout-settings {margin-top: 9px;}
+.dynamic-layout-field > input[type="number"]:invalid {border-color: #a74b54;}
+.dynamic-layout-panel[data-routing-state="failed"] .dynamic-layout-route-status,
+.dynamic-layout-panel[data-routing-state="partial"] .dynamic-layout-route-status {color: #836224;}
+.dynamic-layout-actions, .dynamic-layout-pins {display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 11px;}
+.dynamic-layout-panel .button.compact {padding: 5px 7px; min-height: 28px; font-size: 11px;}
+.dynamic-layout-pin-count {margin-left: auto; font-size: 11px; color: var(--muted);}
+.dynamic-layout-status {margin: 11px 0 0; font-size: 11px; line-height: 1.5; color: #2c5c85; font-variant-numeric: tabular-nums;}
+.dynamic-layout-detail {margin: 5px 0 0;}
+.dynamic-layout-panel[data-state="paused"] .dynamic-layout-status {color: #836224;}
+.dynamic-layout-panel[data-state="settled"] .dynamic-layout-status {color: #31724d;}
+.dynamic-layout-settling {display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 11px; font-weight: 650;}
+.dynamic-layout-settling input {width: 15px; height: 15px; min-height: 0; margin: 0; accent-color: #3e78c2;}
+.dynamic-layout-stop {position: sticky; bottom: 0; z-index: 1; width: 100%; margin-top: 11px;
+  box-shadow: 0 -5px 8px 3px #fffffff2;}
+.dynamic-layout-error {margin: 10px 0 0; padding: 8px; border: 1px solid #e4b78e; border-radius: 6px; background: #fff5e9; color: #7c3c16; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere;}
+.dynamic-layout-error[hidden] {display: none;}
+.dynamic-layout-panel[data-phase="stalled"] .dynamic-layout-status {color: #836224;}
+.dynamic-layout-panel[data-save-state="failed"] .dynamic-layout-status {color: #7c3c16;}
+@media (max-width: 700px) {
+  .dynamic-layout-panel {width: min(244px, calc(100% - 16px)); padding: 10px; top: 8px; right: 8px;}
+}

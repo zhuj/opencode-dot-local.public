@@ -1,0 +1,9 @@
+id: dl-p-estimate
+type: archimate4:process
+label: Build an estimate tree
+properties: {}
+metadata:
+  source: src/diagrams/estimation-operations.ts#estimationAddNodeOperations
+  description: Use structured estimation nodes to represent work, roles and estimates. These are not
+    task completion records.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

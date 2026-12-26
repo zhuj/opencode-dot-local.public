@@ -1,0 +1,8 @@
+id: dl-flex
+type: archimate4:dataObject
+label: Flex card schema
+properties: {}
+metadata:
+  source: src/diagrams/flex-cards.ts#flexCardTypeSchema
+  description: A versioned model-scoped schema and eligibility rules for optional cards.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

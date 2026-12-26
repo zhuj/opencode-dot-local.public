@@ -1,0 +1,242 @@
+id: dl-safe
+name: "04 | SAFe: project scope and delivery teams"
+viewTypeId: archimate4:application
+parentViewId: dl-architecture
+nodes:
+  n-1-dl-p-portfolio:
+    x: 755
+    y: 196.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-portfolio
+    entityId: dl-p-portfolio
+  n-2-dl-project:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-dl-project
+    entityId: dl-project
+  n-3-dl-safe_portfolio:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-dl-safe_portfolio
+    entityId: dl-safe_portfolio
+  n-4-dl-safe_value_stream:
+    x: 1245
+    y: 250
+    width: 267
+    height: 74
+    id: n-4-dl-safe_value_stream
+    entityId: dl-safe_value_stream
+  n-5-dl-safe_capability:
+    x: 1245
+    y: 357
+    width: 267
+    height: 74
+    id: n-5-dl-safe_capability
+    entityId: dl-safe_capability
+  n-6-dl-p-team:
+    x: 755
+    y: 605
+    width: 250
+    height: 74
+    id: n-6-dl-p-team
+    entityId: dl-p-team
+  n-7-dl-safe_art:
+    x: 1245
+    y: 498
+    width: 267
+    height: 74
+    id: n-7-dl-safe_art
+    entityId: dl-safe_art
+  n-8-dl-safe_team:
+    x: 1245
+    y: 605
+    width: 267
+    height: 74
+    id: n-8-dl-safe_team
+    entityId: dl-safe_team
+  n-9-dl-task_queue:
+    x: 1245
+    y: 712
+    width: 267
+    height: 74
+    id: n-9-dl-task_queue
+    entityId: dl-task_queue
+  n-10-dl-p-safe:
+    x: 755
+    y: 906.5
+    width: 250
+    height: 74
+    id: n-10-dl-p-safe
+    entityId: dl-p-safe
+  n-11-dl-safe_pi:
+    x: 1245
+    y: 853
+    width: 267
+    height: 74
+    id: n-11-dl-safe_pi
+    entityId: dl-safe_pi
+  n-12-dl-safe_team:
+    x: 1245
+    y: 960
+    width: 267
+    height: 74
+    id: n-12-dl-safe_team
+    entityId: dl-safe_team
+  n-13-dl-c-safe:
+    x: 28
+    y: 605
+    width: 204
+    height: 74
+    id: n-13-dl-c-safe
+    entityId: dl-c-safe
+  n-14-dl-r-safe:
+    x: 342
+    y: 605
+    width: 204
+    height: 74
+    id: n-14-dl-r-safe
+    entityId: dl-r-safe
+edges:
+  e-dl-p-portfolio-to-dl-project:
+    routingPoints:
+      - x: 1037
+        y: 206.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-portfolio-to-dl-project
+    relationshipId: dl-p-portfolio-to-dl-project
+    sourceOccurrenceId: n-1-dl-p-portfolio
+    targetOccurrenceId: n-2-dl-project
+  e-dl-p-portfolio-to-dl-safe_portfolio:
+    routingPoints:
+      - x: 1037
+        y: 224.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-portfolio-to-dl-safe_portfolio
+    relationshipId: dl-p-portfolio-to-dl-safe_portfolio
+    sourceOccurrenceId: n-1-dl-p-portfolio
+    targetOccurrenceId: n-3-dl-safe_portfolio
+  e-dl-p-portfolio-to-dl-safe_value_stream:
+    routingPoints:
+      - x: 1037
+        y: 242.5
+      - x: 1169
+        y: 287
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-portfolio-to-dl-safe_value_stream
+    relationshipId: dl-p-portfolio-to-dl-safe_value_stream
+    sourceOccurrenceId: n-1-dl-p-portfolio
+    targetOccurrenceId: n-4-dl-safe_value_stream
+  e-dl-p-portfolio-to-dl-safe_capability:
+    routingPoints:
+      - x: 1037
+        y: 260.5
+      - x: 1169
+        y: 394
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-portfolio-to-dl-safe_capability
+    relationshipId: dl-p-portfolio-to-dl-safe_capability
+    sourceOccurrenceId: n-1-dl-p-portfolio
+    targetOccurrenceId: n-5-dl-safe_capability
+  e-dl-p-team-to-dl-safe_art:
+    routingPoints:
+      - x: 1037
+        y: 618
+      - x: 1169
+        y: 535
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-team-to-dl-safe_art
+    relationshipId: dl-p-team-to-dl-safe_art
+    sourceOccurrenceId: n-6-dl-p-team
+    targetOccurrenceId: n-7-dl-safe_art
+  e-dl-p-team-to-dl-safe_team:
+    routing: polyline
+    id: e-dl-p-team-to-dl-safe_team
+    relationshipId: dl-p-team-to-dl-safe_team
+    sourceOccurrenceId: n-6-dl-p-team
+    targetOccurrenceId: n-8-dl-safe_team
+  e-dl-p-team-to-dl-task_queue:
+    routingPoints:
+      - x: 1037
+        y: 666
+      - x: 1169
+        y: 749
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-team-to-dl-task_queue
+    relationshipId: dl-p-team-to-dl-task_queue
+    sourceOccurrenceId: n-6-dl-p-team
+    targetOccurrenceId: n-9-dl-task_queue
+  e-dl-p-safe-to-dl-safe_pi:
+    routingPoints:
+      - x: 1037
+        y: 925.5
+      - x: 1169
+        y: 890
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-safe-to-dl-safe_pi
+    relationshipId: dl-p-safe-to-dl-safe_pi
+    sourceOccurrenceId: n-10-dl-p-safe
+    targetOccurrenceId: n-11-dl-safe_pi
+  e-dl-p-safe-to-dl-safe_team:
+    routingPoints:
+      - x: 1037
+        y: 961.5
+      - x: 1169
+        y: 997
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-safe-to-dl-safe_team
+    relationshipId: dl-p-safe-to-dl-safe_team
+    sourceOccurrenceId: n-10-dl-p-safe
+    targetOccurrenceId: n-12-dl-safe_team
+  e-dl-c-safe-to-dl-r-safe:
+    routing: polyline
+    id: e-dl-c-safe-to-dl-r-safe
+    relationshipId: dl-c-safe-to-dl-r-safe
+    sourceOccurrenceId: n-13-dl-c-safe
+    targetOccurrenceId: n-14-dl-r-safe
+  e-dl-r-safe-to-dl-p-portfolio:
+    routingPoints:
+      - x: 578
+        y: 618
+      - x: 679
+        y: 233.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-safe-to-dl-p-portfolio
+    relationshipId: dl-r-safe-to-dl-p-portfolio
+    sourceOccurrenceId: n-14-dl-r-safe
+    targetOccurrenceId: n-1-dl-p-portfolio
+  e-dl-r-safe-to-dl-p-team:
+    routing: polyline
+    id: e-dl-r-safe-to-dl-p-team
+    relationshipId: dl-r-safe-to-dl-p-team
+    sourceOccurrenceId: n-14-dl-r-safe
+    targetOccurrenceId: n-6-dl-p-team
+  e-dl-r-safe-to-dl-p-safe:
+    routingPoints:
+      - x: 578
+        y: 666
+      - x: 679
+        y: 943.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-safe-to-dl-p-safe
+    relationshipId: dl-r-safe-to-dl-p-safe
+    sourceOccurrenceId: n-14-dl-r-safe
+    targetOccurrenceId: n-10-dl-p-safe

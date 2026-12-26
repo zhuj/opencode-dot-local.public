@@ -1,0 +1,8 @@
+id: dl-r-intent-to-dl-p-intent
+type: archimate4:assignment
+sourceId: dl-r-intent
+targetId: dl-p-intent
+properties: {}
+metadata:
+  source: src/subsystems/structree/traceability.ts#traceObjects
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

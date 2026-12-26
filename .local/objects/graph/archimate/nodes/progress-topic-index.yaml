@@ -1,0 +1,8 @@
+id: progress-topic-index
+type: archimate4:dataObject
+label: Topic index (index.md)
+properties: {}
+metadata:
+  description: The owning Markdown index routes to PG records and groups them by status. It is
+    distinct from the derived search cache.
+  source: src/subsystems/progress/files/lifecycle.ts#transitionIndexContent

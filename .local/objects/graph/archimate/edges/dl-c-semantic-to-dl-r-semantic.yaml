@@ -1,0 +1,8 @@
+id: dl-c-semantic-to-dl-r-semantic
+type: archimate4:assignment
+sourceId: dl-c-semantic
+targetId: dl-r-semantic
+properties: {}
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/app/semantic-service.ts#SemanticService

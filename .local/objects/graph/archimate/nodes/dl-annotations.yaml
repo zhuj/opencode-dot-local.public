@@ -1,0 +1,9 @@
+id: dl-annotations
+type: archimate4:dataObject
+label: Graph annotations
+properties: {}
+metadata:
+  description: "Optional knowledgeGraph field on an eligible native object: entity identity,
+    observations and relations."
+  source: src/subsystems/knowledge-graph/service.ts#prepareEdits
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

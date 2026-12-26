@@ -1,0 +1,9 @@
+id: dl-est-r-calc
+type: archimate4:role
+label: Estimate analyst
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#calculateEstimation
+  description: Build semantic trees and calculate coverage, rollups and portable output from graph snapshots.
+  basis: Software responsibility, not a user permission.

@@ -1,0 +1,14 @@
+id: dl-safe_portfolio
+type: archimate4:dataObject
+label: safe_portfolio
+properties: {}
+metadata:
+  source: src/subsystems/safe/registry.ts#SafePortfolioSchema
+  description: SAFe portfolio grouping canonical projects.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_portfolio
+  schema: SafePortfolioSchema
+  directory: safe-portfolios
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: projects

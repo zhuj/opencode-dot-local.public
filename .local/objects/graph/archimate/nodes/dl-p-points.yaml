@@ -1,0 +1,8 @@
+id: dl-p-points
+type: archimate4:process
+label: Create planning points
+properties: {}
+metadata:
+  source: src/subsystems/progress/mutations.ts#createPlanningNode
+  description: Create a dated milestone or sync point, with dependency and readiness constraints.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

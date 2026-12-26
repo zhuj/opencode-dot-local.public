@@ -1,0 +1,9 @@
+id: dl-c-pg
+type: archimate4:applicationComponent
+label: Progress files
+properties: {}
+metadata:
+  source: src/subsystems/progress/files/mcp.ts#registerProgressFilesTools
+  description: Maintain independent PG Markdown records and topic routing. Not a projection of work_item.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  scope: Application adapter

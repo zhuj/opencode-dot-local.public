@@ -1,0 +1,10 @@
+id: dl-p-business
+type: archimate4:process
+label: Map behavior and flows
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceSchema
+  description: Choose BPMN for process behavior or DFD for data movement. The schema families do not
+    imply execution.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Authoring use inferred from the mounted type definitions, not an observed execution.

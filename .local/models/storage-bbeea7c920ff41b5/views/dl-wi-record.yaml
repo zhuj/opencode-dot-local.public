@@ -1,0 +1,167 @@
+id: dl-wi-record
+name: "02.4.3 | Work item: embedded data and readers"
+viewTypeId: archimate4:application
+parentViewId: dl-wi-items
+nodes:
+  n1-progress-work-item:
+    x: 35
+    y: 296
+    width: 227
+    height: 74
+    id: n1-progress-work-item
+    entityId: progress-work-item
+  n2-progress-checkpoints:
+    x: 515
+    y: 36
+    width: 240
+    height: 74
+    id: n2-progress-checkpoints
+    entityId: progress-checkpoints
+  n3-progress-resume:
+    x: 1030
+    y: 36
+    width: 260
+    height: 74
+    id: n3-progress-resume
+    entityId: progress-resume
+  n4-dl-wi-lease:
+    x: 515
+    y: 166
+    width: 240
+    height: 74
+    id: n4-dl-wi-lease
+    entityId: dl-wi-lease
+  n5-dl-s-wi-dispatch:
+    x: 1030
+    y: 166
+    width: 260
+    height: 74
+    id: n5-dl-s-wi-dispatch
+    entityId: dl-s-wi-dispatch
+  n6-dl-wi-criteria:
+    x: 515
+    y: 296
+    width: 240
+    height: 74
+    id: n6-dl-wi-criteria
+    entityId: dl-wi-criteria
+  n7-progress-assess:
+    x: 1030
+    y: 296
+    width: 260
+    height: 74
+    id: n7-progress-assess
+    entityId: progress-assess
+  n8-progress-observations:
+    x: 515
+    y: 426
+    width: 240
+    height: 74
+    id: n8-progress-observations
+    entityId: progress-observations
+  n9-progress-assess:
+    x: 1030
+    y: 426
+    width: 260
+    height: 74
+    id: n9-progress-assess
+    entityId: progress-assess
+  n10-dl-task-contract:
+    x: 515
+    y: 556
+    width: 240
+    height: 74
+    id: n10-dl-task-contract
+    entityId: dl-task-contract
+  n11-dl-s-wi-ready:
+    x: 1030
+    y: 556
+    width: 260
+    height: 74
+    id: n11-dl-s-wi-ready
+    entityId: dl-s-wi-ready
+edges:
+  e3-progress-work-item-to-checkpoints:
+    routingPoints:
+      - x: 289
+        y: 305
+      - x: 472
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e3-progress-work-item-to-checkpoints
+    relationshipId: progress-work-item-to-checkpoints
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n2-progress-checkpoints
+  e3-progress-resume-to-checkpoints:
+    routing: polyline
+    id: e3-progress-resume-to-checkpoints
+    relationshipId: progress-resume-to-checkpoints
+    sourceOccurrenceId: n3-progress-resume
+    targetOccurrenceId: n2-progress-checkpoints
+  e5-progress-work-item-to-dl-wi-lease:
+    routingPoints:
+      - x: 289
+        y: 319
+      - x: 472
+        y: 203
+    routing: polyline
+    routeMode: manual
+    id: e5-progress-work-item-to-dl-wi-lease
+    relationshipId: progress-work-item-to-dl-wi-lease
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n4-dl-wi-lease
+  e5-dl-s-wi-dispatch-to-dl-wi-lease:
+    routing: polyline
+    id: e5-dl-s-wi-dispatch-to-dl-wi-lease
+    relationshipId: dl-s-wi-dispatch-to-dl-wi-lease
+    sourceOccurrenceId: n5-dl-s-wi-dispatch
+    targetOccurrenceId: n4-dl-wi-lease
+  e7-progress-work-item-to-dl-wi-criteria:
+    routing: polyline
+    id: e7-progress-work-item-to-dl-wi-criteria
+    relationshipId: progress-work-item-to-dl-wi-criteria
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n6-dl-wi-criteria
+  e7-progress-assess-to-dl-wi-criteria:
+    routing: polyline
+    id: e7-progress-assess-to-dl-wi-criteria
+    relationshipId: progress-assess-to-dl-wi-criteria
+    sourceOccurrenceId: n7-progress-assess
+    targetOccurrenceId: n6-dl-wi-criteria
+  e9-progress-work-item-to-observations:
+    routingPoints:
+      - x: 289
+        y: 347
+      - x: 472
+        y: 463
+    routing: polyline
+    routeMode: manual
+    id: e9-progress-work-item-to-observations
+    relationshipId: progress-work-item-to-observations
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n8-progress-observations
+  e9-progress-assess-to-observations:
+    routing: polyline
+    id: e9-progress-assess-to-observations
+    relationshipId: progress-assess-to-observations
+    sourceOccurrenceId: n9-progress-assess
+    targetOccurrenceId: n8-progress-observations
+  e11-progress-work-item-to-dl-task-contract:
+    routingPoints:
+      - x: 289
+        y: 361
+      - x: 472
+        y: 593
+    routing: polyline
+    routeMode: manual
+    id: e11-progress-work-item-to-dl-task-contract
+    relationshipId: progress-work-item-to-dl-task-contract
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n10-dl-task-contract
+  e11-dl-s-wi-ready-to-dl-task-contract:
+    routing: polyline
+    id: e11-dl-s-wi-ready-to-dl-task-contract
+    relationshipId: dl-s-wi-ready-to-dl-task-contract
+    sourceOccurrenceId: n11-dl-s-wi-ready
+    targetOccurrenceId: n10-dl-task-contract

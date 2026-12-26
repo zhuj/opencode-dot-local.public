@@ -1,0 +1,10 @@
+id: dl-p-enterprise
+type: archimate4:process
+label: Model system structure
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceSchema
+  description: Use the selected ArchiMate types to represent responsibilities and access. Universal
+    definitions support concepts and annotations.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Authoring use inferred from the mounted type definitions, not an observed execution.

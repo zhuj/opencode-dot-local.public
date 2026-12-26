@@ -1,0 +1,8 @@
+id: dl-r-safe-to-dl-p-portfolio
+type: archimate4:assignment
+sourceId: dl-r-safe
+targetId: dl-p-portfolio
+properties: {}
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/safe/reads.ts#readSafeContext

@@ -1,0 +1,90 @@
+{
+  "research_date": "2026-11-09",
+  "topic": "Product Requirements Document practices and Structree Project Requirements Records",
+  "proposal_path": "docs/implementation/project-requirements-proposal.md",
+  "contract_path": "docs/project-requirements.md",
+  "research_method": "Primary publisher documentation and articles inspected through web search and direct page retrieval. Findings are concise paraphrases, not copied templates.",
+  "design_boundary": "PRR naming, schema, agreement states, multiple records per project, narrative conventions, and integration choices are Structree proposals or implementation decisions. The sources do not mandate that exact model.",
+  "license_note": "Original repository code and documentation follow the repository MIT license. External sources retain their own terms; citations do not relicense them.",
+  "web_sources": [
+    {
+      "reference_id": "P1",
+      "title": "Product requirements",
+      "publisher": "Atlassian",
+      "url": "https://www.atlassian.com/agile/product-management/requirements",
+      "inspected_on": "2026-11-09",
+      "source_type": "primary-practice-guide",
+      "finding": "PRDs communicate goals, assumptions, requirements, questions, and exclusions; they should be maintained collaboratively.",
+      "application": "Use explicit scope and uncertainty in a maintained project record.",
+      "limit": "Does not define Structree's lifecycle, schema, or acceptance authority."
+    },
+    {
+      "reference_id": "P2",
+      "title": "Product requirements template",
+      "publisher": "Atlassian",
+      "url": "https://www.atlassian.com/software/confluence/templates/product-requirements",
+      "inspected_on": "2026-11-09",
+      "source_type": "primary-template-guide",
+      "finding": "Requirements documentation can connect objectives to measurable success and linked design or execution material.",
+      "application": "Record outcome measures and link existing criteria, designs, and work owners.",
+      "limit": "The template is a practice example, not a mandatory Structree format."
+    },
+    {
+      "reference_id": "P3",
+      "title": "Requirements management",
+      "publisher": "GitLab",
+      "url": "https://docs.gitlab.com/user/project/requirements/",
+      "inspected_on": "2026-11-09",
+      "source_type": "primary-product-documentation",
+      "finding": "Requirements are long-lived project artifacts, with archiving and associated result reporting.",
+      "application": "Give PRRs project ownership, durable identity, and traceable evidence.",
+      "limit": "Do not import a document-wide satisfied flag as proof of revision-scoped Structree verification."
+    },
+    {
+      "reference_id": "P4",
+      "title": "Shape Up: Write the Pitch",
+      "publisher": "Basecamp",
+      "url": "https://basecamp.com/shapeup/1.5-chapter-06",
+      "inspected_on": "2026-11-09",
+      "source_type": "primary-method-description",
+      "finding": "A pitch identifies the problem, bounds, solution outline, risks, and exclusions.",
+      "application": "Make requirements scope and unresolved risks explicit.",
+      "limit": "No fixed planning cadence, betting ceremony, or timebox is imposed on Structree."
+    },
+    {
+      "reference_id": "P5",
+      "title": "Discovery vs. Documentation",
+      "publisher": "Silicon Valley Product Group",
+      "author": "Marty Cagan",
+      "published_on": "2021-08-25",
+      "url": "https://www.svpg.com/discovery-vs-documentation/",
+      "inspected_on": "2026-11-09",
+      "source_type": "primary-practice-article",
+      "finding": "Documentation can communicate discovery results but does not substitute for validating a proposed solution.",
+      "application": "Keep hypotheses, sourced requirements, agreement, and verification distinct.",
+      "limit": "Writing or promoting a PRR is not evidence of product value or user validation."
+    },
+    {
+      "reference_id": "P6",
+      "title": "6.2 Requirements Management",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/reference/6-2-requirements-management/",
+      "inspected_on": "2026-11-09",
+      "source_type": "primary-engineering-handbook",
+      "finding": "Requirements management maintains baselines, provenance, traceability, and assessment of changes.",
+      "application": "Capture source revisions and review affected artifacts before changing agreed scope.",
+      "limit": "Formal NASA governance is not imported. Immutable baselines remain outside this PRR increment."
+    },
+    {
+      "reference_id": "P7",
+      "title": "4.2 Technical Requirements Definition",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/reference/4-2-technical-requirements-definition/",
+      "inspected_on": "2026-11-09",
+      "source_type": "primary-engineering-handbook",
+      "finding": "Requirements quality includes necessity, traceability, feasibility, verifiability, and consistency with stakeholder expectations.",
+      "application": "Use these as explicit review questions for requirements and their acceptance criteria.",
+      "limit": "Shape validation cannot establish semantic quality or stakeholder agreement."
+    }
+  ]
+}

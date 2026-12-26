@@ -1,0 +1,9 @@
+id: dl-p-handoff
+type: archimate4:process
+label: Assemble session context
+properties: {}
+metadata:
+  source: src/session-context.ts#sessionContext
+  description: Resume a work item. Query structured knowledge only if a query is supplied. Neither
+    read starts work.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

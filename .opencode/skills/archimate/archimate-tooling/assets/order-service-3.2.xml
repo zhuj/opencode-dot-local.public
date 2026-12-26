@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       identifier="id-order-example">
+  <name xml:lang="en">Order service — original ArchiMate 3.2 example</name>
+  <documentation xml:lang="en">Original teaching model. Intended language profile: ArchiMate 3.2. Exchange namespace is 3.x, not a language-version assertion. No production system is described.</documentation>
+  <elements>
+    <element identifier="id-order-app" xsi:type="ApplicationComponent"><name xml:lang="en">Order application</name></element>
+    <element identifier="id-order-function" xsi:type="ApplicationFunction"><name xml:lang="en">Manage order status</name></element>
+    <element identifier="id-order-service" xsi:type="ApplicationService"><name xml:lang="en">Order status service</name></element>
+    <element identifier="id-order-process" xsi:type="BusinessProcess"><name xml:lang="en">Fulfil customer order</name></element>
+  </elements>
+  <relationships>
+    <relationship identifier="id-assignment" xsi:type="Assignment" source="id-order-app" target="id-order-function"/>
+    <relationship identifier="id-realization" xsi:type="Realization" source="id-order-function" target="id-order-service"/>
+    <relationship identifier="id-serving" xsi:type="Serving" source="id-order-service" target="id-order-process"/>
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="id-order-view" xsi:type="Diagram">
+        <name xml:lang="en">How the order application supports fulfilment</name>
+        <documentation xml:lang="en">Stakeholder: service owner. Concern: trace application behavior to the supported business process. Abstracted details: data, interfaces, infrastructure, exceptions.</documentation>
+        <node identifier="id-node-app" xsi:type="Element" elementRef="id-order-app" x="30" y="210" w="160" h="70"/>
+        <node identifier="id-node-function" xsi:type="Element" elementRef="id-order-function" x="250" y="210" w="180" h="70"/>
+        <node identifier="id-node-service" xsi:type="Element" elementRef="id-order-service" x="250" y="110" w="180" h="70"/>
+        <node identifier="id-node-process" xsi:type="Element" elementRef="id-order-process" x="250" y="10" w="180" h="70"/>
+        <connection identifier="id-connection-assignment" xsi:type="Relationship" relationshipRef="id-assignment" source="id-node-app" target="id-node-function"/>
+        <connection identifier="id-connection-realization" xsi:type="Relationship" relationshipRef="id-realization" source="id-node-function" target="id-node-service"/>
+        <connection identifier="id-connection-serving" xsi:type="Relationship" relationshipRef="id-serving" source="id-node-service" target="id-node-process"/>
+      </view>
+    </diagrams>
+  </views>
+</model>

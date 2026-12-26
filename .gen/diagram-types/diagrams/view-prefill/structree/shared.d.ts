@@ -1,0 +1,22 @@
+import type { DocumentationLink } from "../../contracts.js";
+import type { PrefillParameter, PrefillRule, PrefillStage } from "../contracts.js";
+export declare const nativeTypes: readonly ["project", "project_goal", "prr", "feature", "scenario", "scenario_acceptance_criteria", "experiment", "experiment_run", "adr", "contract", "interface", "entity", "unit_test", "scenario_test", "acceptance_test"];
+export declare const sourceLinks: readonly DocumentationLink[];
+export declare const nativeAnchor: (id: string, label: string, nodeTypes: readonly string[]) => PrefillParameter;
+export declare const traceDepth: PrefillParameter;
+/** Native fields point from the record holding the reference toward the referenced object. */
+export declare function out(source: string, field: string, target: string, when?: string): PrefillRule;
+export declare function incoming(source: string, field: string, target: string, when?: string): PrefillRule;
+export declare const ownershipRules: readonly PrefillRule[];
+export declare const ownedRules: readonly PrefillRule[];
+export declare const purposeRules: readonly PrefillRule[];
+export declare const verificationRules: readonly PrefillRule[];
+export declare const implementationRules: readonly PrefillRule[];
+export declare const downstreamRules: readonly PrefillRule[];
+export declare const dependencyTypes: readonly ["prr", "scenario", "scenario_acceptance_criteria", "adr", "contract", "interface", "entity", "unit_test", "scenario_test", "acceptance_test"];
+export declare const prerequisiteRules: PrefillRule[];
+export declare const dependentRules: PrefillRule[];
+export declare const hierarchyTypes: readonly ["project", "project_goal", "prr", "scenario", "adr", "contract", "interface", "entity", "unit_test", "scenario_test", "acceptance_test"];
+export declare const experimentContext: readonly PrefillRule[];
+export declare const experimentIncoming: readonly PrefillRule[];
+export declare function testChain(from: string, prefix?: string): PrefillStage[];

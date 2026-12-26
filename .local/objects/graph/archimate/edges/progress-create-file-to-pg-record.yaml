@@ -1,0 +1,6 @@
+id: progress-create-file-to-pg-record
+type: archimate4:access
+sourceId: progress-create-file
+targetId: progress-pg-record
+properties:
+  accessMode: write

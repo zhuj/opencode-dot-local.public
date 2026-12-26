@@ -1,0 +1,9 @@
+id: dl-p-browse
+type: archimate4:process
+label: Browse entities and links
+properties: {}
+metadata:
+  source: src/subsystems/knowledge-graph/reads.ts#readGraph
+  description: Load eligible sources, filter visible entities and return a bounded graph with
+    observations and links.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

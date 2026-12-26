@@ -1,0 +1,8 @@
+id: dl-p-pm-status
+type: archimate4:process
+label: Transition file memory
+properties: {}
+metadata:
+  source: src/subsystems/memory/files/lifecycle.ts#memoryTransition
+  description: Check source checksum and permitted lifecycle transition, then update the Markdown record.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

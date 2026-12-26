@@ -1,0 +1,10 @@
+id: dl-p-pg-new-to-progress-pg-record
+type: archimate4:access
+sourceId: dl-p-pg-new
+targetId: progress-pg-record
+label: writes
+properties:
+  accessMode: write
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/files/lifecycle.ts#progressCreate

@@ -1,0 +1,9 @@
+id: dl-p-search
+type: archimate4:process
+label: Search indexed content
+properties: {}
+metadata:
+  source: src/lib/framework.ts#ObjectFramework.search
+  description: Search the derived SQLite index using the requested retrieval mode; optional embeddings
+    depend on configuration.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

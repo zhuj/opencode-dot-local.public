@@ -1,0 +1,12 @@
+id: dl-wi-ref-queue
+type: archimate4:association
+sourceId: dl-task-contract
+targetId: dl-task_queue
+label: queueId
+properties:
+  directed: true
+metadata:
+  source: src/subsystems/progress/queue/contracts.ts#TaskContractSchema
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: Owning task queue.
+  path: task.queueId

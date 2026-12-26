@@ -1,0 +1,77 @@
+.information-heading { display: flex; gap: 6px; align-items: center; }
+.information-heading > .information-button { flex: none; }
+.information-button, .information-close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background-color: var(--panel);
+  line-height: 1;
+}
+.information-button {
+  /* Draw an 18px circle inside the 24px click target. */
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+}
+.information-button:is(:hover, :focus-visible, [aria-expanded='true']) {
+  box-shadow: inset 0 0 0 1px #acbfe0;
+  background-color: var(--blue-soft);
+  color: var(--blue);
+}
+.information-close {
+  border: 1px solid #dbe4f2;
+  border-radius: 6px;
+  color: var(--blue);
+  font-size: 17px;
+  font-weight: 500;
+}
+.information-close:hover {
+  border-color: #acbfe0;
+  background: var(--blue-soft);
+}
+.information-popover {
+  position: fixed;
+  inset: auto;
+  z-index: 30;
+  box-sizing: border-box;
+  margin: 0;
+  width: min(370px, calc(100vw - 16px));
+  max-height: min(570px, calc(100dvh - 16px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px 14px;
+  border: 1px solid #c9d8ec;
+  border-radius: 11px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--edit-shadow);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.information-popover header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 4px;
+  background: var(--panel);
+}
+.information-popover h3 { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.35; }
+.information-badge { display: block; color: var(--muted); font-size: 11px; font-weight: 620; }
+.information-popover p { margin: 8px 0 0; }
+.information-summary { font-weight: 600; }
+.information-preview { margin-top: 9px; }
+.information-preview svg { display: block; max-width: 100%; height: auto; }
+.information-links { display: grid; gap: 4px; margin: 10px 0 0; padding-left: 17px; }
+.information-links a { color: var(--blue); text-underline-offset: 2px; }

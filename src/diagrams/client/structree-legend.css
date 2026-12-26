@@ -1,0 +1,7 @@
+.structree-legend-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.structree-legend-list > li { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; padding: 9px 0; border-bottom: 1px solid #edf0f5; }
+.structree-legend-list > li:last-child { border-bottom: 0; }
+.structree-legend-list > li > svg { width: 44px; height: 30px; }
+.structree-legend-list strong, .structree-legend-list span { display: block; overflow-wrap: anywhere; }
+.structree-legend-list strong { color: #172b4d; font-size: 11px; font-weight: 650; line-height: 1.5; }
+.structree-legend-list span { color: #536278; font-size: 10px; line-height: 1.55; }

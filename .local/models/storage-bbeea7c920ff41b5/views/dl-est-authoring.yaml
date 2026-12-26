@@ -1,0 +1,363 @@
+id: dl-est-authoring
+name: "08.4 | Estimation: build and arrange a tree"
+viewTypeId: archimate4:application
+parentViewId: dl-model
+nodes:
+  n1-dl-c-model:
+    x: 24
+    y: 430
+    width: 196
+    height: 74
+    id: n1-dl-c-model
+    entityId: dl-c-model
+  n2-dl-r-model:
+    x: 317
+    y: 430
+    width: 190
+    height: 74
+    id: n2-dl-r-model
+    entityId: dl-r-model
+  n3-dl-est-p-create:
+    x: 721
+    y: 82
+    width: 239
+    height: 74
+    id: n3-dl-est-p-create
+    entityId: dl-est-p-create
+  n4-dl-est-s-create:
+    x: 1138
+    y: 31
+    width: 239
+    height: 74
+    id: n4-dl-est-s-create
+    entityId: dl-est-s-create
+  n5-dl-est-e-create:
+    x: 1555
+    y: 31
+    width: 247
+    height: 74
+    id: n5-dl-est-e-create
+    entityId: dl-est-e-create
+  n6-dl-est-nodes:
+    x: 1138
+    y: 133
+    width: 245
+    height: 74
+    id: n6-dl-est-nodes
+    entityId: dl-est-nodes
+  n7-dl-views:
+    x: 1555
+    y: 133
+    width: 245
+    height: 74
+    id: n7-dl-views
+    entityId: dl-views
+  n8-dl-p-estimate:
+    x: 721
+    y: 314
+    width: 239
+    height: 74
+    id: n8-dl-p-estimate
+    entityId: dl-p-estimate
+  n9-dl-est-s-add:
+    x: 1138
+    y: 263
+    width: 239
+    height: 74
+    id: n9-dl-est-s-add
+    entityId: dl-est-s-add
+  n10-dl-est-e-add:
+    x: 1555
+    y: 263
+    width: 247
+    height: 74
+    id: n10-dl-est-e-add
+    entityId: dl-est-e-add
+  n11-dl-est-nodes:
+    x: 1138
+    y: 365
+    width: 245
+    height: 74
+    id: n11-dl-est-nodes
+    entityId: dl-est-nodes
+  n12-dl-est-hierarchy:
+    x: 1555
+    y: 365
+    width: 245
+    height: 74
+    id: n12-dl-est-hierarchy
+    entityId: dl-est-hierarchy
+  n13-dl-est-p-move:
+    x: 721
+    y: 546
+    width: 239
+    height: 74
+    id: n13-dl-est-p-move
+    entityId: dl-est-p-move
+  n14-dl-est-s-move:
+    x: 1138
+    y: 495
+    width: 239
+    height: 74
+    id: n14-dl-est-s-move
+    entityId: dl-est-s-move
+  n15-dl-est-e-move:
+    x: 1555
+    y: 495
+    width: 247
+    height: 74
+    id: n15-dl-est-e-move
+    entityId: dl-est-e-move
+  n16-dl-est-hierarchy:
+    x: 1138
+    y: 597
+    width: 245
+    height: 74
+    id: n16-dl-est-hierarchy
+    entityId: dl-est-hierarchy
+  n17-dl-est-nodes:
+    x: 1555
+    y: 597
+    width: 245
+    height: 74
+    id: n17-dl-est-nodes
+    entityId: dl-est-nodes
+  n18-dl-est-p-order:
+    x: 721
+    y: 778
+    width: 239
+    height: 74
+    id: n18-dl-est-p-order
+    entityId: dl-est-p-order
+  n19-dl-est-s-order:
+    x: 1138
+    y: 727
+    width: 239
+    height: 74
+    id: n19-dl-est-s-order
+    entityId: dl-est-s-order
+  n20-dl-est-e-order:
+    x: 1555
+    y: 727
+    width: 247
+    height: 74
+    id: n20-dl-est-e-order
+    entityId: dl-est-e-order
+  n21-dl-est-hierarchy:
+    x: 1138
+    y: 829
+    width: 245
+    height: 74
+    id: n21-dl-est-hierarchy
+    entityId: dl-est-hierarchy
+edges:
+  e2-dl-c-model-to-dl-r-model:
+    routing: polyline
+    id: e2-dl-c-model-to-dl-r-model
+    relationshipId: dl-c-model-to-dl-r-model
+    sourceOccurrenceId: n1-dl-c-model
+    targetOccurrenceId: n2-dl-r-model
+  e4-dl-r-model-to-dl-est-p-create:
+    routingPoints:
+      - x: 534
+        y: 441.5
+      - x: 678
+        y: 119
+    routing: polyline
+    routeMode: manual
+    id: e4-dl-r-model-to-dl-est-p-create
+    relationshipId: dl-r-model-to-dl-est-p-create
+    sourceOccurrenceId: n2-dl-r-model
+    targetOccurrenceId: n3-dl-est-p-create
+  e4-dl-est-p-create-to-dl-est-s-create:
+    routingPoints:
+      - x: 987
+        y: 100
+      - x: 1095
+        y: 68
+    routing: polyline
+    routeMode: manual
+    id: e4-dl-est-p-create-to-dl-est-s-create
+    relationshipId: dl-est-p-create-to-dl-est-s-create
+    sourceOccurrenceId: n3-dl-est-p-create
+    targetOccurrenceId: n4-dl-est-s-create
+  e5-dl-est-s-create-to-dl-est-e-create:
+    routing: polyline
+    id: e5-dl-est-s-create-to-dl-est-e-create
+    relationshipId: dl-est-s-create-to-dl-est-e-create
+    sourceOccurrenceId: n4-dl-est-s-create
+    targetOccurrenceId: n5-dl-est-e-create
+  e6-dl-est-p-create-to-dl-est-nodes:
+    routingPoints:
+      - x: 987
+        y: 138
+      - x: 1095
+        y: 170
+    routing: polyline
+    routeMode: manual
+    id: e6-dl-est-p-create-to-dl-est-nodes
+    relationshipId: dl-est-p-create-to-dl-est-nodes
+    sourceOccurrenceId: n3-dl-est-p-create
+    targetOccurrenceId: n6-dl-est-nodes
+  e7-dl-est-s-create-to-dl-views:
+    routingPoints:
+      - x: 1404
+        y: 86
+      - x: 1512
+        y: 170
+    routing: polyline
+    routeMode: manual
+    id: e7-dl-est-s-create-to-dl-views
+    relationshipId: dl-est-s-create-to-dl-views
+    sourceOccurrenceId: n4-dl-est-s-create
+    targetOccurrenceId: n7-dl-views
+  e9-dl-r-model-to-dl-p-estimate:
+    routingPoints:
+      - x: 534
+        y: 458.5
+      - x: 678
+        y: 351
+    routing: polyline
+    routeMode: manual
+    id: e9-dl-r-model-to-dl-p-estimate
+    relationshipId: dl-r-model-to-dl-p-estimate
+    sourceOccurrenceId: n2-dl-r-model
+    targetOccurrenceId: n8-dl-p-estimate
+  e9-dl-p-estimate-to-dl-est-s-add:
+    routingPoints:
+      - x: 987
+        y: 332
+      - x: 1095
+        y: 300
+    routing: polyline
+    routeMode: manual
+    id: e9-dl-p-estimate-to-dl-est-s-add
+    relationshipId: dl-p-estimate-to-dl-est-s-add
+    sourceOccurrenceId: n8-dl-p-estimate
+    targetOccurrenceId: n9-dl-est-s-add
+  e10-dl-est-s-add-to-dl-est-e-add:
+    routing: polyline
+    id: e10-dl-est-s-add-to-dl-est-e-add
+    relationshipId: dl-est-s-add-to-dl-est-e-add
+    sourceOccurrenceId: n9-dl-est-s-add
+    targetOccurrenceId: n10-dl-est-e-add
+  e11-dl-p-estimate-to-dl-est-nodes:
+    routingPoints:
+      - x: 987
+        y: 370
+      - x: 1095
+        y: 402
+    routing: polyline
+    routeMode: manual
+    id: e11-dl-p-estimate-to-dl-est-nodes
+    relationshipId: dl-p-estimate-to-dl-est-nodes
+    sourceOccurrenceId: n8-dl-p-estimate
+    targetOccurrenceId: n11-dl-est-nodes
+  e12-dl-est-s-add-to-dl-est-hierarchy:
+    routingPoints:
+      - x: 1404
+        y: 318
+      - x: 1512
+        y: 402
+    routing: polyline
+    routeMode: manual
+    id: e12-dl-est-s-add-to-dl-est-hierarchy
+    relationshipId: dl-est-s-add-to-dl-est-hierarchy
+    sourceOccurrenceId: n9-dl-est-s-add
+    targetOccurrenceId: n12-dl-est-hierarchy
+  e14-dl-r-model-to-dl-est-p-move:
+    routingPoints:
+      - x: 534
+        y: 475.5
+      - x: 678
+        y: 583
+    routing: polyline
+    routeMode: manual
+    id: e14-dl-r-model-to-dl-est-p-move
+    relationshipId: dl-r-model-to-dl-est-p-move
+    sourceOccurrenceId: n2-dl-r-model
+    targetOccurrenceId: n13-dl-est-p-move
+  e14-dl-est-p-move-to-dl-est-s-move:
+    routingPoints:
+      - x: 987
+        y: 564
+      - x: 1095
+        y: 532
+    routing: polyline
+    routeMode: manual
+    id: e14-dl-est-p-move-to-dl-est-s-move
+    relationshipId: dl-est-p-move-to-dl-est-s-move
+    sourceOccurrenceId: n13-dl-est-p-move
+    targetOccurrenceId: n14-dl-est-s-move
+  e15-dl-est-s-move-to-dl-est-e-move:
+    routing: polyline
+    id: e15-dl-est-s-move-to-dl-est-e-move
+    relationshipId: dl-est-s-move-to-dl-est-e-move
+    sourceOccurrenceId: n14-dl-est-s-move
+    targetOccurrenceId: n15-dl-est-e-move
+  e16-dl-est-p-move-to-dl-est-hierarchy:
+    routingPoints:
+      - x: 987
+        y: 602
+      - x: 1095
+        y: 634
+    routing: polyline
+    routeMode: manual
+    id: e16-dl-est-p-move-to-dl-est-hierarchy
+    relationshipId: dl-est-p-move-to-dl-est-hierarchy
+    sourceOccurrenceId: n13-dl-est-p-move
+    targetOccurrenceId: n16-dl-est-hierarchy
+  e17-dl-est-s-move-to-dl-est-nodes:
+    routingPoints:
+      - x: 1404
+        y: 550
+      - x: 1512
+        y: 634
+    routing: polyline
+    routeMode: manual
+    id: e17-dl-est-s-move-to-dl-est-nodes
+    relationshipId: dl-est-s-move-to-dl-est-nodes
+    sourceOccurrenceId: n14-dl-est-s-move
+    targetOccurrenceId: n17-dl-est-nodes
+  e19-dl-r-model-to-dl-est-p-order:
+    routingPoints:
+      - x: 534
+        y: 492.5
+      - x: 678
+        y: 815
+    routing: polyline
+    routeMode: manual
+    id: e19-dl-r-model-to-dl-est-p-order
+    relationshipId: dl-r-model-to-dl-est-p-order
+    sourceOccurrenceId: n2-dl-r-model
+    targetOccurrenceId: n18-dl-est-p-order
+  e19-dl-est-p-order-to-dl-est-s-order:
+    routingPoints:
+      - x: 987
+        y: 796
+      - x: 1095
+        y: 764
+    routing: polyline
+    routeMode: manual
+    id: e19-dl-est-p-order-to-dl-est-s-order
+    relationshipId: dl-est-p-order-to-dl-est-s-order
+    sourceOccurrenceId: n18-dl-est-p-order
+    targetOccurrenceId: n19-dl-est-s-order
+  e20-dl-est-s-order-to-dl-est-e-order:
+    routing: polyline
+    id: e20-dl-est-s-order-to-dl-est-e-order
+    relationshipId: dl-est-s-order-to-dl-est-e-order
+    sourceOccurrenceId: n19-dl-est-s-order
+    targetOccurrenceId: n20-dl-est-e-order
+  e21-dl-est-p-order-to-dl-est-hierarchy:
+    routingPoints:
+      - x: 987
+        y: 834
+      - x: 1095
+        y: 866
+    routing: polyline
+    routeMode: manual
+    id: e21-dl-est-p-order-to-dl-est-hierarchy
+    relationshipId: dl-est-p-order-to-dl-est-hierarchy
+    sourceOccurrenceId: n18-dl-est-p-order
+    targetOccurrenceId: n21-dl-est-hierarchy

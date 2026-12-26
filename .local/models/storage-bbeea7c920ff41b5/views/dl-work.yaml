@@ -1,0 +1,179 @@
+id: dl-work
+name: "02 | Progress: work and task queues"
+viewTypeId: archimate4:application
+parentViewId: dl-architecture
+nodes:
+  n-1-dl-p-work:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-work
+    entityId: dl-p-work
+  n-2-progress-work-item:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-progress-work-item
+    entityId: progress-work-item
+  n-3-progress-checkpoints:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-progress-checkpoints
+    entityId: progress-checkpoints
+  n-4-dl-p-queues:
+    x: 755
+    y: 284
+    width: 250
+    height: 74
+    id: n-4-dl-p-queues
+    entityId: dl-p-queues
+  n-5-dl-task_queue:
+    x: 1245
+    y: 284
+    width: 267
+    height: 74
+    id: n-5-dl-task_queue
+    entityId: dl-task_queue
+  n-6-dl-p-ready:
+    x: 755
+    y: 532
+    width: 250
+    height: 74
+    id: n-6-dl-p-ready
+    entityId: dl-p-ready
+  n-7-dl-task_queue:
+    x: 1245
+    y: 425
+    width: 267
+    height: 74
+    id: n-7-dl-task_queue
+    entityId: dl-task_queue
+  n-8-progress-work-item:
+    x: 1245
+    y: 532
+    width: 267
+    height: 74
+    id: n-8-progress-work-item
+    entityId: progress-work-item
+  n-9-progress-observations:
+    x: 1245
+    y: 639
+    width: 267
+    height: 74
+    id: n-9-progress-observations
+    entityId: progress-observations
+  n-10-dl-c-work:
+    x: 28
+    y: 284
+    width: 204
+    height: 74
+    id: n-10-dl-c-work
+    entityId: dl-c-work
+  n-11-dl-r-work:
+    x: 342
+    y: 284
+    width: 204
+    height: 74
+    id: n-11-dl-r-work
+    entityId: dl-r-work
+edges:
+  e-dl-p-work-to-progress-work-item:
+    routingPoints:
+      - x: 1041
+        y: 108.5
+      - x: 1175
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-work-to-progress-work-item
+    relationshipId: dl-p-work-to-progress-work-item
+    sourceOccurrenceId: n-1-dl-p-work
+    targetOccurrenceId: n-2-progress-work-item
+  e-dl-p-work-to-progress-checkpoints:
+    routingPoints:
+      - x: 1041
+        y: 144.5
+      - x: 1175
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-work-to-progress-checkpoints
+    relationshipId: dl-p-work-to-progress-checkpoints
+    sourceOccurrenceId: n-1-dl-p-work
+    targetOccurrenceId: n-3-progress-checkpoints
+  e-dl-p-queues-to-dl-task_queue:
+    routing: polyline
+    id: e-dl-p-queues-to-dl-task_queue
+    relationshipId: dl-p-queues-to-dl-task_queue
+    sourceOccurrenceId: n-4-dl-p-queues
+    targetOccurrenceId: n-5-dl-task_queue
+  e-dl-p-ready-to-dl-task_queue:
+    routingPoints:
+      - x: 1041
+        y: 551
+      - x: 1175
+        y: 462
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-ready-to-dl-task_queue
+    relationshipId: dl-p-ready-to-dl-task_queue
+    sourceOccurrenceId: n-6-dl-p-ready
+    targetOccurrenceId: n-7-dl-task_queue
+  e-dl-p-ready-to-progress-work-item:
+    routing: polyline
+    id: e-dl-p-ready-to-progress-work-item
+    relationshipId: dl-p-ready-to-progress-work-item
+    sourceOccurrenceId: n-6-dl-p-ready
+    targetOccurrenceId: n-8-progress-work-item
+  e-dl-p-ready-to-progress-observations:
+    routingPoints:
+      - x: 1041
+        y: 587
+      - x: 1175
+        y: 676
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-ready-to-progress-observations
+    relationshipId: dl-p-ready-to-progress-observations
+    sourceOccurrenceId: n-6-dl-p-ready
+    targetOccurrenceId: n-9-progress-observations
+  e-dl-c-work-to-dl-r-work:
+    routing: polyline
+    id: e-dl-c-work-to-dl-r-work
+    relationshipId: dl-c-work-to-dl-r-work
+    sourceOccurrenceId: n-10-dl-c-work
+    targetOccurrenceId: n-11-dl-r-work
+  e-dl-r-work-to-dl-p-work:
+    routingPoints:
+      - x: 582
+        y: 303
+      - x: 685
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-work-to-dl-p-work
+    relationshipId: dl-r-work-to-dl-p-work
+    sourceOccurrenceId: n-11-dl-r-work
+    targetOccurrenceId: n-1-dl-p-work
+  e-dl-r-work-to-dl-p-queues:
+    routing: polyline
+    id: e-dl-r-work-to-dl-p-queues
+    relationshipId: dl-r-work-to-dl-p-queues
+    sourceOccurrenceId: n-11-dl-r-work
+    targetOccurrenceId: n-4-dl-p-queues
+  e-dl-r-work-to-dl-p-ready:
+    routingPoints:
+      - x: 582
+        y: 339
+      - x: 685
+        y: 569
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-work-to-dl-p-ready
+    relationshipId: dl-r-work-to-dl-p-ready
+    sourceOccurrenceId: n-11-dl-r-work
+    targetOccurrenceId: n-6-dl-p-ready

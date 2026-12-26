@@ -1,0 +1,9 @@
+id: dl-p-statements
+type: archimate4:process
+label: Query typed statements
+properties: {}
+metadata:
+  source: src/app/semantic-service.ts#SemanticService.query
+  description: Project native source relations, annotations and memory assertions, or select a model
+    snapshot for diagram statements. Alternative scopes, not a mandatory join.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

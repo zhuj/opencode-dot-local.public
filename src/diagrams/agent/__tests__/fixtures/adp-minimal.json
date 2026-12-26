@@ -1,0 +1,51 @@
+{
+  "adp_version": "0.3.0",
+  "id": "dot-local.editor.opencode",
+  "conformance_class": "minimal",
+  "runtime": {
+    "execution": [
+      {
+        "id": "opencode",
+        "backend": "binary",
+        "path": "/opt/opencode/bin/opencode",
+        "args": [
+          "acp"
+        ]
+      }
+    ]
+  },
+  "flow": {
+    "id": "flow.profile-import-fixture",
+    "graph": {
+      "nodes": [
+        {
+          "id": "input",
+          "kind": "input"
+        }
+      ],
+      "edges": [],
+      "start_nodes": [
+        "input"
+      ],
+      "end_nodes": [
+        "input"
+      ]
+    }
+  },
+  "evaluation": {
+    "suites": [
+      {
+        "id": "schema-fixture",
+        "metrics": [
+          {
+            "id": "noop",
+            "type": "deterministic",
+            "function": "noop",
+            "scoring": "boolean",
+            "threshold": true
+          }
+        ]
+      }
+    ]
+  }
+}

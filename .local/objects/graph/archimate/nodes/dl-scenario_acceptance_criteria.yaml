@@ -1,0 +1,14 @@
+id: dl-scenario_acceptance_criteria
+type: archimate4:dataObject
+label: scenario_acceptance_criteria
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#ScenarioAcceptanceCriteriaSchema
+  description: Acceptance criteria owned by scenarios.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: scenario_acceptance_criteria
+  schema: ScenarioAcceptanceCriteriaSchema
+  directory: scenario-acceptance-criteria
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: scenario, dependsOn, requirements

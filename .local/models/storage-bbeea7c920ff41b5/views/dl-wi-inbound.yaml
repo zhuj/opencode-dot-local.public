@@ -1,0 +1,241 @@
+id: dl-wi-inbound
+name: "02.5.5 | Work item: references from other records"
+viewTypeId: archimate4:application
+parentViewId: dl-wi-center
+nodes:
+  n1-progress-work-item:
+    x: 613
+    y: 221.5
+    width: 238
+    height: 125
+    id: n1-progress-work-item
+    entityId: progress-work-item
+  n2-dl-safe_assignment:
+    x: 26
+    y: 84
+    width: 235
+    height: 70
+    id: n2-dl-safe_assignment
+    entityId: dl-safe_assignment
+  n3-dl-safe_objective:
+    x: 26
+    y: 194
+    width: 235
+    height: 70
+    id: n3-dl-safe_objective
+    entityId: dl-safe_objective
+  n4-dl-safe_observation:
+    x: 26
+    y: 304
+    width: 235
+    height: 70
+    id: n4-dl-safe_observation
+    entityId: dl-safe_observation
+  n5-dl-safe_risk:
+    x: 26
+    y: 414
+    width: 235
+    height: 70
+    id: n5-dl-safe_risk
+    entityId: dl-safe_risk
+  n6-dl-planning_milestone:
+    x: 1203
+    y: 29
+    width: 235
+    height: 70
+    id: n6-dl-planning_milestone
+    entityId: dl-planning_milestone
+  n7-dl-planning_sync_point:
+    x: 1203
+    y: 139
+    width: 235
+    height: 70
+    id: n7-dl-planning_sync_point
+    entityId: dl-planning_sync_point
+  n8-dl-planning_sync_point:
+    x: 1203
+    y: 249
+    width: 235
+    height: 70
+    id: n8-dl-planning_sync_point
+    entityId: dl-planning_sync_point
+  n9-dl-est-scope:
+    x: 1203
+    y: 359
+    width: 235
+    height: 70
+    id: n9-dl-est-scope
+    entityId: dl-est-scope
+  n10-dl-est-shares:
+    x: 1203
+    y: 469
+    width: 235
+    height: 70
+    id: n10-dl-est-shares
+    entityId: dl-est-shares
+edges:
+  e1-dl-wi-ref-assignment:
+    routingPoints:
+      - x: 466
+        y: 119
+      - x: 589
+        y: 232.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e1-dl-wi-ref-assignment
+    relationshipId: dl-wi-ref-assignment
+    sourceOccurrenceId: n2-dl-safe_assignment
+    targetOccurrenceId: n1-progress-work-item
+  e2-dl-wi-ref-objective:
+    routingPoints:
+      - x: 466
+        y: 229
+      - x: 589
+        y: 266.8333333333333
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e2-dl-wi-ref-objective
+    relationshipId: dl-wi-ref-objective
+    sourceOccurrenceId: n3-dl-safe_objective
+    targetOccurrenceId: n1-progress-work-item
+  e3-dl-wi-ref-observation:
+    routingPoints:
+      - x: 466
+        y: 339
+      - x: 589
+        y: 301.1666666666667
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e3-dl-wi-ref-observation
+    relationshipId: dl-wi-ref-observation
+    sourceOccurrenceId: n4-dl-safe_observation
+    targetOccurrenceId: n1-progress-work-item
+  e4-dl-wi-ref-risk:
+    routingPoints:
+      - x: 466
+        y: 449
+      - x: 589
+        y: 335.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e4-dl-wi-ref-risk
+    relationshipId: dl-wi-ref-risk
+    sourceOccurrenceId: n5-dl-safe_risk
+    targetOccurrenceId: n1-progress-work-item
+  e5-dl-wi-ref-from-milestone:
+    routingPoints:
+      - x: 998
+        y: 64
+      - x: 875
+        y: 232.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e5-dl-wi-ref-from-milestone
+    relationshipId: dl-wi-ref-from-milestone
+    sourceOccurrenceId: n6-dl-planning_milestone
+    targetOccurrenceId: n1-progress-work-item
+  e6-dl-wi-ref-from-sync:
+    routingPoints:
+      - x: 998
+        y: 174
+      - x: 875
+        y: 258.25
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e6-dl-wi-ref-from-sync
+    relationshipId: dl-wi-ref-from-sync
+    sourceOccurrenceId: n7-dl-planning_sync_point
+    targetOccurrenceId: n1-progress-work-item
+  e7-dl-wi-ref-readiness:
+    routing: polyline
+    labelPlacement:
+      segment: 0
+      ratio: 0.2911931818181818
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e7-dl-wi-ref-readiness
+    relationshipId: dl-wi-ref-readiness
+    sourceOccurrenceId: n8-dl-planning_sync_point
+    targetOccurrenceId: n1-progress-work-item
+  e8-dl-wi-ref-scope:
+    routingPoints:
+      - x: 998
+        y: 394
+      - x: 875
+        y: 309.75
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e8-dl-wi-ref-scope
+    relationshipId: dl-wi-ref-scope
+    sourceOccurrenceId: n9-dl-est-scope
+    targetOccurrenceId: n1-progress-work-item
+  e9-dl-wi-ref-shares:
+    routingPoints:
+      - x: 998
+        y: 504
+      - x: 875
+        y: 335.5
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e9-dl-wi-ref-shares
+    relationshipId: dl-wi-ref-shares
+    sourceOccurrenceId: n10-dl-est-shares
+    targetOccurrenceId: n1-progress-work-item

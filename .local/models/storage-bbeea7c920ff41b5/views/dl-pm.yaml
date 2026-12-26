@@ -1,0 +1,116 @@
+id: dl-pm
+name: "05.1 | File memory: PM records and lifecycle"
+viewTypeId: archimate4:application
+parentViewId: dl-memory
+nodes:
+  n-1-dl-p-pm-new:
+    x: 755
+    y: 36
+    width: 250
+    height: 74
+    id: n-1-dl-p-pm-new
+    entityId: dl-p-pm-new
+  n-2-dl-pm-file:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-dl-pm-file
+    entityId: dl-pm-file
+  n-3-dl-p-pm-status:
+    x: 755
+    y: 177
+    width: 250
+    height: 74
+    id: n-3-dl-p-pm-status
+    entityId: dl-p-pm-status
+  n-4-dl-pm-file:
+    x: 1245
+    y: 177
+    width: 267
+    height: 74
+    id: n-4-dl-pm-file
+    entityId: dl-pm-file
+  n-5-dl-p-pm-read:
+    x: 755
+    y: 318
+    width: 250
+    height: 74
+    id: n-5-dl-p-pm-read
+    entityId: dl-p-pm-read
+  n-6-dl-pm-file:
+    x: 1245
+    y: 318
+    width: 267
+    height: 74
+    id: n-6-dl-pm-file
+    entityId: dl-pm-file
+  n-7-dl-c-pm:
+    x: 28
+    y: 177
+    width: 204
+    height: 74
+    id: n-7-dl-c-pm
+    entityId: dl-c-pm
+  n-8-dl-r-pm:
+    x: 342
+    y: 177
+    width: 204
+    height: 74
+    id: n-8-dl-r-pm
+    entityId: dl-r-pm
+edges:
+  e-dl-p-pm-new-to-dl-pm-file:
+    routing: polyline
+    id: e-dl-p-pm-new-to-dl-pm-file
+    relationshipId: dl-p-pm-new-to-dl-pm-file
+    sourceOccurrenceId: n-1-dl-p-pm-new
+    targetOccurrenceId: n-2-dl-pm-file
+  e-dl-p-pm-status-to-dl-pm-file:
+    routing: polyline
+    id: e-dl-p-pm-status-to-dl-pm-file
+    relationshipId: dl-p-pm-status-to-dl-pm-file
+    sourceOccurrenceId: n-3-dl-p-pm-status
+    targetOccurrenceId: n-4-dl-pm-file
+  e-dl-p-pm-read-to-dl-pm-file:
+    routing: polyline
+    id: e-dl-p-pm-read-to-dl-pm-file
+    relationshipId: dl-p-pm-read-to-dl-pm-file
+    sourceOccurrenceId: n-5-dl-p-pm-read
+    targetOccurrenceId: n-6-dl-pm-file
+  e-dl-c-pm-to-dl-r-pm:
+    routing: polyline
+    id: e-dl-c-pm-to-dl-r-pm
+    relationshipId: dl-c-pm-to-dl-r-pm
+    sourceOccurrenceId: n-7-dl-c-pm
+    targetOccurrenceId: n-8-dl-r-pm
+  e-dl-r-pm-to-dl-p-pm-new:
+    routingPoints:
+      - x: 578
+        y: 190
+      - x: 679
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-pm-to-dl-p-pm-new
+    relationshipId: dl-r-pm-to-dl-p-pm-new
+    sourceOccurrenceId: n-8-dl-r-pm
+    targetOccurrenceId: n-1-dl-p-pm-new
+  e-dl-r-pm-to-dl-p-pm-status:
+    routing: polyline
+    id: e-dl-r-pm-to-dl-p-pm-status
+    relationshipId: dl-r-pm-to-dl-p-pm-status
+    sourceOccurrenceId: n-8-dl-r-pm
+    targetOccurrenceId: n-3-dl-p-pm-status
+  e-dl-r-pm-to-dl-p-pm-read:
+    routingPoints:
+      - x: 578
+        y: 238
+      - x: 679
+        y: 355
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-pm-to-dl-p-pm-read
+    relationshipId: dl-r-pm-to-dl-p-pm-read
+    sourceOccurrenceId: n-8-dl-r-pm
+    targetOccurrenceId: n-5-dl-p-pm-read

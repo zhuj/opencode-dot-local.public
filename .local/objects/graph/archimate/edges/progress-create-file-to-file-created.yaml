@@ -1,0 +1,5 @@
+id: progress-create-file-to-file-created
+type: archimate4:triggering
+sourceId: progress-create-file
+targetId: progress-file-created
+properties: {}

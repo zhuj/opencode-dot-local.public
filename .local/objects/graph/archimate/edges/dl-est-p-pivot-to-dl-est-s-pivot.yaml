@@ -1,0 +1,8 @@
+id: dl-est-p-pivot-to-dl-est-s-pivot
+type: archimate4:realization
+sourceId: dl-est-p-pivot
+targetId: dl-est-s-pivot
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/lens-model.ts#buildLensModel

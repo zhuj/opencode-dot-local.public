@@ -1,0 +1,10 @@
+id: dl-s-wi-claim
+type: archimate4:service
+label: Acquire a work lease
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/claims.ts#claimWork
+  description: Claim ready work without an unexpired owner. Increase the fence and save the lease,
+    without activating the work item.
+  tool: progress_claim

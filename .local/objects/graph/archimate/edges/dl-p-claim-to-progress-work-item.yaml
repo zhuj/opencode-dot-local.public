@@ -1,0 +1,12 @@
+id: dl-p-claim-to-progress-work-item
+type: archimate4:access
+sourceId: dl-p-claim
+targetId: progress-work-item
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/workflows/claims.ts#claimWork
+  nativeType: work_item
+  schema: WorkItemSchema

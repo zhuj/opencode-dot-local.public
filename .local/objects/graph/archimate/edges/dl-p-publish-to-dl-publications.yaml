@@ -1,0 +1,10 @@
+id: dl-p-publish-to-dl-publications
+type: archimate4:access
+sourceId: dl-p-publish
+targetId: dl-publications
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/workflows/plans.ts#publishPlan

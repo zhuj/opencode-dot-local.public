@@ -1,0 +1,10 @@
+id: dl-r-flow
+type: archimate4:role
+label: Verification reviewer
+properties: {}
+metadata:
+  description: "Software responsibility: Compare recorded observations with the current work, criteria
+    and file inputs. This does not run checks or accept work. No independent registry."
+  source: src/subsystems/index.ts#workflowsSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Responsibility inferred from implementation, not an access-control role.

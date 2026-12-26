@@ -1,0 +1,10 @@
+id: dl-p-store-to-dl-receipts
+type: archimate4:access
+sourceId: dl-p-store
+targetId: dl-receipts
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/lib/framework.ts#ObjectFramework.mutate

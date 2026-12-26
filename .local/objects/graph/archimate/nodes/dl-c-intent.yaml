@@ -1,0 +1,11 @@
+id: dl-c-intent
+type: archimate4:applicationComponent
+label: Structree
+properties: {}
+metadata:
+  description: Follow authored commitments back to requirements and goals or forward to linked test
+    definitions. Traces do not execute tests.
+  source: src/subsystems/index.ts#structreeSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  scope: Core subsystem
+  subview: dl-intent

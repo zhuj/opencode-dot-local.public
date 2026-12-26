@@ -1,0 +1,20 @@
+id: dl-types-wbs
+type: archimate4:dataObject
+label: WBS (6 nodes, 1 edge)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: WBS graph schema family. Counts describe qualified types, not instances. See nodeTypes
+    and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: wbs
+  version: 1.0.0
+  nodeTypes:
+    - node:wbs:project
+    - node:wbs:phase
+    - node:wbs:deliverable
+    - node:wbs:control-account
+    - node:wbs:work-package
+    - node:wbs:planning-package
+  edgeTypes:
+    - edge:wbs:decomposes

@@ -1,0 +1,10 @@
+id: dl-est-tree
+type: archimate4:dataObject
+label: Scoped estimation tree
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#buildEstimationTree
+  description: Semantic forest or subtree, with stable paths, child IDs, order, boundary edges and
+    cross-links. Independent of folds and view filters.
+  storage: Derived read projection

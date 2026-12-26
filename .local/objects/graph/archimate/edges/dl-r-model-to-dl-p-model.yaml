@@ -1,0 +1,8 @@
+id: dl-r-model-to-dl-p-model
+type: archimate4:assignment
+sourceId: dl-r-model
+targetId: dl-p-model
+properties: {}
+metadata:
+  source: src/diagrams/service.ts#ModelService.applyPreparedChanges
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

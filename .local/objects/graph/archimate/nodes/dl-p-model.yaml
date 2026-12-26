@@ -1,0 +1,9 @@
+id: dl-p-model
+type: archimate4:process
+label: Apply model changes
+properties: {}
+metadata:
+  description: Validate and commit a prepared change against its original revision and checksum. Views
+    store placements, not copies of the domain records.
+  source: src/diagrams/service.ts#ModelService.applyPreparedChanges
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

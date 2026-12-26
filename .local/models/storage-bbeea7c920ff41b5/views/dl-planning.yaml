@@ -1,0 +1,204 @@
+id: dl-planning
+name: 02.1 | Planning scopes, dates and gates
+viewTypeId: archimate4:application
+parentViewId: dl-work
+nodes:
+  n-1-dl-p-schedule:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-schedule
+    entityId: dl-p-schedule
+  n-2-dl-planning_scope:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-dl-planning_scope
+    entityId: dl-planning_scope
+  n-3-dl-planning_phase:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-dl-planning_phase
+    entityId: dl-planning_phase
+  n-4-dl-p-points:
+    x: 755
+    y: 337.5
+    width: 250
+    height: 74
+    id: n-4-dl-p-points
+    entityId: dl-p-points
+  n-5-dl-planning_milestone:
+    x: 1245
+    y: 284
+    width: 267
+    height: 74
+    id: n-5-dl-planning_milestone
+    entityId: dl-planning_milestone
+  n-6-dl-planning_sync_point:
+    x: 1245
+    y: 391
+    width: 267
+    height: 74
+    id: n-6-dl-planning_sync_point
+    entityId: dl-planning_sync_point
+  n-7-dl-p-deps:
+    x: 755
+    y: 639
+    width: 250
+    height: 74
+    id: n-7-dl-p-deps
+    entityId: dl-p-deps
+  n-8-dl-planning_milestone:
+    x: 1245
+    y: 532
+    width: 267
+    height: 74
+    id: n-8-dl-planning_milestone
+    entityId: dl-planning_milestone
+  n-9-dl-planning_sync_point:
+    x: 1245
+    y: 639
+    width: 267
+    height: 74
+    id: n-9-dl-planning_sync_point
+    entityId: dl-planning_sync_point
+  n-10-progress-work-item:
+    x: 1245
+    y: 746
+    width: 267
+    height: 74
+    id: n-10-progress-work-item
+    entityId: progress-work-item
+  n-11-dl-c-work:
+    x: 28
+    y: 337.5
+    width: 204
+    height: 74
+    id: n-11-dl-c-work
+    entityId: dl-c-work
+  n-12-dl-r-work:
+    x: 342
+    y: 337.5
+    width: 204
+    height: 74
+    id: n-12-dl-r-work
+    entityId: dl-r-work
+edges:
+  e-dl-p-schedule-to-dl-planning_scope:
+    routingPoints:
+      - x: 1041
+        y: 108.5
+      - x: 1175
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-schedule-to-dl-planning_scope
+    relationshipId: dl-p-schedule-to-dl-planning_scope
+    sourceOccurrenceId: n-1-dl-p-schedule
+    targetOccurrenceId: n-2-dl-planning_scope
+  e-dl-p-schedule-to-dl-planning_phase:
+    routingPoints:
+      - x: 1041
+        y: 144.5
+      - x: 1175
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-schedule-to-dl-planning_phase
+    relationshipId: dl-p-schedule-to-dl-planning_phase
+    sourceOccurrenceId: n-1-dl-p-schedule
+    targetOccurrenceId: n-3-dl-planning_phase
+  e-dl-p-points-to-dl-planning_milestone:
+    routingPoints:
+      - x: 1041
+        y: 356.5
+      - x: 1175
+        y: 321
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-points-to-dl-planning_milestone
+    relationshipId: dl-p-points-to-dl-planning_milestone
+    sourceOccurrenceId: n-4-dl-p-points
+    targetOccurrenceId: n-5-dl-planning_milestone
+  e-dl-p-points-to-dl-planning_sync_point:
+    routingPoints:
+      - x: 1041
+        y: 392.5
+      - x: 1175
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-points-to-dl-planning_sync_point
+    relationshipId: dl-p-points-to-dl-planning_sync_point
+    sourceOccurrenceId: n-4-dl-p-points
+    targetOccurrenceId: n-6-dl-planning_sync_point
+  e-dl-p-deps-to-dl-planning_milestone:
+    routingPoints:
+      - x: 1041
+        y: 658
+      - x: 1175
+        y: 569
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-deps-to-dl-planning_milestone
+    relationshipId: dl-p-deps-to-dl-planning_milestone
+    sourceOccurrenceId: n-7-dl-p-deps
+    targetOccurrenceId: n-8-dl-planning_milestone
+  e-dl-p-deps-to-dl-planning_sync_point:
+    routing: polyline
+    id: e-dl-p-deps-to-dl-planning_sync_point
+    relationshipId: dl-p-deps-to-dl-planning_sync_point
+    sourceOccurrenceId: n-7-dl-p-deps
+    targetOccurrenceId: n-9-dl-planning_sync_point
+  e-dl-p-deps-to-progress-work-item:
+    routingPoints:
+      - x: 1041
+        y: 694
+      - x: 1175
+        y: 783
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-deps-to-progress-work-item
+    relationshipId: dl-p-deps-to-progress-work-item
+    sourceOccurrenceId: n-7-dl-p-deps
+    targetOccurrenceId: n-10-progress-work-item
+  e-dl-c-work-to-dl-r-work:
+    routing: polyline
+    id: e-dl-c-work-to-dl-r-work
+    relationshipId: dl-c-work-to-dl-r-work
+    sourceOccurrenceId: n-11-dl-c-work
+    targetOccurrenceId: n-12-dl-r-work
+  e-dl-r-work-to-dl-p-schedule:
+    routingPoints:
+      - x: 582
+        y: 356.5
+      - x: 685
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-work-to-dl-p-schedule
+    relationshipId: dl-r-work-to-dl-p-schedule
+    sourceOccurrenceId: n-12-dl-r-work
+    targetOccurrenceId: n-1-dl-p-schedule
+  e-dl-r-work-to-dl-p-points:
+    routing: polyline
+    id: e-dl-r-work-to-dl-p-points
+    relationshipId: dl-r-work-to-dl-p-points
+    sourceOccurrenceId: n-12-dl-r-work
+    targetOccurrenceId: n-4-dl-p-points
+  e-dl-r-work-to-dl-p-deps:
+    routingPoints:
+      - x: 582
+        y: 392.5
+      - x: 685
+        y: 676
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-work-to-dl-p-deps
+    relationshipId: dl-r-work-to-dl-p-deps
+    sourceOccurrenceId: n-12-dl-r-work
+    targetOccurrenceId: n-7-dl-p-deps

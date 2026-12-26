@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "scenario": "Schematic route-only through the actual editor dialog",
+  "method": {
+    "repetitionsPerBuild": 1,
+    "execution": "Serial, with other CPU-heavy investigations paused; server and browser share one harness lifetime.",
+    "input": {
+      "nodes": 469,
+      "edges": 1253,
+      "freshDisposableProjectCopyPerBuild": true,
+      "originalProjectEdited": false
+    },
+    "runtime": {
+      "serverBun": "1.4.5",
+      "browser": "Chromium 158.0.8127.0",
+      "workerEngine": "V8"
+    },
+    "viewport": {
+      "width": 1600,
+      "height": 1100
+    },
+    "browserArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--no-zygote",
+      "--disable-gpu"
+    ],
+    "camera": "50% zoom centered on the same highest-degree node through Find; selection cleared using a verified blank canvas point.",
+    "options": {
+      "algorithm": "schematic",
+      "operation": "route-only",
+      "arrangement": "staggered",
+      "direction": "right",
+      "spacing": 72,
+      "caption": "label",
+      "respectPins": true,
+      "preserveManualRoutes": true,
+      "edgeRoles": {}
+    },
+    "workerCounting": "Only requests matching the configured Schematic operation/options are counted; automatically canceled initial Layered previews are excluded.",
+    "completion": "A replacement preview SVG plus terminal non-error status and removed progress overlay is required; stale preview SVG is never treated as success.",
+    "deadline": "The shipped 90,000 ms runner deadline is unchanged. Baseline reached the real timeout error state.",
+    "previewElapsedBoundary": "From beginning the dialog-opening action through observed terminal dialog state; sampled in the page at 100 ms intervals.",
+    "workerRoundtripBoundary": "From posting the matching worker request until its plan message arrives in the page.",
+    "previewSourceChecks": "Checksum unchanged before/after each preview and no persistent operation or changes POST.",
+    "applySourceChecks": "Real application completion callback, canvas settling, fresh source observation, exact one-revision increment, and exactly one changes POST.",
+    "privacy": "Only aggregate timings, counts, dimensions, relative gesture displacement, options, and opaque hashes are public. Model identifiers, raw payloads, logs, screenshots, camera coordinates, and plan coordinates remain private.",
+    "limits": [
+      "One observation per build; these are not repeated-run medians.",
+      "Baseline was terminated, so no completed-baseline runtime or route-quality comparison is available.",
+      "Software-rendered headless timing is not a prediction for a particular desktop GPU.",
+      "Browser results are independent observations and must not be merged with Bun engine timings or attributed solely to runtime differences."
+    ],
+    "assetIdentity": "SHA-256 of main JavaScript, the actual Schematic worker entrypoint and local imported chunks, the loaded main stylesheet, and libavoid.wasm. The candidate manifest is verified unchanged after the run.",
+    "routingSpace": "Final candidate explicitly selects Auto when the control exists. The baseline predates this control. Route only keeps node geometry; Arrange + route can expand placement.",
+    "progress": "Spinner and enabled Apply are checked during configured preview. The delayed progress bar is required only if the process remains busy after 3.3 seconds; a completed short preview does not require it.",
+    "inputHashMethod": "SHA-256 of JSON with recursively sorted object keys; array order is preserved; undefined object properties are omitted.",
+    "applyCompletionLabel": "[Model Studio] Layout completed.",
+    "inputHashLimitation": "The original baseline route-only run did not retain full worker payload hashes. Final candidate input/profile/options/plan hashes are recorded; browser and Bun results remain separate observations."
+  },
+  "builds": {
+    "baseline": {
+      "assetSha256": "4839718304160db6f03afa325568d590eb941ebb80b51022d1417b21461064f8",
+      "preview": {
+        "outcome": "runner-timeout",
+        "dialogElapsedMs": 90669.1,
+        "configuredToOutcomeMs": 90202.9,
+        "applyEnabledAfterOpeningMs": 413.34,
+        "spinnerVisibleAfterOpeningMs": 359.2,
+        "progressBarVisibleAfterConfigurationMs": 3003.4,
+        "spinnerAnimation": "layout-progress-spin",
+        "overlayBackground": "rgba(248, 250, 255, 0.72)",
+        "sourceUnchanged": true,
+        "freshPreviewSvg": false,
+        "schematicWorkersStarted": 1,
+        "schematicPlansReceived": 0,
+        "mainThreadMs": {
+          "TaskMs": 2575.111,
+          "ScriptMs": 794.996,
+          "LayoutMs": 138.007,
+          "RecalcStyleMs": 181.496
+        },
+        "worker": {
+          "outcome": "terminated",
+          "lifetimeMs": 90000.1,
+          "progressMessages": 2,
+          "completedRuntimeMs": null,
+          "computationLowerBoundMs": 90000
+        }
+      },
+      "uncaughtPageOrHttpErrors": 0,
+      "consoleErrors": 1,
+      "consoleWarnings": 0,
+      "expectedConsoleError": "The runner timeout was logged to the console.",
+      "schematicWorkerAssetSha256": "1c6ba82cb9744cbce1322962929138d2b8241002b316f25aa6fd1aa053105723",
+      "buildManifestSha256": "256ac98bb959fd0ea41c41bc60338ec56f222885641fa24142001394e413b438",
+      "sharedModuleAssets": [],
+      "nativeAssets": [
+        {
+          "name": "libavoid.wasm",
+          "sha256": "d17aa83a84896e65b15f4453913dac00953f4f698c7c271d43c5e93ea9ac16ac",
+          "bytes": 485460
+        }
+      ],
+      "supplementalAssetHashCapture": "Worker/import/native asset hashes were read after the initial run from its preserved frozen distribution; the main hash matches the value captured during the run.",
+      "stylesheetSha256": "f77d42d3471c483c9e49e2b81fa9b6cab79ca3f0ecda09c53cc3536c8077c708",
+      "stylesheetHashCapture": "Read after the run from the preserved immutable baseline distribution."
+    },
+    "candidate": {
+      "assetSha256": "a559cabc4c6c0631c79d93d6fe131e7c0169a9d8b70ff16cf796ee4ed9ac57c4",
+      "schematicWorkerAssetSha256": "560a73e7416193c0ea00950694706471295a1be79e5542420acc07f042eb6328",
+      "buildManifestSha256": "d173283184381ad30c5747ea1d81fedafff85a415ba87824570c29b948ee16c0",
+      "assetManifestUnchanged": true,
+      "sharedModuleAssets": [],
+      "nativeAssets": [
+        {
+          "name": "libavoid.wasm",
+          "sha256": "d17aa83a84896e65b15f4453913dac00953f4f698c7c271d43c5e93ea9ac16ac",
+          "bytes": 485460
+        }
+      ],
+      "workerInputHashes": [
+        {
+          "worker": 1,
+          "phase": "schematic-preview",
+          "documentSha256": "ac1a0ed4caa78b43e27560d74b575cc03adf8057035f570b200d26dda215c016",
+          "profileSha256": "d65779ff2b1a39968e841ba632215e262d4ca162a4507e806b739cea80c6811b",
+          "optionsSha256": "81ec743d7a8cdc882d20fd24fe247c4b23669d40516b23bd9ea0fa3ea205d8f2",
+          "planSha256": "e7999ca4242756fb8e12ca37dc8893b82eb2fdc2df38ce1000f6b17a084a3f0a"
+        }
+      ],
+      "uncaughtPageOrHttpErrors": 0,
+      "consoleErrors": 0,
+      "consoleWarnings": 201,
+      "stylesheetSha256": "d2d78c260643f5bbdd183937ccb08458a9016b4a8fd3a334d97cd60538d65f95",
+      "preview": {
+        "outcome": "completed",
+        "dialogElapsedMs": 71139.4,
+        "configuredToOutcomeMs": 70968.9,
+        "applyEnabledAfterOpeningMs": 159.605,
+        "spinnerVisibleAfterOpeningMs": 129.3,
+        "progressBarVisibleAfterConfigurationMs": 3046.3,
+        "spinnerAnimation": "layout-progress-spin",
+        "overlayBackground": "rgba(248, 250, 255, 0.72)",
+        "delayedProgressRequired": true,
+        "sourceUnchanged": true,
+        "freshPreviewSvg": true,
+        "schematicWorkersStarted": 1,
+        "schematicPlansReceived": 1,
+        "mainThreadMs": {
+          "TaskMs": 3327.35,
+          "ScriptMs": 373.068,
+          "LayoutMs": 219.617,
+          "RecalcStyleMs": 248.643
+        },
+        "routingSpaceControl": {
+          "routingSpaceControlAvailable": true,
+          "routingSpace": "auto"
+        },
+        "extraRoutingSpaceStatusShown": false,
+        "worker": {
+          "outcome": "plan",
+          "roundtripMs": 70784.7,
+          "lifetimeMs": 70788.1,
+          "progressMessages": 172,
+          "lastProgress": {
+            "stage": "finalizing"
+          }
+        },
+        "plan": {
+          "nodeCount": 0,
+          "edgeCount": 1186,
+          "operations": 1,
+          "warnings": 67,
+          "stats": {
+            "selectedNodes": 469,
+            "movedNodes": 0,
+            "routedEdges": 1186,
+            "preservedManualEdges": 0,
+            "failedEdges": 67,
+            "elkUsed": false,
+            "routingAttempts": 1,
+            "libavoidUsed": true,
+            "fastPathCandidates": 1183,
+            "nativeFallbackEdges": 30,
+            "repairAttempts": 30
+          }
+        }
+      },
+      "cachedReopen": {
+        "outcome": "completed",
+        "dialogElapsedMs": 321.3,
+        "configuredToOutcomeMs": 187.1,
+        "applyEnabledAfterOpeningMs": 125.653,
+        "spinnerVisibleAfterOpeningMs": 106,
+        "progressBarVisibleAfterConfigurationMs": null,
+        "spinnerAnimation": "layout-progress-spin",
+        "overlayBackground": "rgba(248, 250, 255, 0.72)",
+        "delayedProgressRequired": false,
+        "sourceUnchanged": true,
+        "freshPreviewSvg": true,
+        "schematicWorkersStarted": 0,
+        "schematicPlansReceived": 0,
+        "mainThreadMs": {
+          "TaskMs": 206.517,
+          "ScriptMs": 15.938,
+          "LayoutMs": 15.725,
+          "RecalcStyleMs": 18.551
+        },
+        "routingSpaceControl": {
+          "routingSpaceControlAvailable": true,
+          "routingSpace": "auto"
+        },
+        "extraRoutingSpaceStatusShown": false
+      },
+      "cachedApply": {
+        "outcome": "completed",
+        "harnessValidatedElapsedMs": 6631.412,
+        "completionCallbackAfterClickMs": 2987.364,
+        "timingNote": "Exact main-view completion console label after the Apply click; harness elapsed additionally includes canvas settling and fresh source/revision validation.",
+        "schematicWorkersStarted": 0,
+        "schematicPlansReceived": 0,
+        "revisionDelta": 1,
+        "changesPosts": 1,
+        "sourceChanged": true,
+        "spinnerVisibleAfterApplyStartMs": 85.7,
+        "progressBarVisibleAfterApplyStartMs": null,
+        "delayedProgressRequired": false,
+        "mainThreadMs": {
+          "TaskMs": 847.005,
+          "ScriptMs": 210.362,
+          "LayoutMs": 63.917,
+          "RecalcStyleMs": 74.224
+        }
+      },
+      "warningCategories": {
+        "no clear fixed endpoint/slot departure": 36,
+        "no distinct semantic lane": 25,
+        "no clear distinct endpoint fan": 4,
+        "a blocked obstacle corridor": 2
+      },
+      "warningMeaning": "67 plan warnings are logged during initial preview, cached reopen, and Apply; 201 console warning entries in this run. Failed routes retain their existing geometry."
+    }
+  }
+}

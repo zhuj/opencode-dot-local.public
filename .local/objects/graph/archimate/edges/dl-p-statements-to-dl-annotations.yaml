@@ -1,0 +1,10 @@
+id: dl-p-statements-to-dl-annotations
+type: archimate4:access
+sourceId: dl-p-statements
+targetId: dl-annotations
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/app/semantic-service.ts#SemanticService.query

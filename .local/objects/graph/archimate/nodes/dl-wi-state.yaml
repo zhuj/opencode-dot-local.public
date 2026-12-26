@@ -1,0 +1,16 @@
+id: dl-wi-state
+type: archimate4:dataObject
+label: Execution state
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/schemas.ts#WorkItemSchema
+  description: Status, next action and blockers, with optional owner and display hints. Blocked work
+    needs a blocker. Completing work does not establish acceptance.
+  embeddedIn: work_item
+  fields:
+    - status
+    - owner
+    - nextAction
+    - blockers
+    - display

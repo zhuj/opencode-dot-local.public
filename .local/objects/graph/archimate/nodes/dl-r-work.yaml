@@ -1,0 +1,10 @@
+id: dl-r-work
+type: archimate4:role
+label: Work coordinator
+properties: {}
+metadata:
+  description: "Software responsibility: Check the current work item, revise its lifecycle and append
+    a checkpoint. Task contracts extend the same source."
+  source: src/subsystems/index.ts#progressSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Responsibility inferred from implementation, not an access-control role.

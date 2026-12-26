@@ -1,0 +1,9 @@
+id: dl-p-publish
+type: archimate4:process
+label: Publish a work plan
+properties: {}
+metadata:
+  source: src/subsystems/workflows/plans.ts#publishPlan
+  description: Record a plan and reconcile individual task writes with the owning work item. Partial
+    publication can be resumed.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

@@ -1,0 +1,14 @@
+id: dl-safe_value_stream
+type: archimate4:dataObject
+label: safe_value_stream
+properties: {}
+metadata:
+  source: src/subsystems/safe/registry.ts#SafeValueStreamSchema
+  description: Operational or development value stream within a portfolio.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_value_stream
+  schema: SafeValueStreamSchema
+  directory: safe-value-streams
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, kind, relations
+  relationSlots: portfolio

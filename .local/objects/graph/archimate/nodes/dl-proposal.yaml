@@ -1,0 +1,8 @@
+id: dl-proposal
+type: archimate4:dataObject
+label: Prepared model change
+properties: {}
+metadata:
+  source: src/diagrams/service.ts#ModelService.prepareChanges
+  description: Guarded operations, base token and proposed revision. A valid preview is not a save.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

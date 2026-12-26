@@ -1,0 +1,84 @@
+.inspector-body { scroll-padding-block-start: 52px; }
+
+.inspector-actions {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 0 0 4px var(--panel);
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  margin-block-end: 8px;
+  padding: 2px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #f6f8fc;
+}
+
+.workspace:is(.planning-mode, .estimation-mode) #inspector-route-connected-edges {
+  display: none;
+}
+
+.inspector-actions > .occurrence-actions:not(:empty) {
+  display: flex;
+  flex: none;
+  gap: inherit;
+  margin-inline-start: auto;
+}
+
+.inspector-action-button {
+  display: grid;
+  place-items: center;
+  flex: 0 1 28px;
+  min-width: 24px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  color: #42526a;
+  background: transparent;
+}
+
+.inspector-action-button svg {
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.inspector-action-button:hover:not(:disabled) {
+  color: var(--blue);
+  background: #e7effc;
+}
+
+.inspector-action-button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.inspector-action-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+#inspector-delete-everywhere {
+  color: #a63840;
+}
+
+#inspector-delete-everywhere:hover:not(:disabled) {
+  color: #8f2630;
+  background: #fde9ec;
+}
+
+@media (pointer: coarse) {
+  .inspector-action-button {
+    min-width: 40px;
+    height: 40px;
+  }
+}

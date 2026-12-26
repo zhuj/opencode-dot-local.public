@@ -1,0 +1,10 @@
+id: dl-r-safe
+type: archimate4:role
+label: PI coordinator
+properties: {}
+metadata:
+  description: "Software responsibility: Resolve a planning interval and project its assigned work,
+    teams, objectives, risks and outcomes without mutating those sources."
+  source: src/subsystems/index.ts#safeSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Responsibility inferred from implementation, not an access-control role.

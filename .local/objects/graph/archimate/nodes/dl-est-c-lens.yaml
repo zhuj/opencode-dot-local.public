@@ -1,0 +1,9 @@
+id: dl-est-c-lens
+type: archimate4:applicationComponent
+label: Integration lens
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/lens-model.ts#buildLensModel
+  description: Read estimate mappings and distinguish scope totals from explicit shares in the estimate pivot.
+  scope: Logical software module, not a separately deployed service.

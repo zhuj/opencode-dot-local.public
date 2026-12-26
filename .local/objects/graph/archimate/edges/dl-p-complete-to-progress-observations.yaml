@@ -1,0 +1,10 @@
+id: dl-p-complete-to-progress-observations
+type: archimate4:access
+sourceId: dl-p-complete
+targetId: progress-observations
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/queue/guards.ts#guardTaskMutation

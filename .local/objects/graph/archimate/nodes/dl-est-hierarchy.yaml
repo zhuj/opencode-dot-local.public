@@ -1,0 +1,10 @@
+id: dl-est-hierarchy
+type: archimate4:dataObject
+label: Parent links and order
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationReorderOperations
+  description: Ordered parent-of relationships define the rollup hierarchy. Nodes have at most one
+    parent. Display side and folding do not define membership.
+  storage: Authored graph relationships

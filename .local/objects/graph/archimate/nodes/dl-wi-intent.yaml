@@ -1,0 +1,13 @@
+id: dl-wi-intent
+type: archimate4:dataObject
+label: Intent references
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/contracts.ts#WorkIntentReferenceSchema
+  description: Optional typed references with a role and target, and optional checksum or view
+    binding. A pinned binding requires a checksum. References are not proof of implementation or
+    passing tests.
+  embeddedIn: work_item
+  fields:
+    - intentRefs

@@ -1,0 +1,10 @@
+id: dl-est-p-create-to-dl-est-nodes
+type: archimate4:access
+sourceId: dl-est-p-create
+targetId: dl-est-nodes
+label: writes
+properties:
+  accessMode: write
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationCreateOperations

@@ -1,0 +1,341 @@
+id: progress-events
+name: "Progress: events, services and data objects"
+viewTypeId: archimate4:application
+nodes:
+  node-checkpoint-recorded:
+    x: 40
+    y: 42
+    width: 242
+    height: 86
+    id: node-checkpoint-recorded
+    entityId: progress-checkpoint-recorded
+  node-update:
+    x: 358
+    y: 42
+    width: 242
+    height: 86
+    id: node-update
+    entityId: progress-update
+  node-checkpoints:
+    x: 756
+    y: 42
+    width: 242
+    height: 86
+    id: node-checkpoints
+    entityId: progress-checkpoints
+  node-resume:
+    x: 1146
+    y: 42
+    width: 242
+    height: 86
+    id: node-resume
+    entityId: progress-resume
+  node-work-planned:
+    x: 40
+    y: 204
+    width: 242
+    height: 86
+    id: node-work-planned
+    entityId: progress-work-planned
+  node-plan:
+    x: 358
+    y: 204
+    width: 242
+    height: 86
+    id: node-plan
+    entityId: progress-plan
+  node-work-item:
+    x: 756
+    y: 204
+    width: 242
+    height: 86
+    id: node-work-item
+    entityId: progress-work-item
+  node-review:
+    x: 1146
+    y: 204
+    width: 242
+    height: 86
+    id: node-review
+    entityId: progress-review
+  node-evidence-recorded:
+    x: 40
+    y: 366
+    width: 242
+    height: 86
+    id: node-evidence-recorded
+    entityId: progress-evidence-recorded
+  node-record-verification:
+    x: 358
+    y: 366
+    width: 242
+    height: 86
+    id: node-record-verification
+    entityId: progress-record-verification
+  node-observations:
+    x: 756
+    y: 366
+    width: 242
+    height: 86
+    id: node-observations
+    entityId: progress-observations
+  node-assess:
+    x: 1146
+    y: 366
+    width: 242
+    height: 86
+    id: node-assess
+    entityId: progress-assess
+  node-file-created:
+    x: 40
+    y: 606
+    width: 242
+    height: 86
+    id: node-file-created
+    entityId: progress-file-created
+  node-create-file:
+    x: 358
+    y: 606
+    width: 242
+    height: 86
+    id: node-create-file
+    entityId: progress-create-file
+  node-pg-record:
+    x: 756
+    y: 606
+    width: 242
+    height: 86
+    id: node-pg-record
+    entityId: progress-pg-record
+  node-read-file:
+    x: 1146
+    y: 606
+    width: 242
+    height: 86
+    id: node-read-file
+    entityId: progress-read-file
+  node-status-changed:
+    x: 40
+    y: 788
+    width: 242
+    height: 86
+    id: node-status-changed
+    entityId: progress-status-changed
+  node-transition:
+    x: 358
+    y: 788
+    width: 242
+    height: 86
+    id: node-transition
+    entityId: progress-transition
+  node-topic-index:
+    x: 756
+    y: 788
+    width: 242
+    height: 86
+    id: node-topic-index
+    entityId: progress-topic-index
+  node-diagnose:
+    x: 1146
+    y: 788
+    width: 242
+    height: 86
+    id: node-diagnose
+    entityId: progress-diagnose
+edges:
+  edge-update-to-checkpoint-recorded:
+    routing: orthogonal-rounded
+    id: edge-update-to-checkpoint-recorded
+    relationshipId: progress-update-to-checkpoint-recorded
+    sourceOccurrenceId: node-update
+    targetOccurrenceId: node-checkpoint-recorded
+  edge-plan-to-work-planned:
+    routing: orthogonal-rounded
+    id: edge-plan-to-work-planned
+    relationshipId: progress-plan-to-work-planned
+    sourceOccurrenceId: node-plan
+    targetOccurrenceId: node-work-planned
+  edge-record-verification-to-evidence-recorded:
+    routing: orthogonal-rounded
+    id: edge-record-verification-to-evidence-recorded
+    relationshipId: progress-record-verification-to-evidence-recorded
+    sourceOccurrenceId: node-record-verification
+    targetOccurrenceId: node-evidence-recorded
+  edge-create-file-to-file-created:
+    routing: orthogonal-rounded
+    id: edge-create-file-to-file-created
+    relationshipId: progress-create-file-to-file-created
+    sourceOccurrenceId: node-create-file
+    targetOccurrenceId: node-file-created
+  edge-transition-to-status-changed:
+    routing: orthogonal-rounded
+    id: edge-transition-to-status-changed
+    relationshipId: progress-transition-to-status-changed
+    sourceOccurrenceId: node-transition
+    targetOccurrenceId: node-status-changed
+  edge-work-item-to-checkpoints:
+    routing: orthogonal-rounded
+    id: edge-work-item-to-checkpoints
+    relationshipId: progress-work-item-to-checkpoints
+    sourceOccurrenceId: node-work-item
+    targetOccurrenceId: node-checkpoints
+  edge-work-item-to-observations:
+    routing: orthogonal-rounded
+    id: edge-work-item-to-observations
+    relationshipId: progress-work-item-to-observations
+    sourceOccurrenceId: node-work-item
+    targetOccurrenceId: node-observations
+  edge-update-to-checkpoints:
+    routing: orthogonal-rounded
+    id: edge-update-to-checkpoints
+    relationshipId: progress-update-to-checkpoints
+    sourceOccurrenceId: node-update
+    targetOccurrenceId: node-checkpoints
+  edge-update-to-work-item:
+    routingPoints:
+      - x: 479
+        y: 148
+      - x: 736
+        y: 148
+      - x: 736
+        y: 219
+    routing: orthogonal-rounded
+    routeMode: auto
+    id: edge-update-to-work-item
+    relationshipId: progress-update-to-work-item
+    sourceOccurrenceId: node-update
+    targetOccurrenceId: node-work-item
+  edge-plan-to-work-item:
+    routing: orthogonal-rounded
+    id: edge-plan-to-work-item
+    relationshipId: progress-plan-to-work-item
+    sourceOccurrenceId: node-plan
+    targetOccurrenceId: node-work-item
+  edge-record-verification-to-observations:
+    routing: orthogonal-rounded
+    id: edge-record-verification-to-observations
+    relationshipId: progress-record-verification-to-observations
+    sourceOccurrenceId: node-record-verification
+    targetOccurrenceId: node-observations
+  edge-record-verification-to-work-item:
+    routingPoints:
+      - x: 620
+        y: 381
+      - x: 620
+        y: 275
+    routing: orthogonal-rounded
+    routeMode: auto
+    id: edge-record-verification-to-work-item
+    relationshipId: progress-record-verification-to-work-item
+    sourceOccurrenceId: node-record-verification
+    targetOccurrenceId: node-work-item
+  edge-resume-to-checkpoints:
+    routing: orthogonal-rounded
+    id: edge-resume-to-checkpoints
+    relationshipId: progress-resume-to-checkpoints
+    sourceOccurrenceId: node-resume
+    targetOccurrenceId: node-checkpoints
+  edge-resume-to-work-item:
+    routingPoints:
+      - x: 1267
+        y: 148
+      - x: 1018
+        y: 148
+      - x: 1018
+        y: 219
+    routing: orthogonal-rounded
+    routeMode: auto
+    id: edge-resume-to-work-item
+    relationshipId: progress-resume-to-work-item
+    sourceOccurrenceId: node-resume
+    targetOccurrenceId: node-work-item
+  edge-review-to-work-item:
+    routing: orthogonal-rounded
+    id: edge-review-to-work-item
+    relationshipId: progress-review-to-work-item
+    sourceOccurrenceId: node-review
+    targetOccurrenceId: node-work-item
+  edge-assess-to-observations:
+    routing: orthogonal-rounded
+    id: edge-assess-to-observations
+    relationshipId: progress-assess-to-observations
+    sourceOccurrenceId: node-assess
+    targetOccurrenceId: node-observations
+  edge-assess-to-work-item:
+    routingPoints:
+      - x: 1267
+        y: 346
+      - x: 1018
+        y: 346
+      - x: 1018
+        y: 275
+    routing: orthogonal-rounded
+    routeMode: auto
+    id: edge-assess-to-work-item
+    relationshipId: progress-assess-to-work-item
+    sourceOccurrenceId: node-assess
+    targetOccurrenceId: node-work-item
+  edge-create-file-to-pg-record:
+    routing: orthogonal-rounded
+    id: edge-create-file-to-pg-record
+    relationshipId: progress-create-file-to-pg-record
+    sourceOccurrenceId: node-create-file
+    targetOccurrenceId: node-pg-record
+  edge-create-file-to-topic-index:
+    routingPoints:
+      - x: 736
+        y: 677
+      - x: 736
+        y: 803
+    routing: orthogonal-rounded
+    routeMode: auto
+    id: edge-create-file-to-topic-index
+    relationshipId: progress-create-file-to-topic-index
+    sourceOccurrenceId: node-create-file
+    targetOccurrenceId: node-topic-index
+  edge-transition-to-pg-record:
+    routingPoints:
+      - x: 620
+        y: 803
+      - x: 620
+        y: 712
+      - x: 877
+        y: 712
+    routing: orthogonal-rounded
+    routeMode: auto
+    id: edge-transition-to-pg-record
+    relationshipId: progress-transition-to-pg-record
+    sourceOccurrenceId: node-transition
+    targetOccurrenceId: node-pg-record
+  edge-transition-to-topic-index:
+    routing: orthogonal-rounded
+    id: edge-transition-to-topic-index
+    relationshipId: progress-transition-to-topic-index
+    sourceOccurrenceId: node-transition
+    targetOccurrenceId: node-topic-index
+  edge-read-file-to-pg-record:
+    routing: orthogonal-rounded
+    id: edge-read-file-to-pg-record
+    relationshipId: progress-read-file-to-pg-record
+    sourceOccurrenceId: node-read-file
+    targetOccurrenceId: node-pg-record
+  edge-diagnose-to-topic-index:
+    routing: orthogonal-rounded
+    id: edge-diagnose-to-topic-index
+    relationshipId: progress-diagnose-to-topic-index
+    sourceOccurrenceId: node-diagnose
+    targetOccurrenceId: node-topic-index
+  edge-diagnose-to-pg-record:
+    routingPoints:
+      - x: 1018
+        y: 803
+      - x: 1018
+        y: 621
+    routing: orthogonal-rounded
+    routeMode: auto
+    id: edge-diagnose-to-pg-record
+    relationshipId: progress-diagnose-to-pg-record
+    sourceOccurrenceId: node-diagnose
+    targetOccurrenceId: node-pg-record
+layout:
+  caption: label

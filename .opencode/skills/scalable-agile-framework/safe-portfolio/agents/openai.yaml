@@ -1,0 +1,14 @@
+interface:
+  display_name: SAFe Portfolio Management
+  short_description: Connect strategy, funding, and measurable value
+  default_prompt: Use $safe-portfolio to design portfolio outcomes, investment guardrails,
+    and governance.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
