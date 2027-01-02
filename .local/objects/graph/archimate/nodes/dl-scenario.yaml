@@ -1,0 +1,14 @@
+id: dl-scenario
+type: archimate4:dataObject
+label: scenario
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#ScenarioSchema
+  description: Project scenarios and their feature commitments.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: scenario
+  schema: ScenarioSchema
+  directory: scenarios
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: project, partOf, dependsOn, commitment

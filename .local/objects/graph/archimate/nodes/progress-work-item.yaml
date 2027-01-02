@@ -1,0 +1,8 @@
+id: progress-work-item
+type: archimate4:dataObject
+label: Work item
+properties: {}
+metadata:
+  description: The structured record in .local/objects/work-items/<id>.md. Holds the objective,
+    lifecycle, acceptance, blockers, next action and embedded histories.
+  source: src/subsystems/progress/schemas.ts#WorkItem

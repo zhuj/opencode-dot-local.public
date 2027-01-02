@@ -1,0 +1,17 @@
+id: dl-planning_scope
+type: archimate4:dataObject
+label: planning_scope
+properties: {}
+metadata:
+  source: src/subsystems/progress/registry.ts#PlanningScopeSchema
+  description: A planning horizon with an optional status date. Completion never establishes acceptance.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: planning_scope
+  schema: PlanningScopeSchema
+  directory: planning-scopes
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, intentRefs, acceptanceItems,
+    verificationObservations, outcomeKey, discoveryEntries, promotions, publications,
+    changeProposals, outcome, acceptance, status, owner, nextAction, blockers, verification,
+    checkpoints, horizonStart, horizonFinish, statusDate
+  relationSlots: ""

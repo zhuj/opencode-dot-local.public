@@ -1,0 +1,8 @@
+id: dl-r-store-to-dl-p-store
+type: archimate4:assignment
+sourceId: dl-r-store
+targetId: dl-p-store
+properties: {}
+metadata:
+  source: src/lib/framework.ts#ObjectFramework.mutate
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

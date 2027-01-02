@@ -1,0 +1,10 @@
+id: dl-p-work-to-progress-checkpoints
+type: archimate4:access
+sourceId: dl-p-work
+targetId: progress-checkpoints
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/mutations.ts#updateProgress

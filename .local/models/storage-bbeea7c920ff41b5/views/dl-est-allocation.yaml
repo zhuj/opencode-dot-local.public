@@ -1,0 +1,166 @@
+id: dl-est-allocation
+name: "08.4.3 | Work items: sizing scope versus allocation"
+viewTypeId: archimate4:application
+parentViewId: dl-est-authoring
+nodes:
+  n1-dl-est-c-lens:
+    x: 24
+    y: 306
+    width: 196
+    height: 74
+    id: n1-dl-est-c-lens
+    entityId: dl-est-c-lens
+  n2-dl-est-r-lens:
+    x: 317
+    y: 306
+    width: 190
+    height: 74
+    id: n2-dl-est-r-lens
+    entityId: dl-est-r-lens
+  n3-dl-est-p-pivot:
+    x: 706
+    y: 306
+    width: 245
+    height: 74
+    id: n3-dl-est-p-pivot
+    entityId: dl-est-p-pivot
+  n4-dl-est-s-pivot:
+    x: 1295
+    y: 36
+    width: 249
+    height: 74
+    id: n4-dl-est-s-pivot
+    entityId: dl-est-s-pivot
+  n5-dl-est-pivot:
+    x: 1740
+    y: 36
+    width: 245
+    height: 74
+    id: n5-dl-est-pivot
+    entityId: dl-est-pivot
+  n6-progress-work-item:
+    x: 1295
+    y: 144
+    width: 245
+    height: 74
+    id: n6-progress-work-item
+    entityId: progress-work-item
+  n7-dl-est-scope:
+    x: 1295
+    y: 252
+    width: 245
+    height: 74
+    id: n7-dl-est-scope
+    entityId: dl-est-scope
+  n8-dl-est-shares:
+    x: 1295
+    y: 360
+    width: 245
+    height: 74
+    id: n8-dl-est-shares
+    entityId: dl-est-shares
+  n9-dl-est-points:
+    x: 1295
+    y: 468
+    width: 245
+    height: 74
+    id: n9-dl-est-points
+    entityId: dl-est-points
+  n10-dl-est-hierarchy:
+    x: 1295
+    y: 576
+    width: 245
+    height: 74
+    id: n10-dl-est-hierarchy
+    entityId: dl-est-hierarchy
+edges:
+  e4-dl-est-c-lens-to-dl-est-r-lens:
+    routing: polyline
+    id: e4-dl-est-c-lens-to-dl-est-r-lens
+    relationshipId: dl-est-c-lens-to-dl-est-r-lens
+    sourceOccurrenceId: n1-dl-est-c-lens
+    targetOccurrenceId: n2-dl-est-r-lens
+  e4-dl-est-r-lens-to-dl-est-p-pivot:
+    routing: polyline
+    id: e4-dl-est-r-lens-to-dl-est-p-pivot
+    relationshipId: dl-est-r-lens-to-dl-est-p-pivot
+    sourceOccurrenceId: n2-dl-est-r-lens
+    targetOccurrenceId: n3-dl-est-p-pivot
+  e4-dl-est-p-pivot-to-dl-est-s-pivot:
+    routingPoints:
+      - x: 978
+        y: 314
+      - x: 1252
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e4-dl-est-p-pivot-to-dl-est-s-pivot
+    relationshipId: dl-est-p-pivot-to-dl-est-s-pivot
+    sourceOccurrenceId: n3-dl-est-p-pivot
+    targetOccurrenceId: n4-dl-est-s-pivot
+  e5-dl-est-s-pivot-to-dl-est-pivot:
+    routing: polyline
+    id: e5-dl-est-s-pivot-to-dl-est-pivot
+    relationshipId: dl-est-s-pivot-to-dl-est-pivot
+    sourceOccurrenceId: n4-dl-est-s-pivot
+    targetOccurrenceId: n5-dl-est-pivot
+  e6-dl-est-p-pivot-to-progress-work-item:
+    routingPoints:
+      - x: 978
+        y: 326.5
+      - x: 1252
+        y: 181
+    routing: polyline
+    routeMode: manual
+    id: e6-dl-est-p-pivot-to-progress-work-item
+    relationshipId: dl-est-p-pivot-to-progress-work-item
+    sourceOccurrenceId: n3-dl-est-p-pivot
+    targetOccurrenceId: n6-progress-work-item
+  e7-dl-est-p-pivot-to-dl-est-scope:
+    routingPoints:
+      - x: 978
+        y: 337.5
+      - x: 1252
+        y: 289
+    routing: polyline
+    routeMode: manual
+    id: e7-dl-est-p-pivot-to-dl-est-scope
+    relationshipId: dl-est-p-pivot-to-dl-est-scope
+    sourceOccurrenceId: n3-dl-est-p-pivot
+    targetOccurrenceId: n7-dl-est-scope
+  e8-dl-est-p-pivot-to-dl-est-shares:
+    routingPoints:
+      - x: 978
+        y: 348.5
+      - x: 1252
+        y: 397
+    routing: polyline
+    routeMode: manual
+    id: e8-dl-est-p-pivot-to-dl-est-shares
+    relationshipId: dl-est-p-pivot-to-dl-est-shares
+    sourceOccurrenceId: n3-dl-est-p-pivot
+    targetOccurrenceId: n8-dl-est-shares
+  e9-dl-est-p-pivot-to-dl-est-points:
+    routingPoints:
+      - x: 978
+        y: 359.5
+      - x: 1252
+        y: 505
+    routing: polyline
+    routeMode: manual
+    id: e9-dl-est-p-pivot-to-dl-est-points
+    relationshipId: dl-est-p-pivot-to-dl-est-points
+    sourceOccurrenceId: n3-dl-est-p-pivot
+    targetOccurrenceId: n9-dl-est-points
+  e10-dl-est-p-pivot-to-dl-est-hierarchy:
+    routingPoints:
+      - x: 978
+        y: 370.5
+      - x: 1252
+        y: 613
+    routing: polyline
+    routeMode: manual
+    id: e10-dl-est-p-pivot-to-dl-est-hierarchy
+    relationshipId: dl-est-p-pivot-to-dl-est-hierarchy
+    sourceOccurrenceId: n3-dl-est-p-pivot
+    targetOccurrenceId: n10-dl-est-hierarchy

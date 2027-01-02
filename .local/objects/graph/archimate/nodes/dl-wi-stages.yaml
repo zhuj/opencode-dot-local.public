@@ -1,0 +1,12 @@
+id: dl-wi-stages
+type: archimate4:dataObject
+label: Task stages
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/queue/contracts.ts#TaskStageSchema
+  description: Ordered stages with ID, text, revision, status, required flag and optional note or
+    evidence. A done stage needs evidence for that revision.
+  embeddedIn: work_item.task
+  fields:
+    - stages

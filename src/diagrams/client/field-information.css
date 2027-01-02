@@ -1,0 +1,16 @@
+.field-caption { display: flex; align-items: center; gap: 4px; margin: 0 0 2px; min-width: 0; }
+.field-caption > label, .inspector-form .field-caption > label { margin: 0; overflow-wrap: anywhere; }
+.field-with-information { position: relative; min-width: 0; }
+.field-with-information > label { display: flex; flex-direction: column; gap: 3px; }
+.field-with-information > button { position: absolute; right: 0; top: 0; }
+.field-with-information > label > :is(select, input) { min-width: 0; }
+.field-with-information > label > span { min-height: 24px; padding: 4px 26px 0 0; overflow-wrap: anywhere; }
+.field-with-information:has(> label input[type=checkbox]) { display: flex; align-items: center; gap: 4px; }
+.field-with-information > label:has(input[type=checkbox]) { flex: 1; min-width: 0; align-items: center; flex-direction: row; gap: 6px; min-height: 26px; }
+.field-with-information > label:has(input[type=checkbox]) + button { position: static; }
+.field-with-information > label:has(input[type=checkbox]) > span { padding-right: 0; }
+.field-with-information input[type=checkbox] { order: -1; margin: 0; flex: none; }
+.field-control-information { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 3px; min-width: 0; }
+.field-control-information > input { width: 100%; min-width: 0; }
+.inspector-type-help { display: flex; align-items: center; justify-content: end; gap: 4px; min-width: 0; }
+.inspector-type-help > .information-button { flex: none; }

@@ -1,0 +1,9 @@
+id: dl-r-pm
+type: archimate4:role
+label: File memory curator
+properties: {}
+metadata:
+  source: src/subsystems/memory/files/mcp.ts#registerMemoryFilesTools
+  description: Maintain independent PM Markdown records. The file index is not the structured memory store.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Modeled software responsibility

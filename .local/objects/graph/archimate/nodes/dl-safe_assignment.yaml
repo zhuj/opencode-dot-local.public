@@ -1,0 +1,14 @@
+id: dl-safe_assignment
+type: archimate4:dataObject
+label: safe_assignment
+properties: {}
+metadata:
+  source: src/subsystems/safe/registry.ts#SafeAssignmentSchema
+  description: Planning placement and optional WSJF estimates for one canonical feature or work item.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_assignment
+  schema: SafeAssignmentSchema
+  directory: safe-assignments
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, estimate, wsjf, relations
+  relationSlots: pi, team, iteration, feature, workItem, objectives

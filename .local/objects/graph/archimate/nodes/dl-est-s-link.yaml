@@ -1,0 +1,12 @@
+id: dl-est-s-link
+type: archimate4:service
+label: Link estimation nodes
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationLinkOperations
+  description: Check two distinct estimation endpoints. Store a non-hierarchy link, not a work
+    dependency or another contribution.
+  tool: diagram_estimation_link
+  entryPoint: src/diagrams/mcp-estimation.ts#registerEstimationTools
+  effect: Guarded model mutation with revision and checksum.

@@ -1,0 +1,7 @@
+id: progress-update-to-checkpoints
+type: archimate4:access
+sourceId: progress-update
+targetId: progress-checkpoints
+label: append
+properties:
+  accessMode: readWrite

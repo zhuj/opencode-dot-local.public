@@ -1,0 +1,14 @@
+id: dl-acceptance_test
+type: archimate4:dataObject
+label: acceptance_test
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#AcceptanceTestSchema
+  description: Acceptance tests and their commitments to scenario acceptance criteria.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: acceptance_test
+  schema: AcceptanceTestSchema
+  directory: acceptance-tests
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: partOf, dependsOn, commitsTo

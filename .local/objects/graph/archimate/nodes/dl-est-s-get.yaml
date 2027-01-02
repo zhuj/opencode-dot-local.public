@@ -1,0 +1,12 @@
+id: dl-est-s-get
+type: archimate4:service
+label: Inspect estimate scope
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#buildEstimationTree
+  description: Project a forest or subtree from canonical graph content. Return the tree and its
+    calculation without changing the source.
+  tool: diagram_estimation_get
+  entryPoint: src/diagrams/mcp-estimation.ts#registerEstimationTools
+  effect: Read only. Output data is a response, not a persistent write.

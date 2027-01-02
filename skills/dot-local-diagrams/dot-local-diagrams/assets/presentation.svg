@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060"
+     role="img" aria-labelledby="dl-frame-title dl-frame-description">
+  <title id="dl-frame-title">[View title]</title>
+  <desc id="dl-frame-description">[Question, scope and main reading direction. Describe the key relationship.]</desc>
+  <metadata>Presentation derivative | model=[model ID] | view=[view ID] | profile=[pin] | revision=[revision] | checksum=[checksum]</metadata>
+  <rect width="1440" height="1060" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#122c3a">
+    <text x="40" y="47" font-size="30" font-weight="bold">[View title]</text>
+    <text x="40" y="83" font-size="19">[Language and edition]  /  [Profile pin]  /  [Architecture state and scope]</text>
+    <rect x="40" y="108" width="1360" height="48" rx="6" fill="#e1eef3"/>
+    <text x="58" y="139" font-size="19" font-weight="bold">[Section headings or axis meaning]</text>
+  </g>
+  <!-- Replace this viewport with the complete exported svg element, keeping its original viewBox.
+       Set x, y, width, height and preserveAspectRatio as below. Do not insert an XML declaration. -->
+  <svg x="40" y="172" width="1360" height="720" viewBox="0 0 1360 720" preserveAspectRatio="xMidYMid meet">
+    <text x="680" y="360" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#395a6b">[Complete native SVG goes here]</text>
+  </svg>
+  <g font-family="sans-serif" fill="#122c3a">
+    <path d="M40 908H1400" stroke="#9eb5bf"/>
+    <text x="40" y="945" font-size="19">Key: [Symbols and relationship directions used in this view]</text>
+    <text x="40" y="981" font-size="18">Implementation: [Verified path, symbol or operation identifiers]</text>
+    <text x="40" y="1024" font-size="16" fill="#395a6b">Presentation copy  /  [Model ID]  /  [View ID]  /  Revision [revision]  /  [Checksum prefix]</text>
+  </g>
+</svg>

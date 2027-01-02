@@ -1,0 +1,8 @@
+id: progress-observations
+type: archimate4:dataObject
+label: Verification history
+properties: {}
+metadata:
+  description: Criterion-scoped evidence and provenance embedded in
+    work_item.verificationObservations, separate from checkpoint snapshots.
+  source: src/subsystems/workflows/verification.ts#appendVerificationObservation

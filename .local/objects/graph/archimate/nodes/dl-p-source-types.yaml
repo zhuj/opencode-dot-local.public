@@ -1,0 +1,9 @@
+id: dl-p-source-types
+type: archimate4:process
+label: List model source types
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/repository.ts#DotLocalRepository.sourceTypes
+  description: Combine the non-SAFe native catalog, the view type and qualified diagram source
+    definitions. Native safe_* records remain in the object registry.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

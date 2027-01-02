@@ -1,0 +1,10 @@
+id: dl-e-wi-renew
+type: archimate4:event
+label: Lease renewed
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/claims.ts#renewClaim
+  description: Successful state change only. Require the current unexpired token. Recalculate expiry
+    from the current clock using the requested lease duration without allocating a new fence.
+  basis: Domain outcome, not a message or delivery guarantee.

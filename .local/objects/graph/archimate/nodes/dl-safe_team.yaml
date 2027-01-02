@@ -1,0 +1,14 @@
+id: dl-safe_team
+type: archimate4:dataObject
+label: safe_team
+properties: {}
+metadata:
+  source: src/subsystems/safe/registry.ts#SafeTeamSchema
+  description: Agile team on an ART and its optional canonical task queues.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_team
+  schema: SafeTeamSchema
+  directory: safe-teams
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: art, queues

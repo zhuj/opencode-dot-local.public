@@ -1,0 +1,10 @@
+id: dl-p-entities-to-dl-types-er
+type: archimate4:access
+sourceId: dl-p-entities
+targetId: dl-types-er
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceSchema

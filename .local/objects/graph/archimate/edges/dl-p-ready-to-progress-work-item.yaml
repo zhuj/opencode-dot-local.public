@@ -1,0 +1,13 @@
+id: dl-p-ready-to-progress-work-item
+type: archimate4:access
+sourceId: dl-p-ready
+targetId: progress-work-item
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/queue/reads.ts#inspectTaskReadiness
+  nativeType: work_item
+  schema: WorkItemSchema
+  extension: task

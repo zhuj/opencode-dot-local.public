@@ -1,0 +1,96 @@
+id: view-fe7e0c9b-c38
+name: test-estimation-tree
+viewTypeId: estimation:tree
+nodes:
+  est-48b0b74c-b00e-4b56-97fb-976b4398ecb9:
+    x: 72
+    y: 72
+    width: 172
+    height: 62
+    id: est-48b0b74c-b00e-4b56-97fb-976b4398ecb9
+    entityId: est-48b0b74c-b00e-4b56-97fb-976b4398ecb9
+  est-3e675703-2703-496b-a688-e8e638acfc31:
+    x: 316
+    y: 72
+    width: 172
+    height: 62
+    id: est-3e675703-2703-496b-a688-e8e638acfc31
+    entityId: est-3e675703-2703-496b-a688-e8e638acfc31
+  est-092d3dc4-52e6-4628-a341-9c7f4b6d88db:
+    x: 560
+    y: 72
+    width: 172
+    height: 62
+    id: est-092d3dc4-52e6-4628-a341-9c7f4b6d88db
+    entityId: est-092d3dc4-52e6-4628-a341-9c7f4b6d88db
+  est-180afeb8-d1f8-440d-80ff-182763cb25be:
+    x: 804
+    y: 72
+    width: 172
+    height: 62
+    id: est-180afeb8-d1f8-440d-80ff-182763cb25be
+    entityId: est-180afeb8-d1f8-440d-80ff-182763cb25be
+  est-74854874-3137-4387-81ae-f65270429d6d:
+    x: 1048
+    y: 72
+    width: 172
+    height: 62
+    id: est-74854874-3137-4387-81ae-f65270429d6d
+    entityId: est-74854874-3137-4387-81ae-f65270429d6d
+  est-c8572530-9e8d-42e2-9b66-528d5347cf06:
+    x: 1292
+    y: 72
+    width: 172
+    height: 62
+    id: est-c8572530-9e8d-42e2-9b66-528d5347cf06
+    entityId: est-c8572530-9e8d-42e2-9b66-528d5347cf06
+  est-3c799aca-f5b8-445c-ba61-87f6cb605947:
+    x: 1536
+    y: 72
+    width: 172
+    height: 62
+    id: est-3c799aca-f5b8-445c-ba61-87f6cb605947
+    entityId: est-3c799aca-f5b8-445c-ba61-87f6cb605947
+  est-f49f336a-adc9-417d-901f-e8ceeceb9f45:
+    x: 1780
+    y: 72
+    width: 172
+    height: 62
+    id: est-f49f336a-adc9-417d-901f-e8ceeceb9f45
+    entityId: est-f49f336a-adc9-417d-901f-e8ceeceb9f45
+edges:
+  est-link-8cb619ff-a7bb-4dc6-9f60-c48e3337be4a:
+    id: est-link-8cb619ff-a7bb-4dc6-9f60-c48e3337be4a
+    relationshipId: est-link-8cb619ff-a7bb-4dc6-9f60-c48e3337be4a
+    sourceOccurrenceId: est-48b0b74c-b00e-4b56-97fb-976b4398ecb9
+    targetOccurrenceId: est-3e675703-2703-496b-a688-e8e638acfc31
+  est-link-31745fd8-1c01-4aad-8856-09264558f8eb:
+    id: est-link-31745fd8-1c01-4aad-8856-09264558f8eb
+    relationshipId: est-link-31745fd8-1c01-4aad-8856-09264558f8eb
+    sourceOccurrenceId: est-48b0b74c-b00e-4b56-97fb-976b4398ecb9
+    targetOccurrenceId: est-092d3dc4-52e6-4628-a341-9c7f4b6d88db
+  est-link-305dcc75-6b8e-403a-a977-8980a30b05ff:
+    id: est-link-305dcc75-6b8e-403a-a977-8980a30b05ff
+    relationshipId: est-link-305dcc75-6b8e-403a-a977-8980a30b05ff
+    sourceOccurrenceId: est-48b0b74c-b00e-4b56-97fb-976b4398ecb9
+    targetOccurrenceId: est-180afeb8-d1f8-440d-80ff-182763cb25be
+  est-link-2a4b63dc-903a-48fb-94c5-8c2c140bdd5c:
+    id: est-link-2a4b63dc-903a-48fb-94c5-8c2c140bdd5c
+    relationshipId: est-link-2a4b63dc-903a-48fb-94c5-8c2c140bdd5c
+    sourceOccurrenceId: est-180afeb8-d1f8-440d-80ff-182763cb25be
+    targetOccurrenceId: est-74854874-3137-4387-81ae-f65270429d6d
+  est-link-3d30bd3c-9a6e-4d34-9cd4-51009238879e:
+    id: est-link-3d30bd3c-9a6e-4d34-9cd4-51009238879e
+    relationshipId: est-link-3d30bd3c-9a6e-4d34-9cd4-51009238879e
+    sourceOccurrenceId: est-180afeb8-d1f8-440d-80ff-182763cb25be
+    targetOccurrenceId: est-c8572530-9e8d-42e2-9b66-528d5347cf06
+  est-link-eed6b11d-1102-4493-8cdd-704da46ad144:
+    id: est-link-eed6b11d-1102-4493-8cdd-704da46ad144
+    relationshipId: est-link-eed6b11d-1102-4493-8cdd-704da46ad144
+    sourceOccurrenceId: est-74854874-3137-4387-81ae-f65270429d6d
+    targetOccurrenceId: est-3c799aca-f5b8-445c-ba61-87f6cb605947
+  est-link-76f4d141-5309-4cd2-8688-3585df812dcb:
+    id: est-link-76f4d141-5309-4cd2-8688-3585df812dcb
+    relationshipId: est-link-76f4d141-5309-4cd2-8688-3585df812dcb
+    sourceOccurrenceId: est-3c799aca-f5b8-445c-ba61-87f6cb605947
+    targetOccurrenceId: est-f49f336a-adc9-417d-901f-e8ceeceb9f45

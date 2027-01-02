@@ -1,0 +1,68 @@
+id: dl-types-archimate4
+type: archimate4:dataObject
+label: ArchiMate 4 (44 nodes, 11 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: ArchiMate 4 graph schema family. Counts describe qualified types, not instances. See
+    nodeTypes and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: archimate4
+  version: 4.0.0
+  nodeTypes:
+    - node:archimate4:role
+    - node:archimate4:collaboration
+    - node:archimate4:path
+    - node:archimate4:service
+    - node:archimate4:process
+    - node:archimate4:function
+    - node:archimate4:event
+    - node:archimate4:grouping
+    - node:archimate4:location
+    - node:archimate4:businessActor
+    - node:archimate4:businessInterface
+    - node:archimate4:businessObject
+    - node:archimate4:product
+    - node:archimate4:applicationComponent
+    - node:archimate4:applicationInterface
+    - node:archimate4:dataObject
+    - node:archimate4:node
+    - node:archimate4:device
+    - node:archimate4:systemSoftware
+    - node:archimate4:technologyInterface
+    - node:archimate4:communicationNetwork
+    - node:archimate4:distributionNetwork
+    - node:archimate4:equipment
+    - node:archimate4:facility
+    - node:archimate4:artifact
+    - node:archimate4:material
+    - node:archimate4:resource
+    - node:archimate4:capability
+    - node:archimate4:valueStream
+    - node:archimate4:courseOfAction
+    - node:archimate4:stakeholder
+    - node:archimate4:driver
+    - node:archimate4:assessment
+    - node:archimate4:goal
+    - node:archimate4:outcome
+    - node:archimate4:principle
+    - node:archimate4:requirement
+    - node:archimate4:meaning
+    - node:archimate4:value
+    - node:archimate4:workPackage
+    - node:archimate4:deliverable
+    - node:archimate4:plateau
+    - node:archimate4:andJunction
+    - node:archimate4:orJunction
+  edgeTypes:
+    - edge:archimate4:composition
+    - edge:archimate4:aggregation
+    - edge:archimate4:assignment
+    - edge:archimate4:realization
+    - edge:archimate4:serving
+    - edge:archimate4:access
+    - edge:archimate4:influence
+    - edge:archimate4:association
+    - edge:archimate4:triggering
+    - edge:archimate4:flow
+    - edge:archimate4:specialization

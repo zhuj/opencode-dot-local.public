@@ -1,0 +1,15 @@
+id: dl-safe_observation
+type: archimate4:dataObject
+label: safe_observation
+properties: {}
+metadata:
+  source: src/subsystems/safe/registry.ts#SafeObservationSchema
+  description: Dated outcome measurement with authored evidence and a snapshot of the planned target.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_observation
+  schema: SafeObservationSchema
+  directory: safe-observations
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, measuredValue, observedAt,
+    author, note, objectiveChecksum, target, relations
+  relationSlots: objective, followUpWorkItems

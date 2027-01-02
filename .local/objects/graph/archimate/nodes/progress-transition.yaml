@@ -1,0 +1,9 @@
+id: progress-transition
+type: archimate4:service
+label: Change file status
+properties: {}
+metadata:
+  description: Verify the current state and transition, write the record, then update the owning index
+    row under the mutation lock.
+  source: src/subsystems/progress/files/lifecycle.ts#progressTransition
+  tool: progress_files_transition

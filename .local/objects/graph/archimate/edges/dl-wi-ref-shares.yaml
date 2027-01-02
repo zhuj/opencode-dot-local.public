@@ -1,0 +1,14 @@
+id: dl-wi-ref-shares
+type: archimate4:association
+sourceId: dl-est-shares
+targetId: progress-work-item
+label: integration:allocated-to
+properties:
+  directed: true
+metadata:
+  source: src/diagrams/packs/integration.ts#integrationBridges
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: An allocation can target work with an explicit share. Neither sizing nor allocation
+    changes status.
+  targetType: progress:work_item
+  edgeType: integration:allocated-to

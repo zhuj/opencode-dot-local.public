@@ -1,0 +1,10 @@
+id: dl-s-wi-enqueue
+type: archimate4:service
+label: Enqueue work
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/queue/mutations.ts#createTask
+  description: Create a planned work item in a queue with an embedded task contract and definition of
+    done. No independent task record.
+  tool: tasks_create

@@ -1,0 +1,15 @@
+id: dl-experiment_run
+type: archimate4:dataObject
+label: experiment_run
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#ExperimentRunSchema
+  description: Experiment runs with an authored procedure snapshot, report, verdict, and criterion results.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: experiment_run
+  schema: ExperimentRunSchema
+  directory: experiment-runs
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations, procedure, runAt,
+    report, verdict, criterionResults
+  relationSlots: experiment

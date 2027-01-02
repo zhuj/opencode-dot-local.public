@@ -1,0 +1,11 @@
+import type { PrefillRule, PrefillStage } from "../contracts.js";
+export declare const teams: string[];
+export declare const trains: string[];
+export declare const intervals: string[];
+export declare const objectives: string[];
+export declare const work: string[];
+export declare const risks: string[];
+export declare const deliveryRules: readonly PrefillRule[];
+export declare const backlogRules: readonly PrefillRule[];
+export declare const objectiveRules: readonly PrefillRule[];
+export declare function contextStages(from: string): PrefillStage[];

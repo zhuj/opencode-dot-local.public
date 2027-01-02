@@ -1,0 +1,24 @@
+id: dl-types-estimation
+type: archimate4:dataObject
+label: Estimation (7 nodes, 4 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: Estimation graph schema family. Counts describe qualified types, not instances. See
+    nodeTypes and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: estimation
+  version: 1.0.0
+  nodeTypes:
+    - node:estimation:root
+    - node:estimation:section
+    - node:estimation:task
+    - node:estimation:category
+    - node:estimation:role
+    - node:estimation:estimate
+    - node:estimation:note
+  edgeTypes:
+    - edge:estimation:parent-of
+    - edge:estimation:depends-on
+    - edge:estimation:requires
+    - edge:estimation:relates

@@ -1,0 +1,12 @@
+id: dl-wi-relations
+type: archimate4:dataObject
+label: Parent and dependencies
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/schemas.ts#WorkItemRelationsSchema
+  description: The parent is a work-item ID or null. Each dependency is stored on the dependent and
+    identifies its prerequisite by targetType, targetId, type (FS, SS, FF or SF) and lagDays.
+  embeddedIn: work_item
+  fields:
+    - relations

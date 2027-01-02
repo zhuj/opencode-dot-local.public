@@ -1,0 +1,8 @@
+id: dl-r-model-to-dl-est-p-link
+type: archimate4:assignment
+sourceId: dl-r-model
+targetId: dl-est-p-link
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationLinkOperations

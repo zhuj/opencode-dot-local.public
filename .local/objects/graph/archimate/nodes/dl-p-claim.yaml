@@ -1,0 +1,8 @@
+id: dl-p-claim
+type: archimate4:process
+label: Claim work
+properties: {}
+metadata:
+  source: src/subsystems/workflows/claims.ts#claimWork
+  description: Acquire a time-limited claim on the work item under the write guard.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

@@ -1,0 +1,17 @@
+id: dl-planning_phase
+type: archimate4:dataObject
+label: planning_phase
+properties: {}
+metadata:
+  source: src/subsystems/progress/registry.ts#PlanningPhaseSchema
+  description: A phase grouping planned work within a planning scope; its date extent is derived from members.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: planning_phase
+  schema: PlanningPhaseSchema
+  directory: planning-phases
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, intentRefs, acceptanceItems,
+    verificationObservations, outcomeKey, discoveryEntries, promotions, publications,
+    changeProposals, outcome, acceptance, status, owner, nextAction, blockers, verification,
+    checkpoints
+  relationSlots: ""

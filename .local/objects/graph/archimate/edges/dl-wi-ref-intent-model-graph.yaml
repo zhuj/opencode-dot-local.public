@@ -1,0 +1,18 @@
+id: dl-wi-ref-intent-model-graph
+type: archimate4:association
+sourceId: progress-work-item
+targetId: dl-model-graph
+label: implements / investigates / verifies / constrains
+properties:
+  directed: true
+metadata:
+  source: src/subsystems/workflows/contracts.ts#permitsIntentTarget
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: Permitted alternative roles on work_item.intentRefs[].target for modeled nodes and
+    edges other than views. Not assertions of actual project links.
+  path: intentRefs[].target
+  roles:
+    - implements
+    - investigates
+    - verifies
+    - constrains

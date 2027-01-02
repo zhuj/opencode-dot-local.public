@@ -1,0 +1,10 @@
+id: dl-r-store
+type: archimate4:role
+label: Source custodian
+properties: {}
+metadata:
+  description: "Software responsibility: Serialize guarded writes under the store lock. Source and
+    receipt can persist even if indexing later fails."
+  source: src/lib/framework.ts#ObjectFramework
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Responsibility inferred from implementation, not an access-control role.

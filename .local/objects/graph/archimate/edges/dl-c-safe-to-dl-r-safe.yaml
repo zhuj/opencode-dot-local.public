@@ -1,0 +1,8 @@
+id: dl-c-safe-to-dl-r-safe
+type: archimate4:assignment
+sourceId: dl-c-safe
+targetId: dl-r-safe
+properties: {}
+metadata:
+  source: src/subsystems/index.ts#safeSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

@@ -1,0 +1,8 @@
+id: dl-c-catalog-to-dl-r-catalog
+type: archimate4:assignment
+sourceId: dl-c-catalog
+targetId: dl-r-catalog
+properties: {}
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/app/source-catalog.ts#createNativeSourceCatalog

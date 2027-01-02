@@ -1,0 +1,8 @@
+id: dl-est-r-calc-to-dl-est-p-export
+type: archimate4:assignment
+sourceId: dl-est-r-calc
+targetId: dl-est-p-export
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#buildEstimationExport

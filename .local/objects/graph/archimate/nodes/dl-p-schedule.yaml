@@ -1,0 +1,8 @@
+id: dl-p-schedule
+type: archimate4:process
+label: Create a scope or phase
+properties: {}
+metadata:
+  source: src/subsystems/progress/mutations.ts#createPlanningNode
+  description: Register a horizon or a phase. Phase extent is derived from members.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

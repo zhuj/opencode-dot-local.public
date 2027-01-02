@@ -1,0 +1,8 @@
+id: dl-s-wi-complete-to-dl-e-wi-complete
+type: archimate4:triggering
+sourceId: dl-s-wi-complete
+targetId: dl-e-wi-complete
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/queue/mutations.ts#transitionTask

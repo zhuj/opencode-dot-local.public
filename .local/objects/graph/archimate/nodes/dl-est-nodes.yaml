@@ -1,0 +1,10 @@
+id: dl-est-nodes
+type: archimate4:dataObject
+label: Estimation nodes
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/vocabulary.ts
+  description: Root, section, sizing task, category, role, estimate and note. A sizing task is not a
+    native work item.
+  storage: Authored graph entities

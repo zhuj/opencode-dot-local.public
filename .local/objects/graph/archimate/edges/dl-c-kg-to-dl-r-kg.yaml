@@ -1,0 +1,8 @@
+id: dl-c-kg-to-dl-r-kg
+type: archimate4:assignment
+sourceId: dl-c-kg
+targetId: dl-r-kg
+properties: {}
+metadata:
+  source: src/subsystems/index.ts#knowledgeGraphSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

@@ -1,0 +1,31 @@
+id: dl-types-sequence
+type: archimate4:dataObject
+label: Sequence (6 nodes, 12 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: Sequence graph schema family. Counts describe qualified types, not instances. See
+    nodeTypes and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: sequence
+  version: 0.1.0
+  nodeTypes:
+    - node:sequence:interaction
+    - node:sequence:lifeline
+    - node:sequence:event
+    - node:sequence:execution
+    - node:sequence:fragment
+    - node:sequence:operand
+  edgeTypes:
+    - edge:sequence:has-lifeline
+    - edge:sequence:contains
+    - edge:sequence:has-operand
+    - edge:sequence:on-lifeline
+    - edge:sequence:execution-on
+    - edge:sequence:starts-at
+    - edge:sequence:finishes-at
+    - edge:sequence:precedes
+    - edge:sequence:message
+    - edge:sequence:typed-by
+    - edge:sequence:represents
+    - edge:sequence:executes

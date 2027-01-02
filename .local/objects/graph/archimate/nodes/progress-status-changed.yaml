@@ -1,0 +1,8 @@
+id: progress-status-changed
+type: archimate4:event
+label: File status changed
+properties: {}
+metadata:
+  description: An explicit transition changes the PG record status. If the subsequent index write
+    fails the operation reports a partial result.
+  source: src/subsystems/progress/files/lifecycle.ts#progressTransition

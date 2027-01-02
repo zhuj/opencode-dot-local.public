@@ -1,0 +1,15 @@
+id: dl-safe_pi
+type: archimate4:dataObject
+label: Planning interval
+properties: {}
+metadata:
+  description: Dated planning interval for an ART, with Core SAFe, AI-Native SAFe or hybrid planning.
+  source: src/subsystems/safe/registry.ts#SafePiSchema
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_pi
+  schema: SafePiSchema
+  directory: safe-pis
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, startsOn, endsOn, mode,
+    relations
+  relationSlots: art

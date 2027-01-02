@@ -1,0 +1,10 @@
+id: dl-est-export
+type: archimate4:dataObject
+label: Estimate export
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#buildEstimationExport
+  description: "Versioned dot-local.estimation document: canonical nodes, edges, boundary context,
+    contributions, rollups and policies. JSON or YAML returned in memory."
+  storage: Response payload, not a file write

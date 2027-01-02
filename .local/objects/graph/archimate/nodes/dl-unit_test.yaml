@@ -1,0 +1,14 @@
+id: dl-unit_test
+type: archimate4:dataObject
+label: unit_test
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#UnitTestSchema
+  description: Unit tests and their entity commitments.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: unit_test
+  schema: UnitTestSchema
+  directory: unit-tests
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: partOf, dependsOn, relatesTo, commitsTo

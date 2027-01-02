@@ -1,0 +1,12 @@
+id: dl-est-s-move
+type: archimate4:service
+label: Reparent a branch
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationReparentOperations
+  description: Reject cycles, retain node identities and keep the original parent edge ID when moving
+    a subtree. A no-op is not a new move.
+  tool: diagram_estimation_reparent
+  entryPoint: src/diagrams/mcp-estimation.ts#registerEstimationTools
+  effect: Guarded model mutation with revision and checksum.

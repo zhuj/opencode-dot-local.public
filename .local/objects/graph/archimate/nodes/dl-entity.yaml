@@ -1,0 +1,14 @@
+id: dl-entity
+type: archimate4:dataObject
+label: entity
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#EntitySchema
+  description: Entities used by contracts and interfaces.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: entity
+  schema: EntitySchema
+  directory: entities
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: partOf, dependsOn, usedBy, usedIn, commitsTo

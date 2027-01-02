@@ -1,0 +1,11 @@
+id: dl-c-work
+type: archimate4:applicationComponent
+label: Progress
+properties: {}
+metadata:
+  description: Check the current work item, revise its lifecycle and append a checkpoint. Task
+    contracts extend the same source.
+  source: src/subsystems/index.ts#progressSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  scope: Core subsystem
+  subview: dl-work

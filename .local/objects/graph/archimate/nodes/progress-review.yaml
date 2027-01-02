@@ -1,0 +1,8 @@
+id: progress-review
+type: archimate4:service
+label: Review work
+properties: {}
+metadata:
+  description: List a filtered source page of work items. Does not activate or verify work.
+  source: src/subsystems/progress/reads.ts#reviewProgress
+  tool: progress_review

@@ -1,0 +1,12 @@
+id: dl-wi-verification-state
+type: archimate4:dataObject
+label: Current verification
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/schemas.ts#ProgressVerificationSchema
+  description: "Current state: pending, not-run, passed or failed. May include a note, evidence, test
+    result and recorded time. Not the scoped observation history."
+  embeddedIn: work_item
+  fields:
+    - verification

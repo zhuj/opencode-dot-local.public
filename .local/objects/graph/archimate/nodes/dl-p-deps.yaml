@@ -1,0 +1,8 @@
+id: dl-p-deps
+type: archimate4:process
+label: Revise dependencies
+properties: {}
+metadata:
+  source: src/subsystems/progress/mutations.ts#updatePlanningRelations
+  description: Update native planning relations and resolve supported work item targets.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

@@ -1,0 +1,6 @@
+id: progress-create-file-to-topic-index
+type: archimate4:access
+sourceId: progress-create-file
+targetId: progress-topic-index
+properties:
+  accessMode: readWrite

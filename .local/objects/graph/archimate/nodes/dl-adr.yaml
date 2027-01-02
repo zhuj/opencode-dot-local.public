@@ -1,0 +1,14 @@
+id: dl-adr
+type: archimate4:dataObject
+label: adr
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#ADRSchema
+  description: Architecture decision records and their scenario commitments.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: adr
+  schema: ADRSchema
+  directory: adrs
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, decision, relations
+  relationSlots: commitment, partOf, dependsOn

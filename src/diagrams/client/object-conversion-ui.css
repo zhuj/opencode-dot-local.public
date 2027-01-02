@@ -1,0 +1,23 @@
+.object-conversion-explanation {border-left: 3px solid #6d9cd6; padding: 8px 12px; background: #f0f6ff;}
+.object-conversion-check {flex-direction: row !important; align-items: center; justify-content: start;}
+.object-conversion-check input {order: -1;}
+.object-conversion-object {border-top: 1px solid #dce4ef; padding: 12px 0;}
+.object-conversion-object > summary {cursor: pointer; font-size: 13px; font-weight: 650; overflow-wrap: anywhere;}
+.object-conversion-object > small {margin-top: 6px;}
+.object-conversion-object details, .object-conversion-link details {margin-top: 12px; font-size: 12px;}
+.object-conversion-link {border-top: 1px solid #dce4ef; padding: 14px 0;}
+.object-conversion-link > strong {font-size: 12px; display: block; overflow-wrap: anywhere;}
+.object-conversion-link > label {margin-top: 10px;}
+.object-conversion-table {width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; line-height: 1.6;}
+.object-conversion-table th {text-align: left; background: #f5f8fc; color: #435c78; font-size: 11px;}
+.object-conversion-table th, .object-conversion-table td {padding: 10px; vertical-align: top; border-bottom: 1px solid #dce4ef; overflow-wrap: anywhere;}
+.object-conversion-table details {margin-top: 6px;}
+.object-conversion-table [data-blocked=true] td {background: #fff8e8;}
+.object-conversion-view-comparison {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px;}
+.object-conversion-dialog [aria-invalid=true] {border-color: #b84350;}
+.object-conversion-dialog [data-testid=object-conversion-review] > h3 {margin: 0 0 12px;}
+.inspector-identity-actions {display: grid; gap: 6px; margin: 10px 0;}
+@media (max-width: 700px) {
+  .object-conversion-view-comparison {grid-template-columns: minmax(0, 1fr);}
+  .object-conversion-table th, .object-conversion-table td {padding: 7px 5px; font-size: 11px;}
+}

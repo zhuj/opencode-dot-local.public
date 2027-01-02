@@ -1,0 +1,397 @@
+id: dl-wi-trace
+name: "02.5.6 | Work item: allowed intent roles by target"
+viewTypeId: archimate4:application
+parentViewId: dl-wi-center
+nodes:
+  n1-progress-work-item:
+    x: 784
+    y: 293
+    width: 238
+    height: 200
+    id: n1-progress-work-item
+    entityId: progress-work-item
+  n2-dl-project:
+    x: 26
+    y: 76
+    width: 242
+    height: 70
+    id: n2-dl-project
+    entityId: dl-project
+  n3-dl-project_goal:
+    x: 26
+    y: 170
+    width: 242
+    height: 70
+    id: n3-dl-project_goal
+    entityId: dl-project_goal
+  n4-dl-prr:
+    x: 26
+    y: 264
+    width: 242
+    height: 70
+    id: n4-dl-prr
+    entityId: dl-prr
+  n5-dl-feature:
+    x: 26
+    y: 358
+    width: 242
+    height: 70
+    id: n5-dl-feature
+    entityId: dl-feature
+  n6-dl-scenario:
+    x: 26
+    y: 452
+    width: 242
+    height: 70
+    id: n6-dl-scenario
+    entityId: dl-scenario
+  n7-dl-scenario_acceptance_criteria:
+    x: 26
+    y: 546
+    width: 242
+    height: 70
+    id: n7-dl-scenario_acceptance_criteria
+    entityId: dl-scenario_acceptance_criteria
+  n8-dl-adr:
+    x: 26
+    y: 640
+    width: 242
+    height: 70
+    id: n8-dl-adr
+    entityId: dl-adr
+  n9-dl-contract:
+    x: 1538
+    y: 29
+    width: 242
+    height: 70
+    id: n9-dl-contract
+    entityId: dl-contract
+  n10-dl-interface:
+    x: 1538
+    y: 123
+    width: 242
+    height: 70
+    id: n10-dl-interface
+    entityId: dl-interface
+  n11-dl-entity:
+    x: 1538
+    y: 217
+    width: 242
+    height: 70
+    id: n11-dl-entity
+    entityId: dl-entity
+  n12-dl-unit_test:
+    x: 1538
+    y: 311
+    width: 242
+    height: 70
+    id: n12-dl-unit_test
+    entityId: dl-unit_test
+  n13-dl-scenario_test:
+    x: 1538
+    y: 405
+    width: 242
+    height: 70
+    id: n13-dl-scenario_test
+    entityId: dl-scenario_test
+  n14-dl-acceptance_test:
+    x: 1538
+    y: 499
+    width: 242
+    height: 70
+    id: n14-dl-acceptance_test
+    entityId: dl-acceptance_test
+  n15-dl-model-graph:
+    x: 1538
+    y: 593
+    width: 242
+    height: 70
+    id: n15-dl-model-graph
+    entityId: dl-model-graph
+  n16-dl-views:
+    x: 1538
+    y: 687
+    width: 242
+    height: 70
+    id: n16-dl-views
+    entityId: dl-views
+edges:
+  e1-dl-wi-ref-intent-project:
+    routingPoints:
+      - x: 760
+        y: 304
+      - x: 610
+        y: 111
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e1-dl-wi-ref-intent-project
+    relationshipId: dl-wi-ref-intent-project
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n2-dl-project
+  e2-dl-wi-ref-intent-project_goal:
+    routingPoints:
+      - x: 760
+        y: 333.6666666666667
+      - x: 610
+        y: 205
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e2-dl-wi-ref-intent-project_goal
+    relationshipId: dl-wi-ref-intent-project_goal
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n3-dl-project_goal
+  e3-dl-wi-ref-intent-prr:
+    routingPoints:
+      - x: 760
+        y: 363.3333333333333
+      - x: 610
+        y: 299
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e3-dl-wi-ref-intent-prr
+    relationshipId: dl-wi-ref-intent-prr
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n4-dl-prr
+  e4-dl-wi-ref-intent-feature:
+    routing: polyline
+    labelPlacement:
+      segment: 0
+      ratio: 0.6686046511627908
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e4-dl-wi-ref-intent-feature
+    relationshipId: dl-wi-ref-intent-feature
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n5-dl-feature
+  e5-dl-wi-ref-intent-scenario:
+    routingPoints:
+      - x: 760
+        y: 422.6666666666667
+      - x: 610
+        y: 487
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e5-dl-wi-ref-intent-scenario
+    relationshipId: dl-wi-ref-intent-scenario
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n6-dl-scenario
+  e6-dl-wi-ref-intent-scenario_acceptance_criteria:
+    routingPoints:
+      - x: 760
+        y: 452.3333333333333
+      - x: 610
+        y: 581
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e6-dl-wi-ref-intent-scenario_acceptance_criteria
+    relationshipId: dl-wi-ref-intent-scenario_acceptance_criteria
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n7-dl-scenario_acceptance_criteria
+  e7-dl-wi-ref-intent-adr:
+    routingPoints:
+      - x: 760
+        y: 482
+      - x: 610
+        y: 675
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e7-dl-wi-ref-intent-adr
+    relationshipId: dl-wi-ref-intent-adr
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n8-dl-adr
+  e8-dl-wi-ref-intent-contract:
+    routingPoints:
+      - x: 1046
+        y: 304
+      - x: 1196
+        y: 64
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e8-dl-wi-ref-intent-contract
+    relationshipId: dl-wi-ref-intent-contract
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n9-dl-contract
+  e9-dl-wi-ref-intent-interface:
+    routingPoints:
+      - x: 1046
+        y: 329.42857142857144
+      - x: 1196
+        y: 158
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e9-dl-wi-ref-intent-interface
+    relationshipId: dl-wi-ref-intent-interface
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n10-dl-interface
+  e10-dl-wi-ref-intent-entity:
+    routingPoints:
+      - x: 1046
+        y: 354.85714285714283
+      - x: 1196
+        y: 252
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e10-dl-wi-ref-intent-entity
+    relationshipId: dl-wi-ref-intent-entity
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n11-dl-entity
+  e11-dl-wi-ref-intent-unit_test:
+    routingPoints:
+      - x: 1046
+        y: 380.2857142857143
+      - x: 1196
+        y: 346
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e11-dl-wi-ref-intent-unit_test
+    relationshipId: dl-wi-ref-intent-unit_test
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n12-dl-unit_test
+  e12-dl-wi-ref-intent-scenario_test:
+    routingPoints:
+      - x: 1046
+        y: 405.7142857142857
+      - x: 1196
+        y: 440
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e12-dl-wi-ref-intent-scenario_test
+    relationshipId: dl-wi-ref-intent-scenario_test
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n13-dl-scenario_test
+  e13-dl-wi-ref-intent-acceptance_test:
+    routingPoints:
+      - x: 1046
+        y: 431.14285714285717
+      - x: 1196
+        y: 534
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e13-dl-wi-ref-intent-acceptance_test
+    relationshipId: dl-wi-ref-intent-acceptance_test
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n14-dl-acceptance_test
+  e14-dl-wi-ref-intent-model-graph:
+    routingPoints:
+      - x: 1046
+        y: 456.57142857142856
+      - x: 1196
+        y: 628
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e14-dl-wi-ref-intent-model-graph
+    relationshipId: dl-wi-ref-intent-model-graph
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n15-dl-model-graph
+  e15-dl-wi-ref-intent-views:
+    routingPoints:
+      - x: 1046
+        y: 482
+      - x: 1196
+        y: 722
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e15-dl-wi-ref-intent-views
+    relationshipId: dl-wi-ref-intent-views
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n16-dl-views

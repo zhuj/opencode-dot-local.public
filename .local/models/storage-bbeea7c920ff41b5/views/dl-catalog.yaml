@@ -1,0 +1,211 @@
+id: dl-catalog
+name: 07.1 | Schema publication and extension checks
+viewTypeId: archimate4:application
+parentViewId: dl-store
+nodes:
+  n-1-dl-p-catalog:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-catalog
+    entityId: dl-p-catalog
+  n-2-dl-schemas:
+    x: 1245
+    y: 36
+    width: 284
+    height: 74
+    id: n-2-dl-schemas
+    entityId: dl-schemas
+  n-3-dl-catalog:
+    x: 1245
+    y: 143
+    width: 284
+    height: 74
+    id: n-3-dl-catalog
+    entityId: dl-catalog
+  n-4-dl-p-source-types:
+    x: 755
+    y: 337.5
+    width: 250
+    height: 74
+    id: n-4-dl-p-source-types
+    entityId: dl-p-source-types
+  n-5-dl-catalog:
+    x: 1245
+    y: 284
+    width: 284
+    height: 74
+    id: n-5-dl-catalog
+    entityId: dl-catalog
+  n-6-dl-profile:
+    x: 1245
+    y: 391
+    width: 284
+    height: 74
+    id: n-6-dl-profile
+    entityId: dl-profile
+  n-7-dl-p-flex:
+    x: 755
+    y: 585.5
+    width: 250
+    height: 74
+    id: n-7-dl-p-flex
+    entityId: dl-p-flex
+  n-8-dl-flex:
+    x: 1245
+    y: 532
+    width: 284
+    height: 74
+    id: n-8-dl-flex
+    entityId: dl-flex
+  n-9-dl-cards:
+    x: 1245
+    y: 639
+    width: 284
+    height: 74
+    id: n-9-dl-cards
+    entityId: dl-cards
+  n-10-dl-c-catalog:
+    x: 28
+    y: 89.5
+    width: 204
+    height: 74
+    id: n-10-dl-c-catalog
+    entityId: dl-c-catalog
+  n-11-dl-r-catalog:
+    x: 342
+    y: 89.5
+    width: 204
+    height: 74
+    id: n-11-dl-r-catalog
+    entityId: dl-r-catalog
+  n-12-dl-c-model:
+    x: 28
+    y: 461.5
+    width: 204
+    height: 74
+    id: n-12-dl-c-model
+    entityId: dl-c-model
+  n-13-dl-r-model:
+    x: 342
+    y: 461.5
+    width: 204
+    height: 74
+    id: n-13-dl-r-model
+    entityId: dl-r-model
+edges:
+  e-dl-p-catalog-to-dl-schemas:
+    routingPoints:
+      - x: 1037
+        y: 108.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-catalog-to-dl-schemas
+    relationshipId: dl-p-catalog-to-dl-schemas
+    sourceOccurrenceId: n-1-dl-p-catalog
+    targetOccurrenceId: n-2-dl-schemas
+  e-dl-p-catalog-to-dl-catalog:
+    routingPoints:
+      - x: 1037
+        y: 144.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-catalog-to-dl-catalog
+    relationshipId: dl-p-catalog-to-dl-catalog
+    sourceOccurrenceId: n-1-dl-p-catalog
+    targetOccurrenceId: n-3-dl-catalog
+  e-dl-p-source-types-to-dl-catalog:
+    routingPoints:
+      - x: 1037
+        y: 356.5
+      - x: 1169
+        y: 321
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-source-types-to-dl-catalog
+    relationshipId: dl-p-source-types-to-dl-catalog
+    sourceOccurrenceId: n-4-dl-p-source-types
+    targetOccurrenceId: n-5-dl-catalog
+  e-dl-p-source-types-to-dl-profile:
+    routingPoints:
+      - x: 1037
+        y: 392.5
+      - x: 1169
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-source-types-to-dl-profile
+    relationshipId: dl-p-source-types-to-dl-profile
+    sourceOccurrenceId: n-4-dl-p-source-types
+    targetOccurrenceId: n-6-dl-profile
+  e-dl-p-flex-to-dl-flex:
+    routingPoints:
+      - x: 1037
+        y: 604.5
+      - x: 1169
+        y: 569
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-flex-to-dl-flex
+    relationshipId: dl-p-flex-to-dl-flex
+    sourceOccurrenceId: n-7-dl-p-flex
+    targetOccurrenceId: n-8-dl-flex
+  e-dl-p-flex-to-dl-cards:
+    routingPoints:
+      - x: 1037
+        y: 640.5
+      - x: 1169
+        y: 676
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-flex-to-dl-cards
+    relationshipId: dl-p-flex-to-dl-cards
+    sourceOccurrenceId: n-7-dl-p-flex
+    targetOccurrenceId: n-9-dl-cards
+  e-dl-c-catalog-to-dl-r-catalog:
+    routing: polyline
+    id: e-dl-c-catalog-to-dl-r-catalog
+    relationshipId: dl-c-catalog-to-dl-r-catalog
+    sourceOccurrenceId: n-10-dl-c-catalog
+    targetOccurrenceId: n-11-dl-r-catalog
+  e-dl-r-catalog-to-dl-p-catalog:
+    routing: polyline
+    id: e-dl-r-catalog-to-dl-p-catalog
+    relationshipId: dl-r-catalog-to-dl-p-catalog
+    sourceOccurrenceId: n-11-dl-r-catalog
+    targetOccurrenceId: n-1-dl-p-catalog
+  e-dl-c-model-to-dl-r-model:
+    routing: polyline
+    id: e-dl-c-model-to-dl-r-model
+    relationshipId: dl-c-model-to-dl-r-model
+    sourceOccurrenceId: n-12-dl-c-model
+    targetOccurrenceId: n-13-dl-r-model
+  e-dl-r-model-to-dl-p-source-types:
+    routingPoints:
+      - x: 578
+        y: 480.5
+      - x: 679
+        y: 374.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-source-types
+    relationshipId: dl-r-model-to-dl-p-source-types
+    sourceOccurrenceId: n-13-dl-r-model
+    targetOccurrenceId: n-4-dl-p-source-types
+  e-dl-r-model-to-dl-p-flex:
+    routingPoints:
+      - x: 578
+        y: 516.5
+      - x: 679
+        y: 622.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-flex
+    relationshipId: dl-r-model-to-dl-p-flex
+    sourceOccurrenceId: n-13-dl-r-model
+    targetOccurrenceId: n-7-dl-p-flex

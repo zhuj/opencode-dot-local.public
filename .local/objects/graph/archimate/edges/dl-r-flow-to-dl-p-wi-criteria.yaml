@@ -1,0 +1,8 @@
+id: dl-r-flow-to-dl-p-wi-criteria
+type: archimate4:assignment
+sourceId: dl-r-flow
+targetId: dl-p-wi-criteria
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/verification.ts#withAcceptanceItems

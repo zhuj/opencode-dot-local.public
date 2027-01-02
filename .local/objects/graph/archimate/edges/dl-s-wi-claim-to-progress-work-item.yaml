@@ -1,0 +1,10 @@
+id: dl-s-wi-claim-to-progress-work-item
+type: archimate4:access
+sourceId: dl-s-wi-claim
+targetId: progress-work-item
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/claims.ts#claimWork

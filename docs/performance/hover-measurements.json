@@ -1,0 +1,153 @@
+{
+  "fixture": {
+    "nodes": 469,
+    "edges": 1253
+  },
+  "method": {
+    "viewport": {
+      "width": 1600,
+      "height": 1100
+    },
+    "browser": "Same Chromium executable; headless with --disable-gpu in both runs.",
+    "position": "The same isolated edge and exact screen point, four CSS pixels from the route centerline. No pointer movement during the measured window.",
+    "boundary": "A separate 2.2-second entry dwell precedes the stationary window. Event/mutation counters and CDP Performance metrics reset immediately before a second 2.2-second wait; reported duration is the actual in-page elapsed interval. Entry events are excluded.",
+    "instrumentation": "DOM event and edge-class observers read computed hit width to establish the CSS feedback loop. Main-thread TaskDuration includes this diagnostic instrumentation.",
+    "unchangedCode": "Server CLI and all JavaScript assets are identical; only the stylesheet differs."
+  },
+  "baseline": {
+    "elapsedMs": 2216,
+    "events": {
+      "pointerout": 81,
+      "pointerover": 81,
+      "mouseout": 81,
+      "mouseover": 81
+    },
+    "enterLeaveEventCount": 324,
+    "edgeClassChanges": 81,
+    "childListMutations": 0,
+    "mainThreadTaskMs": 1915.64,
+    "sameHitPathRetained": true,
+    "finalHitWidth": "1.5px",
+    "finalHovered": true,
+    "realLeaveClearedHover": true,
+    "sourceUnchanged": true,
+    "errors": 0,
+    "stylesheetSha256": "d2d78c260643f5bbdd183937ccb08458a9016b4a8fd3a334d97cd60538d65f95"
+  },
+  "candidate": {
+    "elapsedMs": 2204.8,
+    "events": {},
+    "enterLeaveEventCount": 0,
+    "edgeClassChanges": 0,
+    "childListMutations": 0,
+    "mainThreadTaskMs": 7.898,
+    "sameHitPathRetained": true,
+    "finalHitWidth": "14px",
+    "finalHovered": true,
+    "realLeaveClearedHover": true,
+    "sourceUnchanged": true,
+    "errors": 0,
+    "stylesheetSha256": "0cd59afb572a800b9270f5b6f96596b300880311c2f26d505a9030db817388f5"
+  },
+  "syntheticRegression": {
+    "passedChecks": 10,
+    "writes": 0,
+    "errors": [],
+    "checks": [
+      {
+        "name": "stationary unselected edge at 100%",
+        "details": {
+          "over": 0,
+          "out": 0,
+          "moves": 0,
+          "classChanges": 0,
+          "missingHoverFrames": 0,
+          "frames": 43
+        }
+      },
+      {
+        "name": "stationary unselected edge at 50%",
+        "details": {
+          "over": 0,
+          "out": 0,
+          "moves": 0,
+          "classChanges": 0,
+          "missingHoverFrames": 0,
+          "frames": 43
+        }
+      },
+      {
+        "name": "same-edge caption transition preserves hover frames",
+        "details": {
+          "over": 1,
+          "out": 1,
+          "moves": 1,
+          "classChanges": 0,
+          "missingHoverFrames": 0,
+          "frames": 8
+        }
+      },
+      {
+        "name": "stable hover over caption",
+        "details": {
+          "over": 0,
+          "out": 0,
+          "moves": 0,
+          "classChanges": 0,
+          "missingHoverFrames": 0,
+          "frames": 43
+        }
+      },
+      {
+        "name": "same-edge marker transition preserves hover frames",
+        "details": {
+          "over": 1,
+          "out": 1,
+          "moves": 1,
+          "classChanges": 0,
+          "missingHoverFrames": 0,
+          "frames": 8
+        }
+      },
+      {
+        "name": "stable hover over marker",
+        "details": {
+          "over": 0,
+          "out": 0,
+          "moves": 0,
+          "classChanges": 0,
+          "missingHoverFrames": 0,
+          "frames": 43
+        }
+      },
+      {
+        "name": "selected hover survives full selection render with endpoint handles",
+        "details": {
+          "over": 0,
+          "out": 0,
+          "moves": 0,
+          "classChanges": 0,
+          "missingHoverFrames": 0,
+          "frames": 43
+        }
+      },
+      {
+        "name": "real leave clears hover while selected hit area stays stable"
+      },
+      {
+        "name": "hover remains stable after viewport culling/re-entry",
+        "details": {
+          "over": 0,
+          "out": 0,
+          "moves": 0,
+          "classChanges": 0,
+          "missingHoverFrames": 0,
+          "frames": 43
+        }
+      },
+      {
+        "name": "navigation and hover leave source unchanged and produce no errors or writes"
+      }
+    ]
+  }
+}

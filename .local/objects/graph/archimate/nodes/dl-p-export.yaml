@@ -1,0 +1,8 @@
+id: dl-p-export
+type: archimate4:process
+label: Export a saved view
+properties: {}
+metadata:
+  source: src/diagrams/mcp-svg.ts#registerSvgTools
+  description: Render a confirmed snapshot with its membership and saved geometry. No change is applied.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

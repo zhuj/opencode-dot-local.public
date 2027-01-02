@@ -1,0 +1,13 @@
+id: dl-wi-lease
+type: archimate4:dataObject
+label: Claim and fence
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/schemas.ts#WorkItemSchema
+  description: Optional lease with owner, expiry and token. The monotonic claimFence on the work item
+    survives release.
+  embeddedIn: work_item
+  fields:
+    - claim
+    - claimFence

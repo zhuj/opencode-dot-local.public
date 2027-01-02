@@ -1,0 +1,161 @@
+id: dl-memory
+name: "05 | Memory: structured knowledge and handoff"
+viewTypeId: archimate4:application
+parentViewId: dl-architecture
+nodes:
+  n-1-dl-p-memory:
+    x: 755
+    y: 36
+    width: 250
+    height: 74
+    id: n-1-dl-p-memory
+    entityId: dl-p-memory
+  n-2-dl-memory:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-dl-memory
+    entityId: dl-memory
+  n-3-dl-p-recall:
+    x: 755
+    y: 177
+    width: 250
+    height: 74
+    id: n-3-dl-p-recall
+    entityId: dl-p-recall
+  n-4-dl-memory:
+    x: 1245
+    y: 177
+    width: 267
+    height: 74
+    id: n-4-dl-memory
+    entityId: dl-memory
+  n-5-dl-p-handoff:
+    x: 755
+    y: 371.5
+    width: 250
+    height: 74
+    id: n-5-dl-p-handoff
+    entityId: dl-p-handoff
+  n-6-progress-work-item:
+    x: 1245
+    y: 318
+    width: 267
+    height: 74
+    id: n-6-progress-work-item
+    entityId: progress-work-item
+  n-7-dl-memory:
+    x: 1245
+    y: 425
+    width: 267
+    height: 74
+    id: n-7-dl-memory
+    entityId: dl-memory
+  n-8-dl-c-memory:
+    x: 28
+    y: 106.5
+    width: 204
+    height: 74
+    id: n-8-dl-c-memory
+    entityId: dl-c-memory
+  n-9-dl-r-memory:
+    x: 342
+    y: 106.5
+    width: 204
+    height: 74
+    id: n-9-dl-r-memory
+    entityId: dl-r-memory
+  n-10-dl-c-session:
+    x: 28
+    y: 371.5
+    width: 204
+    height: 74
+    id: n-10-dl-c-session
+    entityId: dl-c-session
+  n-11-dl-r-session:
+    x: 342
+    y: 371.5
+    width: 204
+    height: 74
+    id: n-11-dl-r-session
+    entityId: dl-r-session
+edges:
+  e-dl-p-memory-to-dl-memory:
+    routing: polyline
+    id: e-dl-p-memory-to-dl-memory
+    relationshipId: dl-p-memory-to-dl-memory
+    sourceOccurrenceId: n-1-dl-p-memory
+    targetOccurrenceId: n-2-dl-memory
+  e-dl-p-recall-to-dl-memory:
+    routing: polyline
+    id: e-dl-p-recall-to-dl-memory
+    relationshipId: dl-p-recall-to-dl-memory
+    sourceOccurrenceId: n-3-dl-p-recall
+    targetOccurrenceId: n-4-dl-memory
+  e-dl-p-handoff-to-progress-work-item:
+    routingPoints:
+      - x: 1037
+        y: 390.5
+      - x: 1169
+        y: 355
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-handoff-to-progress-work-item
+    relationshipId: dl-p-handoff-to-progress-work-item
+    sourceOccurrenceId: n-5-dl-p-handoff
+    targetOccurrenceId: n-6-progress-work-item
+  e-dl-p-handoff-to-dl-memory:
+    routingPoints:
+      - x: 1037
+        y: 426.5
+      - x: 1169
+        y: 462
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-handoff-to-dl-memory
+    relationshipId: dl-p-handoff-to-dl-memory
+    sourceOccurrenceId: n-5-dl-p-handoff
+    targetOccurrenceId: n-7-dl-memory
+  e-dl-c-memory-to-dl-r-memory:
+    routing: polyline
+    id: e-dl-c-memory-to-dl-r-memory
+    relationshipId: dl-c-memory-to-dl-r-memory
+    sourceOccurrenceId: n-8-dl-c-memory
+    targetOccurrenceId: n-9-dl-r-memory
+  e-dl-r-memory-to-dl-p-memory:
+    routingPoints:
+      - x: 578
+        y: 125.5
+      - x: 679
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-memory-to-dl-p-memory
+    relationshipId: dl-r-memory-to-dl-p-memory
+    sourceOccurrenceId: n-9-dl-r-memory
+    targetOccurrenceId: n-1-dl-p-memory
+  e-dl-r-memory-to-dl-p-recall:
+    routingPoints:
+      - x: 578
+        y: 161.5
+      - x: 679
+        y: 214
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-memory-to-dl-p-recall
+    relationshipId: dl-r-memory-to-dl-p-recall
+    sourceOccurrenceId: n-9-dl-r-memory
+    targetOccurrenceId: n-3-dl-p-recall
+  e-dl-c-session-to-dl-r-session:
+    routing: polyline
+    id: e-dl-c-session-to-dl-r-session
+    relationshipId: dl-c-session-to-dl-r-session
+    sourceOccurrenceId: n-10-dl-c-session
+    targetOccurrenceId: n-11-dl-r-session
+  e-dl-r-session-to-dl-p-handoff:
+    routing: polyline
+    id: e-dl-r-session-to-dl-p-handoff
+    relationshipId: dl-r-session-to-dl-p-handoff
+    sourceOccurrenceId: n-11-dl-r-session
+    targetOccurrenceId: n-5-dl-p-handoff

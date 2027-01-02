@@ -1,0 +1,10 @@
+id: dl-p-scope
+type: archimate4:process
+label: Model delivery scope
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceSchema
+  description: Represent SAFe concepts or decompose a project into deliverables and work packages. Not
+    a native planning mutation.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Authoring use inferred from the mounted type definitions, not an observed execution.

@@ -1,0 +1,15 @@
+id: dl-prr
+type: archimate4:dataObject
+label: Requirement (PRR)
+properties: {}
+metadata:
+  description: Project-owned requirements records with scope, agreement provenance, and downstream
+    traceability. Acceptance is distinct from delivery or verification.
+  source: src/subsystems/structree/registry.ts#PRRSchema
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: prr
+  schema: PRRSchema
+  directory: prrs
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, requirements, relations
+  relationSlots: project, partOf, dependsOn, supersedes, commitment

@@ -1,0 +1,12 @@
+id: dl-est-s-edit
+type: archimate4:service
+label: Edit a sizing node
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationUpdateNodeOperations
+  description: Merge scalar properties or change a label on an existing node. Optional branch side
+    belongs to the selected view only.
+  tool: diagram_estimation_update_node
+  entryPoint: src/diagrams/mcp-estimation.ts#registerEstimationTools
+  effect: Guarded model mutation with revision and checksum.

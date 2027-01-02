@@ -1,0 +1,5 @@
+id: progress-work-item-to-checkpoints
+type: archimate4:composition
+sourceId: progress-work-item
+targetId: progress-checkpoints
+properties: {}

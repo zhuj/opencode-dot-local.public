@@ -1,0 +1,8 @@
+id: dl-c-flow-to-dl-r-flow
+type: archimate4:assignment
+sourceId: dl-c-flow
+targetId: dl-r-flow
+properties: {}
+metadata:
+  source: src/subsystems/index.ts#workflowsSubsystem
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

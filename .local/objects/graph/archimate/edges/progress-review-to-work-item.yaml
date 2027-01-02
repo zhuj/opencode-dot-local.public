@@ -1,0 +1,6 @@
+id: progress-review-to-work-item
+type: archimate4:access
+sourceId: progress-review
+targetId: progress-work-item
+properties:
+  accessMode: read

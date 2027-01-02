@@ -1,0 +1,242 @@
+id: dl-discovery
+name: 03.1 | Discovery, promotion and change control
+viewTypeId: archimate4:application
+parentViewId: dl-flow
+nodes:
+  n-1-dl-p-capture:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-capture
+    entityId: dl-p-capture
+  n-2-progress-work-item:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-progress-work-item
+    entityId: progress-work-item
+  n-3-dl-entries:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-dl-entries
+    entityId: dl-entries
+  n-4-dl-p-promote:
+    x: 755
+    y: 498
+    width: 250
+    height: 74
+    id: n-4-dl-p-promote
+    entityId: dl-p-promote
+  n-5-dl-promotions:
+    x: 1245
+    y: 284
+    width: 267
+    height: 74
+    id: n-5-dl-promotions
+    entityId: dl-promotions
+  n-6-dl-memory:
+    x: 1245
+    y: 391
+    width: 267
+    height: 74
+    id: n-6-dl-memory
+    entityId: dl-memory
+  n-7-dl-prr:
+    x: 1245
+    y: 498
+    width: 267
+    height: 74
+    id: n-7-dl-prr
+    entityId: dl-prr
+  n-8-dl-adr:
+    x: 1245
+    y: 605
+    width: 267
+    height: 74
+    id: n-8-dl-adr
+    entityId: dl-adr
+  n-9-dl-scenario_acceptance_criteria:
+    x: 1245
+    y: 712
+    width: 267
+    height: 74
+    id: n-9-dl-scenario_acceptance_criteria
+    entityId: dl-scenario_acceptance_criteria
+  n-10-dl-p-change:
+    x: 755
+    y: 906.5
+    width: 250
+    height: 74
+    id: n-10-dl-p-change
+    entityId: dl-p-change
+  n-11-dl-changes:
+    x: 1245
+    y: 853
+    width: 267
+    height: 74
+    id: n-11-dl-changes
+    entityId: dl-changes
+  n-12-progress-work-item:
+    x: 1245
+    y: 960
+    width: 267
+    height: 74
+    id: n-12-progress-work-item
+    entityId: progress-work-item
+  n-13-dl-c-flow:
+    x: 28
+    y: 498
+    width: 204
+    height: 74
+    id: n-13-dl-c-flow
+    entityId: dl-c-flow
+  n-14-dl-r-flow:
+    x: 342
+    y: 498
+    width: 204
+    height: 74
+    id: n-14-dl-r-flow
+    entityId: dl-r-flow
+edges:
+  e-dl-p-capture-to-progress-work-item:
+    routingPoints:
+      - x: 1037
+        y: 108.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-capture-to-progress-work-item
+    relationshipId: dl-p-capture-to-progress-work-item
+    sourceOccurrenceId: n-1-dl-p-capture
+    targetOccurrenceId: n-2-progress-work-item
+  e-dl-p-capture-to-dl-entries:
+    routingPoints:
+      - x: 1037
+        y: 144.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-capture-to-dl-entries
+    relationshipId: dl-p-capture-to-dl-entries
+    sourceOccurrenceId: n-1-dl-p-capture
+    targetOccurrenceId: n-3-dl-entries
+  e-dl-p-promote-to-dl-promotions:
+    routingPoints:
+      - x: 1037
+        y: 506.2
+      - x: 1169
+        y: 321
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-promote-to-dl-promotions
+    relationshipId: dl-p-promote-to-dl-promotions
+    sourceOccurrenceId: n-4-dl-p-promote
+    targetOccurrenceId: n-5-dl-promotions
+  e-dl-p-promote-to-dl-memory:
+    routingPoints:
+      - x: 1037
+        y: 520.6
+      - x: 1169
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-promote-to-dl-memory
+    relationshipId: dl-p-promote-to-dl-memory
+    sourceOccurrenceId: n-4-dl-p-promote
+    targetOccurrenceId: n-6-dl-memory
+  e-dl-p-promote-to-dl-prr:
+    routing: polyline
+    id: e-dl-p-promote-to-dl-prr
+    relationshipId: dl-p-promote-to-dl-prr
+    sourceOccurrenceId: n-4-dl-p-promote
+    targetOccurrenceId: n-7-dl-prr
+  e-dl-p-promote-to-dl-adr:
+    routingPoints:
+      - x: 1037
+        y: 549.4
+      - x: 1169
+        y: 642
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-promote-to-dl-adr
+    relationshipId: dl-p-promote-to-dl-adr
+    sourceOccurrenceId: n-4-dl-p-promote
+    targetOccurrenceId: n-8-dl-adr
+  e-dl-p-promote-to-dl-scenario_acceptance_criteria:
+    routingPoints:
+      - x: 1037
+        y: 563.8
+      - x: 1169
+        y: 749
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-promote-to-dl-scenario_acceptance_criteria
+    relationshipId: dl-p-promote-to-dl-scenario_acceptance_criteria
+    sourceOccurrenceId: n-4-dl-p-promote
+    targetOccurrenceId: n-9-dl-scenario_acceptance_criteria
+  e-dl-p-change-to-dl-changes:
+    routingPoints:
+      - x: 1037
+        y: 925.5
+      - x: 1169
+        y: 890
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-change-to-dl-changes
+    relationshipId: dl-p-change-to-dl-changes
+    sourceOccurrenceId: n-10-dl-p-change
+    targetOccurrenceId: n-11-dl-changes
+  e-dl-p-change-to-progress-work-item:
+    routingPoints:
+      - x: 1037
+        y: 961.5
+      - x: 1169
+        y: 997
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-change-to-progress-work-item
+    relationshipId: dl-p-change-to-progress-work-item
+    sourceOccurrenceId: n-10-dl-p-change
+    targetOccurrenceId: n-12-progress-work-item
+  e-dl-c-flow-to-dl-r-flow:
+    routing: polyline
+    id: e-dl-c-flow-to-dl-r-flow
+    relationshipId: dl-c-flow-to-dl-r-flow
+    sourceOccurrenceId: n-13-dl-c-flow
+    targetOccurrenceId: n-14-dl-r-flow
+  e-dl-r-flow-to-dl-p-capture:
+    routingPoints:
+      - x: 578
+        y: 511
+      - x: 679
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-flow-to-dl-p-capture
+    relationshipId: dl-r-flow-to-dl-p-capture
+    sourceOccurrenceId: n-14-dl-r-flow
+    targetOccurrenceId: n-1-dl-p-capture
+  e-dl-r-flow-to-dl-p-promote:
+    routing: polyline
+    id: e-dl-r-flow-to-dl-p-promote
+    relationshipId: dl-r-flow-to-dl-p-promote
+    sourceOccurrenceId: n-14-dl-r-flow
+    targetOccurrenceId: n-4-dl-p-promote
+  e-dl-r-flow-to-dl-p-change:
+    routingPoints:
+      - x: 578
+        y: 559
+      - x: 679
+        y: 943.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-flow-to-dl-p-change
+    relationshipId: dl-r-flow-to-dl-p-change
+    sourceOccurrenceId: n-14-dl-r-flow
+    targetOccurrenceId: n-10-dl-p-change

@@ -1,0 +1,14 @@
+id: dl-contract
+type: archimate4:dataObject
+label: contract
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#ContractSchema
+  description: Contracts and their architecture decision commitments.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: contract
+  schema: ContractSchema
+  directory: contracts
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: partOf, dependsOn, commitsTo

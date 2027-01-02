@@ -1,0 +1,8 @@
+id: dl-p-change
+type: archimate4:process
+label: Propose a change
+properties: {}
+metadata:
+  source: src/subsystems/workflows/changes.ts#proposeChange
+  description: Compute impact and store a proposal for separate review. Proposal is not application.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

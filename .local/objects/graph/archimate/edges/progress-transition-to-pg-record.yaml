@@ -1,0 +1,6 @@
+id: progress-transition-to-pg-record
+type: archimate4:access
+sourceId: progress-transition
+targetId: progress-pg-record
+properties:
+  accessMode: readWrite

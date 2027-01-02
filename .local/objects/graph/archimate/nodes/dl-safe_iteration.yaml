@@ -1,0 +1,14 @@
+id: dl-safe_iteration
+type: archimate4:dataObject
+label: safe_iteration
+properties: {}
+metadata:
+  source: src/subsystems/safe/registry.ts#SafeIterationSchema
+  description: Dated iteration within a planning interval.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_iteration
+  schema: SafeIterationSchema
+  directory: safe-iterations
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, startsOn, endsOn, relations
+  relationSlots: pi

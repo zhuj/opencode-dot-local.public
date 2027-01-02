@@ -1,0 +1,18 @@
+id: dl-planning_sync_point
+type: archimate4:dataObject
+label: planning_sync_point
+properties: {}
+metadata:
+  source: src/subsystems/progress/registry.ts#PlanningSyncPointSchema
+  description: A synchronization point whose readiness policy (all, any or quorum) is evaluated over
+    its native readiness inputs and diagram requires inputs.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: planning_sync_point
+  schema: PlanningSyncPointSchema
+  directory: planning-sync-points
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, intentRefs, acceptanceItems,
+    verificationObservations, outcomeKey, discoveryEntries, promotions, publications,
+    changeProposals, outcome, acceptance, status, owner, nextAction, blockers, verification,
+    checkpoints, date, policy, quorum, relations, readinessInputs
+  relationSlots: dependencies

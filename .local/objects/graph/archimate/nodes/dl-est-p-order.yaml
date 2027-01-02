@@ -1,0 +1,9 @@
+id: dl-est-p-order
+type: archimate4:process
+label: Validate a sibling list
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationReorderOperations
+  description: List every child exactly once and rewrite only changed order values. Sorting does not
+    edit point values.

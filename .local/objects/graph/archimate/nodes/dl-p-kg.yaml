@@ -1,0 +1,9 @@
+id: dl-p-kg
+type: archimate4:process
+label: Annotate source records
+properties: {}
+metadata:
+  description: Attach observations and typed links to eligible records through guarded source edits,
+    not a new graph database.
+  source: src/subsystems/knowledge-graph/service.ts#addObservations
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

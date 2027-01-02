@@ -1,0 +1,10 @@
+id: dl-s-wi-release
+type: archimate4:service
+label: Release a work lease
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/claims.ts#releaseClaim
+  description: Match the token and remove the current claim while retaining the fence. Release is not
+    completion.
+  tool: progress_claim_release

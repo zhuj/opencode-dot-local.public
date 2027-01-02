@@ -1,0 +1,14 @@
+id: dl-wi-ref-part-verification-state
+type: archimate4:composition
+sourceId: progress-work-item
+targetId: dl-wi-verification-state
+label: verification
+properties: {}
+metadata:
+  source: src/subsystems/progress/schemas.ts#WorkItemSchema
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: "Fields held by the work item, not a separate source record: verification."
+  fields:
+    - verification
+  requiredFields:
+    - verification

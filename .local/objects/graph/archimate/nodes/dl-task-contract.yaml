@@ -1,0 +1,11 @@
+id: dl-task-contract
+type: archimate4:dataObject
+label: work_item.task
+properties: {}
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/queue/contracts.ts#TaskContractSchema
+  description: Optional contract embedded in a work item. Includes the queue ID, kind, schedule,
+    stages and completion prerequisites. Not a second task store.
+  embeddedIn: work_item
+  schema: TaskContractSchema

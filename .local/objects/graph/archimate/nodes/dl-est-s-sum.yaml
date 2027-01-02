@@ -1,0 +1,12 @@
+id: dl-est-s-sum
+type: archimate4:service
+label: Calculate story points
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#calculateEstimationTree
+  description: Traverse the hierarchy bottom-up. Use (O + 4M + P) / 6 in SP. Cross-links and hidden
+    branches do not change contributions. No conversion to hours.
+  tool: diagram_estimation_calculate
+  entryPoint: src/diagrams/mcp-estimation.ts#registerEstimationTools
+  effect: Read only. Output data is a response, not a persistent write.

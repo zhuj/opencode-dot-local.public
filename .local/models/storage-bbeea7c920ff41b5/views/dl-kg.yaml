@@ -1,0 +1,249 @@
+id: dl-kg
+name: 06 | Knowledge Graph and semantic statements
+viewTypeId: archimate4:application
+parentViewId: dl-architecture
+nodes:
+  n-1-dl-p-kg:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-kg
+    entityId: dl-p-kg
+  n-2-dl-annotations:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-dl-annotations
+    entityId: dl-annotations
+  n-3-dl-documents:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-dl-documents
+    entityId: dl-documents
+  n-4-dl-p-browse:
+    x: 755
+    y: 337.5
+    width: 250
+    height: 74
+    id: n-4-dl-p-browse
+    entityId: dl-p-browse
+  n-5-dl-annotations:
+    x: 1245
+    y: 284
+    width: 267
+    height: 74
+    id: n-5-dl-annotations
+    entityId: dl-annotations
+  n-6-dl-documents:
+    x: 1245
+    y: 391
+    width: 267
+    height: 74
+    id: n-6-dl-documents
+    entityId: dl-documents
+  n-7-dl-p-statements:
+    x: 755
+    y: 692.5
+    width: 250
+    height: 74
+    id: n-7-dl-p-statements
+    entityId: dl-p-statements
+  n-8-dl-native-graph:
+    x: 1245
+    y: 532
+    width: 267
+    height: 74
+    id: n-8-dl-native-graph
+    entityId: dl-native-graph
+  n-9-dl-annotations:
+    x: 1245
+    y: 639
+    width: 267
+    height: 74
+    id: n-9-dl-annotations
+    entityId: dl-annotations
+  n-10-dl-assertions:
+    x: 1245
+    y: 746
+    width: 267
+    height: 74
+    id: n-10-dl-assertions
+    entityId: dl-assertions
+  n-11-dl-model-graph:
+    x: 1245
+    y: 853
+    width: 267
+    height: 74
+    id: n-11-dl-model-graph
+    entityId: dl-model-graph
+  n-12-dl-c-kg:
+    x: 28
+    y: 213.5
+    width: 204
+    height: 74
+    id: n-12-dl-c-kg
+    entityId: dl-c-kg
+  n-13-dl-r-kg:
+    x: 342
+    y: 213.5
+    width: 204
+    height: 74
+    id: n-13-dl-r-kg
+    entityId: dl-r-kg
+  n-14-dl-c-semantic:
+    x: 28
+    y: 692.5
+    width: 204
+    height: 74
+    id: n-14-dl-c-semantic
+    entityId: dl-c-semantic
+  n-15-dl-r-semantic:
+    x: 342
+    y: 692.5
+    width: 204
+    height: 74
+    id: n-15-dl-r-semantic
+    entityId: dl-r-semantic
+edges:
+  e-dl-p-kg-to-dl-annotations:
+    routingPoints:
+      - x: 1037
+        y: 108.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-kg-to-dl-annotations
+    relationshipId: dl-p-kg-to-dl-annotations
+    sourceOccurrenceId: n-1-dl-p-kg
+    targetOccurrenceId: n-2-dl-annotations
+  e-dl-p-kg-to-dl-documents:
+    routingPoints:
+      - x: 1037
+        y: 144.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-kg-to-dl-documents
+    relationshipId: dl-p-kg-to-dl-documents
+    sourceOccurrenceId: n-1-dl-p-kg
+    targetOccurrenceId: n-3-dl-documents
+  e-dl-p-browse-to-dl-annotations:
+    routingPoints:
+      - x: 1037
+        y: 356.5
+      - x: 1169
+        y: 321
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-browse-to-dl-annotations
+    relationshipId: dl-p-browse-to-dl-annotations
+    sourceOccurrenceId: n-4-dl-p-browse
+    targetOccurrenceId: n-5-dl-annotations
+  e-dl-p-browse-to-dl-documents:
+    routingPoints:
+      - x: 1037
+        y: 392.5
+      - x: 1169
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-browse-to-dl-documents
+    relationshipId: dl-p-browse-to-dl-documents
+    sourceOccurrenceId: n-4-dl-p-browse
+    targetOccurrenceId: n-6-dl-documents
+  e-dl-p-statements-to-dl-native-graph:
+    routingPoints:
+      - x: 1037
+        y: 702.5
+      - x: 1169
+        y: 569
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-statements-to-dl-native-graph
+    relationshipId: dl-p-statements-to-dl-native-graph
+    sourceOccurrenceId: n-7-dl-p-statements
+    targetOccurrenceId: n-8-dl-native-graph
+  e-dl-p-statements-to-dl-annotations:
+    routingPoints:
+      - x: 1037
+        y: 720.5
+      - x: 1169
+        y: 676
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-statements-to-dl-annotations
+    relationshipId: dl-p-statements-to-dl-annotations
+    sourceOccurrenceId: n-7-dl-p-statements
+    targetOccurrenceId: n-9-dl-annotations
+  e-dl-p-statements-to-dl-assertions:
+    routingPoints:
+      - x: 1037
+        y: 738.5
+      - x: 1169
+        y: 783
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-statements-to-dl-assertions
+    relationshipId: dl-p-statements-to-dl-assertions
+    sourceOccurrenceId: n-7-dl-p-statements
+    targetOccurrenceId: n-10-dl-assertions
+  e-dl-p-statements-to-dl-model-graph:
+    routingPoints:
+      - x: 1037
+        y: 756.5
+      - x: 1169
+        y: 890
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-statements-to-dl-model-graph
+    relationshipId: dl-p-statements-to-dl-model-graph
+    sourceOccurrenceId: n-7-dl-p-statements
+    targetOccurrenceId: n-11-dl-model-graph
+  e-dl-c-kg-to-dl-r-kg:
+    routing: polyline
+    id: e-dl-c-kg-to-dl-r-kg
+    relationshipId: dl-c-kg-to-dl-r-kg
+    sourceOccurrenceId: n-12-dl-c-kg
+    targetOccurrenceId: n-13-dl-r-kg
+  e-dl-r-kg-to-dl-p-kg:
+    routingPoints:
+      - x: 578
+        y: 232.5
+      - x: 679
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-kg-to-dl-p-kg
+    relationshipId: dl-r-kg-to-dl-p-kg
+    sourceOccurrenceId: n-13-dl-r-kg
+    targetOccurrenceId: n-1-dl-p-kg
+  e-dl-r-kg-to-dl-p-browse:
+    routingPoints:
+      - x: 578
+        y: 268.5
+      - x: 679
+        y: 374.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-kg-to-dl-p-browse
+    relationshipId: dl-r-kg-to-dl-p-browse
+    sourceOccurrenceId: n-13-dl-r-kg
+    targetOccurrenceId: n-4-dl-p-browse
+  e-dl-c-semantic-to-dl-r-semantic:
+    routing: polyline
+    id: e-dl-c-semantic-to-dl-r-semantic
+    relationshipId: dl-c-semantic-to-dl-r-semantic
+    sourceOccurrenceId: n-14-dl-c-semantic
+    targetOccurrenceId: n-15-dl-r-semantic
+  e-dl-r-semantic-to-dl-p-statements:
+    routing: polyline
+    id: e-dl-r-semantic-to-dl-p-statements
+    relationshipId: dl-r-semantic-to-dl-p-statements
+    sourceOccurrenceId: n-15-dl-r-semantic
+    targetOccurrenceId: n-7-dl-p-statements

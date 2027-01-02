@@ -1,0 +1,9 @@
+id: progress-diagnose
+type: archimate4:service
+label: Check file routing
+properties: {}
+metadata:
+  description: Diagnose missing or inconsistent index rows and invalid progress records. This view
+    shows the read-only diagnostic path, not repairs.
+  source: src/subsystems/progress/files/lifecycle.ts#progressDoctor
+  tool: progress_files_doctor

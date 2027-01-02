@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="730" viewBox="0 0 1180 730" role="img" aria-labelledby="title desc">
+<title id="title">Process / data / component columns</title><desc id="desc">Horizontal position shows three presentation categories, not time or message flow. Process progression runs down the left column; component Assignment points back toward behavior. The same nine semantic element IDs and ten relationship IDs are reused. Separate occurrence IDs and routes belong only to this view.</desc>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#172d45}.title{font-size:25px;font-weight:700}.subtitle{font-size:13px;fill:#4d6278}.body{font-size:14px}.type{font-size:10px;fill:#526b82}.name{font-size:16px;font-weight:600}.id{font-size:10px;fill:#64778a}.band{font-size:12px;font-weight:700;letter-spacing:1px}.edge-label{font-size:11px;fill:#235b85;paint-order:stroke;stroke:white;stroke-width:5;stroke-linejoin:round}.note{font-size:12px;fill:#53677b}</style>
+<defs><marker id="trigger" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#235b85"/></marker><marker id="assign" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7b54a2"/></marker><marker id="source-dot" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><circle cx="3" cy="3" r="2.3" fill="#7b54a2"/></marker><marker id="open-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#4d6573"/></marker><marker id="open-start" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8 0L1 4L8 8" fill="none" stroke="#4d6573"/></marker></defs>
+<rect width="1180" height="730" fill="#ffffff"/>
+<text x="36" y="36" class="title" >Process / data / component columns</text>
+<text x="36" y="60" class="subtitle" >Original layout study | 3.2 types in explanatory boxes | one model, two custom views</text>
+<rect x="140" y="104" width="220" height="456" rx="8" fill="#f2f6fa"/>
+<text x="160" y="590" class="band" >APPLICATION PROCESSES</text>
+<rect x="480" y="104" width="220" height="456" rx="8" fill="#f2f6fa"/>
+<text x="500" y="590" class="band" >DATA OBJECTS</text>
+<rect x="820" y="104" width="220" height="456" rx="8" fill="#f2f6fa"/>
+<text x="840" y="590" class="band" >APPLICATION COMPONENTS</text>
+<path id="columns-r-registered" d="M160,164 L100,164 L100,332 L160,332" fill="none" stroke="#235b85" stroke-width="2" marker-end="url(#trigger)"/>
+<path id="columns-r-assessed" d="M160,344 L100,344 L100,512 L160,512" fill="none" stroke="#235b85" stroke-width="2" marker-end="url(#trigger)"/>
+<path id="columns-a-register" d="M840,152 L780,152 L780,92 L210,92 L210,120" fill="none" stroke="#7b54a2" stroke-width="1.7" marker-start="url(#source-dot)" marker-end="url(#assign)"/>
+<path id="columns-a-assess" d="M840,332 L780,332 L780,272 L210,272 L210,300" fill="none" stroke="#7b54a2" stroke-width="1.7" marker-start="url(#source-dot)" marker-end="url(#assign)"/>
+<path id="columns-a-pay" d="M840,512 L780,512 L780,452 L210,452 L210,480" fill="none" stroke="#7b54a2" stroke-width="1.7" marker-start="url(#source-dot)" marker-end="url(#assign)"/>
+<path id="columns-x-order-write" d="M340,142 L500,142" fill="none" stroke="#4d6573" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#open-end)"/>
+<path id="columns-x-order-read" d="M340,322 L410,322 L410,224 L550,224 L550,184" fill="none" stroke="#4d6573" stroke-width="1.6" stroke-dasharray="6 4" marker-start="url(#open-start)"/>
+<path id="columns-x-risk-write" d="M340,352 L500,352" fill="none" stroke="#4d6573" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#open-end)"/>
+<path id="columns-x-risk-read" d="M340,502 L410,502 L410,404 L550,404 L550,364" fill="none" stroke="#4d6573" stroke-width="1.6" stroke-dasharray="6 4" marker-start="url(#open-start)"/>
+<path id="columns-x-payment-write" d="M340,532 L500,532" fill="none" stroke="#4d6573" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#open-end)"/>
+<rect x="160" y="120" width="180" height="64" rx="5" fill="white" stroke="#36536d" stroke-width="1.4"/>
+<text x="172" y="137" class="type" >ApplicationProcess</text>
+<text x="172" y="161" class="name" >Register order</text>
+<text x="328" y="177" class="id" text-anchor="end">p-register</text>
+<rect x="160" y="300" width="180" height="64" rx="5" fill="white" stroke="#36536d" stroke-width="1.4"/>
+<text x="172" y="317" class="type" >ApplicationProcess</text>
+<text x="172" y="341" class="name" >Assess order</text>
+<text x="328" y="357" class="id" text-anchor="end">p-assess</text>
+<rect x="160" y="480" width="180" height="64" rx="5" fill="white" stroke="#36536d" stroke-width="1.4"/>
+<text x="172" y="497" class="type" >ApplicationProcess</text>
+<text x="172" y="521" class="name" >Prepare payment</text>
+<text x="328" y="537" class="id" text-anchor="end">p-pay</text>
+<rect x="500" y="120" width="180" height="64" rx="5" fill="white" stroke="#36536d" stroke-width="1.4"/>
+<text x="512" y="137" class="type" >DataObject</text>
+<text x="512" y="161" class="name" >Order record</text>
+<text x="668" y="177" class="id" text-anchor="end">d-order</text>
+<rect x="500" y="300" width="180" height="64" rx="5" fill="white" stroke="#36536d" stroke-width="1.4"/>
+<text x="512" y="317" class="type" >DataObject</text>
+<text x="512" y="341" class="name" >Risk decision</text>
+<text x="668" y="357" class="id" text-anchor="end">d-risk</text>
+<rect x="500" y="480" width="180" height="64" rx="5" fill="white" stroke="#36536d" stroke-width="1.4"/>
+<text x="512" y="497" class="type" >DataObject</text>
+<text x="512" y="521" class="name" >Payment request</text>
+<text x="668" y="537" class="id" text-anchor="end">d-payment</text>
+<rect x="840" y="120" width="180" height="64" rx="5" fill="white" stroke="#36536d" stroke-width="1.4"/>
+<text x="852" y="137" class="type" >ApplicationComponent</text>
+<text x="852" y="161" class="name" >Order gateway</text>
+<text x="1008" y="177" class="id" text-anchor="end">c-order</text>
+<rect x="840" y="300" width="180" height="64" rx="5" fill="white" stroke="#36536d" stroke-width="1.4"/>
+<text x="852" y="317" class="type" >ApplicationComponent</text>
+<text x="852" y="341" class="name" >Risk engine</text>
+<text x="1008" y="357" class="id" text-anchor="end">c-risk</text>
+<rect x="840" y="480" width="180" height="64" rx="5" fill="white" stroke="#36536d" stroke-width="1.4"/>
+<text x="852" y="497" class="type" >ApplicationComponent</text>
+<text x="852" y="521" class="name" >Payment adapter</text>
+<text x="1008" y="537" class="id" text-anchor="end">c-payment</text>
+<text x="82" y="248" class="edge-label" transform="rotate(-90 82 248)" text-anchor="middle">order registered</text>
+<text x="82" y="428" class="edge-label" transform="rotate(-90 82 428)" text-anchor="middle">assessment complete</text>
+<line x1="36" y1="612" x2="1144" y2="612" stroke="#d7e1e9"/>
+<path d="M40 638L85 638" stroke="#235b85" stroke-width="2" marker-end="url(#trigger)"/>
+<text x="100" y="643" class="body" >Triggering: progression</text>
+<path d="M365 638L410 638" stroke="#7b54a2" stroke-width="1.7" marker-start="url(#source-dot)" marker-end="url(#assign)"/>
+<text x="425" y="643" class="body" >Assignment: performer to behavior</text>
+<path d="M830 638L875 638" stroke="#4d6573" stroke-dasharray="6 4" stroke-width="1.6" marker-end="url(#open-end)"/>
+<text x="890" y="643" class="body" >Access: read / write</text>
+<text x="36" y="675" class="note" >Read Access points toward the process; Write Access points toward the data. Stored endpoints stay process to data.</text>
+<text x="36" y="697" class="note" >Bands and colors are presentation conventions. Use the XML in an ArchiMate renderer for native notation and inspect its actual routes.</text>
+</svg>

@@ -1,0 +1,9 @@
+id: dl-p-wi-criteria
+type: archimate4:process
+label: Identify or revise criteria
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/verification.ts#withAcceptanceItems
+  description: Convert existing conditions without rewriting their text or order, or revise the
+    identified set. Recompute the text revision for each stable ID.

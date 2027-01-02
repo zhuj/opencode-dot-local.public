@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "observations": {
+    "main": {
+      "baseline": {
+        "width": 4938,
+        "height": 430,
+        "maxLength": 2272.7882988293945,
+        "totalLength": 25114.241733351104
+      },
+      "wrapped": {
+        "width": 718,
+        "height": 1726,
+        "maxLength": 1267.5832209994,
+        "totalLength": 15253.8948361431
+      },
+      "readOnlyPreview": true,
+      "endpointClosure": true,
+      "nodePortClearance": true,
+      "pinnedRootPreserved": true
+    },
+    "typed": {
+      "baseline": {
+        "width": 5839.6,
+        "height": 519.6,
+        "maxLength": 2889.4587551199347,
+        "totalLength": 26277.36020791944
+      },
+      "wrapped": {
+        "width": 718.8,
+        "height": 2390.8,
+        "maxLength": 1810.7144715759484,
+        "totalLength": 22237.972134771044
+      },
+      "readOnlyPreview": true,
+      "endpointClosure": true,
+      "nodePortClearance": true,
+      "pinnedRootPreserved": true
+    },
+    "publicPlanner": {
+      "sameLayeredEngine": true,
+      "readOnly": true,
+      "staleRejected": true
+    }
+  },
+  "errors": [],
+  "cspViolations": []
+}

@@ -1,0 +1,9 @@
+id: dl-p-promote
+type: archimate4:process
+label: Promote reviewed findings
+properties: {}
+metadata:
+  source: src/subsystems/workflows/discovery.ts#applyPromotion
+  description: After validation, apply one of the four supported targets. A proposed PRR, ADR or draft
+    memory does not gain approval.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

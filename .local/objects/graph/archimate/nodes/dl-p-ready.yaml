@@ -1,0 +1,9 @@
+id: dl-p-ready
+type: archimate4:process
+label: Check task readiness
+properties: {}
+metadata:
+  source: src/subsystems/progress/queue/reads.ts#inspectTaskReadiness
+  description: Evaluate the task extension, child work, dependencies and verification against the
+    queue inventory. Task is not a second record type.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

@@ -1,0 +1,25 @@
+id: dl-types-class
+type: archimate4:dataObject
+label: Class (4 nodes, 8 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: Class graph schema family. Counts describe qualified types, not instances. See
+    nodeTypes and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: class
+  version: 0.1.0
+  nodeTypes:
+    - node:class:classifier
+    - node:class:property
+    - node:class:operation
+    - node:class:parameter
+  edgeTypes:
+    - edge:class:owns-property
+    - edge:class:owns-operation
+    - edge:class:has-parameter
+    - edge:class:property-type
+    - edge:class:parameter-type
+    - edge:class:generalizes
+    - edge:class:realizes
+    - edge:class:association

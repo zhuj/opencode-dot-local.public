@@ -1,0 +1,9 @@
+id: dl-p-intent
+type: archimate4:process
+label: Trace requirements
+properties: {}
+metadata:
+  description: Follow authored commitments back to requirements and goals or forward to linked test
+    definitions. Traces do not execute tests.
+  source: src/subsystems/structree/traceability.ts#traceObjects
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

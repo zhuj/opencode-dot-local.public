@@ -1,0 +1,10 @@
+id: dl-p-search-to-dl-index
+type: archimate4:access
+sourceId: dl-p-search
+targetId: dl-index
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/lib/framework.ts#ObjectFramework.search

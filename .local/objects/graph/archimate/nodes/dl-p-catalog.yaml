@@ -1,0 +1,8 @@
+id: dl-p-catalog
+type: archimate4:process
+label: Publish native schemas
+properties: {}
+metadata:
+  source: src/app/source-catalog.ts#createNativeSourceCatalog
+  description: Check registered targets, generate native schemas and expose edge and port identities.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

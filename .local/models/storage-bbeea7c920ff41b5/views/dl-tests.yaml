@@ -1,0 +1,191 @@
+id: dl-tests
+name: 01.2 | Test specifications and coverage
+viewTypeId: archimate4:application
+parentViewId: dl-intent
+nodes:
+  n-1-dl-p-unit:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-unit
+    entityId: dl-p-unit
+  n-2-dl-entity:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-dl-entity
+    entityId: dl-entity
+  n-3-dl-unit_test:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-dl-unit_test
+    entityId: dl-unit_test
+  n-4-dl-p-scen-tests:
+    x: 755
+    y: 337.5
+    width: 250
+    height: 74
+    id: n-4-dl-p-scen-tests
+    entityId: dl-p-scen-tests
+  n-5-dl-interface:
+    x: 1245
+    y: 284
+    width: 267
+    height: 74
+    id: n-5-dl-interface
+    entityId: dl-interface
+  n-6-dl-scenario_test:
+    x: 1245
+    y: 391
+    width: 267
+    height: 74
+    id: n-6-dl-scenario_test
+    entityId: dl-scenario_test
+  n-7-dl-p-accept-tests:
+    x: 755
+    y: 585.5
+    width: 250
+    height: 74
+    id: n-7-dl-p-accept-tests
+    entityId: dl-p-accept-tests
+  n-8-dl-scenario_acceptance_criteria:
+    x: 1245
+    y: 532
+    width: 267
+    height: 74
+    id: n-8-dl-scenario_acceptance_criteria
+    entityId: dl-scenario_acceptance_criteria
+  n-9-dl-acceptance_test:
+    x: 1245
+    y: 639
+    width: 267
+    height: 74
+    id: n-9-dl-acceptance_test
+    entityId: dl-acceptance_test
+  n-10-dl-c-intent:
+    x: 28
+    y: 337.5
+    width: 204
+    height: 74
+    id: n-10-dl-c-intent
+    entityId: dl-c-intent
+  n-11-dl-r-intent:
+    x: 342
+    y: 337.5
+    width: 204
+    height: 74
+    id: n-11-dl-r-intent
+    entityId: dl-r-intent
+edges:
+  e-dl-p-unit-to-dl-entity:
+    routingPoints:
+      - x: 1041
+        y: 108.5
+      - x: 1175
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-unit-to-dl-entity
+    relationshipId: dl-p-unit-to-dl-entity
+    sourceOccurrenceId: n-1-dl-p-unit
+    targetOccurrenceId: n-2-dl-entity
+  e-dl-p-unit-to-dl-unit_test:
+    routingPoints:
+      - x: 1041
+        y: 144.5
+      - x: 1175
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-unit-to-dl-unit_test
+    relationshipId: dl-p-unit-to-dl-unit_test
+    sourceOccurrenceId: n-1-dl-p-unit
+    targetOccurrenceId: n-3-dl-unit_test
+  e-dl-p-scen-tests-to-dl-interface:
+    routingPoints:
+      - x: 1041
+        y: 356.5
+      - x: 1175
+        y: 321
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-scen-tests-to-dl-interface
+    relationshipId: dl-p-scen-tests-to-dl-interface
+    sourceOccurrenceId: n-4-dl-p-scen-tests
+    targetOccurrenceId: n-5-dl-interface
+  e-dl-p-scen-tests-to-dl-scenario_test:
+    routingPoints:
+      - x: 1041
+        y: 392.5
+      - x: 1175
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-scen-tests-to-dl-scenario_test
+    relationshipId: dl-p-scen-tests-to-dl-scenario_test
+    sourceOccurrenceId: n-4-dl-p-scen-tests
+    targetOccurrenceId: n-6-dl-scenario_test
+  e-dl-p-accept-tests-to-dl-scenario_acceptance_criteria:
+    routingPoints:
+      - x: 1041
+        y: 604.5
+      - x: 1175
+        y: 569
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-accept-tests-to-dl-scenario_acceptance_criteria
+    relationshipId: dl-p-accept-tests-to-dl-scenario_acceptance_criteria
+    sourceOccurrenceId: n-7-dl-p-accept-tests
+    targetOccurrenceId: n-8-dl-scenario_acceptance_criteria
+  e-dl-p-accept-tests-to-dl-acceptance_test:
+    routingPoints:
+      - x: 1041
+        y: 640.5
+      - x: 1175
+        y: 676
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-accept-tests-to-dl-acceptance_test
+    relationshipId: dl-p-accept-tests-to-dl-acceptance_test
+    sourceOccurrenceId: n-7-dl-p-accept-tests
+    targetOccurrenceId: n-9-dl-acceptance_test
+  e-dl-c-intent-to-dl-r-intent:
+    routing: polyline
+    id: e-dl-c-intent-to-dl-r-intent
+    relationshipId: dl-c-intent-to-dl-r-intent
+    sourceOccurrenceId: n-10-dl-c-intent
+    targetOccurrenceId: n-11-dl-r-intent
+  e-dl-r-intent-to-dl-p-unit:
+    routingPoints:
+      - x: 582
+        y: 356.5
+      - x: 685
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-intent-to-dl-p-unit
+    relationshipId: dl-r-intent-to-dl-p-unit
+    sourceOccurrenceId: n-11-dl-r-intent
+    targetOccurrenceId: n-1-dl-p-unit
+  e-dl-r-intent-to-dl-p-scen-tests:
+    routing: polyline
+    id: e-dl-r-intent-to-dl-p-scen-tests
+    relationshipId: dl-r-intent-to-dl-p-scen-tests
+    sourceOccurrenceId: n-11-dl-r-intent
+    targetOccurrenceId: n-4-dl-p-scen-tests
+  e-dl-r-intent-to-dl-p-accept-tests:
+    routingPoints:
+      - x: 582
+        y: 392.5
+      - x: 685
+        y: 622.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-intent-to-dl-p-accept-tests
+    relationshipId: dl-r-intent-to-dl-p-accept-tests
+    sourceOccurrenceId: n-11-dl-r-intent
+    targetOccurrenceId: n-7-dl-p-accept-tests

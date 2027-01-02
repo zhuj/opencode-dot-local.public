@@ -1,0 +1,5 @@
+id: progress-record-verification-to-evidence-recorded
+type: archimate4:triggering
+sourceId: progress-record-verification
+targetId: progress-evidence-recorded
+properties: {}

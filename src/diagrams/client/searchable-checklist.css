@@ -1,0 +1,23 @@
+.searchable-checklist {min-width: 0; margin: 0; padding: 10px; border: 1px solid #d2ddeb; border-radius: 7px; color: #304965;}
+.searchable-checklist > legend {padding: 0 5px; font-size: 12px; font-weight: 650;}
+.searchable-checklist .searchable-checklist-search {box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 8px 9px; border: 1px solid #c4d2e4; border-radius: 5px; color: #304965; background: #fff; font: inherit; font-size: 12px;}
+.searchable-checklist-search:focus-visible, .searchable-checklist input[type=checkbox]:focus-visible {outline: 2px solid #3975df; outline-offset: 2px;}
+.searchable-checklist-actions {display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px;}
+.searchable-checklist-actions .button, .searchable-checklist .searchable-checklist-more {font-size: 11px; padding: 5px 8px; min-height: 28px;}
+.searchable-checklist .searchable-checklist-selected-only {display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 auto; font-size: 11px; font-weight: 400;}
+.searchable-checklist input[type=checkbox] {flex: 0 0 15px; width: 15px; height: 15px; margin: 1px 0 0; padding: 0; accent-color: #356dcc;}
+.searchable-checklist-status {margin: 7px 0; color: #65768d; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere;}
+.searchable-checklist-list {min-width: 0; max-height: 240px; overflow: auto; overscroll-behavior: contain; border: 1px solid #e0e7f0; border-radius: 5px;}
+.searchable-checklist-group {padding: 8px 8px 3px; color: #526b8c; font-size: 11px; font-weight: 650;}
+.searchable-checklist-group[data-depth="0"] {color: #2f4a70; border-top: 1px solid #e7edf5;}
+.searchable-checklist-group:first-child {border-top: 0;}
+.searchable-checklist .searchable-checklist-option {display: flex; align-items: start; gap: 8px; margin: 0; padding: 7px 8px; cursor: pointer; font-size: 12px; font-weight: 400;}
+.searchable-checklist-option:has(input:checked) {background: #f0f6ff;}
+.searchable-checklist-option:hover {background: #eaf2ff;}
+.searchable-checklist-caption {min-width: 0; overflow-wrap: anywhere;}
+.searchable-checklist-caption small {display: block; margin-top: 2px; color: #65768d; font-size: 10px; font-weight: 400;}
+.searchable-checklist-empty {margin: 0; padding: 12px; color: #65768d; font-size: 12px;}
+.searchable-checklist .searchable-checklist-more {display: block; margin-top: 8px;}
+.searchable-checklist [hidden] {display: none !important;}
+.searchable-checklist:disabled .searchable-checklist-option {cursor: default;}
+@media (max-width: 480px) {.searchable-checklist .searchable-checklist-selected-only {margin-left: 0;}}

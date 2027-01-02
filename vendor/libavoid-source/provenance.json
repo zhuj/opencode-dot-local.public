@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "assembledAt": "2026-12-06T15:20:19Z",
+  "purpose": "Source and notices accompanying libavoid-js 0.5.0 and its separately distributed libavoid.wasm",
+  "archiveMethod": "git archive --format=tar --prefix=<component>/ HEAD, compressed with gzip filename empty and mtime 0; no source modifications inside archives",
+  "sources": {
+    "wrapper": {
+      "repository": "https://github.com/Aksem/libavoid-js.git",
+      "commit": "463f313458eecc7da6ba6cb703049832573edda8",
+      "gitTree": "599884f4cf041635922e8f1457e2235c64b44a25",
+      "package": "libavoid-js",
+      "packageVersion": "0.5.0",
+      "license": "LGPL-2.1-or-later",
+      "licensePath": "LICENSE",
+      "archive": {
+        "file": "libavoid-js-0.5.0-463f313458eecc7da6ba6cb703049832573edda8.tar.gz",
+        "bytes": 2289968,
+        "sha256": "6bb6a10d0c3f6768c61eb54cff90d6ec4483038a8ba9ad1b15000474189e3926"
+      },
+      "archiveCommitVerified": true
+    },
+    "adaptagrams": {
+      "repository": "https://github.com/Aksem/adaptagrams.git",
+      "commit": "4e6a54e11b9c5b8c6dc0226b404e29bb21eb20f7",
+      "gitTree": "07be0bfe26ac94f9e19a807815fea351c59b9089",
+      "tag": "v1.0.9",
+      "tagCommitVerified": true,
+      "license": "LGPL-2.1-or-later",
+      "licensePaths": [
+        "cola/LICENSE",
+        "cola/COPYING",
+        "cola/libavoid/LICENSE.LGPL"
+      ],
+      "selectionEvidence": "tools/generate.py ADAPTAGRAMS_VERSION = \"1.0.9\" at the libavoid-js commit",
+      "archive": {
+        "file": "adaptagrams-v1.0.9-4e6a54e11b9c5b8c6dc0226b404e29bb21eb20f7.tar.gz",
+        "bytes": 2290992,
+        "sha256": "434452a028fbdd4d121de640975195044671c86ce4ff3a461f473bce9b0df72c"
+      },
+      "archiveCommitVerified": true
+    }
+  },
+  "originalBinaryComparisons": [
+    {
+      "installedPath": "node_modules/libavoid-js/dist/libavoid.wasm",
+      "upstreamPath": "dist/libavoid.wasm",
+      "bytes": 476036,
+      "sha256": "d4ec423db7a38fa75ec4f415aa22d9f5db161a254cfa576077b75551da75ea38",
+      "byteIdentical": true
+    },
+    {
+      "installedPath": "node_modules/libavoid-js/dist/index.js",
+      "upstreamPath": "dist/index.js",
+      "bytes": 60329,
+      "sha256": "de845d2899bdff0daa21d6c42428766190d554afd1952191768a0cf2a45fd080",
+      "byteIdentical": true
+    },
+    {
+      "installedPath": "node_modules/libavoid-js/dist/index-node.mjs",
+      "upstreamPath": "dist/index-node.mjs",
+      "bytes": 61010,
+      "sha256": "1ac69c45efe8a1e140956c90fa33722c346fd56db37cf760f6bd598a6ff4e350",
+      "byteIdentical": true
+    }
+  ],
+  "upstreamToolchain": {
+    "generatorPath": "tools/generate.py",
+    "compilerImage": "emscripten/emsdk:7.0.0",
+    "compilerImageDigest": null,
+    "imageDigestPinnedByWrapper": false,
+    "javascriptDependencyLockfile": "libavoid-js archive: package-lock.json",
+    "productionModes": [
+      "web",
+      "node"
+    ],
+    "completeCompilerCommandLocation": "libavoid-js archive: tools/generate.py compile()"
+  },
+  "validation": {
+    "archiveCommitIdsVerified": true,
+    "installedWasmAndAdaptersMatchWrapperCommit": true,
+    "cppCompilerRun": false,
+    "dockerBuildRun": false,
+    "binaryReproducibility": "Not established. No claim that the supplied sources and tagged Docker image reproduce the released WASM byte for byte."
+  },
+  "notices": [
+    {
+      "file": "libavoid-js-LICENSE",
+      "origin": "libavoid-js archive: LICENSE",
+      "bytes": 26527,
+      "sha256": "6da7ddf40cfea6f568961825b14478e879875f6ad033fad57889ae5bd52103f4"
+    },
+    {
+      "file": "libavoid-LICENSE.LGPL",
+      "origin": "Adaptagrams archive: cola/libavoid/LICENSE.LGPL",
+      "bytes": 24479,
+      "sha256": "c0e69c413441fd76dccceba7eb758ce682bf884a09339b5ed108097fdd8de877"
+    },
+    {
+      "file": "adaptagrams-COPYING",
+      "origin": "Adaptagrams archive: cola/COPYING",
+      "bytes": 2082,
+      "sha256": "cae942d8d04dfab4c7271e1880aa11e2fa5f6bd4348c91d768cf67db1bc0f7f4"
+    },
+    {
+      "file": "Emscripten-7.0.0-LICENSE",
+      "origin": "https://raw.githubusercontent.com/emscripten-core/emscripten/7.0.0/LICENSE",
+      "bytes": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    }
+  ],
+  "distributionDirectory": "dist/licenses/libavoid-source",
+  "browserWasmPath": "dist/editor/assets/libavoid.wasm",
+  "replacementGuide": "README.md"
+}

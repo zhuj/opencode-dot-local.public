@@ -1,0 +1,179 @@
+id: dl-store
+name: "07 | Object framework: storage and search"
+viewTypeId: archimate4:application
+parentViewId: dl-architecture
+nodes:
+  n-1-dl-p-decode:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-decode
+    entityId: dl-p-decode
+  n-2-dl-schemas:
+    x: 1245
+    y: 36
+    width: 267
+    height: 74
+    id: n-2-dl-schemas
+    entityId: dl-schemas
+  n-3-dl-documents:
+    x: 1245
+    y: 143
+    width: 267
+    height: 74
+    id: n-3-dl-documents
+    entityId: dl-documents
+  n-4-dl-p-store:
+    x: 755
+    y: 391
+    width: 250
+    height: 74
+    id: n-4-dl-p-store
+    entityId: dl-p-store
+  n-5-dl-documents:
+    x: 1245
+    y: 284
+    width: 267
+    height: 74
+    id: n-5-dl-documents
+    entityId: dl-documents
+  n-6-dl-receipts:
+    x: 1245
+    y: 391
+    width: 267
+    height: 74
+    id: n-6-dl-receipts
+    entityId: dl-receipts
+  n-7-dl-index:
+    x: 1245
+    y: 498
+    width: 267
+    height: 74
+    id: n-7-dl-index
+    entityId: dl-index
+  n-8-dl-p-search:
+    x: 755
+    y: 639
+    width: 250
+    height: 74
+    id: n-8-dl-p-search
+    entityId: dl-p-search
+  n-9-dl-index:
+    x: 1245
+    y: 639
+    width: 267
+    height: 74
+    id: n-9-dl-index
+    entityId: dl-index
+  n-10-dl-c-store:
+    x: 28
+    y: 391
+    width: 204
+    height: 74
+    id: n-10-dl-c-store
+    entityId: dl-c-store
+  n-11-dl-r-store:
+    x: 342
+    y: 391
+    width: 204
+    height: 74
+    id: n-11-dl-r-store
+    entityId: dl-r-store
+edges:
+  e-dl-p-decode-to-dl-schemas:
+    routingPoints:
+      - x: 1037
+        y: 108.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-decode-to-dl-schemas
+    relationshipId: dl-p-decode-to-dl-schemas
+    sourceOccurrenceId: n-1-dl-p-decode
+    targetOccurrenceId: n-2-dl-schemas
+  e-dl-p-decode-to-dl-documents:
+    routingPoints:
+      - x: 1037
+        y: 144.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-decode-to-dl-documents
+    relationshipId: dl-p-decode-to-dl-documents
+    sourceOccurrenceId: n-1-dl-p-decode
+    targetOccurrenceId: n-3-dl-documents
+  e-dl-p-store-to-dl-documents:
+    routingPoints:
+      - x: 1037
+        y: 404
+      - x: 1169
+        y: 321
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-store-to-dl-documents
+    relationshipId: dl-p-store-to-dl-documents
+    sourceOccurrenceId: n-4-dl-p-store
+    targetOccurrenceId: n-5-dl-documents
+  e-dl-p-store-to-dl-receipts:
+    routing: polyline
+    id: e-dl-p-store-to-dl-receipts
+    relationshipId: dl-p-store-to-dl-receipts
+    sourceOccurrenceId: n-4-dl-p-store
+    targetOccurrenceId: n-6-dl-receipts
+  e-dl-p-store-to-dl-index:
+    routingPoints:
+      - x: 1037
+        y: 452
+      - x: 1169
+        y: 535
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-store-to-dl-index
+    relationshipId: dl-p-store-to-dl-index
+    sourceOccurrenceId: n-4-dl-p-store
+    targetOccurrenceId: n-7-dl-index
+  e-dl-p-search-to-dl-index:
+    routing: polyline
+    id: e-dl-p-search-to-dl-index
+    relationshipId: dl-p-search-to-dl-index
+    sourceOccurrenceId: n-8-dl-p-search
+    targetOccurrenceId: n-9-dl-index
+  e-dl-c-store-to-dl-r-store:
+    routing: polyline
+    id: e-dl-c-store-to-dl-r-store
+    relationshipId: dl-c-store-to-dl-r-store
+    sourceOccurrenceId: n-10-dl-c-store
+    targetOccurrenceId: n-11-dl-r-store
+  e-dl-r-store-to-dl-p-decode:
+    routingPoints:
+      - x: 578
+        y: 404
+      - x: 679
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-store-to-dl-p-decode
+    relationshipId: dl-r-store-to-dl-p-decode
+    sourceOccurrenceId: n-11-dl-r-store
+    targetOccurrenceId: n-1-dl-p-decode
+  e-dl-r-store-to-dl-p-store:
+    routing: polyline
+    id: e-dl-r-store-to-dl-p-store
+    relationshipId: dl-r-store-to-dl-p-store
+    sourceOccurrenceId: n-11-dl-r-store
+    targetOccurrenceId: n-4-dl-p-store
+  e-dl-r-store-to-dl-p-search:
+    routingPoints:
+      - x: 578
+        y: 452
+      - x: 679
+        y: 676
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-store-to-dl-p-search
+    relationshipId: dl-r-store-to-dl-p-search
+    sourceOccurrenceId: n-11-dl-r-store
+    targetOccurrenceId: n-8-dl-p-search

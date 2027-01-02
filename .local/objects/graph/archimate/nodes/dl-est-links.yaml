@@ -1,0 +1,10 @@
+id: dl-est-links
+type: archimate4:dataObject
+label: Estimation cross-links
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationLinkOperations
+  description: depends-on, requires and relates between estimation nodes do not change parentage or
+    contribute to story points.
+  storage: Authored graph relationships

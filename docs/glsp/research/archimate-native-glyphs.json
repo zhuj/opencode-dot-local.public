@@ -1,0 +1,568 @@
+{
+  "title": "Linked.Archi ArchiMate 4.0 Visual Notation Set",
+  "creator": "Kalin Maldzhanski",
+  "publisher": "Linked.Archi",
+  "version": "4.0",
+  "modified": "2026-11-07",
+  "status": "draft",
+  "source": "https://meta.linked.archi/archimate4/notation/",
+  "notationUrl": "https://meta.linked.archi/archimate4/notation/archimate4-notation.ttl",
+  "notationSha256": "0af180a29be6bf368ba4991846dbb788722a926399af57cf58f6f44bbe3b4e4b",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": [
+    "Parsed source SVG into a fixed typed primitive allowlist; no raw SVG or remote resources at runtime.",
+    "Retained source path coordinates, nested groups, mask geometry and mask black/white paint.",
+    "Recolored visible dark glyph ink to the node outline color, with contrast adjustment for custom fills; generated unique mask IDs per rendered instance.",
+    "Retained upstream default rectangle, rounded rectangle, octagon and junction silhouettes with the shared application palette."
+  ],
+  "glyphs": [
+    {
+      "name": "actor",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/actor.svg",
+      "sha256": "f05f02fa4e2577b43985c2e18308eee45c3e289929017090b788ae067d4634b0",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "application-component",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/application-component.svg",
+      "sha256": "330a43f8e3c150af4ffcf744ae5ea7492b0471678c3012a116ab7b14f01a4b0d",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "artifact",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/artifact.svg",
+      "sha256": "35b001c5fedcc329dc01e48f4dd6bf3b632c7c99f97f86328a7ee2075200c84c",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "assessment",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/assessment.svg",
+      "sha256": "3b7d314d10e1f0e938026eeab366a1d2597466615501418d68a1bd25cde116e7",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "capability",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/capability.svg",
+      "sha256": "b14fb1f7e40d44896bc953a412bb86934ac569b739928eb8817e01e3963d23be",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "collaboration",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/collaboration.svg",
+      "sha256": "8f8c3e121ca70a964b22c19d8bf7d8e95120adde731aee7552d2aa154cc87396",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "communication-network",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/communication-network.svg",
+      "sha256": "dee10c4be48b1151b1ceda3f40cfcca985607058dd091dc9126e1e25a65c5806",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "course-of-action",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/course-of-action.svg",
+      "sha256": "7e70996617a8b202b8ab89ddb2cfc15ce9074e6c2a55c68195bb1a23b87a5886",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "data-object",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/data-object.svg",
+      "sha256": "7651b6c7ba9c422f499ba38023840047903ef55512adaaa32d2d5ca4f0f74e63",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "deliverable",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/deliverable.svg",
+      "sha256": "7d8fb07988bbf6b3a6d736e221eea02ea3666e3240ae9e98ed2c017bd045c035",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "device",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/device.svg",
+      "sha256": "eea9fe45f9d5a3ee1627f1c4422ce7ffc98abb78880832338727d3e8ec0085db",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "distribution-network",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/distribution-network.svg",
+      "sha256": "d3611a628887dbc6b3f21e9c8c018e0e9315d3521f820fcba8606d566ac502fe",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "driver",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/driver.svg",
+      "sha256": "22073870b99329e9ed65b175ea17995a258036200b1b0d83b3820ab03554d0d8",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "equipment",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/equipment.svg",
+      "sha256": "811fb0539cad77242ebc157bbeb9fc2c2110936db13f6d6e752822daca575462",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "event",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/event.svg",
+      "sha256": "ba860d5b17ba6482a52fc55562451e4f9f226e89bc1961426d85d9158423b2e3",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "facility",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/facility.svg",
+      "sha256": "980c725bc50ecbee745ce60ee7956daa8c06e9a2e055e1d6ebb7a58557f033bd",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "function",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/function.svg",
+      "sha256": "b93d16e4ebf6b97e19069ddbcce60f66ec7d1369d8080fb6847599efb1d59911",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "goal",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/goal.svg",
+      "sha256": "fea06225fb474c2fed4a6d289092c665b537db02c7de0b345ddf85a17931ff5b",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "grouping",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/grouping.svg",
+      "sha256": "c8556a5fa5a8818019328ac0855a4e446b33d0ad53a91d42815e3ae4e2a1e421",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "interface",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/interface.svg",
+      "sha256": "86390b24d33062e92a3203073ed38705fe30808ac0ac407ef4a7a99b885cd826",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "location",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/location.svg",
+      "sha256": "7f68e60d145e58059f4f981b4a7ac015c30bbb74a4647df592b1d94545cc979c",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "material",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/material.svg",
+      "sha256": "529babd327c3ea86d9dcb6f2022265f81f2c64947c083bc5066766d7b1932f7e",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "meaning",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/meaning.svg",
+      "sha256": "464d4635ae7378f1f92b0fbf960f548808f9f3ce82347e9c36f3569c7e74d235",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "node",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/node.svg",
+      "sha256": "d14179221d4e1a412a6709c1edd6403f4d71afb4088a5db3871d10a23179a56a",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "object",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/object.svg",
+      "sha256": "7651b6c7ba9c422f499ba38023840047903ef55512adaaa32d2d5ca4f0f74e63",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "outcome",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/outcome.svg",
+      "sha256": "49c6f0713f417f05bd184a608a685965eee3b68122e3a72a63c230b71fc84f1d",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "path",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/path.svg",
+      "sha256": "316fb5a761e0f89ebd700267348cac9fb2b21f4a4ccdfc1854d0c7984111056f",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "plateau",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/plateau.svg",
+      "sha256": "daa91019a12cea5d6d8422b817288d4fedd9b546031e0d78178c29e941b59d33",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "principle",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/principle.svg",
+      "sha256": "89786f6eec3a69bbeaf7160b9727e943fd1c79937d084dfd0d4ccba374c007cd",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "process",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/process.svg",
+      "sha256": "933fc038e6ee5a8053a4e08e72c4b639c375158fbab439aac8fddb26b6ed7664",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "product",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/product.svg",
+      "sha256": "b2cca8edd5ccc6c0165e14638cce84d79bb269f9e40054dcfa8ee5c958492627",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "requirement",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/requirement.svg",
+      "sha256": "0a5e4d2896ddf4425dc773c126a56275a7d20311da3e86f6bec3828967c23e80",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "resource",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/resource.svg",
+      "sha256": "5c6546af6387b7c35e72e9fd42dc08c12f284df70722c6d0d823b88573d30d40",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "role",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/role.svg",
+      "sha256": "98153bf3a76db9f9cb79cb5ebd144e58a6355425bd1b3b483b29c288ccf296fd",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "service",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/service.svg",
+      "sha256": "5155718d47103713e49e1d02c78ace5523854001c20691dfd8ca1fa847803b35",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "stakeholder",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/stakeholder.svg",
+      "sha256": "98153bf3a76db9f9cb79cb5ebd144e58a6355425bd1b3b483b29c288ccf296fd",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "system-software",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/system-software.svg",
+      "sha256": "ca425d6f40eac71322e528c8e77d7542bb72645d2a3fd01eea13a1b451df873d",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "value-stream",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/value-stream.svg",
+      "sha256": "a13c50dbbe56e468c8dead63cbaeb82639b90c5feef4a6ae876d3d77725af989",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "value",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/value.svg",
+      "sha256": "e480e8a6e52e01f9bb36d85c0ad547948fdc9550d5e9805d186c5dfa1063acc3",
+      "viewBox": "0 0 160 160"
+    },
+    {
+      "name": "work-package",
+      "url": "https://meta.linked.archi/archimate4/icons/glyphs/work-package.svg",
+      "sha256": "5f524b0357f79ab589e9951c5522c353a698486acc1bc2c823ae4a27f92391da",
+      "viewBox": "0 0 160 160"
+    }
+  ],
+  "types": [
+    {
+      "id": "role",
+      "label": "Role",
+      "family": "Common",
+      "shape": "rect",
+      "glyph": "role"
+    },
+    {
+      "id": "collaboration",
+      "label": "Collaboration",
+      "family": "Common",
+      "shape": "rect",
+      "glyph": "collaboration"
+    },
+    {
+      "id": "path",
+      "label": "Path",
+      "family": "Common",
+      "shape": "rect",
+      "glyph": "path"
+    },
+    {
+      "id": "service",
+      "label": "Service",
+      "family": "Common",
+      "shape": "rounded",
+      "glyph": "service"
+    },
+    {
+      "id": "process",
+      "label": "Process",
+      "family": "Common",
+      "shape": "rounded",
+      "glyph": "process"
+    },
+    {
+      "id": "function",
+      "label": "Function",
+      "family": "Common",
+      "shape": "rounded",
+      "glyph": "function"
+    },
+    {
+      "id": "event",
+      "label": "Event",
+      "family": "Common",
+      "shape": "rounded",
+      "glyph": "event"
+    },
+    {
+      "id": "grouping",
+      "label": "Grouping",
+      "family": "Common",
+      "shape": "rect",
+      "glyph": "grouping"
+    },
+    {
+      "id": "location",
+      "label": "Location",
+      "family": "Common",
+      "shape": "rect",
+      "glyph": "location"
+    },
+    {
+      "id": "businessActor",
+      "label": "Business Actor",
+      "family": "Business",
+      "shape": "rect",
+      "glyph": "actor"
+    },
+    {
+      "id": "businessInterface",
+      "label": "Business Interface",
+      "family": "Business",
+      "shape": "rect",
+      "glyph": "interface"
+    },
+    {
+      "id": "businessObject",
+      "label": "Business Object",
+      "family": "Business",
+      "shape": "rect",
+      "glyph": "object"
+    },
+    {
+      "id": "product",
+      "label": "Product",
+      "family": "Business",
+      "shape": "rect",
+      "glyph": "product"
+    },
+    {
+      "id": "applicationComponent",
+      "label": "Application Component",
+      "family": "Application",
+      "shape": "rect",
+      "glyph": "application-component"
+    },
+    {
+      "id": "applicationInterface",
+      "label": "Application Interface",
+      "family": "Application",
+      "shape": "rect",
+      "glyph": "interface"
+    },
+    {
+      "id": "dataObject",
+      "label": "Data Object",
+      "family": "Application",
+      "shape": "rect",
+      "glyph": "data-object"
+    },
+    {
+      "id": "node",
+      "label": "Node",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "node"
+    },
+    {
+      "id": "device",
+      "label": "Device",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "device"
+    },
+    {
+      "id": "systemSoftware",
+      "label": "System Software",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "system-software"
+    },
+    {
+      "id": "technologyInterface",
+      "label": "Technology Interface",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "interface"
+    },
+    {
+      "id": "communicationNetwork",
+      "label": "Communication Network",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "communication-network"
+    },
+    {
+      "id": "distributionNetwork",
+      "label": "Distribution Network",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "distribution-network"
+    },
+    {
+      "id": "equipment",
+      "label": "Equipment",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "equipment"
+    },
+    {
+      "id": "facility",
+      "label": "Facility",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "facility"
+    },
+    {
+      "id": "artifact",
+      "label": "Artifact",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "artifact"
+    },
+    {
+      "id": "material",
+      "label": "Material",
+      "family": "Technology",
+      "shape": "rect",
+      "glyph": "material"
+    },
+    {
+      "id": "resource",
+      "label": "Resource",
+      "family": "Strategy",
+      "shape": "rect",
+      "glyph": "resource"
+    },
+    {
+      "id": "capability",
+      "label": "Capability",
+      "family": "Strategy",
+      "shape": "rounded",
+      "glyph": "capability"
+    },
+    {
+      "id": "valueStream",
+      "label": "Value Stream",
+      "family": "Strategy",
+      "shape": "rounded",
+      "glyph": "value-stream"
+    },
+    {
+      "id": "courseOfAction",
+      "label": "Course of Action",
+      "family": "Strategy",
+      "shape": "rounded",
+      "glyph": "course-of-action"
+    },
+    {
+      "id": "stakeholder",
+      "label": "Stakeholder",
+      "family": "Motivation",
+      "shape": "octagon",
+      "glyph": "stakeholder"
+    },
+    {
+      "id": "driver",
+      "label": "Driver",
+      "family": "Motivation",
+      "shape": "octagon",
+      "glyph": "driver"
+    },
+    {
+      "id": "assessment",
+      "label": "Assessment",
+      "family": "Motivation",
+      "shape": "octagon",
+      "glyph": "assessment"
+    },
+    {
+      "id": "goal",
+      "label": "Goal",
+      "family": "Motivation",
+      "shape": "octagon",
+      "glyph": "goal"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "family": "Motivation",
+      "shape": "octagon",
+      "glyph": "outcome"
+    },
+    {
+      "id": "principle",
+      "label": "Principle",
+      "family": "Motivation",
+      "shape": "octagon",
+      "glyph": "principle"
+    },
+    {
+      "id": "requirement",
+      "label": "Requirement",
+      "family": "Motivation",
+      "shape": "octagon",
+      "glyph": "requirement"
+    },
+    {
+      "id": "meaning",
+      "label": "Meaning",
+      "family": "Motivation",
+      "shape": "octagon",
+      "glyph": "meaning"
+    },
+    {
+      "id": "value",
+      "label": "Value",
+      "family": "Motivation",
+      "shape": "octagon",
+      "glyph": "value"
+    },
+    {
+      "id": "workPackage",
+      "label": "Work Package",
+      "family": "Implementation and Migration",
+      "shape": "rounded",
+      "glyph": "work-package"
+    },
+    {
+      "id": "deliverable",
+      "label": "Deliverable",
+      "family": "Implementation and Migration",
+      "shape": "rect",
+      "glyph": "deliverable"
+    },
+    {
+      "id": "plateau",
+      "label": "Plateau",
+      "family": "Implementation and Migration",
+      "shape": "rect",
+      "glyph": "plateau"
+    },
+    {
+      "id": "andJunction",
+      "label": "AND Junction",
+      "family": "Junctions",
+      "shape": "junction"
+    },
+    {
+      "id": "orJunction",
+      "label": "OR Junction",
+      "family": "Junctions",
+      "shape": "junction"
+    }
+  ]
+}

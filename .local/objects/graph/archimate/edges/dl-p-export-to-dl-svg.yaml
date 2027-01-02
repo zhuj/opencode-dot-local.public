@@ -1,0 +1,10 @@
+id: dl-p-export-to-dl-svg
+type: archimate4:access
+sourceId: dl-p-export
+targetId: dl-svg
+label: writes
+properties:
+  accessMode: write
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/diagrams/mcp-svg.ts#registerSvgTools

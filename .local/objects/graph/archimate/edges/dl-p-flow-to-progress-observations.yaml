@@ -1,0 +1,10 @@
+id: dl-p-flow-to-progress-observations
+type: archimate4:access
+sourceId: dl-p-flow
+targetId: progress-observations
+label: reads
+properties:
+  accessMode: read
+metadata:
+  source: src/subsystems/workflows/verification.ts#assessVerification
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

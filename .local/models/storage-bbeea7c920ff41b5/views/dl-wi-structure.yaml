@@ -1,0 +1,365 @@
+id: dl-wi-structure
+name: "02.5.2 | Work item: fields and embedded data"
+viewTypeId: archimate4:application
+parentViewId: dl-wi-center
+nodes:
+  n1-progress-work-item:
+    x: 618
+    y: 270.5
+    width: 238
+    height: 175
+    id: n1-progress-work-item
+    entityId: progress-work-item
+  n2-dl-wi-identity:
+    x: 26
+    y: 29
+    width: 225
+    height: 70
+    id: n2-dl-wi-identity
+    entityId: dl-wi-identity
+  n3-dl-wi-metadata:
+    x: 26
+    y: 127
+    width: 225
+    height: 70
+    id: n3-dl-wi-metadata
+    entityId: dl-wi-metadata
+  n4-dl-wi-outcome:
+    x: 26
+    y: 225
+    width: 225
+    height: 70
+    id: n4-dl-wi-outcome
+    entityId: dl-wi-outcome
+  n5-dl-wi-state:
+    x: 26
+    y: 323
+    width: 225
+    height: 70
+    id: n5-dl-wi-state
+    entityId: dl-wi-state
+  n6-dl-wi-relations:
+    x: 26
+    y: 421
+    width: 225
+    height: 70
+    id: n6-dl-wi-relations
+    entityId: dl-wi-relations
+  n7-dl-wi-lease:
+    x: 26
+    y: 519
+    width: 225
+    height: 70
+    id: n7-dl-wi-lease
+    entityId: dl-wi-lease
+  n8-dl-task-contract:
+    x: 26
+    y: 617
+    width: 225
+    height: 70
+    id: n8-dl-task-contract
+    entityId: dl-task-contract
+  n9-dl-wi-intent:
+    x: 1223
+    y: 29
+    width: 225
+    height: 70
+    id: n9-dl-wi-intent
+    entityId: dl-wi-intent
+  n10-dl-wi-criteria:
+    x: 1223
+    y: 127
+    width: 225
+    height: 70
+    id: n10-dl-wi-criteria
+    entityId: dl-wi-criteria
+  n11-dl-wi-verification-state:
+    x: 1223
+    y: 225
+    width: 225
+    height: 70
+    id: n11-dl-wi-verification-state
+    entityId: dl-wi-verification-state
+  n12-progress-checkpoints:
+    x: 1223
+    y: 323
+    width: 225
+    height: 70
+    id: n12-progress-checkpoints
+    entityId: progress-checkpoints
+  n13-progress-observations:
+    x: 1223
+    y: 421
+    width: 225
+    height: 70
+    id: n13-progress-observations
+    entityId: progress-observations
+  n14-dl-annotations:
+    x: 1223
+    y: 519
+    width: 225
+    height: 70
+    id: n14-dl-annotations
+    entityId: dl-annotations
+  n15-dl-cards:
+    x: 1223
+    y: 617
+    width: 225
+    height: 70
+    id: n15-dl-cards
+    entityId: dl-cards
+edges:
+  e1-dl-wi-ref-part-identity:
+    routingPoints:
+      - x: 594
+        y: 281.5
+      - x: 463
+        y: 64
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e1-dl-wi-ref-part-identity
+    relationshipId: dl-wi-ref-part-identity
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n2-dl-wi-identity
+  e2-dl-wi-ref-part-metadata:
+    routingPoints:
+      - x: 594
+        y: 307
+      - x: 463
+        y: 162
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e2-dl-wi-ref-part-metadata
+    relationshipId: dl-wi-ref-part-metadata
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n3-dl-wi-metadata
+  e3-dl-wi-ref-part-outcome:
+    routingPoints:
+      - x: 594
+        y: 332.5
+      - x: 463
+        y: 260
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e3-dl-wi-ref-part-outcome
+    relationshipId: dl-wi-ref-part-outcome
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n4-dl-wi-outcome
+  e4-dl-wi-ref-part-state:
+    routing: polyline
+    labelPlacement:
+      segment: 0
+      ratio: 0.7111716621253406
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e4-dl-wi-ref-part-state
+    relationshipId: dl-wi-ref-part-state
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n5-dl-wi-state
+  e5-dl-wi-ref-part-relations:
+    routingPoints:
+      - x: 594
+        y: 383.5
+      - x: 463
+        y: 456
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e5-dl-wi-ref-part-relations
+    relationshipId: dl-wi-ref-part-relations
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n6-dl-wi-relations
+  e6-progress-work-item-to-dl-wi-lease:
+    routingPoints:
+      - x: 594
+        y: 409
+      - x: 463
+        y: 554
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e6-progress-work-item-to-dl-wi-lease
+    relationshipId: progress-work-item-to-dl-wi-lease
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n7-dl-wi-lease
+  e7-progress-work-item-to-dl-task-contract:
+    routingPoints:
+      - x: 594
+        y: 434.5
+      - x: 463
+        y: 652
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e7-progress-work-item-to-dl-task-contract
+    relationshipId: progress-work-item-to-dl-task-contract
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n8-dl-task-contract
+  e8-dl-wi-ref-part-intent:
+    routingPoints:
+      - x: 880
+        y: 281.5
+      - x: 1011
+        y: 64
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e8-dl-wi-ref-part-intent
+    relationshipId: dl-wi-ref-part-intent
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n9-dl-wi-intent
+  e9-progress-work-item-to-dl-wi-criteria:
+    routingPoints:
+      - x: 880
+        y: 307
+      - x: 1011
+        y: 162
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e9-progress-work-item-to-dl-wi-criteria
+    relationshipId: progress-work-item-to-dl-wi-criteria
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n10-dl-wi-criteria
+  e10-dl-wi-ref-part-verification-state:
+    routingPoints:
+      - x: 880
+        y: 332.5
+      - x: 1011
+        y: 260
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e10-dl-wi-ref-part-verification-state
+    relationshipId: dl-wi-ref-part-verification-state
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n11-dl-wi-verification-state
+  e11-progress-work-item-to-checkpoints:
+    routing: polyline
+    labelPlacement:
+      segment: 0
+      ratio: 0.7111716621253406
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e11-progress-work-item-to-checkpoints
+    relationshipId: progress-work-item-to-checkpoints
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n12-progress-checkpoints
+  e12-progress-work-item-to-observations:
+    routingPoints:
+      - x: 880
+        y: 383.5
+      - x: 1011
+        y: 456
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e12-progress-work-item-to-observations
+    relationshipId: progress-work-item-to-observations
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n13-progress-observations
+  e13-dl-wi-ref-part-annotations:
+    routingPoints:
+      - x: 880
+        y: 409
+      - x: 1011
+        y: 554
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e13-dl-wi-ref-part-annotations
+    relationshipId: dl-wi-ref-part-annotations
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n14-dl-annotations
+  e14-dl-wi-ref-part-cards:
+    routingPoints:
+      - x: 880
+        y: 434.5
+      - x: 1011
+        y: 652
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e14-dl-wi-ref-part-cards
+    relationshipId: dl-wi-ref-part-cards
+    sourceOccurrenceId: n1-progress-work-item
+    targetOccurrenceId: n15-dl-cards

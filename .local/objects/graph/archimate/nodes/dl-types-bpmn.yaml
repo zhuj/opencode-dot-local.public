@@ -1,0 +1,39 @@
+id: dl-types-bpmn
+type: archimate4:dataObject
+label: BPMN (21 nodes, 5 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: BPMN graph schema family. Counts describe qualified types, not instances. See nodeTypes
+    and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: bpmn
+  version: 1.0.0
+  nodeTypes:
+    - node:bpmn:process
+    - node:bpmn:participant
+    - node:bpmn:lane
+    - node:bpmn:start-event
+    - node:bpmn:intermediate-catch-event
+    - node:bpmn:intermediate-throw-event
+    - node:bpmn:boundary-event
+    - node:bpmn:end-event
+    - node:bpmn:task
+    - node:bpmn:sub-process
+    - node:bpmn:call-activity
+    - node:bpmn:exclusive-gateway
+    - node:bpmn:inclusive-gateway
+    - node:bpmn:parallel-gateway
+    - node:bpmn:event-based-gateway
+    - node:bpmn:complex-gateway
+    - node:bpmn:data-object
+    - node:bpmn:data-store
+    - node:bpmn:message
+    - node:bpmn:text-annotation
+    - node:bpmn:group
+  edgeTypes:
+    - edge:bpmn:sequence-flow
+    - edge:bpmn:message-flow
+    - edge:bpmn:association
+    - edge:bpmn:data-input-association
+    - edge:bpmn:data-output-association

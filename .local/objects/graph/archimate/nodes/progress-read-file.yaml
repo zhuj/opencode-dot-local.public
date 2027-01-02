@@ -1,0 +1,8 @@
+id: progress-read-file
+type: archimate4:service
+label: Read progress file
+properties: {}
+metadata:
+  description: Read a progress record by ID or path from the file-backed store.
+  source: src/subsystems/progress/files/mcp.ts
+  tool: progress_files_read

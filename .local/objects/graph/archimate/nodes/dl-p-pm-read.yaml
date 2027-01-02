@@ -1,0 +1,8 @@
+id: dl-p-pm-read
+type: archimate4:process
+label: Read a memory file
+properties: {}
+metadata:
+  source: src/subsystems/memory/files/service.ts#MemoryFilesService.read
+  description: Resolve the file identity and return source content.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

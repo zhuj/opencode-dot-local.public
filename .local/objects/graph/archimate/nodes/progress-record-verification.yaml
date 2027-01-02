@@ -1,0 +1,9 @@
+id: progress-record-verification
+type: archimate4:service
+label: Record verification
+properties: {}
+metadata:
+  description: Validate criterion identities and revisions and append a new observation. Replaying the
+    same observation does not duplicate it.
+  source: src/subsystems/workflows/operations-mcp.ts
+  tool: progress_record_verification

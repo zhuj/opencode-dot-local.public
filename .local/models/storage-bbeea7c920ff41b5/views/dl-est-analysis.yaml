@@ -1,0 +1,306 @@
+id: dl-est-analysis
+name: 08.4.2 | Read, calculate, validate and export
+viewTypeId: archimate4:application
+parentViewId: dl-est-authoring
+nodes:
+  n1-dl-est-c-calc:
+    x: 24
+    y: 430
+    width: 196
+    height: 74
+    id: n1-dl-est-c-calc
+    entityId: dl-est-c-calc
+  n2-dl-est-r-calc:
+    x: 317
+    y: 430
+    width: 190
+    height: 74
+    id: n2-dl-est-r-calc
+    entityId: dl-est-r-calc
+  n3-dl-est-p-get:
+    x: 721
+    y: 82
+    width: 239
+    height: 74
+    id: n3-dl-est-p-get
+    entityId: dl-est-p-get
+  n4-dl-est-s-get:
+    x: 1138
+    y: 31
+    width: 239
+    height: 74
+    id: n4-dl-est-s-get
+    entityId: dl-est-s-get
+  n5-dl-model-graph:
+    x: 1138
+    y: 133
+    width: 245
+    height: 74
+    id: n5-dl-model-graph
+    entityId: dl-model-graph
+  n6-dl-est-tree:
+    x: 1555
+    y: 31
+    width: 245
+    height: 74
+    id: n6-dl-est-tree
+    entityId: dl-est-tree
+  n7-dl-est-p-sum:
+    x: 721
+    y: 314
+    width: 239
+    height: 74
+    id: n7-dl-est-p-sum
+    entityId: dl-est-p-sum
+  n8-dl-est-s-sum:
+    x: 1138
+    y: 263
+    width: 239
+    height: 74
+    id: n8-dl-est-s-sum
+    entityId: dl-est-s-sum
+  n9-dl-est-tree:
+    x: 1138
+    y: 365
+    width: 245
+    height: 74
+    id: n9-dl-est-tree
+    entityId: dl-est-tree
+  n10-dl-est-totals:
+    x: 1555
+    y: 263
+    width: 245
+    height: 74
+    id: n10-dl-est-totals
+    entityId: dl-est-totals
+  n11-dl-est-p-check:
+    x: 721
+    y: 546
+    width: 239
+    height: 74
+    id: n11-dl-est-p-check
+    entityId: dl-est-p-check
+  n12-dl-est-s-check:
+    x: 1138
+    y: 495
+    width: 239
+    height: 74
+    id: n12-dl-est-s-check
+    entityId: dl-est-s-check
+  n13-dl-est-tree:
+    x: 1138
+    y: 597
+    width: 245
+    height: 74
+    id: n13-dl-est-tree
+    entityId: dl-est-tree
+  n14-dl-est-coverage:
+    x: 1555
+    y: 495
+    width: 245
+    height: 74
+    id: n14-dl-est-coverage
+    entityId: dl-est-coverage
+  n15-dl-est-p-export:
+    x: 721
+    y: 778
+    width: 239
+    height: 74
+    id: n15-dl-est-p-export
+    entityId: dl-est-p-export
+  n16-dl-est-s-export:
+    x: 1138
+    y: 727
+    width: 239
+    height: 74
+    id: n16-dl-est-s-export
+    entityId: dl-est-s-export
+  n17-dl-est-totals:
+    x: 1138
+    y: 829
+    width: 245
+    height: 74
+    id: n17-dl-est-totals
+    entityId: dl-est-totals
+  n18-dl-est-export:
+    x: 1555
+    y: 727
+    width: 245
+    height: 74
+    id: n18-dl-est-export
+    entityId: dl-est-export
+edges:
+  e2-dl-est-c-calc-to-dl-est-r-calc:
+    routing: polyline
+    id: e2-dl-est-c-calc-to-dl-est-r-calc
+    relationshipId: dl-est-c-calc-to-dl-est-r-calc
+    sourceOccurrenceId: n1-dl-est-c-calc
+    targetOccurrenceId: n2-dl-est-r-calc
+  e4-dl-est-r-calc-to-dl-est-p-get:
+    routingPoints:
+      - x: 534
+        y: 441.5
+      - x: 678
+        y: 119
+    routing: polyline
+    routeMode: manual
+    id: e4-dl-est-r-calc-to-dl-est-p-get
+    relationshipId: dl-est-r-calc-to-dl-est-p-get
+    sourceOccurrenceId: n2-dl-est-r-calc
+    targetOccurrenceId: n3-dl-est-p-get
+  e4-dl-est-p-get-to-dl-est-s-get:
+    routingPoints:
+      - x: 987
+        y: 100
+      - x: 1095
+        y: 68
+    routing: polyline
+    routeMode: manual
+    id: e4-dl-est-p-get-to-dl-est-s-get
+    relationshipId: dl-est-p-get-to-dl-est-s-get
+    sourceOccurrenceId: n3-dl-est-p-get
+    targetOccurrenceId: n4-dl-est-s-get
+  e5-dl-est-p-get-to-dl-model-graph:
+    routingPoints:
+      - x: 987
+        y: 138
+      - x: 1095
+        y: 170
+    routing: polyline
+    routeMode: manual
+    id: e5-dl-est-p-get-to-dl-model-graph
+    relationshipId: dl-est-p-get-to-dl-model-graph
+    sourceOccurrenceId: n3-dl-est-p-get
+    targetOccurrenceId: n5-dl-model-graph
+  e6-dl-est-s-get-to-dl-est-tree:
+    routing: polyline
+    id: e6-dl-est-s-get-to-dl-est-tree
+    relationshipId: dl-est-s-get-to-dl-est-tree
+    sourceOccurrenceId: n4-dl-est-s-get
+    targetOccurrenceId: n6-dl-est-tree
+  e8-dl-est-r-calc-to-dl-est-p-sum:
+    routingPoints:
+      - x: 534
+        y: 458.5
+      - x: 678
+        y: 351
+    routing: polyline
+    routeMode: manual
+    id: e8-dl-est-r-calc-to-dl-est-p-sum
+    relationshipId: dl-est-r-calc-to-dl-est-p-sum
+    sourceOccurrenceId: n2-dl-est-r-calc
+    targetOccurrenceId: n7-dl-est-p-sum
+  e8-dl-est-p-sum-to-dl-est-s-sum:
+    routingPoints:
+      - x: 987
+        y: 332
+      - x: 1095
+        y: 300
+    routing: polyline
+    routeMode: manual
+    id: e8-dl-est-p-sum-to-dl-est-s-sum
+    relationshipId: dl-est-p-sum-to-dl-est-s-sum
+    sourceOccurrenceId: n7-dl-est-p-sum
+    targetOccurrenceId: n8-dl-est-s-sum
+  e9-dl-est-p-sum-to-dl-est-tree:
+    routingPoints:
+      - x: 987
+        y: 370
+      - x: 1095
+        y: 402
+    routing: polyline
+    routeMode: manual
+    id: e9-dl-est-p-sum-to-dl-est-tree
+    relationshipId: dl-est-p-sum-to-dl-est-tree
+    sourceOccurrenceId: n7-dl-est-p-sum
+    targetOccurrenceId: n9-dl-est-tree
+  e10-dl-est-s-sum-to-dl-est-totals:
+    routing: polyline
+    id: e10-dl-est-s-sum-to-dl-est-totals
+    relationshipId: dl-est-s-sum-to-dl-est-totals
+    sourceOccurrenceId: n8-dl-est-s-sum
+    targetOccurrenceId: n10-dl-est-totals
+  e12-dl-est-r-calc-to-dl-est-p-check:
+    routingPoints:
+      - x: 534
+        y: 475.5
+      - x: 678
+        y: 583
+    routing: polyline
+    routeMode: manual
+    id: e12-dl-est-r-calc-to-dl-est-p-check
+    relationshipId: dl-est-r-calc-to-dl-est-p-check
+    sourceOccurrenceId: n2-dl-est-r-calc
+    targetOccurrenceId: n11-dl-est-p-check
+  e12-dl-est-p-check-to-dl-est-s-check:
+    routingPoints:
+      - x: 987
+        y: 564
+      - x: 1095
+        y: 532
+    routing: polyline
+    routeMode: manual
+    id: e12-dl-est-p-check-to-dl-est-s-check
+    relationshipId: dl-est-p-check-to-dl-est-s-check
+    sourceOccurrenceId: n11-dl-est-p-check
+    targetOccurrenceId: n12-dl-est-s-check
+  e13-dl-est-p-check-to-dl-est-tree:
+    routingPoints:
+      - x: 987
+        y: 602
+      - x: 1095
+        y: 634
+    routing: polyline
+    routeMode: manual
+    id: e13-dl-est-p-check-to-dl-est-tree
+    relationshipId: dl-est-p-check-to-dl-est-tree
+    sourceOccurrenceId: n11-dl-est-p-check
+    targetOccurrenceId: n13-dl-est-tree
+  e14-dl-est-s-check-to-dl-est-coverage:
+    routing: polyline
+    id: e14-dl-est-s-check-to-dl-est-coverage
+    relationshipId: dl-est-s-check-to-dl-est-coverage
+    sourceOccurrenceId: n12-dl-est-s-check
+    targetOccurrenceId: n14-dl-est-coverage
+  e16-dl-est-r-calc-to-dl-est-p-export:
+    routingPoints:
+      - x: 534
+        y: 492.5
+      - x: 678
+        y: 815
+    routing: polyline
+    routeMode: manual
+    id: e16-dl-est-r-calc-to-dl-est-p-export
+    relationshipId: dl-est-r-calc-to-dl-est-p-export
+    sourceOccurrenceId: n2-dl-est-r-calc
+    targetOccurrenceId: n15-dl-est-p-export
+  e16-dl-est-p-export-to-dl-est-s-export:
+    routingPoints:
+      - x: 987
+        y: 796
+      - x: 1095
+        y: 764
+    routing: polyline
+    routeMode: manual
+    id: e16-dl-est-p-export-to-dl-est-s-export
+    relationshipId: dl-est-p-export-to-dl-est-s-export
+    sourceOccurrenceId: n15-dl-est-p-export
+    targetOccurrenceId: n16-dl-est-s-export
+  e17-dl-est-p-export-to-dl-est-totals:
+    routingPoints:
+      - x: 987
+        y: 834
+      - x: 1095
+        y: 866
+    routing: polyline
+    routeMode: manual
+    id: e17-dl-est-p-export-to-dl-est-totals
+    relationshipId: dl-est-p-export-to-dl-est-totals
+    sourceOccurrenceId: n15-dl-est-p-export
+    targetOccurrenceId: n17-dl-est-totals
+  e18-dl-est-s-export-to-dl-est-export:
+    routing: polyline
+    id: e18-dl-est-s-export-to-dl-est-export
+    relationshipId: dl-est-s-export-to-dl-est-export
+    sourceOccurrenceId: n16-dl-est-s-export
+    targetOccurrenceId: n18-dl-est-export

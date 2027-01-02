@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "observations": {
+    "close": {
+      "visibleLayoutPreserved": true,
+      "survivesReload": true
+    },
+    "continuous": {
+      "reheatedWhileMoving": true,
+      "pausePreserved": true,
+      "stableStopsTicks": true,
+      "remainsArmed": true,
+      "changesWakeStableLayout": true,
+      "narrowControlsFit": true,
+      "stopKeepsGeometry": true
+    },
+    "delayedClose": {
+      "waitsForReceipt": true,
+      "visibleDraftPreserved": true
+    },
+    "failedClose": {
+      "visibleDraftPreserved": true,
+      "explicitRetrySaved": true,
+      "survivesReload": true
+    }
+  },
+  "errors": [],
+  "expectedErrors": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "[1795979436896] [Model Studio] POST /api/models/live-layout-ui/changes → HTTP 422: [VALIDATION] Deliberate live layout save rejection. {code: VALIDATION, message: Deliberate live layout save rejection., details: Array(0), request: Object}",
+    "[1795979437164] [Model Studio] The latest layout has not been confirmed in storage. Your arrangement is still visible. Resolve any pending edit errors, then retry saving. Error: The latest layout has not been confirmed in storage. Your arrangement is still visible. Resolve any pending edit errors, then retry saving.\n    at http://127.0.0.1:35413/assets/main.js:687:94854"
+  ],
+  "cspViolations": []
+}

@@ -1,0 +1,166 @@
+id: dl-software
+name: 08.2 | Software structure, data and interactions
+viewTypeId: archimate4:application
+parentViewId: dl-model
+nodes:
+  n-1-dl-p-structure:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-structure
+    entityId: dl-p-structure
+  n-2-dl-types-class:
+    x: 1245
+    y: 36
+    width: 284
+    height: 74
+    id: n-2-dl-types-class
+    entityId: dl-types-class
+  n-3-dl-types-data-type:
+    x: 1245
+    y: 143
+    width: 284
+    height: 74
+    id: n-3-dl-types-data-type
+    entityId: dl-types-data-type
+  n-4-dl-p-entities:
+    x: 755
+    y: 284
+    width: 250
+    height: 74
+    id: n-4-dl-p-entities
+    entityId: dl-p-entities
+  n-5-dl-types-er:
+    x: 1245
+    y: 284
+    width: 284
+    height: 74
+    id: n-5-dl-types-er
+    entityId: dl-types-er
+  n-6-dl-p-interactions:
+    x: 755
+    y: 478.5
+    width: 250
+    height: 74
+    id: n-6-dl-p-interactions
+    entityId: dl-p-interactions
+  n-7-dl-types-use-case:
+    x: 1245
+    y: 425
+    width: 284
+    height: 74
+    id: n-7-dl-types-use-case
+    entityId: dl-types-use-case
+  n-8-dl-types-sequence:
+    x: 1245
+    y: 532
+    width: 284
+    height: 74
+    id: n-8-dl-types-sequence
+    entityId: dl-types-sequence
+  n-9-dl-c-model:
+    x: 28
+    y: 284
+    width: 204
+    height: 74
+    id: n-9-dl-c-model
+    entityId: dl-c-model
+  n-10-dl-r-model:
+    x: 342
+    y: 284
+    width: 204
+    height: 74
+    id: n-10-dl-r-model
+    entityId: dl-r-model
+edges:
+  e-dl-p-structure-to-dl-types-class:
+    routingPoints:
+      - x: 1037
+        y: 108.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-structure-to-dl-types-class
+    relationshipId: dl-p-structure-to-dl-types-class
+    sourceOccurrenceId: n-1-dl-p-structure
+    targetOccurrenceId: n-2-dl-types-class
+  e-dl-p-structure-to-dl-types-data-type:
+    routingPoints:
+      - x: 1037
+        y: 144.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-structure-to-dl-types-data-type
+    relationshipId: dl-p-structure-to-dl-types-data-type
+    sourceOccurrenceId: n-1-dl-p-structure
+    targetOccurrenceId: n-3-dl-types-data-type
+  e-dl-p-entities-to-dl-types-er:
+    routing: polyline
+    id: e-dl-p-entities-to-dl-types-er
+    relationshipId: dl-p-entities-to-dl-types-er
+    sourceOccurrenceId: n-4-dl-p-entities
+    targetOccurrenceId: n-5-dl-types-er
+  e-dl-p-interactions-to-dl-types-use-case:
+    routingPoints:
+      - x: 1037
+        y: 497.5
+      - x: 1169
+        y: 462
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-interactions-to-dl-types-use-case
+    relationshipId: dl-p-interactions-to-dl-types-use-case
+    sourceOccurrenceId: n-6-dl-p-interactions
+    targetOccurrenceId: n-7-dl-types-use-case
+  e-dl-p-interactions-to-dl-types-sequence:
+    routingPoints:
+      - x: 1037
+        y: 533.5
+      - x: 1169
+        y: 569
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-interactions-to-dl-types-sequence
+    relationshipId: dl-p-interactions-to-dl-types-sequence
+    sourceOccurrenceId: n-6-dl-p-interactions
+    targetOccurrenceId: n-8-dl-types-sequence
+  e-dl-c-model-to-dl-r-model:
+    routing: polyline
+    id: e-dl-c-model-to-dl-r-model
+    relationshipId: dl-c-model-to-dl-r-model
+    sourceOccurrenceId: n-9-dl-c-model
+    targetOccurrenceId: n-10-dl-r-model
+  e-dl-r-model-to-dl-p-structure:
+    routingPoints:
+      - x: 578
+        y: 297
+      - x: 679
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-structure
+    relationshipId: dl-r-model-to-dl-p-structure
+    sourceOccurrenceId: n-10-dl-r-model
+    targetOccurrenceId: n-1-dl-p-structure
+  e-dl-r-model-to-dl-p-entities:
+    routing: polyline
+    id: e-dl-r-model-to-dl-p-entities
+    relationshipId: dl-r-model-to-dl-p-entities
+    sourceOccurrenceId: n-10-dl-r-model
+    targetOccurrenceId: n-4-dl-p-entities
+  e-dl-r-model-to-dl-p-interactions:
+    routingPoints:
+      - x: 578
+        y: 345
+      - x: 679
+        y: 515.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-interactions
+    relationshipId: dl-r-model-to-dl-p-interactions
+    sourceOccurrenceId: n-10-dl-r-model
+    targetOccurrenceId: n-6-dl-p-interactions

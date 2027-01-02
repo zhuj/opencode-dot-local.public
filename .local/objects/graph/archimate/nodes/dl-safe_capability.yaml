@@ -1,0 +1,14 @@
+id: dl-safe_capability
+type: archimate4:dataObject
+label: safe_capability
+properties: {}
+metadata:
+  source: src/subsystems/safe/registry.ts#SafeCapabilitySchema
+  description: Value stream-level capability grouping existing features and project goals.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: safe_capability
+  schema: SafeCapabilitySchema
+  directory: safe-capabilities
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: valueStream, features, goals

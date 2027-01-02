@@ -1,0 +1,9 @@
+id: dl-p-decode
+type: archimate4:process
+label: Decode typed records
+properties: {}
+metadata:
+  source: src/lib/registry.ts#ObjectRegistry.decode
+  description: Read the definition for the type and validate object content. Registry types are
+    supplied by the application.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

@@ -1,0 +1,3668 @@
+schema: dot-local.estimation
+schemaVersion: 1
+unit: SP
+model:
+  id: estimation-release-example
+  name: Estimate a release in story points
+  revision: 1
+  checksum: 70130aa708a6426c509cfe849039bf5eb24c242c9fa9318e1c8af41aebfb80a4
+scope:
+  rootIds:
+    - release
+  requestedRootId: release
+policy:
+  hierarchyRelationship: parent-of
+  aggregation: unique-estimate-nodes
+  formula: (optimistic + 4 * mostLikely + pessimistic) / 6
+  unknown: "null"
+  partialTotals: knownSubtotal
+  crossLinksContribute: false
+  conversionToTime: null
+  correctionFactor: 1
+valid: true
+diagnostics: []
+nodes:
+  - id: release
+    type: root
+    label: Estimation workspace
+    properties: {}
+  - id: define
+    type: section
+    label: Stage 1 · Define
+    properties: {}
+  - id: requirements
+    type: task
+    label: Agree on scope
+    properties: {}
+  - id: scope-analysis-role
+    type: role
+    label: analysis
+    properties: {}
+  - id: scope-analysis-estimate
+    type: estimate
+    label: Estimate
+    properties:
+      optimistic: 1
+      mostLikely: 2
+      pessimistic: 4
+  - id: interaction
+    type: task
+    label: Design keyboard and mouse flow
+    properties: {}
+  - id: interaction-analysis-role
+    type: role
+    label: analysis
+    properties: {}
+  - id: interaction-analysis-estimate
+    type: estimate
+    label: Estimate
+    properties:
+      optimistic: 2
+      mostLikely: 3
+      pessimistic: 5
+  - id: scope-note
+    type: note
+    label: "Assumption: the shared graph remains authoritative"
+    properties:
+      kind: assumption
+  - id: build
+    type: section
+    label: Stage 2 · Implement
+    properties: {}
+  - id: editor-category
+    type: category
+    label: Editor
+    properties: {}
+  - id: tree-editor
+    type: task
+    label: Render and edit the tree
+    properties: {}
+  - id: tree-coding-role
+    type: role
+    label: coding
+    properties: {}
+  - id: tree-coding-estimate
+    type: estimate
+    label: Estimate
+    properties:
+      optimistic: 3
+      mostLikely: 5
+      pessimistic: 8
+  - id: exports
+    type: task
+    label: Export JSON and YAML
+    properties: {}
+  - id: export-coding-role
+    type: role
+    label: coding
+    properties: {}
+  - id: export-coding-estimate
+    type: estimate
+    label: Estimate
+    properties:
+      optimistic: 1
+      mostLikely: 2
+      pessimistic: 3
+  - id: mcp
+    type: task
+    label: Expose focused MCP tools
+    properties: {}
+  - id: mcp-coding-role
+    type: role
+    label: coding
+    properties: {}
+  - id: mcp-coding-estimate
+    type: estimate
+    label: Estimate
+    properties:
+      optimistic: 2
+      mostLikely: 3
+      pessimistic: 5
+  - id: share
+    type: section
+    label: Stage 3 · Share
+    properties: {}
+  - id: documentation
+    type: task
+    label: Write the user guide
+    properties: {}
+  - id: docs-analysis-role
+    type: role
+    label: analysis
+    properties: {}
+  - id: docs-analysis-estimate
+    type: estimate
+    label: Estimate
+    properties:
+      optimistic: 1
+      mostLikely: 2
+      pessimistic: 3
+  - id: release-notes
+    type: task
+    label: Prepare release notes
+    properties: {}
+  - id: release-admin-role
+    type: role
+    label: administration
+    properties: {}
+  - id: release-admin-estimate
+    type: estimate
+    label: Estimate
+    properties:
+      optimistic: 0
+      mostLikely: 1
+      pessimistic: 2
+  - id: improve
+    type: section
+    label: Stage 4 · Improve
+    properties: {}
+  - id: feedback
+    type: task
+    label: Try with a real project
+    properties: {}
+  - id: feedback-analysis-role
+    type: role
+    label: analysis
+    properties: {}
+  - id: feedback-analysis-estimate
+    type: estimate
+    label: Estimate
+    properties:
+      optimistic: 1
+      mostLikely: 2
+      pessimistic: 5
+  - id: follow-up
+    type: task
+    label: Plan follow-up improvements
+    properties: {}
+  - id: follow-up-analysis-role
+    type: role
+    label: analysis
+    properties: {}
+  - id: follow-up-analysis-estimate
+    type: estimate
+    label: Estimate
+    properties: {}
+  - id: feedback-note
+    type: note
+    label: "To do: estimate after the first feedback session"
+    properties:
+      kind: todo
+edges:
+  - id: export-mcp-link
+    type: relates
+    sourceId: exports
+    targetId: mcp
+    properties: {}
+  - id: implementation-dependency
+    type: depends-on
+    sourceId: tree-editor
+    targetId: interaction
+    properties: {}
+  - id: parent-build
+    type: parent-of
+    sourceId: release
+    targetId: build
+    properties:
+      order: 1
+  - id: parent-define
+    type: parent-of
+    sourceId: release
+    targetId: define
+    properties:
+      order: 0
+  - id: parent-docs-analysis-estimate
+    type: parent-of
+    sourceId: docs-analysis-role
+    targetId: docs-analysis-estimate
+    properties:
+      order: 0
+  - id: parent-docs-analysis-role
+    type: parent-of
+    sourceId: documentation
+    targetId: docs-analysis-role
+    properties:
+      order: 0
+  - id: parent-documentation
+    type: parent-of
+    sourceId: share
+    targetId: documentation
+    properties:
+      order: 0
+  - id: parent-editor-category
+    type: parent-of
+    sourceId: build
+    targetId: editor-category
+    properties:
+      order: 0
+  - id: parent-export-coding-estimate
+    type: parent-of
+    sourceId: export-coding-role
+    targetId: export-coding-estimate
+    properties:
+      order: 0
+  - id: parent-export-coding-role
+    type: parent-of
+    sourceId: exports
+    targetId: export-coding-role
+    properties:
+      order: 0
+  - id: parent-exports
+    type: parent-of
+    sourceId: build
+    targetId: exports
+    properties:
+      order: 1
+  - id: parent-feedback
+    type: parent-of
+    sourceId: improve
+    targetId: feedback
+    properties:
+      order: 0
+  - id: parent-feedback-analysis-estimate
+    type: parent-of
+    sourceId: feedback-analysis-role
+    targetId: feedback-analysis-estimate
+    properties:
+      order: 0
+  - id: parent-feedback-analysis-role
+    type: parent-of
+    sourceId: feedback
+    targetId: feedback-analysis-role
+    properties:
+      order: 0
+  - id: parent-feedback-note
+    type: parent-of
+    sourceId: follow-up
+    targetId: feedback-note
+    properties:
+      order: 1
+  - id: parent-follow-up
+    type: parent-of
+    sourceId: improve
+    targetId: follow-up
+    properties:
+      order: 1
+  - id: parent-follow-up-analysis-estimate
+    type: parent-of
+    sourceId: follow-up-analysis-role
+    targetId: follow-up-analysis-estimate
+    properties:
+      order: 0
+  - id: parent-follow-up-analysis-role
+    type: parent-of
+    sourceId: follow-up
+    targetId: follow-up-analysis-role
+    properties:
+      order: 0
+  - id: parent-improve
+    type: parent-of
+    sourceId: release
+    targetId: improve
+    properties:
+      order: 3
+  - id: parent-interaction
+    type: parent-of
+    sourceId: define
+    targetId: interaction
+    properties:
+      order: 1
+  - id: parent-interaction-analysis-estimate
+    type: parent-of
+    sourceId: interaction-analysis-role
+    targetId: interaction-analysis-estimate
+    properties:
+      order: 0
+  - id: parent-interaction-analysis-role
+    type: parent-of
+    sourceId: interaction
+    targetId: interaction-analysis-role
+    properties:
+      order: 0
+  - id: parent-mcp
+    type: parent-of
+    sourceId: build
+    targetId: mcp
+    properties:
+      order: 2
+  - id: parent-mcp-coding-estimate
+    type: parent-of
+    sourceId: mcp-coding-role
+    targetId: mcp-coding-estimate
+    properties:
+      order: 0
+  - id: parent-mcp-coding-role
+    type: parent-of
+    sourceId: mcp
+    targetId: mcp-coding-role
+    properties:
+      order: 0
+  - id: parent-release-admin-estimate
+    type: parent-of
+    sourceId: release-admin-role
+    targetId: release-admin-estimate
+    properties:
+      order: 0
+  - id: parent-release-admin-role
+    type: parent-of
+    sourceId: release-notes
+    targetId: release-admin-role
+    properties:
+      order: 0
+  - id: parent-release-notes
+    type: parent-of
+    sourceId: share
+    targetId: release-notes
+    properties:
+      order: 1
+  - id: parent-requirements
+    type: parent-of
+    sourceId: define
+    targetId: requirements
+    properties:
+      order: 0
+  - id: parent-scope-analysis-estimate
+    type: parent-of
+    sourceId: scope-analysis-role
+    targetId: scope-analysis-estimate
+    properties:
+      order: 0
+  - id: parent-scope-analysis-role
+    type: parent-of
+    sourceId: requirements
+    targetId: scope-analysis-role
+    properties:
+      order: 0
+  - id: parent-scope-note
+    type: parent-of
+    sourceId: define
+    targetId: scope-note
+    properties:
+      order: 2
+  - id: parent-share
+    type: parent-of
+    sourceId: release
+    targetId: share
+    properties:
+      order: 2
+  - id: parent-tree-coding-estimate
+    type: parent-of
+    sourceId: tree-coding-role
+    targetId: tree-coding-estimate
+    properties:
+      order: 0
+  - id: parent-tree-coding-role
+    type: parent-of
+    sourceId: tree-editor
+    targetId: tree-coding-role
+    properties:
+      order: 0
+  - id: parent-tree-editor
+    type: parent-of
+    sourceId: editor-category
+    targetId: tree-editor
+    properties:
+      order: 0
+  - id: release-requirement
+    type: requires
+    sourceId: release-notes
+    targetId: documentation
+    properties: {}
+externalNodes: []
+boundaryEdgeIds: []
+hierarchy:
+  - id: release
+    parentId: null
+    parentRelationshipId: null
+    childIds:
+      - define
+      - build
+      - share
+      - improve
+    order: 0
+    depth: 0
+    pathIds:
+      - release
+    pathLabels:
+      - Estimation workspace
+    side: auto
+  - id: define
+    parentId: release
+    parentRelationshipId: parent-define
+    childIds:
+      - requirements
+      - interaction
+      - scope-note
+    order: 0
+    depth: 1
+    pathIds:
+      - release
+      - define
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+    side: auto
+  - id: requirements
+    parentId: define
+    parentRelationshipId: parent-requirements
+    childIds:
+      - scope-analysis-role
+    order: 0
+    depth: 2
+    pathIds:
+      - release
+      - define
+      - requirements
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Agree on scope
+    side: auto
+  - id: scope-analysis-role
+    parentId: requirements
+    parentRelationshipId: parent-scope-analysis-role
+    childIds:
+      - scope-analysis-estimate
+    order: 0
+    depth: 3
+    pathIds:
+      - release
+      - define
+      - requirements
+      - scope-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Agree on scope
+      - analysis
+    side: auto
+  - id: scope-analysis-estimate
+    parentId: scope-analysis-role
+    parentRelationshipId: parent-scope-analysis-estimate
+    childIds: []
+    order: 0
+    depth: 4
+    pathIds:
+      - release
+      - define
+      - requirements
+      - scope-analysis-role
+      - scope-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Agree on scope
+      - analysis
+      - Estimate
+    side: auto
+  - id: interaction
+    parentId: define
+    parentRelationshipId: parent-interaction
+    childIds:
+      - interaction-analysis-role
+    order: 1
+    depth: 2
+    pathIds:
+      - release
+      - define
+      - interaction
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Design keyboard and mouse flow
+    side: auto
+  - id: interaction-analysis-role
+    parentId: interaction
+    parentRelationshipId: parent-interaction-analysis-role
+    childIds:
+      - interaction-analysis-estimate
+    order: 0
+    depth: 3
+    pathIds:
+      - release
+      - define
+      - interaction
+      - interaction-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Design keyboard and mouse flow
+      - analysis
+    side: auto
+  - id: interaction-analysis-estimate
+    parentId: interaction-analysis-role
+    parentRelationshipId: parent-interaction-analysis-estimate
+    childIds: []
+    order: 0
+    depth: 4
+    pathIds:
+      - release
+      - define
+      - interaction
+      - interaction-analysis-role
+      - interaction-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Design keyboard and mouse flow
+      - analysis
+      - Estimate
+    side: auto
+  - id: scope-note
+    parentId: define
+    parentRelationshipId: parent-scope-note
+    childIds: []
+    order: 2
+    depth: 2
+    pathIds:
+      - release
+      - define
+      - scope-note
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - "Assumption: the shared graph remains authoritative"
+    side: auto
+  - id: build
+    parentId: release
+    parentRelationshipId: parent-build
+    childIds:
+      - editor-category
+      - exports
+      - mcp
+    order: 1
+    depth: 1
+    pathIds:
+      - release
+      - build
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+    side: auto
+  - id: editor-category
+    parentId: build
+    parentRelationshipId: parent-editor-category
+    childIds:
+      - tree-editor
+    order: 0
+    depth: 2
+    pathIds:
+      - release
+      - build
+      - editor-category
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Editor
+    side: auto
+  - id: tree-editor
+    parentId: editor-category
+    parentRelationshipId: parent-tree-editor
+    childIds:
+      - tree-coding-role
+    order: 0
+    depth: 3
+    pathIds:
+      - release
+      - build
+      - editor-category
+      - tree-editor
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Editor
+      - Render and edit the tree
+    side: auto
+  - id: tree-coding-role
+    parentId: tree-editor
+    parentRelationshipId: parent-tree-coding-role
+    childIds:
+      - tree-coding-estimate
+    order: 0
+    depth: 4
+    pathIds:
+      - release
+      - build
+      - editor-category
+      - tree-editor
+      - tree-coding-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Editor
+      - Render and edit the tree
+      - coding
+    side: auto
+  - id: tree-coding-estimate
+    parentId: tree-coding-role
+    parentRelationshipId: parent-tree-coding-estimate
+    childIds: []
+    order: 0
+    depth: 5
+    pathIds:
+      - release
+      - build
+      - editor-category
+      - tree-editor
+      - tree-coding-role
+      - tree-coding-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Editor
+      - Render and edit the tree
+      - coding
+      - Estimate
+    side: auto
+  - id: exports
+    parentId: build
+    parentRelationshipId: parent-exports
+    childIds:
+      - export-coding-role
+    order: 1
+    depth: 2
+    pathIds:
+      - release
+      - build
+      - exports
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Export JSON and YAML
+    side: auto
+  - id: export-coding-role
+    parentId: exports
+    parentRelationshipId: parent-export-coding-role
+    childIds:
+      - export-coding-estimate
+    order: 0
+    depth: 3
+    pathIds:
+      - release
+      - build
+      - exports
+      - export-coding-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Export JSON and YAML
+      - coding
+    side: auto
+  - id: export-coding-estimate
+    parentId: export-coding-role
+    parentRelationshipId: parent-export-coding-estimate
+    childIds: []
+    order: 0
+    depth: 4
+    pathIds:
+      - release
+      - build
+      - exports
+      - export-coding-role
+      - export-coding-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Export JSON and YAML
+      - coding
+      - Estimate
+    side: auto
+  - id: mcp
+    parentId: build
+    parentRelationshipId: parent-mcp
+    childIds:
+      - mcp-coding-role
+    order: 2
+    depth: 2
+    pathIds:
+      - release
+      - build
+      - mcp
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Expose focused MCP tools
+    side: auto
+  - id: mcp-coding-role
+    parentId: mcp
+    parentRelationshipId: parent-mcp-coding-role
+    childIds:
+      - mcp-coding-estimate
+    order: 0
+    depth: 3
+    pathIds:
+      - release
+      - build
+      - mcp
+      - mcp-coding-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Expose focused MCP tools
+      - coding
+    side: auto
+  - id: mcp-coding-estimate
+    parentId: mcp-coding-role
+    parentRelationshipId: parent-mcp-coding-estimate
+    childIds: []
+    order: 0
+    depth: 4
+    pathIds:
+      - release
+      - build
+      - mcp
+      - mcp-coding-role
+      - mcp-coding-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Expose focused MCP tools
+      - coding
+      - Estimate
+    side: auto
+  - id: share
+    parentId: release
+    parentRelationshipId: parent-share
+    childIds:
+      - documentation
+      - release-notes
+    order: 2
+    depth: 1
+    pathIds:
+      - release
+      - share
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+    side: auto
+  - id: documentation
+    parentId: share
+    parentRelationshipId: parent-documentation
+    childIds:
+      - docs-analysis-role
+    order: 0
+    depth: 2
+    pathIds:
+      - release
+      - share
+      - documentation
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Write the user guide
+    side: auto
+  - id: docs-analysis-role
+    parentId: documentation
+    parentRelationshipId: parent-docs-analysis-role
+    childIds:
+      - docs-analysis-estimate
+    order: 0
+    depth: 3
+    pathIds:
+      - release
+      - share
+      - documentation
+      - docs-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Write the user guide
+      - analysis
+    side: auto
+  - id: docs-analysis-estimate
+    parentId: docs-analysis-role
+    parentRelationshipId: parent-docs-analysis-estimate
+    childIds: []
+    order: 0
+    depth: 4
+    pathIds:
+      - release
+      - share
+      - documentation
+      - docs-analysis-role
+      - docs-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Write the user guide
+      - analysis
+      - Estimate
+    side: auto
+  - id: release-notes
+    parentId: share
+    parentRelationshipId: parent-release-notes
+    childIds:
+      - release-admin-role
+    order: 1
+    depth: 2
+    pathIds:
+      - release
+      - share
+      - release-notes
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Prepare release notes
+    side: auto
+  - id: release-admin-role
+    parentId: release-notes
+    parentRelationshipId: parent-release-admin-role
+    childIds:
+      - release-admin-estimate
+    order: 0
+    depth: 3
+    pathIds:
+      - release
+      - share
+      - release-notes
+      - release-admin-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Prepare release notes
+      - administration
+    side: auto
+  - id: release-admin-estimate
+    parentId: release-admin-role
+    parentRelationshipId: parent-release-admin-estimate
+    childIds: []
+    order: 0
+    depth: 4
+    pathIds:
+      - release
+      - share
+      - release-notes
+      - release-admin-role
+      - release-admin-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Prepare release notes
+      - administration
+      - Estimate
+    side: auto
+  - id: improve
+    parentId: release
+    parentRelationshipId: parent-improve
+    childIds:
+      - feedback
+      - follow-up
+    order: 3
+    depth: 1
+    pathIds:
+      - release
+      - improve
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+    side: auto
+  - id: feedback
+    parentId: improve
+    parentRelationshipId: parent-feedback
+    childIds:
+      - feedback-analysis-role
+    order: 0
+    depth: 2
+    pathIds:
+      - release
+      - improve
+      - feedback
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Try with a real project
+    side: auto
+  - id: feedback-analysis-role
+    parentId: feedback
+    parentRelationshipId: parent-feedback-analysis-role
+    childIds:
+      - feedback-analysis-estimate
+    order: 0
+    depth: 3
+    pathIds:
+      - release
+      - improve
+      - feedback
+      - feedback-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Try with a real project
+      - analysis
+    side: auto
+  - id: feedback-analysis-estimate
+    parentId: feedback-analysis-role
+    parentRelationshipId: parent-feedback-analysis-estimate
+    childIds: []
+    order: 0
+    depth: 4
+    pathIds:
+      - release
+      - improve
+      - feedback
+      - feedback-analysis-role
+      - feedback-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Try with a real project
+      - analysis
+      - Estimate
+    side: auto
+  - id: follow-up
+    parentId: improve
+    parentRelationshipId: parent-follow-up
+    childIds:
+      - follow-up-analysis-role
+      - feedback-note
+    order: 1
+    depth: 2
+    pathIds:
+      - release
+      - improve
+      - follow-up
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Plan follow-up improvements
+    side: auto
+  - id: follow-up-analysis-role
+    parentId: follow-up
+    parentRelationshipId: parent-follow-up-analysis-role
+    childIds:
+      - follow-up-analysis-estimate
+    order: 0
+    depth: 3
+    pathIds:
+      - release
+      - improve
+      - follow-up
+      - follow-up-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Plan follow-up improvements
+      - analysis
+    side: auto
+  - id: follow-up-analysis-estimate
+    parentId: follow-up-analysis-role
+    parentRelationshipId: parent-follow-up-analysis-estimate
+    childIds: []
+    order: 0
+    depth: 4
+    pathIds:
+      - release
+      - improve
+      - follow-up
+      - follow-up-analysis-role
+      - follow-up-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Plan follow-up improvements
+      - analysis
+      - Estimate
+    side: auto
+  - id: feedback-note
+    parentId: follow-up
+    parentRelationshipId: parent-feedback-note
+    childIds: []
+    order: 1
+    depth: 3
+    pathIds:
+      - release
+      - improve
+      - follow-up
+      - feedback-note
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Plan follow-up improvements
+      - "To do: estimate after the first feedback session"
+    side: auto
+calculation:
+  unit: SP
+  formula: (optimistic + 4 * mostLikely + pessimistic) / 6
+  roots:
+    - release
+  summary:
+    nodeId: release
+    unit: SP
+    status: partial
+    complete: false
+    estimateCount: 9
+    estimatedCount: 8
+    unestimatedCount: 1
+    unallocatedTaskCount: 0
+    unallocatedRoleCount: 0
+    knownSubtotal:
+      optimistic: 11
+      mostLikely: 20
+      pessimistic: 35
+      weighted: 21
+    total: null
+  rollups:
+    feedback-note:
+      nodeId: feedback-note
+      unit: SP
+      status: empty
+      complete: false
+      estimateCount: 0
+      estimatedCount: 0
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    follow-up-analysis-estimate:
+      nodeId: follow-up-analysis-estimate
+      unit: SP
+      status: unestimated
+      complete: false
+      estimateCount: 1
+      estimatedCount: 0
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    follow-up-analysis-role:
+      nodeId: follow-up-analysis-role
+      unit: SP
+      status: unestimated
+      complete: false
+      estimateCount: 1
+      estimatedCount: 0
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    follow-up:
+      nodeId: follow-up
+      unit: SP
+      status: unestimated
+      complete: false
+      estimateCount: 1
+      estimatedCount: 0
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    feedback-analysis-estimate:
+      nodeId: feedback-analysis-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+    feedback-analysis-role:
+      nodeId: feedback-analysis-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+    feedback:
+      nodeId: feedback
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+    improve:
+      nodeId: improve
+      unit: SP
+      status: partial
+      complete: false
+      estimateCount: 2
+      estimatedCount: 1
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+      total: null
+    release-admin-estimate:
+      nodeId: release-admin-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+      total:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+    release-admin-role:
+      nodeId: release-admin-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+      total:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+    release-notes:
+      nodeId: release-notes
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+      total:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+    docs-analysis-estimate:
+      nodeId: docs-analysis-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    docs-analysis-role:
+      nodeId: docs-analysis-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    documentation:
+      nodeId: documentation
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    share:
+      nodeId: share
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 2
+      estimatedCount: 2
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3
+      total:
+        optimistic: 1
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3
+    mcp-coding-estimate:
+      nodeId: mcp-coding-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    mcp-coding-role:
+      nodeId: mcp-coding-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    mcp:
+      nodeId: mcp
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    export-coding-estimate:
+      nodeId: export-coding-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    export-coding-role:
+      nodeId: export-coding-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    exports:
+      nodeId: exports
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    tree-coding-estimate:
+      nodeId: tree-coding-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+    tree-coding-role:
+      nodeId: tree-coding-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+    tree-editor:
+      nodeId: tree-editor
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+    editor-category:
+      nodeId: editor-category
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+    build:
+      nodeId: build
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 3
+      estimatedCount: 3
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 6
+        mostLikely: 10
+        pessimistic: 16
+        weighted: 10.333333333333334
+      total:
+        optimistic: 6
+        mostLikely: 10
+        pessimistic: 16
+        weighted: 10.333333333333334
+    scope-note:
+      nodeId: scope-note
+      unit: SP
+      status: empty
+      complete: false
+      estimateCount: 0
+      estimatedCount: 0
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    interaction-analysis-estimate:
+      nodeId: interaction-analysis-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    interaction-analysis-role:
+      nodeId: interaction-analysis-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    interaction:
+      nodeId: interaction
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    scope-analysis-estimate:
+      nodeId: scope-analysis-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+    scope-analysis-role:
+      nodeId: scope-analysis-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+    requirements:
+      nodeId: requirements
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+    define:
+      nodeId: define
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 2
+      estimatedCount: 2
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 9
+        weighted: 5.333333333333333
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 9
+        weighted: 5.333333333333333
+    release:
+      nodeId: release
+      unit: SP
+      status: partial
+      complete: false
+      estimateCount: 9
+      estimatedCount: 8
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 11
+        mostLikely: 20
+        pessimistic: 35
+        weighted: 21
+      total: null
+  unestimatedTaskIds: []
+  unestimatedRoleIds: []
+  diagnostics: []
+  valid: true
+rows:
+  - id: release
+    type: root
+    kind: root
+    label: Estimation workspace
+    isContribution: false
+    parentId: null
+    parentRelationshipId: null
+    depth: 0
+    order: 0
+    pathIds:
+      - release
+    pathLabels:
+      - Estimation workspace
+    path: Estimation workspace
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: null
+    task: null
+    sectionId: null
+    section: null
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: partial
+    rollup:
+      nodeId: release
+      unit: SP
+      status: partial
+      complete: false
+      estimateCount: 9
+      estimatedCount: 8
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 11
+        mostLikely: 20
+        pessimistic: 35
+        weighted: 21
+      total: null
+    description: ""
+  - id: define
+    type: section
+    kind: section
+    label: Stage 1 · Define
+    isContribution: false
+    parentId: release
+    parentRelationshipId: parent-define
+    depth: 1
+    order: 0
+    pathIds:
+      - release
+      - define
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+    path: Estimation workspace / Stage 1 · Define
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: null
+    task: null
+    sectionId: define
+    section: Stage 1 · Define
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: define
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 2
+      estimatedCount: 2
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 9
+        weighted: 5.333333333333333
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 9
+        weighted: 5.333333333333333
+    description: ""
+  - id: requirements
+    type: task
+    kind: task
+    label: Agree on scope
+    isContribution: false
+    parentId: define
+    parentRelationshipId: parent-requirements
+    depth: 2
+    order: 0
+    pathIds:
+      - release
+      - define
+      - requirements
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Agree on scope
+    path: Estimation workspace / Stage 1 · Define / Agree on scope
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: requirements
+    task: Agree on scope
+    sectionId: define
+    section: Stage 1 · Define
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: requirements
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+    description: ""
+  - id: scope-analysis-role
+    type: role
+    kind: role
+    label: analysis
+    isContribution: false
+    parentId: requirements
+    parentRelationshipId: parent-scope-analysis-role
+    depth: 3
+    order: 0
+    pathIds:
+      - release
+      - define
+      - requirements
+      - scope-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Agree on scope
+      - analysis
+    path: Estimation workspace / Stage 1 · Define / Agree on scope / analysis
+    roleId: scope-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: requirements
+    task: Agree on scope
+    sectionId: define
+    section: Stage 1 · Define
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: scope-analysis-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+    description: ""
+  - id: scope-analysis-estimate
+    type: estimate
+    kind: estimate
+    label: Estimate
+    isContribution: true
+    parentId: scope-analysis-role
+    parentRelationshipId: parent-scope-analysis-estimate
+    depth: 4
+    order: 0
+    pathIds:
+      - release
+      - define
+      - requirements
+      - scope-analysis-role
+      - scope-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Agree on scope
+      - analysis
+      - Estimate
+    path: Estimation workspace / Stage 1 · Define / Agree on scope / analysis / Estimate
+    roleId: scope-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: requirements
+    task: Agree on scope
+    sectionId: define
+    section: Stage 1 · Define
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: 1
+    mostLikely: 2
+    pessimistic: 4
+    weighted: 2.1666666666666665
+    status: complete
+    rollup:
+      nodeId: scope-analysis-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 4
+        weighted: 2.1666666666666665
+    description: ""
+  - id: interaction
+    type: task
+    kind: task
+    label: Design keyboard and mouse flow
+    isContribution: false
+    parentId: define
+    parentRelationshipId: parent-interaction
+    depth: 2
+    order: 1
+    pathIds:
+      - release
+      - define
+      - interaction
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Design keyboard and mouse flow
+    path: Estimation workspace / Stage 1 · Define / Design keyboard and mouse flow
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: interaction
+    task: Design keyboard and mouse flow
+    sectionId: define
+    section: Stage 1 · Define
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: interaction
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    description: ""
+  - id: interaction-analysis-role
+    type: role
+    kind: role
+    label: analysis
+    isContribution: false
+    parentId: interaction
+    parentRelationshipId: parent-interaction-analysis-role
+    depth: 3
+    order: 0
+    pathIds:
+      - release
+      - define
+      - interaction
+      - interaction-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Design keyboard and mouse flow
+      - analysis
+    path: Estimation workspace / Stage 1 · Define / Design keyboard and mouse flow / analysis
+    roleId: interaction-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: interaction
+    task: Design keyboard and mouse flow
+    sectionId: define
+    section: Stage 1 · Define
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: interaction-analysis-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    description: ""
+  - id: interaction-analysis-estimate
+    type: estimate
+    kind: estimate
+    label: Estimate
+    isContribution: true
+    parentId: interaction-analysis-role
+    parentRelationshipId: parent-interaction-analysis-estimate
+    depth: 4
+    order: 0
+    pathIds:
+      - release
+      - define
+      - interaction
+      - interaction-analysis-role
+      - interaction-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - Design keyboard and mouse flow
+      - analysis
+      - Estimate
+    path: Estimation workspace / Stage 1 · Define / Design keyboard and mouse flow / analysis / Estimate
+    roleId: interaction-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: interaction
+    task: Design keyboard and mouse flow
+    sectionId: define
+    section: Stage 1 · Define
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: 2
+    mostLikely: 3
+    pessimistic: 5
+    weighted: 3.1666666666666665
+    status: complete
+    rollup:
+      nodeId: interaction-analysis-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    description: ""
+  - id: scope-note
+    type: note
+    kind: note
+    label: "Assumption: the shared graph remains authoritative"
+    isContribution: false
+    parentId: define
+    parentRelationshipId: parent-scope-note
+    depth: 2
+    order: 2
+    pathIds:
+      - release
+      - define
+      - scope-note
+    pathLabels:
+      - Estimation workspace
+      - Stage 1 · Define
+      - "Assumption: the shared graph remains authoritative"
+    path: "Estimation workspace / Stage 1 · Define / Assumption: the shared graph remains authoritative"
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: null
+    task: null
+    sectionId: define
+    section: Stage 1 · Define
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: empty
+    rollup:
+      nodeId: scope-note
+      unit: SP
+      status: empty
+      complete: false
+      estimateCount: 0
+      estimatedCount: 0
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    description: ""
+  - id: build
+    type: section
+    kind: section
+    label: Stage 2 · Implement
+    isContribution: false
+    parentId: release
+    parentRelationshipId: parent-build
+    depth: 1
+    order: 1
+    pathIds:
+      - release
+      - build
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+    path: Estimation workspace / Stage 2 · Implement
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: null
+    task: null
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: build
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 3
+      estimatedCount: 3
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 6
+        mostLikely: 10
+        pessimistic: 16
+        weighted: 10.333333333333334
+      total:
+        optimistic: 6
+        mostLikely: 10
+        pessimistic: 16
+        weighted: 10.333333333333334
+    description: ""
+  - id: editor-category
+    type: category
+    kind: category
+    label: Editor
+    isContribution: false
+    parentId: build
+    parentRelationshipId: parent-editor-category
+    depth: 2
+    order: 0
+    pathIds:
+      - release
+      - build
+      - editor-category
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Editor
+    path: Estimation workspace / Stage 2 · Implement / Editor
+    roleId: null
+    role: null
+    categoryId: editor-category
+    category: Editor
+    taskId: null
+    task: null
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: editor-category
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+    description: ""
+  - id: tree-editor
+    type: task
+    kind: task
+    label: Render and edit the tree
+    isContribution: false
+    parentId: editor-category
+    parentRelationshipId: parent-tree-editor
+    depth: 3
+    order: 0
+    pathIds:
+      - release
+      - build
+      - editor-category
+      - tree-editor
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Editor
+      - Render and edit the tree
+    path: Estimation workspace / Stage 2 · Implement / Editor / Render and edit the tree
+    roleId: null
+    role: null
+    categoryId: editor-category
+    category: Editor
+    taskId: tree-editor
+    task: Render and edit the tree
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: tree-editor
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+    description: ""
+  - id: tree-coding-role
+    type: role
+    kind: role
+    label: coding
+    isContribution: false
+    parentId: tree-editor
+    parentRelationshipId: parent-tree-coding-role
+    depth: 4
+    order: 0
+    pathIds:
+      - release
+      - build
+      - editor-category
+      - tree-editor
+      - tree-coding-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Editor
+      - Render and edit the tree
+      - coding
+    path: Estimation workspace / Stage 2 · Implement / Editor / Render and edit the tree / coding
+    roleId: tree-coding-role
+    role: coding
+    categoryId: editor-category
+    category: Editor
+    taskId: tree-editor
+    task: Render and edit the tree
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: tree-coding-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+    description: ""
+  - id: tree-coding-estimate
+    type: estimate
+    kind: estimate
+    label: Estimate
+    isContribution: true
+    parentId: tree-coding-role
+    parentRelationshipId: parent-tree-coding-estimate
+    depth: 5
+    order: 0
+    pathIds:
+      - release
+      - build
+      - editor-category
+      - tree-editor
+      - tree-coding-role
+      - tree-coding-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Editor
+      - Render and edit the tree
+      - coding
+      - Estimate
+    path: Estimation workspace / Stage 2 · Implement / Editor / Render and edit the tree / coding / Estimate
+    roleId: tree-coding-role
+    role: coding
+    categoryId: editor-category
+    category: Editor
+    taskId: tree-editor
+    task: Render and edit the tree
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: 3
+    mostLikely: 5
+    pessimistic: 8
+    weighted: 5.166666666666667
+    status: complete
+    rollup:
+      nodeId: tree-coding-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+      total:
+        optimistic: 3
+        mostLikely: 5
+        pessimistic: 8
+        weighted: 5.166666666666667
+    description: ""
+  - id: exports
+    type: task
+    kind: task
+    label: Export JSON and YAML
+    isContribution: false
+    parentId: build
+    parentRelationshipId: parent-exports
+    depth: 2
+    order: 1
+    pathIds:
+      - release
+      - build
+      - exports
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Export JSON and YAML
+    path: Estimation workspace / Stage 2 · Implement / Export JSON and YAML
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: exports
+    task: Export JSON and YAML
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: exports
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    description: ""
+  - id: export-coding-role
+    type: role
+    kind: role
+    label: coding
+    isContribution: false
+    parentId: exports
+    parentRelationshipId: parent-export-coding-role
+    depth: 3
+    order: 0
+    pathIds:
+      - release
+      - build
+      - exports
+      - export-coding-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Export JSON and YAML
+      - coding
+    path: Estimation workspace / Stage 2 · Implement / Export JSON and YAML / coding
+    roleId: export-coding-role
+    role: coding
+    categoryId: null
+    category: null
+    taskId: exports
+    task: Export JSON and YAML
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: export-coding-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    description: ""
+  - id: export-coding-estimate
+    type: estimate
+    kind: estimate
+    label: Estimate
+    isContribution: true
+    parentId: export-coding-role
+    parentRelationshipId: parent-export-coding-estimate
+    depth: 4
+    order: 0
+    pathIds:
+      - release
+      - build
+      - exports
+      - export-coding-role
+      - export-coding-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Export JSON and YAML
+      - coding
+      - Estimate
+    path: Estimation workspace / Stage 2 · Implement / Export JSON and YAML / coding / Estimate
+    roleId: export-coding-role
+    role: coding
+    categoryId: null
+    category: null
+    taskId: exports
+    task: Export JSON and YAML
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: 1
+    mostLikely: 2
+    pessimistic: 3
+    weighted: 2
+    status: complete
+    rollup:
+      nodeId: export-coding-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    description: ""
+  - id: mcp
+    type: task
+    kind: task
+    label: Expose focused MCP tools
+    isContribution: false
+    parentId: build
+    parentRelationshipId: parent-mcp
+    depth: 2
+    order: 2
+    pathIds:
+      - release
+      - build
+      - mcp
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Expose focused MCP tools
+    path: Estimation workspace / Stage 2 · Implement / Expose focused MCP tools
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: mcp
+    task: Expose focused MCP tools
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: mcp
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    description: ""
+  - id: mcp-coding-role
+    type: role
+    kind: role
+    label: coding
+    isContribution: false
+    parentId: mcp
+    parentRelationshipId: parent-mcp-coding-role
+    depth: 3
+    order: 0
+    pathIds:
+      - release
+      - build
+      - mcp
+      - mcp-coding-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Expose focused MCP tools
+      - coding
+    path: Estimation workspace / Stage 2 · Implement / Expose focused MCP tools / coding
+    roleId: mcp-coding-role
+    role: coding
+    categoryId: null
+    category: null
+    taskId: mcp
+    task: Expose focused MCP tools
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: mcp-coding-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    description: ""
+  - id: mcp-coding-estimate
+    type: estimate
+    kind: estimate
+    label: Estimate
+    isContribution: true
+    parentId: mcp-coding-role
+    parentRelationshipId: parent-mcp-coding-estimate
+    depth: 4
+    order: 0
+    pathIds:
+      - release
+      - build
+      - mcp
+      - mcp-coding-role
+      - mcp-coding-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 2 · Implement
+      - Expose focused MCP tools
+      - coding
+      - Estimate
+    path: Estimation workspace / Stage 2 · Implement / Expose focused MCP tools / coding / Estimate
+    roleId: mcp-coding-role
+    role: coding
+    categoryId: null
+    category: null
+    taskId: mcp
+    task: Expose focused MCP tools
+    sectionId: build
+    section: Stage 2 · Implement
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: 2
+    mostLikely: 3
+    pessimistic: 5
+    weighted: 3.1666666666666665
+    status: complete
+    rollup:
+      nodeId: mcp-coding-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+      total:
+        optimistic: 2
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3.1666666666666665
+    description: ""
+  - id: share
+    type: section
+    kind: section
+    label: Stage 3 · Share
+    isContribution: false
+    parentId: release
+    parentRelationshipId: parent-share
+    depth: 1
+    order: 2
+    pathIds:
+      - release
+      - share
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+    path: Estimation workspace / Stage 3 · Share
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: null
+    task: null
+    sectionId: share
+    section: Stage 3 · Share
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: share
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 2
+      estimatedCount: 2
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3
+      total:
+        optimistic: 1
+        mostLikely: 3
+        pessimistic: 5
+        weighted: 3
+    description: ""
+  - id: documentation
+    type: task
+    kind: task
+    label: Write the user guide
+    isContribution: false
+    parentId: share
+    parentRelationshipId: parent-documentation
+    depth: 2
+    order: 0
+    pathIds:
+      - release
+      - share
+      - documentation
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Write the user guide
+    path: Estimation workspace / Stage 3 · Share / Write the user guide
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: documentation
+    task: Write the user guide
+    sectionId: share
+    section: Stage 3 · Share
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: documentation
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    description: ""
+  - id: docs-analysis-role
+    type: role
+    kind: role
+    label: analysis
+    isContribution: false
+    parentId: documentation
+    parentRelationshipId: parent-docs-analysis-role
+    depth: 3
+    order: 0
+    pathIds:
+      - release
+      - share
+      - documentation
+      - docs-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Write the user guide
+      - analysis
+    path: Estimation workspace / Stage 3 · Share / Write the user guide / analysis
+    roleId: docs-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: documentation
+    task: Write the user guide
+    sectionId: share
+    section: Stage 3 · Share
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: docs-analysis-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    description: ""
+  - id: docs-analysis-estimate
+    type: estimate
+    kind: estimate
+    label: Estimate
+    isContribution: true
+    parentId: docs-analysis-role
+    parentRelationshipId: parent-docs-analysis-estimate
+    depth: 4
+    order: 0
+    pathIds:
+      - release
+      - share
+      - documentation
+      - docs-analysis-role
+      - docs-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Write the user guide
+      - analysis
+      - Estimate
+    path: Estimation workspace / Stage 3 · Share / Write the user guide / analysis / Estimate
+    roleId: docs-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: documentation
+    task: Write the user guide
+    sectionId: share
+    section: Stage 3 · Share
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: 1
+    mostLikely: 2
+    pessimistic: 3
+    weighted: 2
+    status: complete
+    rollup:
+      nodeId: docs-analysis-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 3
+        weighted: 2
+    description: ""
+  - id: release-notes
+    type: task
+    kind: task
+    label: Prepare release notes
+    isContribution: false
+    parentId: share
+    parentRelationshipId: parent-release-notes
+    depth: 2
+    order: 1
+    pathIds:
+      - release
+      - share
+      - release-notes
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Prepare release notes
+    path: Estimation workspace / Stage 3 · Share / Prepare release notes
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: release-notes
+    task: Prepare release notes
+    sectionId: share
+    section: Stage 3 · Share
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: release-notes
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+      total:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+    description: ""
+  - id: release-admin-role
+    type: role
+    kind: role
+    label: administration
+    isContribution: false
+    parentId: release-notes
+    parentRelationshipId: parent-release-admin-role
+    depth: 3
+    order: 0
+    pathIds:
+      - release
+      - share
+      - release-notes
+      - release-admin-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Prepare release notes
+      - administration
+    path: Estimation workspace / Stage 3 · Share / Prepare release notes / administration
+    roleId: release-admin-role
+    role: administration
+    categoryId: null
+    category: null
+    taskId: release-notes
+    task: Prepare release notes
+    sectionId: share
+    section: Stage 3 · Share
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: release-admin-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+      total:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+    description: ""
+  - id: release-admin-estimate
+    type: estimate
+    kind: estimate
+    label: Estimate
+    isContribution: true
+    parentId: release-admin-role
+    parentRelationshipId: parent-release-admin-estimate
+    depth: 4
+    order: 0
+    pathIds:
+      - release
+      - share
+      - release-notes
+      - release-admin-role
+      - release-admin-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 3 · Share
+      - Prepare release notes
+      - administration
+      - Estimate
+    path: Estimation workspace / Stage 3 · Share / Prepare release notes / administration / Estimate
+    roleId: release-admin-role
+    role: administration
+    categoryId: null
+    category: null
+    taskId: release-notes
+    task: Prepare release notes
+    sectionId: share
+    section: Stage 3 · Share
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: 0
+    mostLikely: 1
+    pessimistic: 2
+    weighted: 1
+    status: complete
+    rollup:
+      nodeId: release-admin-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+      total:
+        optimistic: 0
+        mostLikely: 1
+        pessimistic: 2
+        weighted: 1
+    description: ""
+  - id: improve
+    type: section
+    kind: section
+    label: Stage 4 · Improve
+    isContribution: false
+    parentId: release
+    parentRelationshipId: parent-improve
+    depth: 1
+    order: 3
+    pathIds:
+      - release
+      - improve
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+    path: Estimation workspace / Stage 4 · Improve
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: null
+    task: null
+    sectionId: improve
+    section: Stage 4 · Improve
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: partial
+    rollup:
+      nodeId: improve
+      unit: SP
+      status: partial
+      complete: false
+      estimateCount: 2
+      estimatedCount: 1
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+      total: null
+    description: ""
+  - id: feedback
+    type: task
+    kind: task
+    label: Try with a real project
+    isContribution: false
+    parentId: improve
+    parentRelationshipId: parent-feedback
+    depth: 2
+    order: 0
+    pathIds:
+      - release
+      - improve
+      - feedback
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Try with a real project
+    path: Estimation workspace / Stage 4 · Improve / Try with a real project
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: feedback
+    task: Try with a real project
+    sectionId: improve
+    section: Stage 4 · Improve
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: feedback
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+    description: ""
+  - id: feedback-analysis-role
+    type: role
+    kind: role
+    label: analysis
+    isContribution: false
+    parentId: feedback
+    parentRelationshipId: parent-feedback-analysis-role
+    depth: 3
+    order: 0
+    pathIds:
+      - release
+      - improve
+      - feedback
+      - feedback-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Try with a real project
+      - analysis
+    path: Estimation workspace / Stage 4 · Improve / Try with a real project / analysis
+    roleId: feedback-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: feedback
+    task: Try with a real project
+    sectionId: improve
+    section: Stage 4 · Improve
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: complete
+    rollup:
+      nodeId: feedback-analysis-role
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+    description: ""
+  - id: feedback-analysis-estimate
+    type: estimate
+    kind: estimate
+    label: Estimate
+    isContribution: true
+    parentId: feedback-analysis-role
+    parentRelationshipId: parent-feedback-analysis-estimate
+    depth: 4
+    order: 0
+    pathIds:
+      - release
+      - improve
+      - feedback
+      - feedback-analysis-role
+      - feedback-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Try with a real project
+      - analysis
+      - Estimate
+    path: Estimation workspace / Stage 4 · Improve / Try with a real project / analysis / Estimate
+    roleId: feedback-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: feedback
+    task: Try with a real project
+    sectionId: improve
+    section: Stage 4 · Improve
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: 1
+    mostLikely: 2
+    pessimistic: 5
+    weighted: 2.3333333333333335
+    status: complete
+    rollup:
+      nodeId: feedback-analysis-estimate
+      unit: SP
+      status: complete
+      complete: true
+      estimateCount: 1
+      estimatedCount: 1
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+      total:
+        optimistic: 1
+        mostLikely: 2
+        pessimistic: 5
+        weighted: 2.3333333333333335
+    description: ""
+  - id: follow-up
+    type: task
+    kind: task
+    label: Plan follow-up improvements
+    isContribution: false
+    parentId: improve
+    parentRelationshipId: parent-follow-up
+    depth: 2
+    order: 1
+    pathIds:
+      - release
+      - improve
+      - follow-up
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Plan follow-up improvements
+    path: Estimation workspace / Stage 4 · Improve / Plan follow-up improvements
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: follow-up
+    task: Plan follow-up improvements
+    sectionId: improve
+    section: Stage 4 · Improve
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: unestimated
+    rollup:
+      nodeId: follow-up
+      unit: SP
+      status: unestimated
+      complete: false
+      estimateCount: 1
+      estimatedCount: 0
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    description: ""
+  - id: follow-up-analysis-role
+    type: role
+    kind: role
+    label: analysis
+    isContribution: false
+    parentId: follow-up
+    parentRelationshipId: parent-follow-up-analysis-role
+    depth: 3
+    order: 0
+    pathIds:
+      - release
+      - improve
+      - follow-up
+      - follow-up-analysis-role
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Plan follow-up improvements
+      - analysis
+    path: Estimation workspace / Stage 4 · Improve / Plan follow-up improvements / analysis
+    roleId: follow-up-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: follow-up
+    task: Plan follow-up improvements
+    sectionId: improve
+    section: Stage 4 · Improve
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: unestimated
+    rollup:
+      nodeId: follow-up-analysis-role
+      unit: SP
+      status: unestimated
+      complete: false
+      estimateCount: 1
+      estimatedCount: 0
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    description: ""
+  - id: follow-up-analysis-estimate
+    type: estimate
+    kind: estimate
+    label: Estimate
+    isContribution: true
+    parentId: follow-up-analysis-role
+    parentRelationshipId: parent-follow-up-analysis-estimate
+    depth: 4
+    order: 0
+    pathIds:
+      - release
+      - improve
+      - follow-up
+      - follow-up-analysis-role
+      - follow-up-analysis-estimate
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Plan follow-up improvements
+      - analysis
+      - Estimate
+    path: Estimation workspace / Stage 4 · Improve / Plan follow-up improvements / analysis / Estimate
+    roleId: follow-up-analysis-role
+    role: analysis
+    categoryId: null
+    category: null
+    taskId: follow-up
+    task: Plan follow-up improvements
+    sectionId: improve
+    section: Stage 4 · Improve
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: unestimated
+    rollup:
+      nodeId: follow-up-analysis-estimate
+      unit: SP
+      status: unestimated
+      complete: false
+      estimateCount: 1
+      estimatedCount: 0
+      unestimatedCount: 1
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    description: ""
+  - id: feedback-note
+    type: note
+    kind: note
+    label: "To do: estimate after the first feedback session"
+    isContribution: false
+    parentId: follow-up
+    parentRelationshipId: parent-feedback-note
+    depth: 3
+    order: 1
+    pathIds:
+      - release
+      - improve
+      - follow-up
+      - feedback-note
+    pathLabels:
+      - Estimation workspace
+      - Stage 4 · Improve
+      - Plan follow-up improvements
+      - "To do: estimate after the first feedback session"
+    path: "Estimation workspace / Stage 4 · Improve / Plan follow-up improvements / To do: estimate after the first feedback session"
+    roleId: null
+    role: null
+    categoryId: null
+    category: null
+    taskId: follow-up
+    task: Plan follow-up improvements
+    sectionId: improve
+    section: Stage 4 · Improve
+    rootId: release
+    root: Estimation workspace
+    unit: SP
+    optimistic: null
+    mostLikely: null
+    pessimistic: null
+    weighted: null
+    status: empty
+    rollup:
+      nodeId: feedback-note
+      unit: SP
+      status: empty
+      complete: false
+      estimateCount: 0
+      estimatedCount: 0
+      unestimatedCount: 0
+      unallocatedTaskCount: 0
+      unallocatedRoleCount: 0
+      knownSubtotal:
+        optimistic: 0
+        mostLikely: 0
+        pessimistic: 0
+        weighted: 0
+      total: null
+    description: ""

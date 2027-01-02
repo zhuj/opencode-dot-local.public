@@ -1,0 +1,9 @@
+id: progress-assess
+type: archimate4:service
+label: Assess verification
+properties: {}
+metadata:
+  description: Compare recorded inputs and criterion revisions with current sources. Reports stale or
+    missing support, not approval.
+  source: src/subsystems/workflows/traceability-mcp.ts
+  tool: progress_verification

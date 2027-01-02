@@ -1,0 +1,46 @@
+{
+  "schema": "dot-local.editor-creation-trace.v1",
+  "baselineSourceCommit": "36ab36db6b834f24e9190d0a18518df4be0227dc",
+  "sourceTrace": {
+    "name": "Trace-20261128T111651.json.gz",
+    "sha256": "6a605f126c6865d4774ee86dbdf0903e3f8402254ad109d5d325ec2f10372dcd",
+    "recordingWindowSeconds": 52.904675,
+    "eventCount": 132538,
+    "rawTracePublished": false,
+    "serverTimingAvailable": false,
+    "deployedSourceCommitKnown": false,
+    "requestBodiesAvailable": false
+  },
+  "requestBoundaries": {
+    "headersMs": "ResourceSendRequest to observed ResourceReceiveResponse",
+    "downloadMs": "Observed ResourceReceiveResponse to ResourceFinish",
+    "paintMs": "Send to first recorded Paint after response microtask; not pixel-verified node completion"
+  },
+  "requests": [
+    {"number": 1, "sendSeconds": 2.084346, "status": 200, "headersMs": 5045.432, "downloadMs": 28.791, "decodedBytes": 2267166, "responseMicrotaskMs": 99.736, "historyInclusiveSampledMs": 68.457, "paintMs": 5211.566},
+    {"number": 2, "sendSeconds": 9.367703, "status": 200, "headersMs": 4806.478, "downloadMs": 28.602, "decodedBytes": 2268173, "responseMicrotaskMs": 87.837, "historyInclusiveSampledMs": 61.085, "paintMs": 4948.830},
+    {"number": 3, "sendSeconds": 14.312081, "status": 200, "headersMs": 4675.562, "downloadMs": 28.267, "decodedBytes": 2268165, "responseMicrotaskMs": 94.925, "historyInclusiveSampledMs": 68.823, "paintMs": 4830.746},
+    {"number": 4, "sendSeconds": 20.735880, "status": 200, "headersMs": 4925.024, "downloadMs": 28.162, "decodedBytes": 2268609, "responseMicrotaskMs": 88.517, "historyInclusiveSampledMs": 61.692, "paintMs": 5077.814},
+    {"number": 5, "sendSeconds": 37.018068, "status": 200, "headersMs": 5134.211, "downloadMs": 27.650, "decodedBytes": 2269610, "responseMicrotaskMs": 93.663, "historyInclusiveSampledMs": 62.003, "paintMs": 5297.181},
+    {"number": 6, "sendSeconds": 45.231964, "status": 200, "headersMs": 4602.962, "downloadMs": 22.363, "decodedBytes": 2270609, "responseMicrotaskMs": 94.785, "historyInclusiveSampledMs": 74.951, "paintMs": 4750.400}
+  ],
+  "mainThread": {
+    "taskMsClippedToRecordingWithoutProfilerStartup": 2966.670,
+    "applicationLongTasks": 7,
+    "excludedProfilerStartupTaskMs": 169.978,
+    "responseMicrotaskTotalMs": 559.463,
+    "historyInclusiveSampledTotalMs": 397.011,
+    "profileMethod": "Timestamp reconstruction handles negative V8 time deltas; disjoint sample intervals clipped to each task. Inclusive parent and child times are not additive."
+  },
+  "optionalWork": {
+    "inspectorTimerMs": 54.692,
+    "usageInclusiveSampledMsApproximate": 44,
+    "idleCallbackMs": 21.223,
+    "idleAllottedMs": 3.905
+  },
+  "successiveWrites": {
+    "requests": [2, 3],
+    "combinedSendToFinalPaintMs": 9775.124,
+    "interpretation": "Compatible with placeholder creation followed by entered fields; request bodies are absent, so exact operations are not established."
+  }
+}

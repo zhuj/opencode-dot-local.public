@@ -1,0 +1,2230 @@
+{
+  "schema": "safe-source-catalog-v1",
+  "checked": "2026-11-27",
+  "scope": "Research navigation and access metadata, not a mirror of official content",
+  "sources": [
+    {
+      "id": "S001",
+      "title": "SAFe transformation in a large financial corporation",
+      "url": "https://acris.aalto.fi/ws/portalfiles/portal/131711016/SCI_Putta_etal_Empirical_Software_Engineering.pdf",
+      "observations": [
+        {
+          "status": "public-pdf",
+          "checked": "2026-11-27",
+          "source_reported_date": "2024-02-01"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S002",
+      "title": "Architectural Decision Records",
+      "url": "https://adr.github.io/",
+      "observations": [
+        {
+          "status": "Public project guidance; complementary method.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S003",
+      "title": "Use Markdown Architectural Decision Records",
+      "url": "https://adr.github.io/madr/decisions/0000-use-markdown-architectural-decision-records.html",
+      "observations": [
+        {
+          "status": "Public project's decision about its own method; no universal template claim.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S004",
+      "title": "AI Risk Management Framework (AIRC)",
+      "url": "https://airc.nist.gov/airmf-resources/airmf/",
+      "observations": [
+        {
+          "status": "official indexed page",
+          "checked": "2026-11-27",
+          "source_reported_date": "date not displayed"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S005",
+      "title": "C4 model",
+      "url": "https://c4model.com/",
+      "observations": [
+        {
+          "status": "Public creator-maintained guidance; complementary visualization method.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S006",
+      "title": "AI Toolsday: Real AI, Real Agile, Real Workflows",
+      "url": "https://connect.scaledagile.com/public/resources/ai-toolsday-real-ai-real-agile-real-workflows-2026-11-24",
+      "observations": [
+        {
+          "status": "public official-community resource",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-11-24"
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S007",
+      "title": "AI-Native SAFe Virtual Events Resource Hub",
+      "url": "https://content.scaledagile.com/ai-native-safe-series/resource-hub",
+      "observations": [
+        {
+          "status": "public index; linked videos not watched",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S008",
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+      "observations": [
+        {
+          "status": "official technical documentation",
+          "checked": "2026-11-27",
+          "source_reported_date": "2024-08-28"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S009",
+      "title": "Continuous delivery",
+      "url": "https://dora.dev/capabilities/continuous-delivery/",
+      "observations": [
+        {
+          "status": "Public capability guidance; complementary engineering material.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S010",
+      "title": "DORA's software delivery performance metrics",
+      "url": "https://dora.dev/guides/dora-metrics/",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S011",
+      "title": "Framework",
+      "url": "https://framework.scaledagile.com/",
+      "observations": [
+        {
+          "status": "public overview",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "public index",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public current operating-model navigation.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-ai-native",
+        "safe-framework",
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S012",
+      "title": "Accelerating Flow with SAFe",
+      "url": "https://framework.scaledagile.com/accelerating-flow-with-safe",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-03-12"
+        },
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-03-12"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S013",
+      "title": "Achieving AI-Empowered Agility",
+      "url": "https://framework.scaledagile.com/achieving-ai-empowered-agility/",
+      "observations": [
+        {
+          "status": "official search-index excerpt; direct open robots-restricted",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-03-23"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S014",
+      "title": "Agile Teams",
+      "url": "https://framework.scaledagile.com/agile-teams/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S015",
+      "title": "Artificial Intelligence (AI)",
+      "url": "https://framework.scaledagile.com/ai/",
+      "observations": [
+        {
+          "status": "KB link verified; article fetch unavailable",
+          "checked": "2026-11-27",
+          "source_reported_date": "date unverified"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S016",
+      "title": "AI Augmented Workforce: A Leader's Guide to Unleashing Human Potential",
+      "url": "https://framework.scaledagile.com/ai-augmented-workforce-a-leaders-guide-to-unleashing-human-potential/",
+      "observations": [
+        {
+          "status": "KB link verified; article fetch unavailable",
+          "checked": "2026-11-27",
+          "source_reported_date": "date unverified"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S017",
+      "title": "AI-Native SAFe Implementation Roadmap",
+      "url": "https://framework.scaledagile.com/ai-native-safe-implementation-roadmap/",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-08-25"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S018",
+      "title": "AI Governance and Ethics",
+      "url": "https://framework.scaledagile.com/ain-safe-ai-governance-and-ethics",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-08-11"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S019",
+      "title": "AI Innovation Pipeline",
+      "url": "https://framework.scaledagile.com/ain-safe-ai-innovation-pipeline",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-08-11"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S020",
+      "title": "AI-Native ART",
+      "url": "https://framework.scaledagile.com/ain-safe-ai-native-art",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-08-14"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S021",
+      "title": "AI-Native Teams",
+      "url": "https://framework.scaledagile.com/ain-safe-ai-native-teams",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-07-14"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S022",
+      "title": "AI Value Architect",
+      "url": "https://framework.scaledagile.com/ain-safe-ai-value-architect",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-07-14"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S023",
+      "title": "ART Outcomes",
+      "url": "https://framework.scaledagile.com/ain-safe-art-outcomes",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-30"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S024",
+      "title": "Curated Data",
+      "url": "https://framework.scaledagile.com/ain-safe-curated-data",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-30"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S025",
+      "title": "Go-to-Market",
+      "url": "https://framework.scaledagile.com/ain-safe-go-to-market/",
+      "observations": [
+        {
+          "status": "official search-index excerpt; direct open unavailable",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-08-11"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S026",
+      "title": "AI-Native Intent, Specifications, and Context",
+      "url": "https://framework.scaledagile.com/ain-safe-intent-specifications-context",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-30"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S027",
+      "title": "Outcome-Driven Product Development in AI-Native SAFe",
+      "url": "https://framework.scaledagile.com/ain-safe-outcome-driven-product-development-in-ai-native-safe",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-30"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S028",
+      "title": "PI Outcome Planning",
+      "url": "https://framework.scaledagile.com/ain-safe-pi-outcome-planning",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-07-28"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S029",
+      "title": "Portfolio Outcomes and Investment Strategy",
+      "url": "https://framework.scaledagile.com/ain-safe-portfolio-outcomes-and-investment-strategy",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-30"
+        },
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-30"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S030",
+      "title": "Product Vision and Roadmap",
+      "url": "https://framework.scaledagile.com/ain-safe-product-vision-and-roadmap",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-30"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S031",
+      "title": "Return on Investment",
+      "url": "https://framework.scaledagile.com/ain-safe-return-on-investment",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-30"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S032",
+      "title": "Sense and Respond",
+      "url": "https://framework.scaledagile.com/ain-safe-sense-and-respond",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-07-28"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S033",
+      "title": "ART Sync",
+      "url": "https://framework.scaledagile.com/art-sync",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-03-20"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S034",
+      "title": "AI-Native SAFe release announcement",
+      "url": "https://framework.scaledagile.com/blog/ai-native-safe-is-the-operating-model-for-the-ai-native-organization/",
+      "observations": [
+        {
+          "status": "public search retrieval",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-23"
+        },
+        {
+          "status": "public article",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-06-23"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-ai-native",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S035",
+      "title": "AI-Native SAFe Session 2: From Outputs to Outcomes",
+      "url": "https://framework.scaledagile.com/blog/ai-native-safe-series-2-from-outputs-to-outcomes",
+      "observations": [
+        {
+          "status": "public article",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-07-07"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S036",
+      "title": "AI-Native SAFe Session 3: AI-Native Teams, Roles, and ARTs",
+      "url": "https://framework.scaledagile.com/blog/ai-native-safe-session-3-ai-native-teams-roles-and-arts",
+      "observations": [
+        {
+          "status": "public article",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-07-21"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S037",
+      "title": "AI-Native SAFe Session 4: Reimagining PI Planning and SAFe Events for the Age of AI",
+      "url": "https://framework.scaledagile.com/blog/ai-native-safe-session-4-reimagining-pi-planning-and-safe-events-for-the-age-of-ai",
+      "observations": [
+        {
+          "status": "public article",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-08-05"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S038",
+      "title": "AI-Native SAFe Session 5: Building AI-Empowered Products with Continuous Innovation and Governance",
+      "url": "https://framework.scaledagile.com/blog/ai-native-safe-session-5",
+      "observations": [
+        {
+          "status": "public article",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-08-18"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S039",
+      "title": "AI-Native SAFe Session 6: Adopting AI-Native SAFe",
+      "url": "https://framework.scaledagile.com/blog/ai-native-safe-session-6-adopting-ai-native-safe",
+      "observations": [
+        {
+          "status": "public article",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-09-02"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S040",
+      "title": "AI-Native SAFe Session 3: How to Power AI-Native ARTs with High-Performing AI-Native Teams",
+      "url": "https://framework.scaledagile.com/blog/how-to-power-ai-native-arts-with-high-performing-ai-native-teams",
+      "observations": [
+        {
+          "status": "title/link verified on homepage; article fetch unavailable",
+          "checked": "2026-11-27",
+          "source_reported_date": "date unverified"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S041",
+      "title": "Activating AI-Native SAFe Session 2: How to Select, Plan, and Launch Your AI-Native ART",
+      "url": "https://framework.scaledagile.com/blog/how-to-select-plan-and-launch-your-ai-native-art",
+      "observations": [
+        {
+          "status": "title/link verified on homepage; article fetch unavailable",
+          "checked": "2026-11-27",
+          "source_reported_date": "date unverified"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S042",
+      "title": "Activating AI-Native SAFe Session 1: How to Start Modernizing Your Organization Today",
+      "url": "https://framework.scaledagile.com/blog/how-to-start-modernizing-your-organization-today",
+      "observations": [
+        {
+          "status": "title/link verified on homepage; article fetch unavailable",
+          "checked": "2026-11-27",
+          "source_reported_date": "date unverified"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S043",
+      "title": "Business Value",
+      "url": "https://framework.scaledagile.com/business-value",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "date not displayed"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S044",
+      "title": "Customer Centricity",
+      "url": "https://framework.scaledagile.com/customer-centricity/",
+      "observations": [
+        {
+          "status": "KB link verified; article fetch unavailable",
+          "checked": "2026-11-27",
+          "source_reported_date": "date unverified"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S045",
+      "title": "Customizing SAFe",
+      "url": "https://framework.scaledagile.com/customizing-safe",
+      "observations": [
+        {
+          "status": "Official index link verified; article retrieval failed. Use leadership discipline for accessible tailoring context.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S046",
+      "title": "Development Value Streams",
+      "url": "https://framework.scaledagile.com/development-value-streams",
+      "observations": [
+        {
+          "status": "KB link verified; article fetch unavailable",
+          "checked": "2026-11-27",
+          "source_reported_date": "date unverified"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S047",
+      "title": "Enterprise Architect",
+      "url": "https://framework.scaledagile.com/enterprise-architect/",
+      "observations": [
+        {
+          "status": "Public preview; remaining detail authenticated.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public introduction; remaining details login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S048",
+      "title": "Epic",
+      "url": "https://framework.scaledagile.com/epic/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-03-11"
+        },
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-03-11"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S049",
+      "title": "Features and Capabilities",
+      "url": "https://framework.scaledagile.com/features-and-capabilities/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-02-24"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S050",
+      "title": "Guardrails",
+      "url": "https://framework.scaledagile.com/guardrails/",
+      "observations": [
+        {
+          "status": "retrieval-failed",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S051",
+      "title": "SAFe Implementation Roadmap",
+      "url": "https://framework.scaledagile.com/implementation-roadmap/",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-04-08"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S052",
+      "title": "Inspect and Adapt",
+      "url": "https://framework.scaledagile.com/inspect-and-adapt/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-03-20"
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S053",
+      "title": "Iteration Review",
+      "url": "https://framework.scaledagile.com/iteration-review",
+      "observations": [
+        {
+          "status": "public search retrieval",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S054",
+      "title": "Large Solution Integration and Delivery Discipline",
+      "url": "https://framework.scaledagile.com/large-solution-integration-and-delivery-discipline/",
+      "observations": [
+        {
+          "status": "public full overview",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "public-summary",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public discipline overview.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-portfolio",
+        "safe-framework",
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S055",
+      "title": "Coordinating Large Solution Delivery Competency",
+      "url": "https://framework.scaledagile.com/large-solution-integration-and-delivery-discipline/coordinating-large-solution-delivery-competency/",
+      "observations": [
+        {
+          "status": "Public problem/outcomes preview; detailed practice authenticated.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public introduction; remaining details login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S056",
+      "title": "Lean Systems Engineering Competency",
+      "url": "https://framework.scaledagile.com/large-solution-integration-and-delivery-discipline/lean-systems-engineering-competency",
+      "observations": [
+        {
+          "status": "Public problem/outcomes preview; detailed practice authenticated.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public introduction; remaining details login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S057",
+      "title": "Leadership and Culture Discipline",
+      "url": "https://framework.scaledagile.com/leadership-and-culture-discipline/",
+      "observations": [
+        {
+          "status": "public overview; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S058",
+      "title": "Building an AI Organization Competency",
+      "url": "https://framework.scaledagile.com/leadership-and-culture-discipline/building-an-ai-organization-competency/",
+      "observations": [
+        {
+          "status": "public introduction; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "date not displayed"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S059",
+      "title": "Lean-Agile Mindset, SAFe Core Values, SAFe Principles",
+      "url": "https://framework.scaledagile.com/lean-agile-mindset-safe-core-values-safe-principles/",
+      "observations": [
+        {
+          "status": "public search retrieval",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "public introduction reviewed",
+          "checked": "2026-11-27",
+          "source_reported_date": "date not displayed"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-ai-native",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S060",
+      "title": "Lean Budgets",
+      "url": "https://framework.scaledagile.com/lean-budgets/",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S061",
+      "title": "Lean Portfolio Management Discipline",
+      "url": "https://framework.scaledagile.com/lean-portfolio-management-discipline",
+      "observations": [
+        {
+          "status": "public full overview",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-03-31"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S062",
+      "title": "Enabling Agility with Enterprise Architecture Competency",
+      "url": "https://framework.scaledagile.com/lean-portfolio-management-discipline/enabling-agility-with-enterprise-architecture-competency",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public problem/outcomes preview; detailed practice authenticated.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S063",
+      "title": "Lean-Agile Procurement Competency",
+      "url": "https://framework.scaledagile.com/lean-portfolio-management-discipline/lean-agile-procurement-competency/",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S064",
+      "title": "Managing a Balanced Portfolio Competency",
+      "url": "https://framework.scaledagile.com/lean-portfolio-management-discipline/managing-a-balanced-portfolio-competency",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S065",
+      "title": "Organizing Portfolios Competency",
+      "url": "https://framework.scaledagile.com/lean-portfolio-management-discipline/organizing-portfolios-competency",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S066",
+      "title": "Transitioning to Value Stream Funding Competency",
+      "url": "https://framework.scaledagile.com/lean-portfolio-management-discipline/transitioning-to-value-stream-funding-competency",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S067",
+      "title": "Validating Investment Opportunities Competency",
+      "url": "https://framework.scaledagile.com/lean-portfolio-management-discipline/validating-investment-opportunities-competency",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S068",
+      "title": "Measure and Grow",
+      "url": "https://framework.scaledagile.com/measure-and-grow/",
+      "observations": [
+        {
+          "status": "Official index link verified; dedicated article retrieval failed. Discipline overviews describe assessment purpose.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S069",
+      "title": "PI Planning",
+      "url": "https://framework.scaledagile.com/pi-planning/",
+      "observations": [
+        {
+          "status": "public summary and takeaways; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-03-15"
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S070",
+      "title": "Planning Interval (PI)",
+      "url": "https://framework.scaledagile.com/planning-interval/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-02-25"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S071",
+      "title": "Portfolio Backlog",
+      "url": "https://framework.scaledagile.com/portfolio-backlog/",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-03-11"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S072",
+      "title": "Portfolio Flow",
+      "url": "https://framework.scaledagile.com/portfolio-flow",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S073",
+      "title": "Portfolio Leadership",
+      "url": "https://framework.scaledagile.com/portfolio-leadership/",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "date not displayed"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S074",
+      "title": "Portfolio Strategy",
+      "url": "https://framework.scaledagile.com/portfolio-strategy/",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": "2024-10-15"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S075",
+      "title": "Portfolio Vision",
+      "url": "https://framework.scaledagile.com/portfolio-vision/",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S076",
+      "title": "SAFe Posters",
+      "url": "https://framework.scaledagile.com/posters/",
+      "observations": [
+        {
+          "status": "public index; several linked PDFs fetch-blocked",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "public index; AI PDF link fetch failed",
+          "checked": "2026-11-27",
+          "source_reported_date": "date not displayed"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-ai-native",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S077",
+      "title": "Presentations and Videos",
+      "url": "https://framework.scaledagile.com/presentations-and-videos/",
+      "observations": [
+        {
+          "status": "Official index link verified; fetch restricted",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S078",
+      "title": "Product Development Flow Discipline",
+      "url": "https://framework.scaledagile.com/product-development-flow-discipline/",
+      "observations": [
+        {
+          "status": "public overview",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public discipline article; delivery content additionally retrieved by search.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework",
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S079",
+      "title": "Organizing Teams and ARTs Around Value Competency",
+      "url": "https://framework.scaledagile.com/product-development-flow-discipline/organizing-teams-and-arts-competency",
+      "observations": [
+        {
+          "status": "Public introduction; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S080",
+      "title": "Scaling Agile Requirements Competency",
+      "url": "https://framework.scaledagile.com/product-development-flow-discipline/scaling-agile-requirements-competency/",
+      "observations": [
+        {
+          "status": "public search retrieval",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Official content retrieved through search.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework",
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S081",
+      "title": "Product Management",
+      "url": "https://framework.scaledagile.com/product-management/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2024-10-15"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S082",
+      "title": "Product Owner",
+      "url": "https://framework.scaledagile.com/product-owner/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-01-24"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S083",
+      "title": "Release Train Engineer",
+      "url": "https://framework.scaledagile.com/release-train-engineer/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S084",
+      "title": "Responsible AI",
+      "url": "https://framework.scaledagile.com/responsible-ai",
+      "observations": [
+        {
+          "status": "KB link verified; article fetch unavailable",
+          "checked": "2026-11-27",
+          "source_reported_date": "date unverified"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S085",
+      "title": "SAFe Knowledge Base",
+      "url": "https://framework.scaledagile.com/safe-knowledge-base/",
+      "observations": [
+        {
+          "status": "public index",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "public-index",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-05-19"
+        },
+        {
+          "status": "public index",
+          "checked": "2026-11-27",
+          "source_reported_date": "displayed 2025-05-19; contents include 2026 items"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-portfolio",
+        "safe-ai-native",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S086",
+      "title": "SAFe Lean-Agile Principles",
+      "url": "https://framework.scaledagile.com/safe-lean-agile-principles",
+      "observations": [
+        {
+          "status": "public full article",
+          "checked": "2026-11-27",
+          "source_reported_date": "2023-05-04"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S087",
+      "title": "Scrum Master/Team Coach",
+      "url": "https://framework.scaledagile.com/scrum-master-team-coach/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S088",
+      "title": "Products and Solutions",
+      "url": "https://framework.scaledagile.com/solution/",
+      "observations": [
+        {
+          "status": "public introduction/summary/takeaways; remaining body gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-03-10"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S089",
+      "title": "Solution Context",
+      "url": "https://framework.scaledagile.com/solution-context/",
+      "observations": [
+        {
+          "status": "Public preview; remaining detail authenticated.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public introduction; remaining details login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S090",
+      "title": "Solution Intent",
+      "url": "https://framework.scaledagile.com/solution-intent/",
+      "observations": [
+        {
+          "status": "Public preview; remaining detail authenticated.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public introduction; remaining details login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S091",
+      "title": "Solution Train",
+      "url": "https://framework.scaledagile.com/solution-train",
+      "observations": [
+        {
+          "status": "public search retrieval",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S092",
+      "title": "Solving Business Problems with SAFe Competencies",
+      "url": "https://framework.scaledagile.com/solving-business-problems",
+      "observations": [
+        {
+          "status": "Public summary and takeaways retrieved through official indexed article",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S093",
+      "title": "Strategic Investment Planning (Participatory Budgeting)",
+      "url": "https://framework.scaledagile.com/strategic-investment-planning",
+      "observations": [
+        {
+          "status": "retrieval-failed",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S094",
+      "title": "Strategic Themes",
+      "url": "https://framework.scaledagile.com/strategic-themes/",
+      "observations": [
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S095",
+      "title": "System Architect",
+      "url": "https://framework.scaledagile.com/system-architect/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public summary; remaining detail authenticated.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S096",
+      "title": "System Demo",
+      "url": "https://framework.scaledagile.com/system-demo/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-03-18"
+        },
+        {
+          "status": "Public summary; detailed guidance authenticated; updated 2026-03-18.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S097",
+      "title": "Team and Technical Agility Discipline",
+      "url": "https://framework.scaledagile.com/team-and-technical-agility-discipline/",
+      "observations": [
+        {
+          "status": "public full article",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-04-01"
+        },
+        {
+          "status": "Public article; updated 2025-04-01.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework",
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S098",
+      "title": "Implementing the Architectural Runway Competency",
+      "url": "https://framework.scaledagile.com/team-and-technical-agility-discipline/implementing-the-architectural-runway-competency/",
+      "observations": [
+        {
+          "status": "public-summary",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public problem/outcomes preview; detailed practice authenticated.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "Public introduction; remaining details login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-architecture",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S099",
+      "title": "Team Backlog Refinement",
+      "url": "https://framework.scaledagile.com/team-backlog-refinement",
+      "observations": [
+        {
+          "status": "public search retrieval",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S100",
+      "title": "Current AI-Native SAFe Big Picture PDF",
+      "url": "https://framework.scaledagile.com/wp-content/uploads/2026/09/AI-Native-BP-48x36-1.pdf",
+      "observations": [
+        {
+          "status": "Official poster link verified; fetch restricted; PDF not read",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S101",
+      "title": "AI-Native SAFe Implementation Roadmap PDF",
+      "url": "https://framework.scaledagile.com/wp-content/uploads/2026/09/AI-Native-Implementation-Roadmap-48x36-1.pdf",
+      "observations": [
+        {
+          "status": "Official poster link verified; fetch restricted; PDF not read",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S102",
+      "title": "Current Core SAFe Big Picture PDF",
+      "url": "https://framework.scaledagile.com/wp-content/uploads/2026/10/Core-Safe-BP-48x36-1.pdf",
+      "observations": [
+        {
+          "status": "Official poster link verified; fetch restricted; PDF not read",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S103",
+      "title": "SAFe 4.5 introduction white paper",
+      "url": "https://framework.scaledagile.com/wp-content/uploads/delightful-downloads/2017/10/White_Paper_SAFe-4.5.pdf",
+      "observations": [
+        {
+          "status": "historical PDF search retrieval",
+          "checked": "2026-11-27",
+          "source_reported_date": "2017"
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S104",
+      "title": "Full SAFe 6.0 A4 Big Picture",
+      "url": "https://framework.scaledagile.com/wp-content/uploads/delightful-downloads/2023/03/Full_SAFe_6.0_A4.pdf",
+      "observations": [
+        {
+          "status": "PDF text retrieved by search; graphical inspection not completed",
+          "checked": "2026-11-27",
+          "source_reported_date": "2023-03"
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S105",
+      "title": "SAFe Core Values poster",
+      "url": "https://framework.scaledagile.com/wp-content/uploads/delightful-downloads/2023/03/SAFe_Core_Values_Poster_6.0_24x36.pdf",
+      "observations": [
+        {
+          "status": "PDF text retrieved by search; graphical inspection not completed",
+          "checked": "2026-11-27",
+          "source_reported_date": "2023-03"
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S106",
+      "title": "Weighted Shortest Job First",
+      "url": "https://framework.scaledagile.com/wsjf/",
+      "observations": [
+        {
+          "status": "public summary; detail login-gated",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        },
+        {
+          "status": "public-summary-gated-details",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning",
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S107",
+      "title": "LLM01:2026 Prompt Injection",
+      "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+      "observations": [
+        {
+          "status": "official project indexed page",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026 edition"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S108",
+      "title": "LLM03:2026 Excessive Agency",
+      "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
+      "observations": [
+        {
+          "status": "official project indexed page",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026 edition"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S109",
+      "title": "Apache DevLake",
+      "url": "https://github.com/apache/devlake",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S110",
+      "title": "Microsoft Azure DevOps MCP Server",
+      "url": "https://github.com/microsoft/azure-devops-mcp",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S111",
+      "title": "OpenProject repository",
+      "url": "https://github.com/opf/openproject",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S112",
+      "title": "Promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "observations": [
+        {
+          "status": "official project README",
+          "checked": "2026-11-27",
+          "source_reported_date": "rolling repository checked 2026-11-27"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S113",
+      "title": "Implement SAFe with Azure Boards",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/boards/plans/safe-concepts?view=azure-devops",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S114",
+      "title": "Automatic Evaluation",
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/automatic-evaluations/",
+      "observations": [
+        {
+          "status": "official project documentation",
+          "checked": "2026-11-27",
+          "source_reported_date": "rolling documentation checked 2026-11-27"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S115",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "observations": [
+        {
+          "status": "official PDF text retrieved",
+          "checked": "2026-11-27",
+          "source_reported_date": "2024-07-26"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S116",
+      "title": "Gen AI semantic convention attribute registry",
+      "url": "https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/",
+      "observations": [
+        {
+          "status": "official project specification",
+          "checked": "2026-11-27",
+          "source_reported_date": "rolling specification checked 2026-11-27"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S117",
+      "title": "SAFe for Hardware presentation",
+      "url": "https://salsa.scaledagile.com/wp-content/uploads/SAFe-for-Hardware.pdf",
+      "observations": [
+        {
+          "status": "Official search excerpt retrieved; direct PDF unavailable; visual review not completed",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S118",
+      "title": "PI Planning\u2014Plan to Discover the Next PI",
+      "url": "https://scaledagile.com/blog/pi-planning-plan-to-discover/",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": "2022-04-20"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio"
+      ]
+    },
+    {
+      "id": "S119",
+      "title": "Your Guide to Writing Great Iteration and PI Objectives",
+      "url": "https://scaledagile.com/blog/your-guide-to-writing-great-iteration-and-pi-objectives/",
+      "observations": [
+        {
+          "status": "public article retrieved by search",
+          "checked": "2026-11-27",
+          "source_reported_date": "2023-08-16"
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S120",
+      "title": "Dutch Tax and Customs Administration \u2013 Benefits of Implementing SAFe for Government",
+      "url": "https://scaledagile.com/case_study/dutch-tax-and-customs-administration/",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S121",
+      "title": "Fannie Mae case study",
+      "url": "https://scaledagile.com/case_study/fannie-mae/",
+      "observations": [
+        {
+          "status": "public search retrieval; vendor-hosted case study",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-planning"
+      ]
+    },
+    {
+      "id": "S122",
+      "title": "Royal Philips \u2013 Adopting SAFe for Agile Transition",
+      "url": "https://scaledagile.com/case_study/royal-philips/",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S123",
+      "title": "SAFe for Hardware Teams",
+      "url": "https://scaledagile.com/certification/safe-for-hardware-teams/",
+      "observations": [
+        {
+          "status": "public-course-description",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S124",
+      "title": "piplanning.io: PI Planning and PI Execution in One",
+      "url": "https://scaledagile.com/piplanning/",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S125",
+      "title": "Scaling down SAFe: Can the Scaled Agile Framework be adopted by Small and Medium Enterprises? A multiple case study",
+      "url": "https://scholarworks.lib.csusb.edu/ciima/vol23/iss1/10/",
+      "observations": [
+        {
+          "status": "public-abstract",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S126",
+      "title": "Architecture and Design of Service-Oriented Systems, Part 1",
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf",
+      "observations": [
+        {
+          "status": "2013 teaching PDF text retrieved through search; quality-scenario method.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S127",
+      "title": "Service Level Objectives",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "observations": [
+        {
+          "status": "Public SRE book chapter; complementary operational method.",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-architecture"
+      ]
+    },
+    {
+      "id": "S128",
+      "title": "Exam Study Guide: SHWA - SAFe for Hardware",
+      "url": "https://support.scaledagile.com/en/articles/10552958-exam-study-guide-shwa-safe-for-hardware",
+      "observations": [
+        {
+          "status": "public-study-guide",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-05-19"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S129",
+      "title": "Collaborate and CoFund Retirement",
+      "url": "https://support.scaledagile.com/en/articles/11953816-collaborate-and-cofund-retirement",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": "2025-11-20"
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S130",
+      "title": "AI-Native SAFe Upgrade",
+      "url": "https://support.scaledagile.com/en/articles/16347594-ai-native-safe-upgrade",
+      "observations": [
+        {
+          "status": "public FAQ",
+          "checked": "2026-11-27",
+          "source_reported_date": "2026-08-24"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S131",
+      "title": "SAFe Course Upgrades",
+      "url": "https://support.scaledagile.com/en/articles/16889949-safe-course-upgrades",
+      "observations": [
+        {
+          "status": "public FAQ",
+          "checked": "2026-11-27",
+          "source_reported_date": "relative update date only"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S132",
+      "title": "Jira Align",
+      "url": "https://www.atlassian.com/software/jira-align",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    },
+    {
+      "id": "S133",
+      "title": "AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "observations": [
+        {
+          "status": "official public page",
+          "checked": "2026-11-27",
+          "source_reported_date": "AI RMF 1.0 released 2023-01-26; revision in progress at retrieval"
+        }
+      ],
+      "research_scope": [
+        "safe-ai-native"
+      ]
+    },
+    {
+      "id": "S134",
+      "title": "Implementing Scaled Agile Framework (SAFe) in OpenProject",
+      "url": "https://www.openproject.org/docs/use-cases/safe-framework/",
+      "observations": [
+        {
+          "status": "public-full",
+          "checked": "2026-11-27",
+          "source_reported_date": null
+        }
+      ],
+      "research_scope": [
+        "safe-portfolio",
+        "safe-framework"
+      ]
+    }
+  ]
+}

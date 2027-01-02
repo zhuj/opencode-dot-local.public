@@ -1,0 +1,10 @@
+id: dl-p-schedule-to-dl-planning_phase
+type: archimate4:access
+sourceId: dl-p-schedule
+targetId: dl-planning_phase
+label: writes
+properties:
+  accessMode: write
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/progress/mutations.ts#createPlanningNode

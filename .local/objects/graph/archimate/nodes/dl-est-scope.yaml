@@ -1,0 +1,10 @@
+id: dl-est-scope
+type: archimate4:dataObject
+label: Sizing links
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/packs/integration.ts#integrationBridges
+  description: Optional integration:estimates edges scope estimates to target objects such as work
+    items. Count each contribution once, not once per link.
+  storage: Authored graph relationships

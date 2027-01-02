@@ -1,0 +1,8 @@
+id: dl-svg
+type: archimate4:dataObject
+label: SVG export
+properties: {}
+metadata:
+  source: src/diagrams/mcp-svg.ts#registerSvgTools
+  description: Read-only rendered view plus manifest; a blocked export does not supply a truncated substitute.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

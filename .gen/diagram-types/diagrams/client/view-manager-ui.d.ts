@@ -1,0 +1,63 @@
+import type { ModelSnapshot, Operation, Profile } from "../contracts.js";
+import "./view-manager-ui.css";
+import "./view-presentation.css";
+interface ViewManagerContext {
+    snapshot(): ModelSnapshot | undefined;
+    profile(): Profile | undefined;
+    viewId(): string;
+    visibleFilter?(): boolean;
+    submit(operations: Operation[], base: ModelSnapshot): Promise<ModelSnapshot | undefined>;
+    openView(viewId: string, snapshot?: ModelSnapshot): Promise<void>;
+    openViewInNewWindow?(viewId: string, modelId?: string): void;
+    editSources(viewId: string): Promise<void>;
+    deleteView(viewId: string, discardChanges: boolean): Promise<ModelSnapshot | undefined>;
+    createView(): void;
+    report(error: unknown): void;
+}
+/** One model-wide hierarchy or subsystem table, with guarded view property edits. */
+export declare class ViewManagerUI {
+    private readonly ctx;
+    private dialog?;
+    private table?;
+    private search?;
+    private status?;
+    private feedback?;
+    private editor?;
+    private form?;
+    private fields?;
+    private notice?;
+    private saveButton?;
+    private baseline?;
+    private selectedId?;
+    private modelId;
+    private observedDocument?;
+    private observedViewId;
+    private observedFiltered;
+    private saving;
+    private deleting;
+    private removed;
+    private collapsed;
+    private treeState?;
+    private revealedViews;
+    private treeControls;
+    private grouping;
+    private tableRowLimit;
+    private returnFocus?;
+    private returnFocusHandler?;
+    constructor(ctx: ViewManagerContext);
+    open(viewId?: string, returnFocus?: () => void): void;
+    refresh(): void;
+    private draft;
+    private dirty;
+    private discard;
+    private requestClose;
+    private renderTable;
+    private navigateTree;
+    private showFeedback;
+    private deleteView;
+    private openView;
+    private selectView;
+    private syncSave;
+    private save;
+}
+export {};

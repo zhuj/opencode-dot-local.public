@@ -1,0 +1,8 @@
+id: dl-assertions
+type: archimate4:dataObject
+label: Memory assertions
+properties: {}
+metadata:
+  source: src/subsystems/memory/schemas/base.ts#MemoryBaseSchema
+  description: "Optional memory.assertions: typed values, qualifiers and supporting evidence."
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

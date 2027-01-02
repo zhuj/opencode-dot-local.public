@@ -1,0 +1,8 @@
+id: dl-c-store-to-dl-r-store
+type: archimate4:assignment
+sourceId: dl-c-store
+targetId: dl-r-store
+properties: {}
+metadata:
+  source: src/lib/framework.ts#ObjectFramework
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

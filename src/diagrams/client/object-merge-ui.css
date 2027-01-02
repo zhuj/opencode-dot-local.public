@@ -1,0 +1,71 @@
+.object-merge-dialog {width: min(1160px, calc(100vw - 40px)); height: min(900px, calc(100dvh - 40px)); max-width: 1160px; max-height: calc(100dvh - 40px); padding: 0; border: 1px solid #bdcbdc; border-radius: 14px; background: #fff; color: #243b56; box-shadow: 0 24px 80px #17283d30; overflow: hidden;}
+.object-merge-dialog::backdrop {background: #17283d55;}
+.object-merge-dialog [hidden] {display: none !important;}
+.object-merge-dialog *, .object-merge-dialog *::before, .object-merge-dialog *::after {box-sizing: border-box;}
+.object-merge-shell {height: 100%; min-width: 0; display: flex; flex-direction: column;}
+.object-merge-header {display: flex; justify-content: space-between; align-items: start; gap: 14px; padding: 20px 24px 16px; border-bottom: 1px solid #dce4ef;}
+.object-merge-header h2 {font-size: 21px; margin: 0 0 5px; letter-spacing: -.3px;}
+.object-merge-header p {font-size: 12px; line-height: 1.6; margin: 0; color: #5d7088; max-width: 760px;}
+.object-merge-body {overflow: auto; min-height: 0; flex: 1; padding: 20px 24px;}
+.object-merge-body h3 {font-size: 15px; margin: 0 0 10px;}
+.object-merge-body h4 {font-size: 13px; margin: 0 0 8px;}
+.object-merge-body p {font-size: 12px; line-height: 1.6; margin: 7px 0 12px;}
+.object-merge-dialog .button {white-space: normal;}
+.object-merge-dialog input, .object-merge-dialog select, .object-merge-dialog textarea {width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid #bdcbdc; border-radius: 6px; font: inherit; font-size: 12px; color: #243b56; background: #fff;}
+.object-merge-dialog input[type=checkbox] {flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: #356dcc;}
+.object-merge-dialog label {display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; font-weight: 650;}
+.object-merge-dialog :focus-visible {outline: 2px solid #3975df; outline-offset: 2px;}
+.object-merge-dialog textarea {min-height: 90px; resize: vertical;}
+.object-merge-hint {display: block; color: #5d7088; font-weight: 400; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere;}
+.object-merge-section {border: 1px solid #dce4ef; border-radius: 9px; padding: 16px; margin: 0 0 16px; min-width: 0;}
+details.object-merge-section > summary {font-size: 13px; font-weight: 650; cursor: pointer; padding: 0 0 2px;}
+details.object-merge-section[open] > summary {margin-bottom: 15px;}
+.object-merge-fields {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0;}
+.object-merge-fields .object-merge-full {grid-column: 1 / -1;}
+.object-merge-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0;}
+.object-merge-objects {max-height: 230px; overflow: auto; border: 1px solid #dce4ef; border-radius: 7px; margin: 10px 0;}
+.object-merge-choice {padding: 10px 12px; border-bottom: 1px solid #edf1f6; flex-direction: row !important; align-items: start; gap: 10px !important;}
+.object-merge-choice:last-child {border-bottom: 0;}
+.object-merge-choice span {min-width: 0; overflow-wrap: anywhere;}
+.object-merge-choice:has(input:checked) {background: #f0f6ff;}
+.object-merge-choice strong {display: block; margin-bottom: 3px;}
+.object-merge-class {background: #f5f8fc; border-radius: 7px; padding: 10px 12px; margin: 10px 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere;}
+.object-merge-class ul {padding-left: 18px; margin: 6px 0 0;}
+.object-merge-notice {background: #fff8e8; border: 1px solid #eed6ab; border-radius: 7px; padding: 10px 12px; font-size: 12px; line-height: 1.6; margin: 12px 0; overflow-wrap: anywhere;}
+.object-merge-counts {display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px;}
+.object-merge-counts span {background: #edf3fc; color: #244e87; padding: 6px 9px; border-radius: 5px; font-size: 11px; font-weight: 650;}
+.object-merge-conflict {border: 1px solid #e4c18b; border-radius: 8px; padding: 14px; margin: 12px 0; background: #fffcf6;}
+.object-merge-conflict[data-resolved=true] {border-color: #b8d8cb; background: #f6fbf8;}
+.object-merge-values {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px;}
+.object-merge-value {border: 1px solid #e3e7ee; border-radius: 5px; padding: 8px; background: #fff; min-width: 0; font-size: 11px;}
+.object-merge-value > strong {display: block; font-size: 12px; overflow-wrap: anywhere;}
+.object-merge-dialog pre {white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; line-height: 1.6; margin: 6px 0; max-height: 180px; overflow: auto;}
+.object-merge-columns {display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px;}
+.object-merge-effects {max-height: 360px; overflow: auto; padding: 0; margin: 10px 0; list-style: none;}
+.object-merge-effects li {padding: 10px 0; font-size: 12px; line-height: 1.6; border-bottom: 1px solid #edf1f6; overflow-wrap: anywhere;}
+.object-merge-effects strong {display: block;}
+.object-merge-preview {border: 1px solid #dce4ef; border-radius: 8px; background: #f7f9fc; overflow: auto; min-height: 250px;}
+.object-merge-preview .view-preview {width: 100%; max-width: none; margin: 0; height: auto; padding: 0; border: 0; background: none;}
+.object-merge-preview svg {width: 100%; height: auto; min-height: 250px;}
+.object-merge-canvas-controls {display: flex; align-items: end; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;}
+.object-merge-canvas-controls label {flex: 1; min-width: min(160px, 100%);}
+.object-merge-canvas-controls button[aria-pressed=true] {background: #eaf2ff; border-color: #88afe8; color: #235db5;}
+.object-merge-footer {border-top: 1px solid #dce4ef; padding: 12px 24px; background: #f7f9fc; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; flex: none;}
+.object-merge-footer .object-merge-actions {margin: 0; flex: none;}
+.object-merge-status {margin: 0; font-size: 12px; line-height: 1.5; flex: 1; min-width: min(260px, 100%); overflow-wrap: anywhere;}
+.object-merge-status[data-error=true] {color: #962d39;}
+.object-merge-applied {background: #edf8f4; border: 1px solid #b9dcd0; padding: 16px; border-radius: 8px; margin: 12px 0;}
+@media (max-width: 700px) {
+  .object-merge-dialog {width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border: 0;}
+  .object-merge-header {padding: 16px;}
+  .object-merge-body {padding: 14px 12px;}
+  .object-merge-fields, .object-merge-columns, .object-merge-values {grid-template-columns: minmax(0, 1fr);}
+  .object-merge-section, .object-merge-conflict {padding: 12px;}
+  .object-merge-footer {padding: 12px;}
+  .object-merge-footer .object-merge-actions {margin-left: auto;}
+}
+
+.object-merge-comparison {border-top: 1px solid #dce4ef; padding: 10px 0; min-width: 0;}
+.object-merge-comparison > summary {font-size: 12px; font-weight: 650; cursor: pointer; overflow-wrap: anywhere;}
+.object-merge-comparison > .object-merge-comparison {margin-left: 12px;}
+.object-merge-comparison .studio-markdown {max-height: 320px; overflow: auto;}

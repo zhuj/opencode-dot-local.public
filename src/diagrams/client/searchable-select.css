@@ -1,0 +1,28 @@
+.searchable-select-popup {
+  position: fixed; inset: auto; margin: 0; padding: 8px;
+  box-sizing: border-box; overflow: hidden; border: 1px solid #bdcde2;
+  border-radius: 9px; background: #fff; color: #293c56;
+  box-shadow: 0 8px 30px rgb(23 40 61 / 20%); font: 12px/1.45 system-ui, sans-serif;
+}
+.searchable-select-popup:popover-open {display: flex; flex-direction: column; gap: 6px;}
+.searchable-select-popup .searchable-select-search {
+  flex: 0 0 auto; box-sizing: border-box; width: 100%; min-height: 32px;
+  margin: 0; padding: 7px 9px; border: 1px solid #c4d2e4; border-radius: 5px;
+  background: #fff; color: #293c56; font: inherit;
+}
+.searchable-select-popup .searchable-select-search:focus-visible {outline: 2px solid #3975df; outline-offset: 0;}
+.searchable-select-list {min-height: 0; overflow: auto; overscroll-behavior: contain;}
+.searchable-select-group {padding: 8px 10px 4px; font-size: 11px; font-weight: 700; color: #526b8c;}
+.searchable-select-group[data-depth="0"] {border-top: 1px solid #e7edf5; color: #2f4a70;}
+.searchable-select-group:first-child {border-top: 0;}
+.searchable-select-option {display: flex; justify-content: space-between; gap: 12px; padding: 7px 9px; border-radius: 4px; cursor: pointer; overflow-wrap: anywhere;}
+.searchable-select-option.is-active {background: #eaf2ff; outline: 1px solid #abc6ed; outline-offset: -1px;}
+.searchable-select-option[aria-selected="true"] {font-weight: 650; color: #2458a3;}
+.searchable-select-option[aria-disabled="true"] {opacity: .5; cursor: default;}
+.searchable-select-check {flex: 0 0 12px; color: #2458a3;}
+.searchable-select-detail {display: block; color: #65768d; font: 10px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 400;}
+.searchable-select-status {flex: 0 0 auto; margin: 0; padding: 5px 3px 1px; border-top: 1px solid #e7edf5; color: #65768d; font-size: 10px;}
+@media (forced-colors: active) {
+  .searchable-select-popup {border-color: CanvasText;}
+  .searchable-select-option.is-active {outline: 2px solid Highlight;}
+}

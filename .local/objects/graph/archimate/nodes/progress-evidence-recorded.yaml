@@ -1,0 +1,8 @@
+id: progress-evidence-recorded
+type: archimate4:event
+label: Evidence recorded
+properties: {}
+metadata:
+  description: A new criterion-scoped verification observation is stored. This is not test execution
+    or owner acceptance.
+  source: src/subsystems/workflows/verification.ts#appendVerificationObservation

@@ -1,0 +1,15 @@
+id: dl-wi-ref-part-outcome
+type: archimate4:composition
+sourceId: progress-work-item
+targetId: dl-wi-outcome
+label: outcome, outcomeKey
+properties: {}
+metadata:
+  source: src/subsystems/progress/schemas.ts#WorkItemSchema
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  description: "Fields held by the work item, not a separate source record: outcome, outcomeKey."
+  fields:
+    - outcome
+    - outcomeKey
+  requiredFields:
+    - outcome

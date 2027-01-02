@@ -1,0 +1,9 @@
+id: progress-create-file
+type: archimate4:service
+label: Create progress file
+properties: {}
+metadata:
+  description: Create a topic-scoped record and insert its active row in the closest index. Each file
+    is published separately.
+  source: src/subsystems/progress/files/lifecycle.ts#progressCreate
+  tool: progress_files_create

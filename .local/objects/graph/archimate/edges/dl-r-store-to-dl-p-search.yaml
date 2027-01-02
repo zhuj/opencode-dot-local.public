@@ -1,0 +1,8 @@
+id: dl-r-store-to-dl-p-search
+type: archimate4:assignment
+sourceId: dl-r-store
+targetId: dl-p-search
+properties: {}
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/lib/framework.ts#ObjectFramework.search

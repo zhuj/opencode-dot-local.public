@@ -1,0 +1,255 @@
+id: dl-model
+name: "08 | Diagrams: prepare, save and export"
+viewTypeId: archimate4:application
+parentViewId: dl-architecture
+nodes:
+  n-1-dl-p-prepare:
+    x: 755
+    y: 143
+    width: 250
+    height: 74
+    id: n-1-dl-p-prepare
+    entityId: dl-p-prepare
+  n-2-dl-profile:
+    x: 1245
+    y: 36
+    width: 284
+    height: 74
+    id: n-2-dl-profile
+    entityId: dl-profile
+  n-3-dl-model-graph:
+    x: 1245
+    y: 143
+    width: 284
+    height: 74
+    id: n-3-dl-model-graph
+    entityId: dl-model-graph
+  n-4-dl-proposal:
+    x: 1245
+    y: 250
+    width: 284
+    height: 74
+    id: n-4-dl-proposal
+    entityId: dl-proposal
+  n-5-dl-p-model:
+    x: 755
+    y: 551.5
+    width: 250
+    height: 74
+    id: n-5-dl-p-model
+    entityId: dl-p-model
+  n-6-dl-proposal:
+    x: 1245
+    y: 391
+    width: 284
+    height: 74
+    id: n-6-dl-proposal
+    entityId: dl-proposal
+  n-7-dl-model-graph:
+    x: 1245
+    y: 498
+    width: 284
+    height: 74
+    id: n-7-dl-model-graph
+    entityId: dl-model-graph
+  n-8-dl-views:
+    x: 1245
+    y: 605
+    width: 284
+    height: 74
+    id: n-8-dl-views
+    entityId: dl-views
+  n-9-dl-model-receipt:
+    x: 1245
+    y: 712
+    width: 284
+    height: 74
+    id: n-9-dl-model-receipt
+    entityId: dl-model-receipt
+  n-10-dl-p-export:
+    x: 755
+    y: 960
+    width: 250
+    height: 74
+    id: n-10-dl-p-export
+    entityId: dl-p-export
+  n-11-dl-model-graph:
+    x: 1245
+    y: 853
+    width: 284
+    height: 74
+    id: n-11-dl-model-graph
+    entityId: dl-model-graph
+  n-12-dl-views:
+    x: 1245
+    y: 960
+    width: 284
+    height: 74
+    id: n-12-dl-views
+    entityId: dl-views
+  n-13-dl-svg:
+    x: 1245
+    y: 1067
+    width: 284
+    height: 74
+    id: n-13-dl-svg
+    entityId: dl-svg
+  n-14-dl-c-model:
+    x: 28
+    y: 551.5
+    width: 204
+    height: 74
+    id: n-14-dl-c-model
+    entityId: dl-c-model
+  n-15-dl-r-model:
+    x: 342
+    y: 551.5
+    width: 204
+    height: 74
+    id: n-15-dl-r-model
+    entityId: dl-r-model
+edges:
+  e-dl-p-prepare-to-dl-profile:
+    routingPoints:
+      - x: 1037
+        y: 156
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-prepare-to-dl-profile
+    relationshipId: dl-p-prepare-to-dl-profile
+    sourceOccurrenceId: n-1-dl-p-prepare
+    targetOccurrenceId: n-2-dl-profile
+  e-dl-p-prepare-to-dl-model-graph:
+    routing: polyline
+    id: e-dl-p-prepare-to-dl-model-graph
+    relationshipId: dl-p-prepare-to-dl-model-graph
+    sourceOccurrenceId: n-1-dl-p-prepare
+    targetOccurrenceId: n-3-dl-model-graph
+  e-dl-p-prepare-to-dl-proposal:
+    routingPoints:
+      - x: 1037
+        y: 204
+      - x: 1169
+        y: 287
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-prepare-to-dl-proposal
+    relationshipId: dl-p-prepare-to-dl-proposal
+    sourceOccurrenceId: n-1-dl-p-prepare
+    targetOccurrenceId: n-4-dl-proposal
+  e-dl-p-model-to-dl-proposal:
+    routingPoints:
+      - x: 1037
+        y: 561.5
+      - x: 1169
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-model-to-dl-proposal
+    relationshipId: dl-p-model-to-dl-proposal
+    sourceOccurrenceId: n-5-dl-p-model
+    targetOccurrenceId: n-6-dl-proposal
+  e-dl-p-model-to-dl-model-graph:
+    routingPoints:
+      - x: 1037
+        y: 579.5
+      - x: 1169
+        y: 535
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-model-to-dl-model-graph
+    relationshipId: dl-p-model-to-dl-model-graph
+    sourceOccurrenceId: n-5-dl-p-model
+    targetOccurrenceId: n-7-dl-model-graph
+  e-dl-p-model-to-dl-views:
+    routingPoints:
+      - x: 1037
+        y: 597.5
+      - x: 1169
+        y: 642
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-model-to-dl-views
+    relationshipId: dl-p-model-to-dl-views
+    sourceOccurrenceId: n-5-dl-p-model
+    targetOccurrenceId: n-8-dl-views
+  e-dl-p-model-to-dl-model-receipt:
+    routingPoints:
+      - x: 1037
+        y: 615.5
+      - x: 1169
+        y: 749
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-model-to-dl-model-receipt
+    relationshipId: dl-p-model-to-dl-model-receipt
+    sourceOccurrenceId: n-5-dl-p-model
+    targetOccurrenceId: n-9-dl-model-receipt
+  e-dl-p-export-to-dl-model-graph:
+    routingPoints:
+      - x: 1037
+        y: 973
+      - x: 1169
+        y: 890
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-export-to-dl-model-graph
+    relationshipId: dl-p-export-to-dl-model-graph
+    sourceOccurrenceId: n-10-dl-p-export
+    targetOccurrenceId: n-11-dl-model-graph
+  e-dl-p-export-to-dl-views:
+    routing: polyline
+    id: e-dl-p-export-to-dl-views
+    relationshipId: dl-p-export-to-dl-views
+    sourceOccurrenceId: n-10-dl-p-export
+    targetOccurrenceId: n-12-dl-views
+  e-dl-p-export-to-dl-svg:
+    routingPoints:
+      - x: 1037
+        y: 1021
+      - x: 1169
+        y: 1104
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-export-to-dl-svg
+    relationshipId: dl-p-export-to-dl-svg
+    sourceOccurrenceId: n-10-dl-p-export
+    targetOccurrenceId: n-13-dl-svg
+  e-dl-c-model-to-dl-r-model:
+    routing: polyline
+    id: e-dl-c-model-to-dl-r-model
+    relationshipId: dl-c-model-to-dl-r-model
+    sourceOccurrenceId: n-14-dl-c-model
+    targetOccurrenceId: n-15-dl-r-model
+  e-dl-r-model-to-dl-p-prepare:
+    routingPoints:
+      - x: 578
+        y: 564.5
+      - x: 679
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-prepare
+    relationshipId: dl-r-model-to-dl-p-prepare
+    sourceOccurrenceId: n-15-dl-r-model
+    targetOccurrenceId: n-1-dl-p-prepare
+  e-dl-r-model-to-dl-p-model:
+    routing: polyline
+    id: e-dl-r-model-to-dl-p-model
+    relationshipId: dl-r-model-to-dl-p-model
+    sourceOccurrenceId: n-15-dl-r-model
+    targetOccurrenceId: n-5-dl-p-model
+  e-dl-r-model-to-dl-p-export:
+    routingPoints:
+      - x: 578
+        y: 612.5
+      - x: 679
+        y: 997
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-export
+    relationshipId: dl-r-model-to-dl-p-export
+    sourceOccurrenceId: n-15-dl-r-model
+    targetOccurrenceId: n-10-dl-p-export

@@ -1,0 +1,9 @@
+id: dl-receipts
+type: archimate4:dataObject
+label: Object mutation receipts
+properties: {}
+metadata:
+  source: src/lib/mutations.ts#executeMutation
+  description: Request identity and durable outcome for guarded source mutation. Distinct from model
+    change receipts.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

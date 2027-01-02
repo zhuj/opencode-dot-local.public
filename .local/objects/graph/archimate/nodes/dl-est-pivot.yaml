@@ -1,0 +1,10 @@
+id: dl-est-pivot
+type: archimate4:dataObject
+label: Work-item estimate rows
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/lens-model.ts#buildLensModel
+  description: When a work item is a mapped target, show distinct contribution IDs, known SP, missing
+    counts and explicit allocated SP. This is not completion or acceptance.
+  storage: Derived lens output

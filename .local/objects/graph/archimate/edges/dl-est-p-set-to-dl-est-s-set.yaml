@@ -1,0 +1,8 @@
+id: dl-est-p-set-to-dl-est-s-set
+type: archimate4:realization
+sourceId: dl-est-p-set
+targetId: dl-est-s-set
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationSetEstimateOperations

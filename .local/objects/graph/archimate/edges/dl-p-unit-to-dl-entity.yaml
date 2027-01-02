@@ -1,0 +1,10 @@
+id: dl-p-unit-to-dl-entity
+type: archimate4:access
+sourceId: dl-p-unit
+targetId: dl-entity
+label: reads
+properties:
+  accessMode: read
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/structree/traceability.ts#traceObjects

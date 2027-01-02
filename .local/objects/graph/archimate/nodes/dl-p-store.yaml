@@ -1,0 +1,9 @@
+id: dl-p-store
+type: archimate4:process
+label: Commit object changes
+properties: {}
+metadata:
+  description: Serialize guarded writes under the store lock. Source and receipt can persist even if
+    indexing later fails.
+  source: src/lib/framework.ts#ObjectFramework.mutate
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

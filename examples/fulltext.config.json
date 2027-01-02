@@ -1,0 +1,15 @@
+{
+  "root": "../.local/objects",
+  "sqlite": {
+    "path": "../.local/.cache/index.sqlite"
+  },
+  "embeddings": {
+    "provider": "disabled"
+  },
+  "progressFiles": {
+    "enabled": true
+  },
+  "memoryFiles": {
+    "enabled": true
+  }
+}

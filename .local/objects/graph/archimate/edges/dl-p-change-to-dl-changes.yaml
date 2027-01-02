@@ -1,0 +1,10 @@
+id: dl-p-change-to-dl-changes
+type: archimate4:access
+sourceId: dl-p-change
+targetId: dl-changes
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/workflows/changes.ts#proposeChange

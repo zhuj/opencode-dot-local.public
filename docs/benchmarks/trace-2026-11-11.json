@@ -1,0 +1,213 @@
+{
+  "benchmark": "dot-local bounded trace",
+  "measuredAt": "2026-11-11T08:47:05.693Z",
+  "runtime": {
+    "bun": "1.4.4",
+    "nodeCompatibility": "v26.3.0",
+    "platform": "linux",
+    "arch": "x64",
+    "osRelease": "6.18.57"
+  },
+  "machine": {
+    "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "osReportedLogicalCpus": 9,
+    "osReportedTotalMemoryBytes": 10451423232,
+    "processRssBytesAfter": 252047360
+  },
+  "options": {
+    "sizes": [
+      10000,
+      50000
+    ],
+    "iterations": 30,
+    "seed": 20261111,
+    "source": true,
+    "sourceNodes": 10000,
+    "bodyBytes": 2048
+  },
+  "queryLimits": {
+    "depth": 8,
+    "maxNodes": 120,
+    "maxEdges": 400,
+    "maxInspectedEdges": 20000
+  },
+  "results": [
+    {
+      "kind": "synthetic",
+      "topology": "sparse",
+      "nodes": 10000,
+      "edges": 29999,
+      "fixtureGenerationMs": 42.973,
+      "indexMs": 115.971,
+      "firstQueryMs": 3.577,
+      "warmupQueries": 3,
+      "samples": 30,
+      "queryMs": {
+        "minimum": 0.233,
+        "p50": 0.336,
+        "p95": 0.761,
+        "maximum": 0.835
+      },
+      "serializationMs": 0.964,
+      "resultBytes": 75266,
+      "returnedNodes": 120,
+      "returnedEdges": 121,
+      "inspectedEdges": 125,
+      "outgoingNodes": 62,
+      "incomingNodes": 61,
+      "complete": {
+        "outgoing": false,
+        "incoming": false
+      },
+      "frontierReasons": [
+        "nodes"
+      ]
+    },
+    {
+      "kind": "synthetic",
+      "topology": "hub",
+      "nodes": 10000,
+      "edges": 10000,
+      "fixtureGenerationMs": 15.188,
+      "indexMs": 33.831,
+      "firstQueryMs": 0.344,
+      "warmupQueries": 3,
+      "samples": 30,
+      "queryMs": {
+        "minimum": 0.122,
+        "p50": 0.192,
+        "p95": 0.464,
+        "maximum": 0.652
+      },
+      "serializationMs": 0.144,
+      "resultBytes": 52485,
+      "returnedNodes": 120,
+      "returnedEdges": 120,
+      "inspectedEdges": 121,
+      "outgoingNodes": 2,
+      "incomingNodes": 119,
+      "complete": {
+        "outgoing": true,
+        "incoming": false
+      },
+      "frontierReasons": [
+        "nodes"
+      ]
+    },
+    {
+      "kind": "synthetic",
+      "topology": "sparse",
+      "nodes": 50000,
+      "edges": 149999,
+      "fixtureGenerationMs": 147.455,
+      "indexMs": 497.345,
+      "firstQueryMs": 2.364,
+      "warmupQueries": 3,
+      "samples": 30,
+      "queryMs": {
+        "minimum": 0.138,
+        "p50": 0.199,
+        "p95": 0.342,
+        "maximum": 0.478
+      },
+      "serializationMs": 0.359,
+      "resultBytes": 74518,
+      "returnedNodes": 120,
+      "returnedEdges": 120,
+      "inspectedEdges": 124,
+      "outgoingNodes": 61,
+      "incomingNodes": 61,
+      "complete": {
+        "outgoing": false,
+        "incoming": false
+      },
+      "frontierReasons": [
+        "nodes"
+      ]
+    },
+    {
+      "kind": "synthetic",
+      "topology": "hub",
+      "nodes": 50000,
+      "edges": 50000,
+      "fixtureGenerationMs": 56.205,
+      "indexMs": 121.213,
+      "firstQueryMs": 0.288,
+      "warmupQueries": 3,
+      "samples": 30,
+      "queryMs": {
+        "minimum": 0.088,
+        "p50": 0.107,
+        "p95": 0.267,
+        "maximum": 0.418
+      },
+      "serializationMs": 0.157,
+      "resultBytes": 52485,
+      "returnedNodes": 120,
+      "returnedEdges": 120,
+      "inspectedEdges": 121,
+      "outgoingNodes": 2,
+      "incomingNodes": 119,
+      "complete": {
+        "outgoing": true,
+        "incoming": false
+      },
+      "frontierReasons": [
+        "nodes"
+      ]
+    },
+    {
+      "kind": "native-source",
+      "topology": "sparse",
+      "requestedNodes": 10000,
+      "nodes": 10000,
+      "bodyBytesPerFile": 2048,
+      "sourceBytes": 23559994,
+      "fileReadStarts": 10000,
+      "fixtureGenerationMs": 19.539,
+      "fixtureWriteMs": 178.12,
+      "sourceInitializationMs": 7.514,
+      "sourceAcquisitionMs": 11504.62,
+      "sourceComplete": true,
+      "issueCodes": [],
+      "snapshotBytes": 7230028,
+      "snapshotSerializationMs": 133.846,
+      "scanCharacterBudget": 268435456,
+      "edges": 29999,
+      "edgeProjectionMs": 19.726,
+      "indexMs": 119.67,
+      "firstQueryMs": 1.172,
+      "warmupQueries": 3,
+      "samples": 30,
+      "queryMs": {
+        "minimum": 0.16,
+        "p50": 0.22,
+        "p95": 1.385,
+        "maximum": 1.638
+      },
+      "serializationMs": 1.609,
+      "resultBytes": 154981,
+      "returnedNodes": 120,
+      "returnedEdges": 121,
+      "inspectedEdges": 125,
+      "outgoingNodes": 62,
+      "incomingNodes": 61,
+      "complete": {
+        "outgoing": false,
+        "incoming": false
+      },
+      "frontierReasons": [
+        "nodes"
+      ]
+    }
+  ],
+  "notes": [
+    "Synthetic cases separate generation, adjacency-index construction, traversal, and result serialization; source I/O is excluded from synthetic timings.",
+    "Sparse cases have a ternary parent tree, two seeded cross-links per node, and a guaranteed cycle. Hub cases have every child linked to the root and a reverse link to one child.",
+    "Queries use both directions, the same root, three warmups, and the reported sample count. Percentiles are nearest-rank summaries, not confidence intervals.",
+    "The native source case parses freshly written files through sourceGraph without a derived index. The OS file cache is not cleared, so this is not a cold-disk measurement.",
+    "Native acquisition includes file reads, parsing, schema checks, checksums, identity conflict detection, and source-graph projection. Its body-free snapshot is an internal value, not a GUI response payload.",
+    "Machine CPU/memory figures are OS-reported and may exceed container limits. Process RSS is an end-of-run observation, not an isolated allocation or peak-memory measurement.",
+    "This benchmark does not measure browser rendering, layout, HTTP latency, representative project distributions, or FPS. It has no machine-dependent pass/fail latency thresholds."
+  ]
+}

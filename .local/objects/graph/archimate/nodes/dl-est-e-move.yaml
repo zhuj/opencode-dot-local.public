@@ -1,0 +1,11 @@
+id: dl-est-e-move
+type: archimate4:event
+label: Subtree moved
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/estimation-operations.ts#estimationReparentOperations
+  description: Outcome of a committed change, not an event bus notification. Reject cycles, retain
+    node identities and keep the original parent edge ID when moving a subtree. A no-op is not a new
+    move.
+  entryPoint: src/diagrams/mcp-estimation.ts#registerEstimationTools

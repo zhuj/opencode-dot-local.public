@@ -1,0 +1,18 @@
+@startuml
+' Original teaching view. ArchiMate 3.2 profile; not a native v4 model.
+' Uses PlantUML's locally bundled standard library.
+!include <archimate/Archimate>
+title How the order application supports fulfilment
+Application_Component(order_app, "Order application")
+Application_Function(order_function, "Manage order status")
+Application_Service(order_service, "Order status service")
+Business_Process(order_process, "Fulfil customer order")
+Rel_Assignment(order_app, order_function, "")
+Rel_Realization_Up(order_function, order_service, "")
+Rel_Serving_Up(order_service, order_process, "")
+legend left
+Intended language profile: ArchiMate 3.2
+Question: how does the application support fulfilment?
+Abstracted: data, interfaces, infrastructure, exceptions
+endlegend
+@enduml

@@ -1,0 +1,9 @@
+id: dl-c-catalog
+type: archimate4:applicationComponent
+label: Source catalog adapter
+properties: {}
+metadata:
+  source: src/app/source-catalog.ts#createNativeSourceCatalog
+  description: Project registered native definitions without leaking application codecs into the
+    reusable library.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

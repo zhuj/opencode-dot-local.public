@@ -1,0 +1,4553 @@
+{
+  "schema": "dot-local.guarded-save-comparison.v1",
+  "baselineSourceCommit": "36ab36db6b834f24e9190d0a18518df4be0227dc",
+  "measurement": "Clean isolated repeat; five repetitions per action at 1,000 canonical estimation nodes. Synthetic native-storage fixture, not the supplied trace/model.",
+  "before": {
+    "schemaVersion": 1,
+    "runtime": {
+      "bun": "1.4.5",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "backendSha256": "35bc813210fa422a2c331fcf48258cfaa898b19651530822d2813baad5cbb670",
+    "sizes": [
+      1000
+    ],
+    "iterations": 5,
+    "methodology": {
+      "fixture": "Existing exact-size estimation fixture; Estimation and General share canonical nodes/edges.",
+      "storage": "Disposable native source-file journal and Bun SQLite; 200-node seed batches.",
+      "boundary": "Real HTTP /changes through source acknowledgement; fetch response headers and complete UTF-8 body. No browser rendering.",
+      "background": "Dynamic view scheduler and source reconciliation watchers drained and paused equally after fixture seeding.",
+      "timing": "One unmeasured warmup; inclusive phase durations overlap and must not be summed. Same process HTTP client; no artificial delay.",
+      "durability": "Every response advances exactly one revision; final source result is verified by closing/reopening storage.",
+      "applicability": "Synthetic local fixture, not the user dataset or reproduction of the five-second trace wait."
+    },
+    "summaries": [
+      {
+        "size": 1000,
+        "action": "title",
+        "n": 5,
+        "headersMedianMs": 656.8010150000009,
+        "completeMedianMs": 657.0051820000008,
+        "responseBytesMedian": 805045,
+        "stages": {
+          "observe.manifest": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 3.8752319999985048
+          },
+          "observe.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 193.81870600000184
+          },
+          "observe.diagram-files": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 316.07391599999755
+          },
+          "index.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 0.5697600000021339
+          },
+          "projection.profile": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 31.61143699999957
+          },
+          "projection.validate": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 43.59742799999731
+          },
+          "projection": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 116.10053499999776
+          },
+          "observe": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 415.1390750000028
+          },
+          "transaction.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 115.56253300000026
+          },
+          "transaction.read-set": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 187.15367500000139
+          },
+          "index.sync": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 61.17116700000042
+          },
+          "source.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 86.97076699999889
+          },
+          "repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 642.0659390000001
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "action": "points",
+        "n": 5,
+        "headersMedianMs": 616.9463599999981,
+        "completeMedianMs": 617.0837969999993,
+        "responseBytesMedian": 805045,
+        "stages": {
+          "observe.manifest": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 2.9823250000008557
+          },
+          "observe.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 178.5777610000041
+          },
+          "observe.diagram-files": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 311.2175299999981
+          },
+          "index.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 0.581147000000783
+          },
+          "projection.profile": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 34.40822399999524
+          },
+          "projection.validate": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 43.72383599999739
+          },
+          "projection": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 119.11573000000135
+          },
+          "observe": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 399.55129600000146
+          },
+          "transaction.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 117.66570499999943
+          },
+          "transaction.read-set": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 197.96942599999966
+          },
+          "index.sync": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 55.47644700000092
+          },
+          "source.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 77.41114499999821
+          },
+          "repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 614.5076530000006
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "action": "create",
+        "n": 5,
+        "headersMedianMs": 1196.7993520000018,
+        "completeMedianMs": 1197.2727059999997,
+        "responseBytesMedian": 805858,
+        "stages": {
+          "observe.manifest": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 7.726328000004287
+          },
+          "observe.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 158.19787099999667
+          },
+          "observe.diagram-files": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 284.26175200000216
+          },
+          "index.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 0.6267640000005485
+          },
+          "projection.profile": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 33.12040100000013
+          },
+          "projection.validate": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 45.102168000004895
+          },
+          "projection": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 125.86971099999937
+          },
+          "observe": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 383.8239969999995
+          },
+          "transaction.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 545.5456520000007
+          },
+          "transaction.read-set": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 178.88235500000155
+          },
+          "index.sync": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 93.34441900000093
+          },
+          "source.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 155.64134399999966
+          },
+          "repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 1191.3382689999999
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "action": "delete",
+        "n": 5,
+        "headersMedianMs": 848.4553540000015,
+        "completeMedianMs": 849.1859350000013,
+        "responseBytesMedian": 805045,
+        "stages": {
+          "observe.manifest": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 4.323207999997976
+          },
+          "observe.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 189.8245760000027
+          },
+          "observe.diagram-files": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 318.48906499999794
+          },
+          "index.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 0.5473239999992074
+          },
+          "projection.profile": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 33.534615000000485
+          },
+          "projection.validate": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 45.21313200000077
+          },
+          "projection": {
+            "callsMedian": 3,
+            "inclusiveMedianMs": 120.70850500000233
+          },
+          "observe": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 403.9894810000005
+          },
+          "transaction.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 273.26257100000294
+          },
+          "transaction.read-set": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 197.6133000000009
+          },
+          "index.sync": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 90.01277400000254
+          },
+          "source.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 147.74993399999948
+          },
+          "repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 845.6743220000026
+          }
+        }
+      }
+    ],
+    "samples": [
+      {
+        "size": 1000,
+        "iteration": 1,
+        "action": "title",
+        "headersMs": 578.3967059999995,
+        "completeMs": 579.3915959999995,
+        "responseBytes": 749407,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 5.238537999999608
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 139.99736699999994
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 243.86436700000013
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.695518999998967
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 31.61143699999957
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 40.202330999998594
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 110.1065890000009
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 325.03682300000037
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 120.59874599999966
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 146.04011700000046
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 95.83722499999931
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 107.10738599999968
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 573.9793410000002
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "action": "points",
+        "headersMs": 549.1422719999991,
+        "completeMs": 549.3187579999994,
+        "responseBytes": 749407,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.9823250000008557
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 143.55293100000017
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 257.8318999999992
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.581147000000783
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 36.77066499999819
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 39.13797499999782
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 115.80761299999904
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 340.66378799999984
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 117.66570499999943
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 159.9134670000003
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 55.25897000000077
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 62.41516700000102
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 546.8849989999999
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "action": "create",
+        "headersMs": 1196.7993520000018,
+        "completeMs": 1197.2727059999997,
+        "responseBytes": 805857,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 9.738500999999815
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 136.04553400000077
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 241.3154689999974
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.6792539999987639
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 31.56159099999786
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 45.102168000004895
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 114.93845399999918
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 326.4408770000009
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 686.9098969999977
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 162.22091600000203
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 92.94844000000012
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 152.2981759999966
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 1191.3382689999999
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "action": "delete",
+        "headersMs": 848.4553540000015,
+        "completeMs": 849.1859350000013,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 7.871017000001302
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 163.61302499999874
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 296.6730979999993
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5795950000028824
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 33.14729399999851
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 41.20534100000077
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 116.25883299999623
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 384.57236500000363
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 276.3462319999999
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 201.80516200000056
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 90.01277400000254
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 147.74993399999948
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 845.6743220000026
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "action": "title",
+        "headersMs": 572.3712229999983,
+        "completeMs": 572.666828999998,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 3.8752319999985048
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 168.1374369999976
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 290.1478709999974
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5697600000021339
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 31.800752999995893
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 44.02545399999872
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 116.10053499999776
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 374.9140939999961
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 111.13186399999904
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 187.15367500000139
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 49.58230000000185
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 60.20976399999927
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 570.2255980000009
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "action": "points",
+        "headersMs": 708.7106940000012,
+        "completeMs": 708.8461989999996,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 7.182929000002332
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 193.36876499999926
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 389.32431500000166
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.6964910000024247
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 34.40822399999524
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 43.72383599999739
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 119.11573000000135
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 472.09902599999623
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 121.34989900000073
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 207.60132199999862
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 72.90086599999995
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 87.20587300000261
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 706.0683099999987
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "action": "create",
+        "headersMs": 1064.1089719999982,
+        "completeMs": 1064.835246999999,
+        "responseBytes": 805858,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 12.426359000000957
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 158.19787099999667
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 284.26175200000216
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.7296100000021397
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 35.920234999997774
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 51.76141699999789
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 130.03287999999884
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 387.86840499999744
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 505.1176599999999
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 178.88235500000155
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 93.11497599999711
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 140.2833479999972
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 1061.3972939999985
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "action": "delete",
+        "headersMs": 1071.983744000001,
+        "completeMs": 1073.9155170000013,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 4.4400840000016615
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 189.8245760000027
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 319.89843499999915
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.7245230000007723
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 39.17263799999637
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 42.40731300000334
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 132.02490299999772
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 412.27453500000047
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 439.254439999997
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 208.4125389999972
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 115.4767639999991
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 185.70658800000092
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 1067.1736920000003
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 3,
+        "action": "title",
+        "headersMs": 656.8010150000009,
+        "completeMs": 657.0051820000008,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 4.05884000000151
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 201.33226500000092
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 324.6672249999974
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.740406000000803
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 34.87974699999904
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 43.59742799999731
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 122.18846300000223
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 417.4623150000007
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 115.56253300000026
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 165.80855499999961
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 55.75597799999741
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 86.97076699999889
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 642.0659390000001
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 3,
+        "action": "points",
+        "headersMs": 616.9463599999981,
+        "completeMs": 617.0837969999993,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 3.126774000000296
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 178.5777610000041
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 307.95690399999876
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.663871000000654
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 34.946427000002586
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 44.50751099999616
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 120.01955299999827
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 388.0745700000007
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 123.61583400000018
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 197.96942599999966
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 55.47644700000092
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 77.41114499999821
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 614.5076530000006
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 3,
+        "action": "create",
+        "headersMs": 1249.551266999999,
+        "completeMs": 1249.7879539999994,
+        "responseBytes": 805858,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 5.931242000002385
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 157.73674299999766
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 272.18263899999874
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5570290000032401
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 34.38811099999657
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 59.06225799999447
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 148.92996199999834
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 383.8239969999995
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 674.901124
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 189.18081600000005
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 107.34511600000042
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 164.67776700000104
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 1247.171499
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 3,
+        "action": "delete",
+        "headersMs": 834.3151959999996,
+        "completeMs": 834.9010090000011,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 4.323207999997976
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 217.1551430000036
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 338.1786800000009
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5007150000019465
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 32.729231999997864
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 49.362385000004
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 121.30179700000372
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 421.9186619999964
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 249.41674200000125
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 184.78883499999938
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 86.63301700000011
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 138.89598500000284
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 832.0018479999999
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 4,
+        "action": "title",
+        "headersMs": 703.6118219999989,
+        "completeMs": 703.8929959999987,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.784728999995423
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 195.69312800000262
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 316.07391599999755
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5184520000002522
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 30.789154999998573
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 78.17606300000261
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 154.38410899999872
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 439.6292889999968
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 158.418361
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 197.4085500000001
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 61.17116700000042
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 77.86812799999825
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 701.5284109999993
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 4,
+        "action": "points",
+        "headersMs": 595.2138330000016,
+        "completeMs": 595.4273649999996,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.845320000003994
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 169.2586220000012
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 311.2175299999981
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5394030000024941
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 32.67540800000279
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 42.047568000001775
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 120.16002600000138
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 399.55129600000146
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 108.86702100000184
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 191.93640999999843
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 48.20966699999917
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 63.745999999999185
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 593.1185039999982
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 4,
+        "action": "create",
+        "headersMs": 1203.4598770000011,
+        "completeMs": 1204.2111799999984,
+        "responseBytes": 805858,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 7.726328000004287
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 170.31823999999688
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 294.6380250000002
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.6267640000005485
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 33.12040100000013
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 43.904836999998224
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 124.61177599999792
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 381.28595900000073
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 545.5456520000007
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 191.35072700000092
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 181.8152020000016
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 246.24735599999985
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 1199.2419379999992
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 4,
+        "action": "delete",
+        "headersMs": 835.7406599999995,
+        "completeMs": 835.9385079999993,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.6618930000004184
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 174.50380000000223
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 300.67291900000055
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5418460000000778
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 33.617388999995455
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 45.21313200000077
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 118.78805799999827
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 378.7832530000014
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 273.26257100000294
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 146.9517139999989
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 84.80137000000104
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 136.7847679999977
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 832.8383150000009
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 5,
+        "action": "title",
+        "headersMs": 669.0799179999995,
+        "completeMs": 669.2706849999995,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.8289139999978943
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 193.81870600000184
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 333.4215019999974
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5285579999981564
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 31.459976999998617
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 43.29900599999746
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 113.01711600000272
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 415.1390750000028
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 109.31800999999905
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 203.1649069999985
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 97.97263600000224
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 114.49206000000049
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 666.6002090000002
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 5,
+        "action": "points",
+        "headersMs": 669.1314859999984,
+        "completeMs": 669.3886439999987,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.525587000000087
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 243.22758199999953
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 373.3328309999997
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5132639999974344
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 33.341284000005544
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 44.3908900000024
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 115.35758400000122
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 459.04520400000183
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 101.91294700000071
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 239.40656300000046
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 66.95962399999917
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 83.32746899999984
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 667.013213000002
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 5,
+        "action": "create",
+        "headersMs": 1075.3548010000013,
+        "completeMs": 1075.7333720000024,
+        "responseBytes": 805858,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 6.852881000002526
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 160.93471900000077
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 288.5682400000005
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.6015860000006796
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 32.578192999997555
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 42.916607999995904
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 125.86971099999937
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 384.3241160000034
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 495.5790159999997
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 176.17333700000017
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 93.34441900000093
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 155.64134399999966
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 1072.9288429999979
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 5,
+        "action": "delete",
+        "headersMs": 958.8462999999974,
+        "completeMs": 959.1219749999982,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": null,
+        "stages": {
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 3.512274000000616
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 193.1191120000003
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 318.48906499999794
+          },
+          "index.native": {
+            "calls": 2,
+            "inclusiveMs": 0.5473239999992074
+          },
+          "projection.profile": {
+            "calls": 3,
+            "inclusiveMs": 33.534615000000485
+          },
+          "projection.validate": {
+            "calls": 3,
+            "inclusiveMs": 48.94591799999762
+          },
+          "projection": {
+            "calls": 3,
+            "inclusiveMs": 120.70850500000233
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 403.9894810000005
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 242.29438899999877
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 197.6133000000009
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 190.03928499999893
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 266.2180389999994
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 946.5539389999976
+          }
+        }
+      }
+    ]
+  },
+  "after": {
+    "schemaVersion": 1,
+    "runtime": {
+      "bun": "1.4.5",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "backendSha256": "958cf95aa0b45977a3b613328a4ecb3b59178770c861ab1bc02c5cada478c649",
+    "sizes": [
+      1000
+    ],
+    "iterations": 5,
+    "methodology": {
+      "fixture": "Existing exact-size estimation fixture; Estimation and General share canonical nodes/edges.",
+      "storage": "Disposable native source-file journal and Bun SQLite; 200-node seed batches.",
+      "boundary": "Real HTTP /changes through source acknowledgement; fetch response headers and complete UTF-8 body. No browser rendering.",
+      "background": "Dynamic view scheduler and source reconciliation watchers drained and paused equally after fixture seeding.",
+      "timing": "One unmeasured warmup; inclusive phase durations overlap and must not be summed. Same process HTTP client; no artificial delay.",
+      "durability": "Every response advances exactly one revision; final source result is verified by closing/reopening storage.",
+      "applicability": "Synthetic local fixture, not the user dataset or reproduction of the five-second trace wait."
+    },
+    "summaries": [
+      {
+        "size": 1000,
+        "action": "title",
+        "n": 5,
+        "headersMedianMs": 546.095451000001,
+        "completeMedianMs": 546.4130800000021,
+        "responseBytesMedian": 805045,
+        "stages": {
+          "model.queue": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.034030999999231426
+          },
+          "source.lease": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 1.9233470000017405
+          },
+          "observe.manifest": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 2.8330629999982193
+          },
+          "observe.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 170.06802600000083
+          },
+          "observe.diagram-files": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 296.6083409999992
+          },
+          "index.native": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.2567669999989448
+          },
+          "projection.profile": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 20.891134000004968
+          },
+          "projection.validate": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 26.94360500000039
+          },
+          "projection": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 73.48448599999756
+          },
+          "observe": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 344.7329770000015
+          },
+          "model.profile": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 11.173190999998042
+          },
+          "model.apply": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 42.91790799999944
+          },
+          "transaction.serialize": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 1.2045969999999215
+          },
+          "transaction.plan": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 69.94604099999924
+          },
+          "transaction.validate": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 3.328880000000936
+          },
+          "transaction.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 110.81901700000162
+          },
+          "transaction.read-set.compare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 2.763517999999749
+          },
+          "projection.reuse": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.0033450000009906944
+          },
+          "transaction.read-set": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 142.935131000002
+          },
+          "index.sync": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 49.76358699999764
+          },
+          "source.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 53.93443099999968
+          },
+          "source.journal": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.4179100000001199
+          },
+          "source.finish": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 8.614940000001297
+          },
+          "source.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 63.82667600000059
+          },
+          "publication.service": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 10.973579999998037
+          },
+          "publication.repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 18.24572899999839
+          },
+          "repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 540.729553000001
+          },
+          "model.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 540.7434640000029
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "action": "points",
+        "n": 5,
+        "headersMedianMs": 554.5830870000027,
+        "completeMedianMs": 554.8749370000005,
+        "responseBytesMedian": 805045,
+        "stages": {
+          "model.queue": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.033159999999043066
+          },
+          "source.lease": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 1.8380719999986468
+          },
+          "observe.manifest": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 2.8435969999991357
+          },
+          "observe.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 152.4282050000038
+          },
+          "observe.diagram-files": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 275.8287330000021
+          },
+          "index.native": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.24903599999743165
+          },
+          "projection.profile": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 21.078560000001744
+          },
+          "projection.validate": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 28.824108000000706
+          },
+          "projection": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 76.73909100000128
+          },
+          "observe": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 321.2814639999997
+          },
+          "model.profile": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 9.98390500000096
+          },
+          "model.apply": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 41.75333800000044
+          },
+          "transaction.serialize": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 1.214073000002827
+          },
+          "transaction.plan": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 67.01571999999942
+          },
+          "transaction.validate": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 3.88146400000187
+          },
+          "transaction.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 113.56915099999969
+          },
+          "transaction.read-set.compare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 3.194192999999359
+          },
+          "projection.reuse": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.004086000000825152
+          },
+          "transaction.read-set": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 141.62143999999898
+          },
+          "index.sync": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 51.10074900000109
+          },
+          "source.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 52.96199500000148
+          },
+          "source.journal": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.5402949999988778
+          },
+          "source.finish": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 8.75358199999755
+          },
+          "source.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 66.26076300000204
+          },
+          "publication.service": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 10.379894000001514
+          },
+          "publication.repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 18.121169000001828
+          },
+          "repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 551.5568519999979
+          },
+          "model.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 551.570201999999
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "action": "create",
+        "n": 5,
+        "headersMedianMs": 1050.3230719999992,
+        "completeMedianMs": 1050.6129299999993,
+        "responseBytesMedian": 805858,
+        "stages": {
+          "model.queue": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.04090200000064215
+          },
+          "source.lease": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 1.7590560000026016
+          },
+          "observe.manifest": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 2.973420000002079
+          },
+          "observe.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 144.08968000000095
+          },
+          "observe.diagram-files": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 260.40547700000025
+          },
+          "index.native": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.30421800000112853
+          },
+          "projection.profile": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 22.129585999999108
+          },
+          "projection.validate": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 32.57778500000131
+          },
+          "projection": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 86.44300700000167
+          },
+          "observe": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 315.0510699999977
+          },
+          "model.profile": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 10.110747999999148
+          },
+          "model.apply": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 49.00301500000205
+          },
+          "transaction.serialize": {
+            "callsMedian": 6,
+            "inclusiveMedianMs": 118.43196499999613
+          },
+          "transaction.plan": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 192.34625099999903
+          },
+          "transaction.validate": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 5.133963000000222
+          },
+          "transaction.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 549.8003979999994
+          },
+          "transaction.read-set.compare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 2.8223460000008345
+          },
+          "projection.reuse": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.003174000001308741
+          },
+          "transaction.read-set": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 151.53966700000092
+          },
+          "index.sync": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 112.1945790000027
+          },
+          "source.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 123.27518000000055
+          },
+          "source.journal": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 1.134502999997494
+          },
+          "source.finish": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 37.516748999998526
+          },
+          "source.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 155.57561500000156
+          },
+          "publication.service": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 10.81431000000157
+          },
+          "publication.repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 20.969876999999542
+          },
+          "repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 1046.6508639999993
+          },
+          "model.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 1046.6691020000035
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "action": "delete",
+        "n": 5,
+        "headersMedianMs": 834.9218510000028,
+        "completeMedianMs": 835.3266710000025,
+        "responseBytesMedian": 805045,
+        "stages": {
+          "model.queue": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.03347100000246428
+          },
+          "source.lease": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 1.9122170000009646
+          },
+          "observe.manifest": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 2.7711789999957546
+          },
+          "observe.native": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 174.50839600000108
+          },
+          "observe.diagram-files": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 308.23629600000277
+          },
+          "index.native": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.25389300000097137
+          },
+          "projection.profile": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 20.691204999999172
+          },
+          "projection.validate": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 33.963411999997334
+          },
+          "projection": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 80.85251799999969
+          },
+          "observe": {
+            "callsMedian": 2,
+            "inclusiveMedianMs": 354.08245499999975
+          },
+          "model.profile": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 10.495097999999416
+          },
+          "model.apply": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 46.95796100000007
+          },
+          "transaction.serialize": {
+            "callsMedian": 4,
+            "inclusiveMedianMs": 121.47544700000435
+          },
+          "transaction.plan": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 202.56376699999964
+          },
+          "transaction.validate": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 3.8968070000009902
+          },
+          "transaction.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 253.51222399999824
+          },
+          "transaction.read-set.compare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 2.888601999999082
+          },
+          "projection.reuse": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.002864000001864042
+          },
+          "transaction.read-set": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 154.45487400000275
+          },
+          "index.sync": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 87.15787900000214
+          },
+          "source.prepare": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 115.3763480000016
+          },
+          "source.journal": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 0.9126460000006773
+          },
+          "source.finish": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 35.33524200000102
+          },
+          "source.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 151.91779799999858
+          },
+          "publication.service": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 11.053039999998873
+          },
+          "publication.repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 21.306542000002082
+          },
+          "repository": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 832.4908340000002
+          },
+          "model.commit": {
+            "callsMedian": 1,
+            "inclusiveMedianMs": 832.5055859999993
+          }
+        }
+      }
+    ],
+    "samples": [
+      {
+        "size": 1000,
+        "iteration": 1,
+        "action": "title",
+        "headersMs": 540.7810669999999,
+        "completeMs": 540.8064749999994,
+        "responseBytes": 749407,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=539.77, model.queue;dur=0.04;desc=\"1 call\", source.lease;dur=1.92;desc=\"1 call\", observe.manifest;dur=8.77;desc=\"2 calls\", observe.native;dur=170.07;desc=\"2 calls\", observe.diagram-files;dur=296.61;desc=\"2 calls\", index.native;dur=0.24;desc=\"1 call\", projection.profile;dur=19.00;desc=\"2 calls\", projection.validate;dur=25.06;desc=\"2 calls\", projection;dur=66.57;desc=\"2 calls\", observe;dur=344.73;desc=\"2 calls\", model.profile;dur=10.07;desc=\"1 call\", model.apply;dur=53.18;desc=\"1 call\", transaction.serialize;dur=1.24;desc=\"2 calls\", transaction.plan;dur=74.45;desc=\"1 call\", transaction.validate;dur=3.52;desc=\"1 call\", transaction.prepare;dur=110.82;desc=\"1 call\", transaction.read-set.compare;dur=3.21;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=160.31;desc=\"1 call\", index.sync;dur=49.31;desc=\"1 call\", source.prepare;dur=53.93;desc=\"1 call\", source.journal;dur=0.44;desc=\"1 call\", source.finish;dur=8.61;desc=\"1 call\", source.commit;dur=63.12;desc=\"1 call\", publication.service;dur=9.51;desc=\"1 call\", publication.repository;dur=15.56;desc=\"1 call\", repository;dur=537.86;desc=\"1 call\", model.commit;dur=537.98;desc=\"1 call\", response.json;dur=1.15;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.03600399999959336
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.9233470000017405
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 8.769651999999041
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 170.06802600000083
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 296.6083409999992
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.23838900000009744
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 19.003742999997485
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 25.055809999999838
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 66.56626399999914
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 344.7329770000015
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 10.072876999998698
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 53.1836000000003
+          },
+          "transaction.serialize": {
+            "calls": 2,
+            "inclusiveMs": 1.2392170000002807
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 74.4451740000004
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.519774000000325
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 110.81901700000162
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 3.2110179999999673
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0034149999992223457
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 160.31085399999938
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 49.31129599999986
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 53.93443099999968
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.4377089999998134
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 8.614940000001297
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 63.1165549999987
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 9.514194999999745
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 15.563578999999663
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 537.857211999999
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 537.9772329999996
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "action": "points",
+        "headersMs": 473.8475099999996,
+        "completeMs": 474.06740100000025,
+        "responseBytes": 749407,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=472.99, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=1.71;desc=\"1 call\", observe.manifest;dur=2.68;desc=\"2 calls\", observe.native;dur=141.74;desc=\"2 calls\", observe.diagram-files;dur=233.90;desc=\"2 calls\", index.native;dur=0.25;desc=\"1 call\", projection.profile;dur=21.42;desc=\"2 calls\", projection.validate;dur=28.82;desc=\"2 calls\", projection;dur=76.74;desc=\"2 calls\", observe;dur=276.13;desc=\"2 calls\", model.profile;dur=9.91;desc=\"1 call\", model.apply;dur=41.75;desc=\"1 call\", transaction.serialize;dur=1.86;desc=\"1 call\", transaction.plan;dur=67.02;desc=\"1 call\", transaction.validate;dur=3.87;desc=\"1 call\", transaction.prepare;dur=113.57;desc=\"1 call\", transaction.read-set.compare;dur=2.52;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=107.15;desc=\"1 call\", index.sync;dur=50.68;desc=\"1 call\", source.prepare;dur=52.38;desc=\"1 call\", source.journal;dur=0.45;desc=\"1 call\", source.finish;dur=7.49;desc=\"1 call\", source.commit;dur=60.36;desc=\"1 call\", publication.service;dur=9.32;desc=\"1 call\", publication.repository;dur=17.32;desc=\"1 call\", repository;dur=471.82;desc=\"1 call\", model.commit;dur=471.83;desc=\"1 call\", response.json;dur=0.66;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.02772200000072189
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.7145830000008573
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.6781449999998586
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 141.74119699999937
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 233.89557299999797
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.24731200000132958
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 21.4230179999995
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 28.824108000000706
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 76.73909100000128
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 276.1297859999977
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 9.905673999999635
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 41.75333800000044
+          },
+          "transaction.serialize": {
+            "calls": 1,
+            "inclusiveMs": 1.8587210000005143
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 67.01571999999942
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.871703000000707
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 113.56915099999969
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.5186850000009144
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.003394999999727588
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 107.15328399999999
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 50.68095899999935
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 52.38406500000019
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.44737399999939953
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 7.49474200000077
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 60.36304700000073
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 9.323677000000316
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 17.320896000001085
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 471.81825299999946
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 471.83087200000045
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "action": "create",
+        "headersMs": 973.1160769999988,
+        "completeMs": 973.2155969999985,
+        "responseBytes": 805857,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=972.20, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=1.49;desc=\"1 call\", observe.manifest;dur=4.39;desc=\"2 calls\", observe.native;dur=116.89;desc=\"2 calls\", observe.diagram-files;dur=209.62;desc=\"2 calls\", index.native;dur=0.30;desc=\"1 call\", projection.profile;dur=21.16;desc=\"2 calls\", projection.validate;dur=32.58;desc=\"2 calls\", projection;dur=79.91;desc=\"2 calls\", observe;dur=251.28;desc=\"2 calls\", model.profile;dur=10.79;desc=\"1 call\", model.apply;dur=66.97;desc=\"1 call\", transaction.serialize;dur=159.44;desc=\"6 calls\", transaction.plan;dur=260.18;desc=\"1 call\", transaction.validate;dur=4.14;desc=\"1 call\", transaction.prepare;dur=558.39;desc=\"1 call\", transaction.read-set.compare;dur=2.63;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=112.13;desc=\"1 call\", index.sync;dur=86.70;desc=\"1 call\", source.prepare;dur=96.77;desc=\"1 call\", source.journal;dur=2.86;desc=\"1 call\", source.finish;dur=33.68;desc=\"1 call\", source.commit;dur=133.38;desc=\"1 call\", publication.service;dur=12.07;desc=\"1 call\", publication.repository;dur=22.57;desc=\"1 call\", repository;dur=969.47;desc=\"1 call\", model.commit;dur=969.49;desc=\"1 call\", response.json;dur=0.80;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.03382100000089849
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.4939210000011371
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 4.38666000000012
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 116.887579000002
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 209.61938600000212
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.30421800000112853
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 21.155194999999367
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 32.57778500000131
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 79.90979799999695
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 251.28394099999787
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 10.794263000003411
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 66.97212500000023
+          },
+          "transaction.serialize": {
+            "calls": 6,
+            "inclusiveMs": 159.43631800000367
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 260.1820369999987
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 4.138965999998618
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 558.3896170000007
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.6307339999984833
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.002944000003481051
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 112.13243599999987
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 86.70109899999807
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 96.7668199999971
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 2.863363999997091
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 33.68161699999837
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 133.3758569999991
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 12.069684999998572
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 22.57423199999903
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 969.4692620000023
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 969.4930380000005
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 1,
+        "action": "delete",
+        "headersMs": 945.8859200000006,
+        "completeMs": 946.3223670000007,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=944.92, model.queue;dur=0.05;desc=\"1 call\", source.lease;dur=1.92;desc=\"1 call\", observe.manifest;dur=3.05;desc=\"2 calls\", observe.native;dur=174.51;desc=\"2 calls\", observe.diagram-files;dur=383.92;desc=\"2 calls\", index.native;dur=0.23;desc=\"1 call\", projection.profile;dur=20.45;desc=\"2 calls\", projection.validate;dur=33.96;desc=\"2 calls\", projection;dur=80.85;desc=\"2 calls\", observe;dur=430.92;desc=\"2 calls\", model.profile;dur=14.11;desc=\"1 call\", model.apply;dur=48.52;desc=\"1 call\", transaction.serialize;dur=113.01;desc=\"4 calls\", transaction.plan;dur=203.94;desc=\"1 call\", transaction.validate;dur=3.39;desc=\"1 call\", transaction.prepare;dur=292.96;desc=\"1 call\", transaction.read-set.compare;dur=2.89;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=232.83;desc=\"1 call\", index.sync;dur=122.96;desc=\"1 call\", source.prepare;dur=139.85;desc=\"1 call\", source.journal;dur=0.88;desc=\"1 call\", source.finish;dur=49.81;desc=\"1 call\", source.commit;dur=190.60;desc=\"1 call\", publication.service;dur=10.02;desc=\"1 call\", publication.repository;dur=21.73;desc=\"1 call\", repository;dur=943.06;desc=\"1 call\", model.commit;dur=943.07;desc=\"1 call\", response.json;dur=0.75;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.05194800000026589
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.9199179999995977
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 3.048824000001332
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 174.50839600000108
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 383.91658400000233
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.23399200000130804
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 20.448629000002256
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 33.963411999997334
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 80.85251799999969
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 430.9197840000015
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 14.112012000001414
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 48.52448100000038
+          },
+          "transaction.serialize": {
+            "calls": 4,
+            "inclusiveMs": 113.00766399999338
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 203.93535300000076
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.391830000000482
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 292.9592510000002
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.888601999999082
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.002864000001864042
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 232.82514000000083
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 122.95522300000084
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 139.85105900000053
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.8771519999972952
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 49.80712300000232
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 190.6046669999996
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.024464000001899
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 21.72515199999907
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 943.0582600000016
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 943.0731019999985
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "action": "title",
+        "headersMs": 563.8593450000008,
+        "completeMs": 564.0342490000003,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=562.87, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=1.91;desc=\"1 call\", observe.manifest;dur=3.11;desc=\"2 calls\", observe.native;dur=183.65;desc=\"2 calls\", observe.diagram-files;dur=317.45;desc=\"2 calls\", index.native;dur=0.23;desc=\"1 call\", projection.profile;dur=20.58;desc=\"2 calls\", projection.validate;dur=26.94;desc=\"2 calls\", projection;dur=73.48;desc=\"2 calls\", observe;dur=361.66;desc=\"2 calls\", model.profile;dur=9.79;desc=\"1 call\", model.apply;dur=44.01;desc=\"1 call\", transaction.serialize;dur=1.19;desc=\"2 calls\", transaction.plan;dur=71.46;desc=\"1 call\", transaction.validate;dur=3.15;desc=\"1 call\", transaction.prepare;dur=112.32;desc=\"1 call\", transaction.read-set.compare;dur=2.77;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=151.41;desc=\"1 call\", index.sync;dur=50.31;desc=\"1 call\", source.prepare;dur=52.41;desc=\"1 call\", source.journal;dur=0.36;desc=\"1 call\", source.finish;dur=11.99;desc=\"1 call\", source.commit;dur=64.79;desc=\"1 call\", publication.service;dur=11.08;desc=\"1 call\", publication.repository;dur=18.25;desc=\"1 call\", repository;dur=561.44;desc=\"1 call\", model.commit;dur=561.45;desc=\"1 call\", response.json;dur=0.85;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.03326999999990221
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.9089060000005702
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 3.106750999999349
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 183.65439100000003
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 317.4454899999946
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.23259999999936554
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 20.58449499999915
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 26.94360500000039
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 73.48448599999756
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 361.65873900000224
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 9.789810000002035
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 44.01346399999966
+          },
+          "transaction.serialize": {
+            "calls": 2,
+            "inclusiveMs": 1.1898030000011204
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 71.45639099999971
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.1533009999984642
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 112.31697400000121
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.7661420000004
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0032649999993736856
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 151.41358899999977
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 50.30880899999829
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 52.408235000002605
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.36344800000006217
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 11.989213000000746
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 64.79137199999968
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 11.076666000000841
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 18.24572899999839
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 561.4371429999992
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 561.4513640000005
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "action": "points",
+        "headersMs": 519.8664590000008,
+        "completeMs": 520.2171180000005,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=519.08, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=2.07;desc=\"1 call\", observe.manifest;dur=3.33;desc=\"2 calls\", observe.native;dur=152.43;desc=\"2 calls\", observe.diagram-files;dur=261.79;desc=\"2 calls\", index.native;dur=0.40;desc=\"1 call\", projection.profile;dur=21.08;desc=\"2 calls\", projection.validate;dur=36.04;desc=\"2 calls\", projection;dur=84.88;desc=\"2 calls\", observe;dur=307.05;desc=\"2 calls\", model.profile;dur=10.29;desc=\"1 call\", model.apply;dur=46.06;desc=\"1 call\", transaction.serialize;dur=1.21;desc=\"2 calls\", transaction.plan;dur=69.37;desc=\"1 call\", transaction.validate;dur=4.30;desc=\"1 call\", transaction.prepare;dur=122.11;desc=\"1 call\", transaction.read-set.compare;dur=2.59;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=114.01;desc=\"1 call\", index.sync;dur=51.10;desc=\"1 call\", source.prepare;dur=52.96;desc=\"1 call\", source.journal;dur=0.38;desc=\"1 call\", source.finish;dur=12.88;desc=\"1 call\", source.commit;dur=66.26;desc=\"1 call\", publication.service;dur=10.83;desc=\"1 call\", publication.repository;dur=18.12;desc=\"1 call\", repository;dur=517.69;desc=\"1 call\", model.commit;dur=517.71;desc=\"1 call\", response.json;dur=0.70;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.033159999999043066
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 2.074679000001197
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 3.328840999998647
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 152.4282050000038
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 261.7917789999992
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.3967690000026778
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 21.078560000001744
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 36.04070599999977
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 84.88205000000016
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 307.0549170000013
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 10.28544299999703
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 46.05791699999827
+          },
+          "transaction.serialize": {
+            "calls": 2,
+            "inclusiveMs": 1.2134100000039325
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 69.37116999999853
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 4.296779999996943
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 122.10529099999985
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.591988999996829
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0026539999998931307
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 114.01166899999953
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 51.10074900000109
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 52.96199500000148
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.38297699999748147
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 12.88332100000116
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 66.26076300000204
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.834189999997761
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 18.121169000001828
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 517.6936219999989
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 517.7078130000009
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "action": "create",
+        "headersMs": 1121.4004940000013,
+        "completeMs": 1121.7392150000014,
+        "responseBytes": 805858,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=1118.50, model.queue;dur=0.05;desc=\"1 call\", source.lease;dur=1.75;desc=\"1 call\", observe.manifest;dur=16.57;desc=\"2 calls\", observe.native;dur=140.93;desc=\"2 calls\", observe.diagram-files;dur=251.82;desc=\"2 calls\", index.native;dur=0.24;desc=\"1 call\", projection.profile;dur=55.16;desc=\"2 calls\", projection.validate;dur=46.30;desc=\"2 calls\", projection;dur=194.77;desc=\"2 calls\", observe;dur=308.23;desc=\"2 calls\", model.profile;dur=10.11;desc=\"1 call\", model.apply;dur=51.64;desc=\"1 call\", transaction.serialize;dur=115.46;desc=\"6 calls\", transaction.plan;dur=192.35;desc=\"1 call\", transaction.validate;dur=5.13;desc=\"1 call\", transaction.prepare;dur=612.29;desc=\"1 call\", transaction.read-set.compare;dur=3.00;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=151.54;desc=\"1 call\", index.sync;dur=112.93;desc=\"1 call\", source.prepare;dur=123.28;desc=\"1 call\", source.journal;dur=1.16;desc=\"1 call\", source.finish;dur=46.57;desc=\"1 call\", source.commit;dur=171.05;desc=\"1 call\", publication.service;dur=11.10;desc=\"1 call\", publication.repository;dur=20.27;desc=\"1 call\", repository;dur=1116.72;desc=\"1 call\", model.commit;dur=1116.74;desc=\"1 call\", response.json;dur=1.00;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.04785199999969336
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.7512109999988752
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 16.56937800000378
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 140.92981800000052
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 251.82148999999845
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.2448690000019269
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 55.15937999999733
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 46.30339399999866
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 194.76664200000232
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 308.22725999999966
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 10.110747999999148
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 51.643818000000465
+          },
+          "transaction.serialize": {
+            "calls": 6,
+            "inclusiveMs": 115.45748900000035
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 192.34625099999903
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 5.133963000000222
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 612.2884860000013
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 3.0029089999989083
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0025840000016614795
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 151.53966700000092
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 112.93019800000184
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 123.27518000000055
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 1.156353999998828
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 46.57251900000119
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 171.05070400000113
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 11.102715000000899
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 20.26850899999772
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 1116.715318999999
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 1116.736871000001
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 2,
+        "action": "delete",
+        "headersMs": 834.9218510000028,
+        "completeMs": 835.3266710000025,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=833.95, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=1.89;desc=\"1 call\", observe.manifest;dur=9.21;desc=\"2 calls\", observe.native;dur=194.48;desc=\"2 calls\", observe.diagram-files;dur=326.48;desc=\"2 calls\", index.native;dur=0.30;desc=\"1 call\", projection.profile;dur=20.87;desc=\"2 calls\", projection.validate;dur=43.72;desc=\"2 calls\", projection;dur=90.56;desc=\"2 calls\", observe;dur=380.23;desc=\"2 calls\", model.profile;dur=10.50;desc=\"1 call\", model.apply;dur=45.92;desc=\"1 call\", transaction.serialize;dur=121.48;desc=\"4 calls\", transaction.plan;dur=190.15;desc=\"1 call\", transaction.validate;dur=4.80;desc=\"1 call\", transaction.prepare;dur=253.07;desc=\"1 call\", transaction.read-set.compare;dur=2.93;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=173.19;desc=\"1 call\", index.sync;dur=87.16;desc=\"1 call\", source.prepare;dur=115.38;desc=\"1 call\", source.journal;dur=1.15;desc=\"1 call\", source.finish;dur=35.34;desc=\"1 call\", source.commit;dur=151.92;desc=\"1 call\", publication.service;dur=20.16;desc=\"1 call\", publication.repository;dur=42.50;desc=\"1 call\", repository;dur=832.49;desc=\"1 call\", model.commit;dur=832.51;desc=\"1 call\", response.json;dur=0.76;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.03219899999749032
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.8914829999994254
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 9.206835000000865
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 194.47886700000163
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 326.4809800000003
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.30074400000012247
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 20.868082000000868
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 43.71724300000278
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 90.55665500000032
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 380.226036
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 10.495097999999416
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 45.91832300000169
+          },
+          "transaction.serialize": {
+            "calls": 4,
+            "inclusiveMs": 121.47544700000435
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 190.14625299999898
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 4.803164000000834
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 253.0670489999975
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.9305490000006102
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0028139999994891696
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 173.18917900000088
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 87.15787900000214
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 115.3763480000016
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 1.1527580000001763
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 35.33524200000102
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 151.91779799999858
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 20.159623999999894
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 42.495105999998486
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 832.4908340000002
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 832.5055859999993
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 3,
+        "action": "title",
+        "headersMs": 570.5544430000009,
+        "completeMs": 570.7668330000015,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=569.08, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=12.99;desc=\"1 call\", observe.manifest;dur=2.77;desc=\"2 calls\", observe.native;dur=162.93;desc=\"2 calls\", observe.diagram-files;dur=298.75;desc=\"2 calls\", index.native;dur=0.32;desc=\"1 call\", projection.profile;dur=22.10;desc=\"2 calls\", projection.validate;dur=32.00;desc=\"2 calls\", projection;dur=85.50;desc=\"2 calls\", observe;dur=355.56;desc=\"2 calls\", model.profile;dur=11.36;desc=\"1 call\", model.apply;dur=41.35;desc=\"1 call\", transaction.serialize;dur=1.22;desc=\"2 calls\", transaction.plan;dur=69.95;desc=\"1 call\", transaction.validate;dur=3.40;desc=\"1 call\", transaction.prepare;dur=111.89;desc=\"1 call\", transaction.read-set.compare;dur=2.76;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=135.09;desc=\"1 call\", index.sync;dur=49.76;desc=\"1 call\", source.prepare;dur=55.28;desc=\"1 call\", source.journal;dur=0.57;desc=\"1 call\", source.finish;dur=7.89;desc=\"1 call\", source.commit;dur=63.83;desc=\"1 call\", publication.service;dur=13.03;desc=\"1 call\", publication.repository;dur=20.95;desc=\"1 call\", repository;dur=567.49;desc=\"1 call\", model.commit;dur=567.51;desc=\"1 call\", response.json;dur=0.94;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.034030999999231426
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 12.99233500000264
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.7668530000009923
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 162.9292800000003
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 298.7490990000042
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.3155049999986659
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 22.096425999996427
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 31.997826999999234
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 85.49526100000003
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 355.56041000000187
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 11.35895100000198
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 41.351724999996804
+          },
+          "transaction.serialize": {
+            "calls": 2,
+            "inclusiveMs": 1.2228539999996428
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 69.94604099999924
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.3968729999978677
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 111.88604400000258
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.763517999999749
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0032749999991210643
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 135.08926300000167
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 49.76358699999764
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 55.278714000000036
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.5696590000006836
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 7.894835999999486
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 63.82667600000059
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 13.027337000003172
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 20.950376000000688
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 567.4945880000014
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 567.512154
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 3,
+        "action": "points",
+        "headersMs": 688.5483200000017,
+        "completeMs": 688.7508260000031,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=686.35, model.queue;dur=0.06;desc=\"1 call\", source.lease;dur=8.57;desc=\"1 call\", observe.manifest;dur=5.06;desc=\"2 calls\", observe.native;dur=154.81;desc=\"2 calls\", observe.diagram-files;dur=275.83;desc=\"2 calls\", index.native;dur=0.29;desc=\"1 call\", projection.profile;dur=21.91;desc=\"2 calls\", projection.validate;dur=32.05;desc=\"2 calls\", projection;dur=90.96;desc=\"2 calls\", observe;dur=321.28;desc=\"2 calls\", model.profile;dur=61.71;desc=\"1 call\", model.apply;dur=151.06;desc=\"1 call\", transaction.serialize;dur=1.33;desc=\"2 calls\", transaction.plan;dur=176.54;desc=\"1 call\", transaction.validate;dur=3.88;desc=\"1 call\", transaction.prepare;dur=238.64;desc=\"1 call\", transaction.read-set.compare;dur=3.79;desc=\"1 call\", projection.reuse;dur=0.01;desc=\"1 call\", transaction.read-set;dur=141.62;desc=\"1 call\", index.sync;dur=78.70;desc=\"1 call\", source.prepare;dur=83.74;desc=\"1 call\", source.journal;dur=0.73;desc=\"1 call\", source.finish;dur=9.93;desc=\"1 call\", source.commit;dur=94.44;desc=\"1 call\", publication.service;dur=10.86;desc=\"1 call\", publication.repository;dur=19.05;desc=\"1 call\", repository;dur=684.76;desc=\"1 call\", model.commit;dur=684.77;desc=\"1 call\", response.json;dur=0.80;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.06395699999848148
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 8.56608899999992
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 5.05963999999949
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 154.80966700000135
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 275.8287330000021
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.2899170000018785
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 21.90575600000011
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 32.0542740000019
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 90.9623569999967
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 321.2814639999997
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 61.70974799999749
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 151.05822099999932
+          },
+          "transaction.serialize": {
+            "calls": 2,
+            "inclusiveMs": 1.3340420000022277
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 176.54246599999897
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.88146400000187
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 238.63744600000064
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 3.791468999999779
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.005227999998169253
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 141.62143999999898
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 78.69690400000036
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 83.74124200000006
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.730781999998726
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 9.929565999998886
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 94.43874499999947
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.860820000001695
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 19.051962999998068
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 684.7557410000009
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 684.7713540000004
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 3,
+        "action": "create",
+        "headersMs": 1050.3230719999992,
+        "completeMs": 1050.6129299999993,
+        "responseBytes": 805858,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=1049.36, model.queue;dur=0.04;desc=\"1 call\", source.lease;dur=2.04;desc=\"1 call\", observe.manifest;dur=2.82;desc=\"2 calls\", observe.native;dur=158.04;desc=\"2 calls\", observe.diagram-files;dur=279.95;desc=\"2 calls\", index.native;dur=0.27;desc=\"1 call\", projection.profile;dur=22.43;desc=\"2 calls\", projection.validate;dur=30.54;desc=\"2 calls\", projection;dur=83.44;desc=\"2 calls\", observe;dur=325.83;desc=\"2 calls\", model.profile;dur=9.66;desc=\"1 call\", model.apply;dur=49.00;desc=\"1 call\", transaction.serialize;dur=115.67;desc=\"6 calls\", transaction.plan;dur=186.34;desc=\"1 call\", transaction.validate;dur=3.49;desc=\"1 call\", transaction.prepare;dur=498.84;desc=\"1 call\", transaction.read-set.compare;dur=2.82;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=141.33;desc=\"1 call\", index.sync;dur=124.88;desc=\"1 call\", source.prepare;dur=139.94;desc=\"1 call\", source.journal;dur=0.88;desc=\"1 call\", source.finish;dur=54.87;desc=\"1 call\", source.commit;dur=195.74;desc=\"1 call\", publication.service;dur=10.81;desc=\"1 call\", publication.repository;dur=20.97;desc=\"1 call\", repository;dur=1046.65;desc=\"1 call\", model.commit;dur=1046.67;desc=\"1 call\", response.json;dur=1.66;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.04090200000064215
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 2.0424200000015844
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.8236789999973553
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 158.03697699999975
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 279.9549310000002
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.2707779999982449
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 22.425522999998066
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 30.538626000001386
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 83.4382689999984
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 325.8260929999997
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 9.656254000001354
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 49.00301500000205
+          },
+          "transaction.serialize": {
+            "calls": 6,
+            "inclusiveMs": 115.67489900000146
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 186.3385699999999
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.485186000001704
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 498.83843900000284
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.8223460000008345
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.003174000001308741
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 141.32529299999806
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 124.88412700000117
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 139.9437790000011
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.8757709999990766
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 54.8681510000024
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 195.74228300000323
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.81431000000157
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 20.969876999999542
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 1046.6508639999993
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 1046.6691020000035
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 3,
+        "action": "delete",
+        "headersMs": 848.8747890000013,
+        "completeMs": 849.0924979999982,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=848.00, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=11.02;desc=\"1 call\", observe.manifest;dur=2.77;desc=\"2 calls\", observe.native;dur=149.39;desc=\"2 calls\", observe.diagram-files;dur=297.07;desc=\"2 calls\", index.native;dur=0.25;desc=\"1 call\", projection.profile;dur=20.69;desc=\"2 calls\", projection.validate;dur=36.13;desc=\"2 calls\", projection;dur=84.52;desc=\"2 calls\", observe;dur=343.38;desc=\"2 calls\", model.profile;dur=13.01;desc=\"1 call\", model.apply;dur=49.07;desc=\"1 call\", transaction.serialize;dur=124.64;desc=\"4 calls\", transaction.plan;dur=202.56;desc=\"1 call\", transaction.validate;dur=3.90;desc=\"1 call\", transaction.prepare;dur=260.22;desc=\"1 call\", transaction.read-set.compare;dur=2.56;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=154.45;desc=\"1 call\", index.sync;dur=127.14;desc=\"1 call\", source.prepare;dur=159.07;desc=\"1 call\", source.journal;dur=0.91;desc=\"1 call\", source.finish;dur=52.45;desc=\"1 call\", source.commit;dur=212.49;desc=\"1 call\", publication.service;dur=9.72;desc=\"1 call\", publication.repository;dur=17.02;desc=\"1 call\", repository;dur=846.73;desc=\"1 call\", model.commit;dur=846.74;desc=\"1 call\", response.json;dur=0.73;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.03284899999925983
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 11.024075999997876
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.7711789999957546
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 149.3889539999982
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 297.0668970000006
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.25389300000097137
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 20.691204999999172
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 36.134798000002775
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 84.52252400000361
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 343.3784540000015
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 13.010076999999
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 49.066296000000875
+          },
+          "transaction.serialize": {
+            "calls": 4,
+            "inclusiveMs": 124.63641400000051
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 202.56376699999964
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.8968070000009902
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 260.2239379999992
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.559690000001865
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.002824000002874527
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 154.45487400000275
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 127.13563299999805
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 159.07019500000024
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.9126460000006773
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 52.45132999999987
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 212.4935910000022
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 9.717005000002246
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 17.022702999998728
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 846.7290730000022
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 846.7425340000009
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 4,
+        "action": "title",
+        "headersMs": 546.095451000001,
+        "completeMs": 546.4130800000021,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=545.04, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=2.03;desc=\"1 call\", observe.manifest;dur=2.83;desc=\"2 calls\", observe.native;dur=183.52;desc=\"2 calls\", observe.diagram-files;dur=295.09;desc=\"2 calls\", index.native;dur=0.26;desc=\"1 call\", projection.profile;dur=21.86;desc=\"2 calls\", projection.validate;dur=23.48;desc=\"2 calls\", projection;dur=71.35;desc=\"2 calls\", observe;dur=336.17;desc=\"2 calls\", model.profile;dur=15.79;desc=\"1 call\", model.apply;dur=42.92;desc=\"1 call\", transaction.serialize;dur=1.20;desc=\"2 calls\", transaction.plan;dur=68.85;desc=\"1 call\", transaction.validate;dur=3.33;desc=\"1 call\", transaction.prepare;dur=110.33;desc=\"1 call\", transaction.read-set.compare;dur=2.75;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=142.94;desc=\"1 call\", index.sync;dur=57.96;desc=\"1 call\", source.prepare;dur=60.44;desc=\"1 call\", source.journal;dur=0.42;desc=\"1 call\", source.finish;dur=10.15;desc=\"1 call\", source.commit;dur=71.05;desc=\"1 call\", publication.service;dur=10.97;desc=\"1 call\", publication.repository;dur=18.67;desc=\"1 call\", repository;dur=540.73;desc=\"1 call\", model.commit;dur=540.74;desc=\"1 call\", response.json;dur=3.56;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.03169799999886891
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 2.0253539999976056
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.8330629999982193
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 183.5199739999989
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 295.0878530000009
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.2567669999989448
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 21.86322300000029
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 23.475695000000997
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 71.35024899999917
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 336.1658459999999
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 15.787810999998328
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 42.91790799999944
+          },
+          "transaction.serialize": {
+            "calls": 2,
+            "inclusiveMs": 1.2045969999999215
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 68.8488249999973
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.328880000000936
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 110.333842
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.7531030000027386
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0033450000009906944
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 142.935131000002
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 57.956788999999844
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 60.44198700000197
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.4179100000001199
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 10.146071999999549
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 71.04608899999948
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.973579999998037
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 18.67441400000098
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 540.729553000001
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 540.7434640000029
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 4,
+        "action": "points",
+        "headersMs": 554.5830870000027,
+        "completeMs": 554.8749370000005,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=553.08, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=1.84;desc=\"1 call\", observe.manifest;dur=2.84;desc=\"2 calls\", observe.native;dur=183.39;desc=\"2 calls\", observe.diagram-files;dur=308.06;desc=\"2 calls\", index.native;dur=0.24;desc=\"1 call\", projection.profile;dur=20.31;desc=\"2 calls\", projection.validate;dur=23.10;desc=\"2 calls\", projection;dur=72.42;desc=\"2 calls\", observe;dur=354.10;desc=\"2 calls\", model.profile;dur=9.89;desc=\"1 call\", model.apply;dur=40.09;desc=\"1 call\", transaction.serialize;dur=1.11;desc=\"2 calls\", transaction.plan;dur=64.52;desc=\"1 call\", transaction.validate;dur=7.06;desc=\"1 call\", transaction.prepare;dur=108.40;desc=\"1 call\", transaction.read-set.compare;dur=4.93;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=154.00;desc=\"1 call\", index.sync;dur=46.85;desc=\"1 call\", source.prepare;dur=50.51;desc=\"1 call\", source.journal;dur=0.54;desc=\"1 call\", source.finish;dur=8.75;desc=\"1 call\", source.commit;dur=59.84;desc=\"1 call\", publication.service;dur=10.34;desc=\"1 call\", publication.repository;dur=17.35;desc=\"1 call\", repository;dur=551.56;desc=\"1 call\", model.commit;dur=551.57;desc=\"1 call\", response.json;dur=0.80;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.030846999998175306
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.8380719999986468
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.8435969999991357
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 183.3866990000024
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 308.06056799999715
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.24117399999886402
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 20.3052740000021
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 23.100830999999744
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 72.41876000000047
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 354.0972900000015
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 9.889766000000236
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 40.086959000000206
+          },
+          "transaction.serialize": {
+            "calls": 2,
+            "inclusiveMs": 1.1123980000011215
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 64.52102899999954
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 7.059927999998763
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 108.39934600000197
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 4.929173999997147
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.004086000000825152
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 153.995852
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 46.85481499999878
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 50.514523999998346
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.5402949999988778
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 8.75358199999755
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 59.84477599999809
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.340374999999767
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 17.35320199999842
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 551.5568519999979
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 551.570201999999
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 4,
+        "action": "create",
+        "headersMs": 1075.4464229999976,
+        "completeMs": 1077.657927999997,
+        "responseBytes": 805858,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=1073.24, model.queue;dur=0.07;desc=\"1 call\", source.lease;dur=1.89;desc=\"1 call\", observe.manifest;dur=2.71;desc=\"2 calls\", observe.native;dur=177.18;desc=\"2 calls\", observe.diagram-files;dur=298.61;desc=\"2 calls\", index.native;dur=0.32;desc=\"1 call\", projection.profile;dur=22.13;desc=\"2 calls\", projection.validate;dur=26.15;desc=\"2 calls\", projection;dur=97.52;desc=\"2 calls\", observe;dur=339.35;desc=\"2 calls\", model.profile;dur=9.73;desc=\"1 call\", model.apply;dur=47.83;desc=\"1 call\", transaction.serialize;dur=118.43;desc=\"6 calls\", transaction.plan;dur=186.89;desc=\"1 call\", transaction.validate;dur=8.59;desc=\"1 call\", transaction.prepare;dur=549.80;desc=\"1 call\", transaction.read-set.compare;dur=2.60;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=153.14;desc=\"1 call\", index.sync;dur=112.19;desc=\"1 call\", source.prepare;dur=123.45;desc=\"1 call\", source.journal;dur=0.62;desc=\"1 call\", source.finish;dur=31.46;desc=\"1 call\", source.commit;dur=155.58;desc=\"1 call\", publication.service;dur=10.20;desc=\"1 call\", publication.repository;dur=21.25;desc=\"1 call\", repository;dur=1070.82;desc=\"1 call\", model.commit;dur=1070.83;desc=\"1 call\", response.json;dur=1.65;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.07365199999912875
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.885033000002295
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.713071999998647
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 177.18469600000026
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 298.6100549999974
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.3167380000013509
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 22.129585999999108
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 26.147345000001224
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 97.51678199999878
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 339.35299400000076
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 9.731126999999105
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 47.826851000001625
+          },
+          "transaction.serialize": {
+            "calls": 6,
+            "inclusiveMs": 118.43196499999613
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 186.89183499999854
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 8.588933999999426
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 549.8003979999994
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.5963449999981094
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.003435999999055639
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 153.13946100000248
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 112.1945790000027
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 123.45424999999886
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.6152869999968971
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 31.45783400000073
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 155.57561500000156
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.195416000002297
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 21.249227999996947
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 1070.818894
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 1070.8312619999997
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 4,
+        "action": "delete",
+        "headersMs": 763.3887490000016,
+        "completeMs": 765.3245810000008,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=761.68, model.queue;dur=0.04;desc=\"1 call\", source.lease;dur=1.55;desc=\"1 call\", observe.manifest;dur=2.77;desc=\"2 calls\", observe.native;dur=188.35;desc=\"2 calls\", observe.diagram-files;dur=308.24;desc=\"2 calls\", index.native;dur=0.24;desc=\"1 call\", projection.profile;dur=20.76;desc=\"2 calls\", projection.validate;dur=29.43;desc=\"2 calls\", projection;dur=76.02;desc=\"2 calls\", observe;dur=354.08;desc=\"2 calls\", model.profile;dur=9.63;desc=\"1 call\", model.apply;dur=46.96;desc=\"1 call\", transaction.serialize;dur=131.36;desc=\"4 calls\", transaction.plan;dur=204.22;desc=\"1 call\", transaction.validate;dur=4.08;desc=\"1 call\", transaction.prepare;dur=253.51;desc=\"1 call\", transaction.read-set.compare;dur=3.03;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=151.48;desc=\"1 call\", index.sync;dur=79.06;desc=\"1 call\", source.prepare;dur=100.04;desc=\"1 call\", source.journal;dur=2.13;desc=\"1 call\", source.finish;dur=27.85;desc=\"1 call\", source.commit;dur=130.07;desc=\"1 call\", publication.service;dur=11.21;desc=\"1 call\", publication.repository;dur=18.75;desc=\"1 call\", repository;dur=760.24;desc=\"1 call\", model.commit;dur=760.25;desc=\"1 call\", response.json;dur=0.84;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.043004999999538995
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.553061999999045
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.7689829999981157
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 188.34730399999899
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 308.23629600000277
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.24052300000039395
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 20.764776999996684
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 29.433633999997255
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 76.02284300000247
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 354.08245499999975
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 9.633378000002267
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 46.95796100000007
+          },
+          "transaction.serialize": {
+            "calls": 4,
+            "inclusiveMs": 131.3563069999982
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 204.22214200000235
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 4.078607999999804
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 253.51222399999824
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 3.0256790000021283
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0035160000006726477
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 151.47823900000003
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 79.064574
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 100.04121899999882
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 2.1314090000014403
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 27.85001199999897
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 130.06990099999894
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 11.208565000000817
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 18.75351700000101
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 760.2388140000003
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 760.2514730000003
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 5,
+        "action": "title",
+        "headersMs": 504.4557789999999,
+        "completeMs": 504.58676699999705,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=503.61, model.queue;dur=0.05;desc=\"1 call\", source.lease;dur=1.80;desc=\"1 call\", observe.manifest;dur=2.66;desc=\"2 calls\", observe.native;dur=168.08;desc=\"2 calls\", observe.diagram-files;dur=266.98;desc=\"2 calls\", index.native;dur=0.30;desc=\"1 call\", projection.profile;dur=20.89;desc=\"2 calls\", projection.validate;dur=29.20;desc=\"2 calls\", projection;dur=77.66;desc=\"2 calls\", observe;dur=315.57;desc=\"2 calls\", model.profile;dur=11.17;desc=\"1 call\", model.apply;dur=37.41;desc=\"1 call\", transaction.serialize;dur=1.18;desc=\"2 calls\", transaction.plan;dur=66.70;desc=\"1 call\", transaction.validate;dur=2.84;desc=\"1 call\", transaction.prepare;dur=106.23;desc=\"1 call\", transaction.read-set.compare;dur=2.54;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=126.96;desc=\"1 call\", index.sync;dur=45.97;desc=\"1 call\", source.prepare;dur=51.00;desc=\"1 call\", source.journal;dur=0.32;desc=\"1 call\", source.finish;dur=7.55;desc=\"1 call\", source.commit;dur=58.90;desc=\"1 call\", publication.service;dur=10.52;desc=\"1 call\", publication.repository;dur=17.51;desc=\"1 call\", repository;dur=502.23;desc=\"1 call\", model.commit;dur=502.25;desc=\"1 call\", response.json;dur=0.70;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.0477019999998447
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.8022110000019893
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.657734000000346
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 168.07685100000162
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 266.9791779999978
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.3032779999994091
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 20.891134000004968
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 29.199720999997226
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 77.66421999999875
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 315.572071999999
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 11.173190999998042
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 37.41221199999927
+          },
+          "transaction.serialize": {
+            "calls": 2,
+            "inclusiveMs": 1.1787599999988743
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 66.70335899999918
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 2.838325000000623
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 106.23263699999734
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.535757999998168
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0036049999980605207
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 126.95570299999963
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 45.97308800000246
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 50.9996080000019
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.31833999999798834
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 7.553305000001274
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 58.90206000000035
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.520884999998088
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 17.510849999998754
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 502.23045900000216
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 502.2464029999974
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 5,
+        "action": "points",
+        "headersMs": 565.9744559999999,
+        "completeMs": 566.4385770000008,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=564.84, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=1.68;desc=\"1 call\", observe.manifest;dur=2.68;desc=\"2 calls\", observe.native;dur=116.25;desc=\"2 calls\", observe.diagram-files;dur=299.49;desc=\"2 calls\", index.native;dur=0.25;desc=\"1 call\", projection.profile;dur=20.76;desc=\"2 calls\", projection.validate;dur=28.42;desc=\"2 calls\", projection;dur=73.34;desc=\"2 calls\", observe;dur=340.58;desc=\"2 calls\", model.profile;dur=9.98;desc=\"1 call\", model.apply;dur=40.56;desc=\"1 call\", transaction.serialize;dur=1.21;desc=\"2 calls\", transaction.plan;dur=63.03;desc=\"1 call\", transaction.validate;dur=3.07;desc=\"1 call\", transaction.prepare;dur=106.70;desc=\"1 call\", transaction.read-set.compare;dur=3.19;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=198.55;desc=\"1 call\", index.sync;dur=72.84;desc=\"1 call\", source.prepare;dur=83.70;desc=\"1 call\", source.journal;dur=0.63;desc=\"1 call\", source.finish;dur=8.35;desc=\"1 call\", source.commit;dur=92.71;desc=\"1 call\", publication.service;dur=10.38;desc=\"1 call\", publication.repository;dur=18.25;desc=\"1 call\", repository;dur=563.42;desc=\"1 call\", model.commit;dur=563.44;desc=\"1 call\", response.json;dur=0.64;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.03485300000102143
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.6782840000014403
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.683463000001211
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 116.24593300000197
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 299.4873149999985
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.24903599999743165
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 20.75749299999734
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 28.421164999999746
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 73.33766699999978
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 340.5800150000032
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 9.98390500000096
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 40.55739000000176
+          },
+          "transaction.serialize": {
+            "calls": 2,
+            "inclusiveMs": 1.214073000002827
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 63.02740900000208
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.0696349999998347
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 106.69801000000007
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 3.194192999999359
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.004536999997071689
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 198.54611899999873
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 72.84380099999908
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 83.69702400000097
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.6344280000012077
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 8.350798999999824
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 92.7138589999995
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.379894000001514
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 18.254053000000567
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 563.4233039999999
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 563.4362040000015
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 5,
+        "action": "create",
+        "headersMs": 978.4757270000009,
+        "completeMs": 979.7886299999991,
+        "responseBytes": 805858,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=976.16, model.queue;dur=0.04;desc=\"1 call\", source.lease;dur=1.76;desc=\"1 call\", observe.manifest;dur=2.97;desc=\"2 calls\", observe.native;dur=144.09;desc=\"2 calls\", observe.diagram-files;dur=260.41;desc=\"2 calls\", index.native;dur=0.35;desc=\"1 call\", projection.profile;dur=21.52;desc=\"2 calls\", projection.validate;dur=38.29;desc=\"2 calls\", projection;dur=86.44;desc=\"2 calls\", observe;dur=315.05;desc=\"2 calls\", model.profile;dur=10.28;desc=\"1 call\", model.apply;dur=44.95;desc=\"1 call\", transaction.serialize;dur=134.89;desc=\"6 calls\", transaction.plan;dur=202.47;desc=\"1 call\", transaction.validate;dur=8.90;desc=\"1 call\", transaction.prepare;dur=500.27;desc=\"1 call\", transaction.read-set.compare;dur=2.96;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=152.67;desc=\"1 call\", index.sync;dur=87.93;desc=\"1 call\", source.prepare;dur=96.99;desc=\"1 call\", source.journal;dur=1.13;desc=\"1 call\", source.finish;dur=37.52;desc=\"1 call\", source.commit;dur=135.69;desc=\"1 call\", publication.service;dur=10.23;desc=\"1 call\", publication.repository;dur=17.56;desc=\"1 call\", repository;dur=974.64;desc=\"1 call\", model.commit;dur=974.72;desc=\"1 call\", response.json;dur=0.80;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.038829000000987435
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.7590560000026016
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.973420000002079
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 144.08968000000095
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 260.40547700000025
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.35009899999931804
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 21.517429000003176
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 38.2943529999975
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 86.44300700000167
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 315.0510699999977
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 10.275205000001733
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 44.94756000000052
+          },
+          "transaction.serialize": {
+            "calls": 6,
+            "inclusiveMs": 134.89212000000407
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 202.47323799999867
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 8.904935999998997
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 500.27357499999925
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.9608310000003257
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.003356000001076609
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 152.66738199999963
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 87.92683599999873
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 96.98568499999965
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 1.134502999997494
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 37.516748999998526
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 135.68943600000057
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 10.227113000000827
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 17.55847299999732
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 974.635377999999
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 974.718535
+          }
+        }
+      },
+      {
+        "size": 1000,
+        "iteration": 5,
+        "action": "delete",
+        "headersMs": 672.8147109999991,
+        "completeMs": 673.0928509999976,
+        "responseBytes": 805045,
+        "revisionDelta": 1,
+        "serverTiming": "request;dur=671.87, model.queue;dur=0.03;desc=\"1 call\", source.lease;dur=1.91;desc=\"1 call\", observe.manifest;dur=2.71;desc=\"2 calls\", observe.native;dur=144.10;desc=\"2 calls\", observe.diagram-files;dur=249.59;desc=\"2 calls\", index.native;dur=0.35;desc=\"1 call\", projection.profile;dur=19.93;desc=\"2 calls\", projection.validate;dur=23.24;desc=\"2 calls\", projection;dur=66.94;desc=\"2 calls\", observe;dur=289.49;desc=\"2 calls\", model.profile;dur=9.60;desc=\"1 call\", model.apply;dur=41.11;desc=\"1 call\", transaction.serialize;dur=113.29;desc=\"4 calls\", transaction.plan;dur=176.18;desc=\"1 call\", transaction.validate;dur=3.02;desc=\"1 call\", transaction.prepare;dur=220.23;desc=\"1 call\", transaction.read-set.compare;dur=2.79;desc=\"1 call\", projection.reuse;dur=0.00;desc=\"1 call\", transaction.read-set;dur=119.82;desc=\"1 call\", index.sync;dur=84.66;desc=\"1 call\", source.prepare;dur=95.10;desc=\"1 call\", source.journal;dur=0.77;desc=\"1 call\", source.finish;dur=32.40;desc=\"1 call\", source.commit;dur=128.31;desc=\"1 call\", publication.service;dur=11.05;desc=\"1 call\", publication.repository;dur=21.31;desc=\"1 call\", repository;dur=668.13;desc=\"1 call\", model.commit;dur=668.15;desc=\"1 call\", response.json;dur=3.12;desc=\"1 call\"",
+        "stages": {
+          "model.queue": {
+            "calls": 1,
+            "inclusiveMs": 0.03347100000246428
+          },
+          "source.lease": {
+            "calls": 1,
+            "inclusiveMs": 1.9122170000009646
+          },
+          "observe.manifest": {
+            "calls": 2,
+            "inclusiveMs": 2.7130319999960193
+          },
+          "observe.native": {
+            "calls": 2,
+            "inclusiveMs": 144.09948000000077
+          },
+          "observe.diagram-files": {
+            "calls": 2,
+            "inclusiveMs": 249.59356200000184
+          },
+          "index.native": {
+            "calls": 1,
+            "inclusiveMs": 0.34753400000045076
+          },
+          "projection.profile": {
+            "calls": 2,
+            "inclusiveMs": 19.934219999999186
+          },
+          "projection.validate": {
+            "calls": 2,
+            "inclusiveMs": 23.24201400000311
+          },
+          "projection": {
+            "calls": 2,
+            "inclusiveMs": 66.93955699999788
+          },
+          "observe": {
+            "calls": 2,
+            "inclusiveMs": 289.4894179999974
+          },
+          "model.profile": {
+            "calls": 1,
+            "inclusiveMs": 9.595960000002378
+          },
+          "model.apply": {
+            "calls": 1,
+            "inclusiveMs": 41.11172700000316
+          },
+          "transaction.serialize": {
+            "calls": 4,
+            "inclusiveMs": 113.29418000000442
+          },
+          "transaction.plan": {
+            "calls": 1,
+            "inclusiveMs": 176.1787430000004
+          },
+          "transaction.validate": {
+            "calls": 1,
+            "inclusiveMs": 3.016113999998197
+          },
+          "transaction.prepare": {
+            "calls": 1,
+            "inclusiveMs": 220.23175099999935
+          },
+          "transaction.read-set.compare": {
+            "calls": 1,
+            "inclusiveMs": 2.7870790000015404
+          },
+          "projection.reuse": {
+            "calls": 1,
+            "inclusiveMs": 0.0030839999999443535
+          },
+          "transaction.read-set": {
+            "calls": 1,
+            "inclusiveMs": 119.81814600000143
+          },
+          "index.sync": {
+            "calls": 1,
+            "inclusiveMs": 84.65964800000074
+          },
+          "source.prepare": {
+            "calls": 1,
+            "inclusiveMs": 95.09745900000053
+          },
+          "source.journal": {
+            "calls": 1,
+            "inclusiveMs": 0.7691809999996622
+          },
+          "source.finish": {
+            "calls": 1,
+            "inclusiveMs": 32.39751900000192
+          },
+          "source.commit": {
+            "calls": 1,
+            "inclusiveMs": 128.31073000000106
+          },
+          "publication.service": {
+            "calls": 1,
+            "inclusiveMs": 11.053039999998873
+          },
+          "publication.repository": {
+            "calls": 1,
+            "inclusiveMs": 21.306542000002082
+          },
+          "repository": {
+            "calls": 1,
+            "inclusiveMs": 668.1272119999994
+          },
+          "model.commit": {
+            "calls": 1,
+            "inclusiveMs": 668.1466209999999
+          }
+        }
+      }
+    ]
+  }
+}

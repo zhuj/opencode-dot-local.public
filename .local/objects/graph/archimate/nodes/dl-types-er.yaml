@@ -1,0 +1,31 @@
+id: dl-types-er
+type: archimate4:dataObject
+label: ER (6 nodes, 12 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: ER graph schema family. Counts describe qualified types, not instances. See nodeTypes
+    and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: er
+  version: 0.1.0
+  nodeTypes:
+    - node:er:entity
+    - node:er:attribute
+    - node:er:key
+    - node:er:key-member
+    - node:er:foreign-key
+    - node:er:foreign-key-member
+  edgeTypes:
+    - edge:er:owns-attribute
+    - edge:er:attribute-type
+    - edge:er:owns-key
+    - edge:er:has-key-member
+    - edge:er:key-member-attribute
+    - edge:er:owns-foreign-key
+    - edge:er:references-key
+    - edge:er:has-foreign-key-member
+    - edge:er:source-attribute
+    - edge:er:target-key-member
+    - edge:er:relationship
+    - edge:er:implements-relationship

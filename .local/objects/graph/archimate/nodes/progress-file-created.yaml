@@ -1,0 +1,7 @@
+id: progress-file-created
+type: archimate4:event
+label: Progress file created
+properties: {}
+metadata:
+  description: An active PG record is created with a row in its owning index on success.
+  source: src/subsystems/progress/files/lifecycle.ts#progressCreate

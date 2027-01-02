@@ -1,0 +1,8 @@
+id: progress-pg-record
+type: archimate4:dataObject
+label: Progress record (PG)
+properties: {}
+metadata:
+  description: Standalone Markdown record under .local/.progress with a PG identifier. It is not a
+    mirror of a structured work item.
+  source: src/subsystems/progress/files/records.ts#scanProgressSource

@@ -1,0 +1,14 @@
+id: dl-feature
+type: archimate4:dataObject
+label: feature
+properties: {}
+metadata:
+  source: src/subsystems/structree/registry.ts#FeatureSchema
+  description: Project features and their commitments to goals.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  nativeType: feature
+  schema: FeatureSchema
+  directory: features
+  fields: id, name, title, description, createdAt, updatedAt, retiredAt, archivedAt, deletedAt, tags,
+    metadata, fileBindings, evidences, reviews, knowledgeGraph, flex, relations
+  relationSlots: project, commitment

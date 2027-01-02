@@ -1,0 +1,7 @@
+.safe-copy-dialog { width: 540px; max-width: calc(100vw - 32px); }
+.safe-copy-dialog p { font-size: 13px; line-height: 1.6; color: #5d6978; }
+.safe-copy-dialog form { display: grid; gap: 10px; }
+.safe-copy-dialog input { width: 100%; }
+.safe-copy-dialog .information-button { justify-self: start; }
+.safe-copy-status:empty { display: none; }
+.safe-copy-dialog .dialog-actions { display: flex; justify-content: end; gap: 10px; flex-wrap: wrap; }

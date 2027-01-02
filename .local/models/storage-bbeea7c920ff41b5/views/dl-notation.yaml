@@ -1,0 +1,191 @@
+id: dl-notation
+name: 08.1 | Architecture, processes and information flow
+viewTypeId: archimate4:application
+parentViewId: dl-model
+nodes:
+  n-1-dl-p-enterprise:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-enterprise
+    entityId: dl-p-enterprise
+  n-2-dl-types-archimate4:
+    x: 1245
+    y: 36
+    width: 284
+    height: 74
+    id: n-2-dl-types-archimate4
+    entityId: dl-types-archimate4
+  n-3-dl-types-universal:
+    x: 1245
+    y: 143
+    width: 284
+    height: 74
+    id: n-3-dl-types-universal
+    entityId: dl-types-universal
+  n-4-dl-p-business:
+    x: 755
+    y: 337.5
+    width: 250
+    height: 74
+    id: n-4-dl-p-business
+    entityId: dl-p-business
+  n-5-dl-types-bpmn:
+    x: 1245
+    y: 284
+    width: 284
+    height: 74
+    id: n-5-dl-types-bpmn
+    entityId: dl-types-bpmn
+  n-6-dl-types-dfd:
+    x: 1245
+    y: 391
+    width: 284
+    height: 74
+    id: n-6-dl-types-dfd
+    entityId: dl-types-dfd
+  n-7-dl-p-organize:
+    x: 755
+    y: 585.5
+    width: 250
+    height: 74
+    id: n-7-dl-p-organize
+    entityId: dl-p-organize
+  n-8-dl-types-mindmap:
+    x: 1245
+    y: 532
+    width: 284
+    height: 74
+    id: n-8-dl-types-mindmap
+    entityId: dl-types-mindmap
+  n-9-dl-types-integration:
+    x: 1245
+    y: 639
+    width: 284
+    height: 74
+    id: n-9-dl-types-integration
+    entityId: dl-types-integration
+  n-10-dl-c-model:
+    x: 28
+    y: 337.5
+    width: 204
+    height: 74
+    id: n-10-dl-c-model
+    entityId: dl-c-model
+  n-11-dl-r-model:
+    x: 342
+    y: 337.5
+    width: 204
+    height: 74
+    id: n-11-dl-r-model
+    entityId: dl-r-model
+edges:
+  e-dl-p-enterprise-to-dl-types-archimate4:
+    routingPoints:
+      - x: 1037
+        y: 108.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-enterprise-to-dl-types-archimate4
+    relationshipId: dl-p-enterprise-to-dl-types-archimate4
+    sourceOccurrenceId: n-1-dl-p-enterprise
+    targetOccurrenceId: n-2-dl-types-archimate4
+  e-dl-p-enterprise-to-dl-types-universal:
+    routingPoints:
+      - x: 1037
+        y: 144.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-enterprise-to-dl-types-universal
+    relationshipId: dl-p-enterprise-to-dl-types-universal
+    sourceOccurrenceId: n-1-dl-p-enterprise
+    targetOccurrenceId: n-3-dl-types-universal
+  e-dl-p-business-to-dl-types-bpmn:
+    routingPoints:
+      - x: 1037
+        y: 356.5
+      - x: 1169
+        y: 321
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-business-to-dl-types-bpmn
+    relationshipId: dl-p-business-to-dl-types-bpmn
+    sourceOccurrenceId: n-4-dl-p-business
+    targetOccurrenceId: n-5-dl-types-bpmn
+  e-dl-p-business-to-dl-types-dfd:
+    routingPoints:
+      - x: 1037
+        y: 392.5
+      - x: 1169
+        y: 428
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-business-to-dl-types-dfd
+    relationshipId: dl-p-business-to-dl-types-dfd
+    sourceOccurrenceId: n-4-dl-p-business
+    targetOccurrenceId: n-6-dl-types-dfd
+  e-dl-p-organize-to-dl-types-mindmap:
+    routingPoints:
+      - x: 1037
+        y: 604.5
+      - x: 1169
+        y: 569
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-organize-to-dl-types-mindmap
+    relationshipId: dl-p-organize-to-dl-types-mindmap
+    sourceOccurrenceId: n-7-dl-p-organize
+    targetOccurrenceId: n-8-dl-types-mindmap
+  e-dl-p-organize-to-dl-types-integration:
+    routingPoints:
+      - x: 1037
+        y: 640.5
+      - x: 1169
+        y: 676
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-organize-to-dl-types-integration
+    relationshipId: dl-p-organize-to-dl-types-integration
+    sourceOccurrenceId: n-7-dl-p-organize
+    targetOccurrenceId: n-9-dl-types-integration
+  e-dl-c-model-to-dl-r-model:
+    routing: polyline
+    id: e-dl-c-model-to-dl-r-model
+    relationshipId: dl-c-model-to-dl-r-model
+    sourceOccurrenceId: n-10-dl-c-model
+    targetOccurrenceId: n-11-dl-r-model
+  e-dl-r-model-to-dl-p-enterprise:
+    routingPoints:
+      - x: 578
+        y: 350.5
+      - x: 679
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-enterprise
+    relationshipId: dl-r-model-to-dl-p-enterprise
+    sourceOccurrenceId: n-11-dl-r-model
+    targetOccurrenceId: n-1-dl-p-enterprise
+  e-dl-r-model-to-dl-p-business:
+    routing: polyline
+    id: e-dl-r-model-to-dl-p-business
+    relationshipId: dl-r-model-to-dl-p-business
+    sourceOccurrenceId: n-11-dl-r-model
+    targetOccurrenceId: n-4-dl-p-business
+  e-dl-r-model-to-dl-p-organize:
+    routingPoints:
+      - x: 578
+        y: 398.5
+      - x: 679
+        y: 622.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-organize
+    relationshipId: dl-r-model-to-dl-p-organize
+    sourceOccurrenceId: n-11-dl-r-model
+    targetOccurrenceId: n-7-dl-p-organize

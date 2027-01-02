@@ -1,0 +1,8 @@
+id: dl-r-flow-to-dl-p-claim
+type: archimate4:assignment
+sourceId: dl-r-flow
+targetId: dl-p-claim
+properties: {}
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/workflows/claims.ts#claimWork

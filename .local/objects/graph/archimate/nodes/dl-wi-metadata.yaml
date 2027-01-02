@@ -1,0 +1,16 @@
+id: dl-wi-metadata
+type: archimate4:dataObject
+label: Metadata and attachments
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/schemas.ts#WorkItemSchema
+  description: Shared object metadata, optional bindings, evidence and reviews. These are distinct
+    from verification observations.
+  embeddedIn: work_item
+  fields:
+    - tags
+    - metadata
+    - fileBindings
+    - evidences
+    - reviews

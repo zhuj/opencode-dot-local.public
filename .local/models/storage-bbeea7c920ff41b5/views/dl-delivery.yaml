@@ -1,0 +1,141 @@
+id: dl-delivery
+name: 08.3 | Delivery, estimates and scheduling notation
+viewTypeId: archimate4:application
+parentViewId: dl-model
+nodes:
+  n-1-dl-p-scope:
+    x: 755
+    y: 89.5
+    width: 250
+    height: 74
+    id: n-1-dl-p-scope
+    entityId: dl-p-scope
+  n-2-dl-types-safe:
+    x: 1245
+    y: 36
+    width: 284
+    height: 74
+    id: n-2-dl-types-safe
+    entityId: dl-types-safe
+  n-3-dl-types-wbs:
+    x: 1245
+    y: 143
+    width: 284
+    height: 74
+    id: n-3-dl-types-wbs
+    entityId: dl-types-wbs
+  n-4-dl-p-estimate:
+    x: 755
+    y: 284
+    width: 250
+    height: 74
+    id: n-4-dl-p-estimate
+    entityId: dl-p-estimate
+  n-5-dl-types-estimation:
+    x: 1245
+    y: 284
+    width: 284
+    height: 74
+    id: n-5-dl-types-estimation
+    entityId: dl-types-estimation
+  n-6-dl-p-gantt:
+    x: 755
+    y: 425
+    width: 250
+    height: 74
+    id: n-6-dl-p-gantt
+    entityId: dl-p-gantt
+  n-7-dl-types-planning:
+    x: 1245
+    y: 425
+    width: 284
+    height: 74
+    id: n-7-dl-types-planning
+    entityId: dl-types-planning
+  n-8-dl-c-model:
+    x: 28
+    y: 284
+    width: 204
+    height: 74
+    id: n-8-dl-c-model
+    entityId: dl-c-model
+  n-9-dl-r-model:
+    x: 342
+    y: 284
+    width: 204
+    height: 74
+    id: n-9-dl-r-model
+    entityId: dl-r-model
+edges:
+  e-dl-p-scope-to-dl-types-safe:
+    routingPoints:
+      - x: 1037
+        y: 108.5
+      - x: 1169
+        y: 73
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-scope-to-dl-types-safe
+    relationshipId: dl-p-scope-to-dl-types-safe
+    sourceOccurrenceId: n-1-dl-p-scope
+    targetOccurrenceId: n-2-dl-types-safe
+  e-dl-p-scope-to-dl-types-wbs:
+    routingPoints:
+      - x: 1037
+        y: 144.5
+      - x: 1169
+        y: 180
+    routing: polyline
+    routeMode: manual
+    id: e-dl-p-scope-to-dl-types-wbs
+    relationshipId: dl-p-scope-to-dl-types-wbs
+    sourceOccurrenceId: n-1-dl-p-scope
+    targetOccurrenceId: n-3-dl-types-wbs
+  e-dl-p-estimate-to-dl-types-estimation:
+    routing: polyline
+    id: e-dl-p-estimate-to-dl-types-estimation
+    relationshipId: dl-p-estimate-to-dl-types-estimation
+    sourceOccurrenceId: n-4-dl-p-estimate
+    targetOccurrenceId: n-5-dl-types-estimation
+  e-dl-p-gantt-to-dl-types-planning:
+    routing: polyline
+    id: e-dl-p-gantt-to-dl-types-planning
+    relationshipId: dl-p-gantt-to-dl-types-planning
+    sourceOccurrenceId: n-6-dl-p-gantt
+    targetOccurrenceId: n-7-dl-types-planning
+  e-dl-c-model-to-dl-r-model:
+    routing: polyline
+    id: e-dl-c-model-to-dl-r-model
+    relationshipId: dl-c-model-to-dl-r-model
+    sourceOccurrenceId: n-8-dl-c-model
+    targetOccurrenceId: n-9-dl-r-model
+  e-dl-r-model-to-dl-p-scope:
+    routingPoints:
+      - x: 578
+        y: 297
+      - x: 679
+        y: 126.5
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-scope
+    relationshipId: dl-r-model-to-dl-p-scope
+    sourceOccurrenceId: n-9-dl-r-model
+    targetOccurrenceId: n-1-dl-p-scope
+  e-dl-r-model-to-dl-p-estimate:
+    routing: polyline
+    id: e-dl-r-model-to-dl-p-estimate
+    relationshipId: dl-r-model-to-dl-p-estimate
+    sourceOccurrenceId: n-9-dl-r-model
+    targetOccurrenceId: n-4-dl-p-estimate
+  e-dl-r-model-to-dl-p-gantt:
+    routingPoints:
+      - x: 578
+        y: 345
+      - x: 679
+        y: 462
+    routing: polyline
+    routeMode: manual
+    id: e-dl-r-model-to-dl-p-gantt
+    relationshipId: dl-r-model-to-dl-p-gantt
+    sourceOccurrenceId: n-9-dl-r-model
+    targetOccurrenceId: n-6-dl-p-gantt

@@ -1,0 +1,10 @@
+id: dl-est-shares
+type: archimate4:dataObject
+label: Allocation shares
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/diagrams/packs/integration.ts#validateIntegration
+  description: Optional integration:allocated-to from a canonical estimate. Active shares are between
+    0 and 1 and cannot sum above 1 per contribution.
+  storage: Authored graph relationships

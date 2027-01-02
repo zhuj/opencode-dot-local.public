@@ -1,0 +1,9 @@
+id: dl-p-wi-resume
+type: archimate4:process
+label: Rebuild work context
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/progress/reads.ts#resumeProgress
+  description: Read the source item, summarize recent checkpoints and inspect the dependency graph.
+    Resuming does not activate work.

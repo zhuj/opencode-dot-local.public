@@ -1,0 +1,9 @@
+id: dl-schemas
+type: archimate4:dataObject
+label: Registry schemas
+properties: {}
+metadata:
+  source: src/lib/registry.ts#ObjectRegistry
+  description: Registered type definitions, relation descriptors and validation schemas. Independent
+    of any one application type.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

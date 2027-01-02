@@ -1,0 +1,5 @@
+id: progress-plan-to-work-planned
+type: archimate4:triggering
+sourceId: progress-plan
+targetId: progress-work-planned
+properties: {}

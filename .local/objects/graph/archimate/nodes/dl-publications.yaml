@@ -1,0 +1,10 @@
+id: dl-publications
+type: archimate4:dataObject
+label: Plan publications
+properties: {}
+metadata:
+  source: src/subsystems/workflows/workflow-record-schemas.ts#PublicationSchema
+  description: "work_item.publications: reviewed plan, task correlations and receipts."
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  embeddedIn: work_item
+  schema: PublicationSchema

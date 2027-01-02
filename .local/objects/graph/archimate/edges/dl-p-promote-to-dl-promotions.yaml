@@ -1,0 +1,10 @@
+id: dl-p-promote-to-dl-promotions
+type: archimate4:access
+sourceId: dl-p-promote
+targetId: dl-promotions
+label: reads / writes
+properties:
+  accessMode: readWrite
+metadata:
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  source: src/subsystems/workflows/discovery.ts#applyPromotion

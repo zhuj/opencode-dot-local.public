@@ -1,0 +1,25 @@
+import { newWindowIcon, plusIcon, trashIcon } from "./icons.js";
+declare const actions: {
+    "generate-concept": [string, () => SVGElement];
+    "convert-concept": [string, () => SVGElement];
+    "inspect-source": [string, () => SVGElement];
+    "edit-source": [string, () => SVGElement];
+    "edit-relationship-source": [string, () => SVGElement];
+    "open-reference": [string, () => SVGElement];
+    "open-reference-new-window": [string, typeof newWindowIcon];
+    "route-connected-edges": [string, () => SVGElement];
+    info: [string, () => SVGElement];
+    facts: [string, () => SVGElement];
+    attributes: [string, () => SVGElement];
+    "edit-evidence": [string, () => SVGElement];
+    "explore-statements": [string, () => SVGElement];
+    "expand-view": [string, () => SVGElement];
+    "generate-view": [string, () => SVGElement];
+    "new-subview": [string, typeof plusIcon];
+    "merge-selection": [string, () => SVGElement];
+    "remove-from-view": [string, () => SVGElement];
+    "delete-everywhere": [string, typeof trashIcon];
+};
+export declare function inspectorActionRow(): HTMLDivElement;
+export declare function inspectorActionButton(action: keyof typeof actions, run: () => void): HTMLButtonElement;
+export {};

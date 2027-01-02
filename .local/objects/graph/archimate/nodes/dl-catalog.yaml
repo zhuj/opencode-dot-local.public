@@ -1,0 +1,9 @@
+id: dl-catalog
+type: archimate4:dataObject
+label: Native source catalog
+properties: {}
+metadata:
+  source: src/app/source-catalog.ts#createNativeSourceCatalog
+  description: Registered schemas, owning groups, relation paths, target types, cardinalities and edge
+    or port IDs.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

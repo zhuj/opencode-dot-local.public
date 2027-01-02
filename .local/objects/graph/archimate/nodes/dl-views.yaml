@@ -1,0 +1,9 @@
+id: dl-views
+type: archimate4:dataObject
+label: Saved model views
+properties: {}
+metadata:
+  description: View identity, parentViewId, membership, occurrences and geometry. Separate from the
+    entities and relationships they display.
+  source: src/diagrams/service.ts#ModelService
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

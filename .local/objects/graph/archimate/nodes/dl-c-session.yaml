@@ -1,0 +1,9 @@
+id: dl-c-session
+type: archimate4:applicationComponent
+label: Session context
+properties: {}
+metadata:
+  source: src/session-context.ts#sessionContext
+  description: Combine independent progress and structured memory reads.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  scope: Application adapter

@@ -1,0 +1,344 @@
+{
+  "schemaVersion": "planning-derived-performance.v1",
+  "recordedAt": "2026-11-28T00:17:38.996Z",
+  "scope": "Pure planning model derivation and bounded row-window selection; excludes native/browser/save latency.",
+  "runtime": {
+    "bun": "1.4.5",
+    "platform": "linux",
+    "architecture": "x64",
+    "kernel": "6.18.57"
+  },
+  "machine": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "availableParallelism": 9,
+    "hostReportedMemoryBytes": 10451427328,
+    "cgroupCpuMax": null,
+    "cgroupMemoryMax": null
+  },
+  "source": {
+    "gitHead": "b6546735bf4e17def172c7f989b3f9c38504ce70",
+    "files": [
+      {
+        "path": "scripts/benchmark-planning-model.ts",
+        "sha256": "5535a90edbae5df29f3075f5a8c828793555471831f72cf7284b8cbd6181ff8b"
+      },
+      {
+        "path": "src/subsystems/planning/model.ts",
+        "sha256": "8e1c5febd598b643fee653a92f27f6daf71d22a4ca97b0a220d39e5c92995769"
+      },
+      {
+        "path": "src/subsystems/planning/contracts.ts",
+        "sha256": "88d3bf31559cd7764b98fab800db85bf60f9e7706d4ce08368e83ccb780ee00e"
+      },
+      {
+        "path": "src/subsystems/planning/vocabulary.ts",
+        "sha256": "127978ba1d5be3869e2a2aba5734b4d0f112f9cdd51b63d120f141a3d27b326d"
+      },
+      {
+        "path": "src/subsystems/tasks/planning-display.ts",
+        "sha256": "2ba5a34d2944294fbfb8e49629510813646cdb2a07ea4ff928cd982850a540d8"
+      },
+      {
+        "path": "src/diagrams/planning-gantt-layout.ts",
+        "sha256": "a733a691adfb631a6b751b1c7e33c4540544dbee24372c83fb4a18c190662084"
+      }
+    ],
+    "sha256": "af8b84795de76f4244175da9bc8dc04f1620a800db8982d62734c25fedbb3e1d"
+  },
+  "method": {
+    "repetitions": 5,
+    "warmups": 2,
+    "windowsPerSample": 1000,
+    "viewportHeight": 720,
+    "overscan": 6,
+    "rowHeight": 46,
+    "headerHeight": 58,
+    "selectedRowBound": 30,
+    "forcedGarbageCollection": false,
+    "assertionsOutsideTimedRegions": true,
+    "timingThresholds": false
+  },
+  "nativeAdmissionLimits": {
+    "entities": 2000,
+    "relationships": 4000
+  },
+  "cases": [
+    {
+      "name": "wide-1000",
+      "canonicalTasks": 1000,
+      "phases": 10,
+      "sharedTaskReferences": 20,
+      "nodes": 1012,
+      "edges": 1780,
+      "rows": 1011,
+      "maximumDepth": 2,
+      "summaryChildReferences": 1010,
+      "withinNativeAdmissionLimits": true,
+      "inputSha256": "c34c10b99c4dbbfdeaa86b6ce8a6d9611d9a87dffae3bf26eec84dc6992d73e4",
+      "profileSha256": "08b9b415348e892c0b61b660c8c916cff5e1ce0d6e7ffccee2a9ea32fe71640f",
+      "profileTypes": {
+        "nodes": 238,
+        "edges": 137
+      },
+      "projectionMs": {
+        "median": 9.475,
+        "min": 8,
+        "max": 11.675
+      },
+      "windowBatchMs": {
+        "median": 0.112,
+        "min": 0.11,
+        "max": 0.146
+      },
+      "windowMicroseconds": {
+        "median": 0.112,
+        "min": 0.11,
+        "max": 0.146
+      },
+      "samples": [
+        {
+          "projectionMs": 11.675,
+          "windowBatchMs": 0.146,
+          "windowMicroseconds": 0.146
+        },
+        {
+          "projectionMs": 8.514,
+          "windowBatchMs": 0.111,
+          "windowMicroseconds": 0.111
+        },
+        {
+          "projectionMs": 10.223,
+          "windowBatchMs": 0.127,
+          "windowMicroseconds": 0.127
+        },
+        {
+          "projectionMs": 8,
+          "windowBatchMs": 0.112,
+          "windowMicroseconds": 0.112
+        },
+        {
+          "projectionMs": 9.475,
+          "windowBatchMs": 0.11,
+          "windowMicroseconds": 0.11
+        }
+      ],
+      "maximumSelectedRows": 30,
+      "assertions": {
+        "inputUnchanged": true,
+        "uniqueCounts": true,
+        "coverageAndDates": true,
+        "windowBound": true
+      },
+      "selectionChecksum": 532861,
+      "sampledRssAfterBytes": 114348032
+    },
+    {
+      "name": "wide-10000",
+      "canonicalTasks": 10000,
+      "phases": 10,
+      "sharedTaskReferences": 20,
+      "nodes": 10012,
+      "edges": 17530,
+      "rows": 10011,
+      "maximumDepth": 2,
+      "summaryChildReferences": 10010,
+      "withinNativeAdmissionLimits": false,
+      "inputSha256": "66fb660fe274c9ae6309f77c8ccd68a08021c9e550bb58087ed978ca27893ad9",
+      "profileSha256": "08b9b415348e892c0b61b660c8c916cff5e1ce0d6e7ffccee2a9ea32fe71640f",
+      "profileTypes": {
+        "nodes": 238,
+        "edges": 137
+      },
+      "projectionMs": {
+        "median": 113.984,
+        "min": 107.442,
+        "max": 170.128
+      },
+      "windowBatchMs": {
+        "median": 0.165,
+        "min": 0.137,
+        "max": 0.216
+      },
+      "windowMicroseconds": {
+        "median": 0.165,
+        "min": 0.137,
+        "max": 0.216
+      },
+      "samples": [
+        {
+          "projectionMs": 109.459,
+          "windowBatchMs": 0.137,
+          "windowMicroseconds": 0.137
+        },
+        {
+          "projectionMs": 113.984,
+          "windowBatchMs": 0.166,
+          "windowMicroseconds": 0.166
+        },
+        {
+          "projectionMs": 121.488,
+          "windowBatchMs": 0.165,
+          "windowMicroseconds": 0.165
+        },
+        {
+          "projectionMs": 107.442,
+          "windowBatchMs": 0.145,
+          "windowMicroseconds": 0.145
+        },
+        {
+          "projectionMs": 170.128,
+          "windowBatchMs": 0.216,
+          "windowMicroseconds": 0.216
+        }
+      ],
+      "maximumSelectedRows": 30,
+      "assertions": {
+        "inputUnchanged": true,
+        "uniqueCounts": true,
+        "coverageAndDates": true,
+        "windowBound": true
+      },
+      "selectionChecksum": 537145,
+      "sampledRssAfterBytes": 274178048
+    },
+    {
+      "name": "deep-1000",
+      "canonicalTasks": 1,
+      "phases": 1000,
+      "sharedTaskReferences": 0,
+      "nodes": 1002,
+      "edges": 1002,
+      "rows": 1002,
+      "maximumDepth": 1001,
+      "summaryChildReferences": 1001,
+      "withinNativeAdmissionLimits": true,
+      "inputSha256": "b790b6948e742882000950dd2759540695b3aa7d11d65e16832d3e3fcf6d8c81",
+      "profileSha256": "08b9b415348e892c0b61b660c8c916cff5e1ce0d6e7ffccee2a9ea32fe71640f",
+      "profileTypes": {
+        "nodes": 238,
+        "edges": 137
+      },
+      "projectionMs": {
+        "median": 3.007,
+        "min": 2.815,
+        "max": 5.284
+      },
+      "windowBatchMs": {
+        "median": 0.128,
+        "min": 0.082,
+        "max": 0.155
+      },
+      "windowMicroseconds": {
+        "median": 0.128,
+        "min": 0.082,
+        "max": 0.155
+      },
+      "samples": [
+        {
+          "projectionMs": 2.815,
+          "windowBatchMs": 0.082,
+          "windowMicroseconds": 0.082
+        },
+        {
+          "projectionMs": 5.284,
+          "windowBatchMs": 0.13,
+          "windowMicroseconds": 0.13
+        },
+        {
+          "projectionMs": 3.578,
+          "windowBatchMs": 0.113,
+          "windowMicroseconds": 0.113
+        },
+        {
+          "projectionMs": 2.859,
+          "windowBatchMs": 0.155,
+          "windowMicroseconds": 0.155
+        },
+        {
+          "projectionMs": 3.007,
+          "windowBatchMs": 0.128,
+          "windowMicroseconds": 0.128
+        }
+      ],
+      "maximumSelectedRows": 30,
+      "assertions": {
+        "inputUnchanged": true,
+        "uniqueCounts": true,
+        "coverageAndDates": true,
+        "windowBound": true
+      },
+      "selectionChecksum": 271194,
+      "sampledRssAfterBytes": 272654336
+    },
+    {
+      "name": "deep-10000",
+      "canonicalTasks": 1,
+      "phases": 10000,
+      "sharedTaskReferences": 0,
+      "nodes": 10002,
+      "edges": 10002,
+      "rows": 10002,
+      "maximumDepth": 10001,
+      "summaryChildReferences": 10001,
+      "withinNativeAdmissionLimits": false,
+      "inputSha256": "8034648376620c2639add67ecc1dba690d45f7977ace9269cb24fb2e97bba756",
+      "profileSha256": "08b9b415348e892c0b61b660c8c916cff5e1ce0d6e7ffccee2a9ea32fe71640f",
+      "profileTypes": {
+        "nodes": 238,
+        "edges": 137
+      },
+      "projectionMs": {
+        "median": 35.535,
+        "min": 33.06,
+        "max": 58.147
+      },
+      "windowBatchMs": {
+        "median": 0.176,
+        "min": 0.171,
+        "max": 0.193
+      },
+      "windowMicroseconds": {
+        "median": 0.176,
+        "min": 0.171,
+        "max": 0.193
+      },
+      "samples": [
+        {
+          "projectionMs": 38.38,
+          "windowBatchMs": 0.171,
+          "windowMicroseconds": 0.171
+        },
+        {
+          "projectionMs": 35.393,
+          "windowBatchMs": 0.182,
+          "windowMicroseconds": 0.182
+        },
+        {
+          "projectionMs": 58.147,
+          "windowBatchMs": 0.193,
+          "windowMicroseconds": 0.193
+        },
+        {
+          "projectionMs": 35.535,
+          "windowBatchMs": 0.176,
+          "windowMicroseconds": 0.176
+        },
+        {
+          "projectionMs": 33.06,
+          "windowBatchMs": 0.173,
+          "windowMicroseconds": 0.173
+        }
+      ],
+      "maximumSelectedRows": 30,
+      "assertions": {
+        "inputUnchanged": true,
+        "uniqueCounts": true,
+        "coverageAndDates": true,
+        "windowBound": true
+      },
+      "selectionChecksum": 278607,
+      "sampledRssAfterBytes": 302002176
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+id: dl-types-use-case
+type: archimate4:dataObject
+label: Use case (3 nodes, 5 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: Use case graph schema family. Counts describe qualified types, not instances. See
+    nodeTypes and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: use-case
+  version: 0.1.0
+  nodeTypes:
+    - node:use-case:actor
+    - node:use-case:use-case
+    - node:use-case:system-boundary
+  edgeTypes:
+    - edge:use-case:participates-in
+    - edge:use-case:in-scope
+    - edge:use-case:includes
+    - edge:use-case:extends
+    - edge:use-case:generalizes

@@ -1,0 +1,34 @@
+id: dl-types-integration
+type: archimate4:dataObject
+label: Integration (1 node, 20 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: Integration graph schema family. Counts describe qualified types, not instances. See
+    nodeTypes and edgeTypes for the exact mounted source names.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: integration
+  version: 0.1.0
+  nodeTypes:
+    - node:integration:group
+  edgeTypes:
+    - edge:integration:addresses-requirement
+    - edge:integration:changes
+    - edge:integration:produces
+    - edge:integration:refines
+    - edge:integration:corresponds-to
+    - edge:integration:represents
+    - edge:integration:contributes-to
+    - edge:integration:enables
+    - edge:integration:estimates
+    - edge:integration:allocated-to
+    - edge:integration:plans-delivery-of
+    - edge:integration:marks-readiness-of
+    - edge:integration:governed-by
+    - edge:integration:supports
+    - edge:integration:refutes
+    - edge:integration:documented-by
+    - edge:integration:uses-design-view
+    - edge:integration:explains
+    - edge:integration:compares
+    - edge:integration:context-member-of

@@ -1,0 +1,9 @@
+id: dl-p-gantt
+type: archimate4:process
+label: Arrange a schedule
+properties: {}
+metadata:
+  source: src/diagrams/planning-operations.ts#planningAttachTaskOperations
+  description: Use planning diagram relationships to represent membership and scheduling, separately
+    from native work status.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca

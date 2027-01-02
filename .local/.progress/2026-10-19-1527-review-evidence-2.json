@@ -1,0 +1,545 @@
+{
+  "review": "second evidence-backed project review",
+  "progress_id": "PG-20261019-1527-review-2-8c7d601e-9e5c-459c-b417-bdd16997fe01",
+  "recorded_at": "2026-10-19T19:46:00Z",
+  "baseline": {
+    "git_commit": "ed94d404cce66e18a69e2ea24bed2c8b743e75fd",
+    "branch": "master",
+    "worktree": "clean",
+    "bun": "1.4.3",
+    "node": "v26.11.1",
+    "platform": "Linux x64"
+  },
+  "source_mutations": 0,
+  "git_mutations": 0,
+  "dependency_changes": 0,
+  "network_operations": 0,
+  "model_downloads": 0,
+  "browser_operations": 0,
+  "production_contact": 0,
+  "executed_checks": [
+    {
+      "id": "G-01",
+      "command": "git status --short --branch",
+      "exit_code": 0,
+      "result": "## master, clean tree at ed94d404",
+      "limitation": "Provides the commit baseline the first review lacked"
+    },
+    {
+      "id": "G-02",
+      "command": "bun run typecheck",
+      "exit_code": 0,
+      "result": "no diagnostics",
+      "limitation": "Strict type validation only, not behavioral correctness"
+    },
+    {
+      "id": "G-03",
+      "command": "bun run biome:check",
+      "exit_code": 0,
+      "result": "Checked 101 files in 80ms. No fixes applied.",
+      "limitation": "Check-only; no files modified"
+    },
+    {
+      "id": "G-04",
+      "command": "bun run format:check",
+      "exit_code": 0,
+      "result": "Checked 101 files. No fixes applied.",
+      "limitation": "Current clean state only; a badly formatted file was not introduced to confirm failure"
+    },
+    {
+      "id": "G-05",
+      "command": "bun run lint",
+      "exit_code": 0,
+      "result": "Checked 101 files. No fixes applied.",
+      "limitation": "Current clean state only"
+    },
+    {
+      "id": "G-06",
+      "command": "bun test",
+      "exit_code": 0,
+      "result": "240 pass, 2 skip, 0 fail, 1937 expect() calls, 242 tests across 22 files",
+      "limitation": "The 2 skips are the OBJECT_MCP_ONNX_TEST_CONFIG and live-ONNX gated tests; no real model was exercised"
+    },
+    {
+      "id": "G-07",
+      "command": "python3 scripts/smoke-stdio.py",
+      "exit_code": 0,
+      "result": "{\"stdio\": \"passed\", \"tools\": 64, \"crud_and_search\": \"passed\", \"relaxed_arguments\": \"passed\", \"eof_shutdown\": \"passed\", \"crashed_lock_recovery\": \"passed\"}",
+      "limitation": "Local stdio over real OS pipes; no HTTP or remote transport"
+    },
+    {
+      "id": "G-08",
+      "command": "bun scripts/seed-example.ts --config <isolated temp config>",
+      "exit_code": 0,
+      "result": "first run {\"created\":12,\"existing\":0}; second run {\"created\":0,\"existing\":12}; 12 Markdown files created",
+      "limitation": "Run in an isolated temp directory with embeddings disabled, not against the repository's own config"
+    },
+    {
+      "id": "G-09",
+      "command": "bun src/cli.ts --help | bogus | status --config | sync --config | status --config <missing>",
+      "exit_code": 0,
+      "result": "help exits 0; unknown command exits 1; bad --config arity exits 1; status and sync print JSON and exit 0; missing config exits 1",
+      "limitation": "Manual execution; the CLI has no automated test coverage (finding S2-13)"
+    },
+    {
+      "id": "G-10",
+      "command": "import every package.json exports entry point",
+      "exit_code": 0,
+      "result": "all 7 entries (., ./lib, ./schemas, ./sqlite, ./json-repair, ./embeddings, ./vault) import cleanly",
+      "limitation": "Importability only, not API behavior"
+    },
+    {
+      "id": "G-11",
+      "command": "python3 lockfile/manifest consistency check",
+      "exit_code": 0,
+      "result": "package.json, package-lock.json root and bun.lock agree on dependencies, devDependencies and engines; all 15 installed versions equal the exact pins; npm lockfileVersion 3",
+      "limitation": "Not a frozen-install validation, dependency audit, or CVE review"
+    },
+    {
+      "id": "G-12",
+      "command": "git check-ignore -v objects/ and .object-mcp/",
+      "exit_code": 1,
+      "result": "objects/ is NOT ignored (exit 1, no match); .object-mcp/ matches .gitignore:2",
+      "limitation": "Evidence for finding S2-16"
+    },
+    {
+      "id": "G-13",
+      "command": "grep for ADR lint tooling in package.json, biome.json; check for .github",
+      "exit_code": 0,
+      "result": "no ADR linter script; biome includes only *.json and *.ts; no .github directory",
+      "limitation": "Evidence for finding S2-17; a manual review would be equally consistent with the doc text"
+    },
+    {
+      "id": "G-14",
+      "command": "zero-width and bidi control character scan over first-party .ts/.md/.json/.py",
+      "exit_code": 0,
+      "result": "no matches",
+      "limitation": "Covers the common invisible-character ranges only"
+    }
+  ],
+  "runtime_probes": [
+    {
+      "id": "P2-01",
+      "finding": "S2-03",
+      "subject": "WatchLifecycle periodic recovery versus trailing debounce",
+      "result": {
+        "debounceMs_100_rescanIntervalMs_10": {
+          "passes_after_180ms": 1,
+          "dirty": true
+        },
+        "debounceMs_0_rescanIntervalMs_10_control": {
+          "passes_after_80ms": 8
+        }
+      },
+      "limitation": "Synthetic reconciliation callback; no filesystem watcher or full application"
+    },
+    {
+      "id": "P2-02",
+      "finding": "S2-02",
+      "subject": "Duplicate identity plus unrelated incomplete scan stays searchable",
+      "result": {
+        "hits_before_duplicate": 1,
+        "resync_issues": [
+          "DIRECTORY",
+          "DUPLICATE_ID",
+          "DUPLICATE_ID"
+        ],
+        "indexed": 0,
+        "deleted": 0,
+        "hits_after_duplicate_and_incomplete_scan": 1,
+        "conflicted_identity_still_searchable": true
+      },
+      "limitation": "Full-text lane only; the semantic lane under the same compound condition was not separately measured"
+    },
+    {
+      "id": "P2-03",
+      "finding": "S2-04",
+      "subject": "Empty type selector lists every registration",
+      "result": {
+        "list_empty_selector_total": 2,
+        "list_empty_selector_ids": [
+          "adr:a-1",
+          "project:p-1"
+        ],
+        "list_project_total": 1,
+        "list_unknown_type_error": "UNKNOWN_TYPE"
+      },
+      "limitation": "Two registered types in the fixture; the MCP layer uses fixed type names and was not exercised for this path"
+    },
+    {
+      "id": "P2-04",
+      "finding": "S2-01",
+      "subject": "Migrator accepts UNIQUE ON CONFLICT REPLACE and the next insert replaces the row",
+      "result": {
+        "bun": {
+          "migrator_accepted": true,
+          "actions": [],
+          "original_row_survived": false
+        },
+        "better-sqlite3": {
+          "migrator_accepted": true,
+          "actions": [],
+          "original_row_survived": false
+        }
+      },
+      "limitation": "Real Migrator with a minimal { raw } facade; not the full Database/Table lifecycle or cascade behavior"
+    },
+    {
+      "id": "P2-05",
+      "finding": "S2-05",
+      "subject": "Search metadata overwrites source column values",
+      "result": {
+        "bun": {
+          "stored_lexical_score": "PRESERVE_SOURCE",
+          "returned_lexical_score": -1e-06,
+          "corrupted": true
+        },
+        "better-sqlite3": {
+          "stored_lexical_score": "PRESERVE_SOURCE",
+          "returned_lexical_score": -1e-06,
+          "corrupted": true
+        }
+      },
+      "limitation": "Stored rows were not mutated; the vector-side collision was confirmed by the index lane"
+    },
+    {
+      "id": "P2-06",
+      "finding": "S2-05",
+      "subject": "A converter on the colliding column receives the ranking number",
+      "result": {
+        "bun": "threw: Expected an ISO date string from SQLite.",
+        "better-sqlite3": "threw: Expected an ISO date string from SQLite."
+      },
+      "limitation": "Date converter used as the probe; the failure mode is converter-specific"
+    },
+    {
+      "id": "P2-07",
+      "finding": "S2-11",
+      "subject": "FTS ORDER BY binds to the source column, returning the wrong document",
+      "result": {
+        "bun": {
+          "true_bm25_order": [
+            "long",
+            "short"
+          ],
+          "true_bm25_scores": [
+            -2.0598006644518273e-06,
+            -1.6199524940617578e-06
+          ],
+          "fts_index_order": [
+            "short",
+            "long"
+          ],
+          "fts_index_limit_1": [
+            "short"
+          ],
+          "index_order_matches_true_bm25": false
+        },
+        "better-sqlite3": {
+          "true_bm25_order": [
+            "long",
+            "short"
+          ],
+          "true_bm25_scores": [
+            -2.0598006644518273e-06,
+            -1.6199524940617578e-06
+          ],
+          "fts_index_order": [
+            "short",
+            "long"
+          ],
+          "fts_index_limit_1": [
+            "short"
+          ],
+          "index_order_matches_true_bm25": false
+        }
+      },
+      "limitation": "Two-row fixture with deliberately opposing source and BM25 orders; the true BM25 order was measured with a non-colliding alias"
+    },
+    {
+      "id": "P2-08",
+      "finding": "S2-06",
+      "subject": "Direct vector insertion leaves freshness markers null and the row ineligible",
+      "result": {
+        "bun": {
+          "insert_succeeded": true,
+          "vector_rows": 2,
+          "markers": {
+            "fp": null,
+            "dims": null,
+            "emb_checksum": null
+          },
+          "search_hits": 0
+        },
+        "better-sqlite3": {
+          "insert_succeeded": true,
+          "vector_rows": 2,
+          "markers": {
+            "fp": null,
+            "dims": null,
+            "emb_checksum": null
+          },
+          "search_hits": 0
+        }
+      },
+      "limitation": "Synthetic [1,0] vectors; sqlite-vec scoring was exercised but the provider-change path was not"
+    },
+    {
+      "id": "P2-09",
+      "finding": "S2-18",
+      "subject": "Numeric coercion against the real Effect pipeline",
+      "result": {
+        "integer_schema": {
+          "1.0000000000000001": "accepted as 1",
+          "9007199254740990.5": "accepted as 9007199254740990",
+          "1e-400": "accepted as 0 (nonnegative integer schema)",
+          "1.0": "accepted as 1",
+          "1e3": "accepted as 1000",
+          "1.4": "rejected",
+          "9007199254740993": "rejected",
+          "01": "rejected"
+        },
+        "integer_literal_schema": {
+          "3.0000000000000001": "accepted as 3",
+          "2.9999999999999996": "rejected"
+        }
+      },
+      "limitation": "Standalone parser; the MCP boundary was exercised separately with a fractional topN accepted and a large fractional topN rejected by the facade bound"
+    },
+    {
+      "id": "P2-10",
+      "finding": "S2-08",
+      "subject": "A non-numeric value in a numeric-from-string field persists NaN and breaks reconciliation vault-wide",
+      "result": {
+        "create_outcome": "accepted; stored value NaN",
+        "persisted_frontmatter": "id: n-1 / title: T / metadata: {} / priority: NaN",
+        "resync": "threw INTERNAL: SQLite bindings must be finite numbers, strings, bigints, byte arrays, or null; configure a column converter for other values.",
+        "objects_indexed_after_failure": 0,
+        "search_hits_after_failure": 0,
+        "restart": "framework startup failed with the same INTERNAL error",
+        "mechanism": "Schema.toType rejects 'abc' with a schema error while Schema.toCodecJson accepts it through Effect's numberFromString transformation, which uses Number() and yields NaN; the registry's decode fallback is the codec path, and the JSON-compatibility check validates only metadata",
+        "reverification": "three identical runs from the project root reproduced acceptance, the persisted 'priority: NaN' frontmatter, the failed resync and the failed restart"
+      },
+      "limitation": "Requires a host-defined type using Schema.NumberFromString; the 12 shipped core schemas contain no such field. Re-verified deterministically during cross-validation: three identical runs from the project root reproduced the acceptance, the persisted 'priority: NaN' frontmatter, the failed resync and the failed restart. An earlier note in this record called the behavior order-dependent; that was an artifact of a probe placed outside the project root, where 'effect' resolved to a different installed copy of Effect, and it is corrected here."
+    },
+    {
+      "id": "P2-11",
+      "finding": "S2-19",
+      "subject": "A custom schema without a metadata field fails with a misleading error",
+      "result": {
+        "create_error": "VALIDATION_ERROR: metadata must contain only JSON-compatible values."
+      },
+      "limitation": "Two-field custom schema; the documented examples all spread BaseObjectSchema.fields and are unaffected"
+    },
+    {
+      "id": "P2-12",
+      "finding": "Q-01",
+      "subject": "Synthetic-sentinel privacy experiment",
+      "sentinel": "SYNTHETIC-SENTINEL-9f3a2c",
+      "result": {
+        "parser_errors": "no echo; messages are 'Expected number', 'Missing key', 'Expected a value with a length of at least 1'",
+        "registry_error": "no echo; 'Expected no excess property at [\"note\"]'",
+        "config_error": "no echo; 'Invalid configuration: SchemaError(Expected number ...)'",
+        "mcp_boundary_issues": "no echo; [{path:['count'],message:'Expected number'}]",
+        "mcp_tool_response": "no echo; 'Input validation error: Invalid arguments for tool project_create: object.createdAt: Expected a valid Date'",
+        "effect_raw_decoders": "no echo for literal, date, numberFromString, pattern and refinement failures"
+      },
+      "limitation": "CLI stderr surface and FrameworkError.details were not exercised; Q-01 is largely refuted but not closed"
+    },
+    {
+      "id": "P2-13",
+      "finding": "S2-07",
+      "subject": "Legacy embedder callback admission",
+      "result": {
+        "input_code_points": 200,
+        "callbacks": 201,
+        "peak_concurrent_callbacks": 201,
+        "active_after_completion": 0,
+        "external_calls": 0
+      },
+      "limitation": "Synthetic callback admission measurement only; not a load benchmark and no external work was performed"
+    }
+  ],
+  "lane_execution": [
+    {
+      "lane": "index",
+      "outcome": "completed",
+      "role": "sqlite, search, embeddings, chunking"
+    },
+    {
+      "lane": "tests-docs-operations",
+      "outcome": "completed",
+      "role": "test adequacy, documentation, operations"
+    },
+    {
+      "lane": "storage",
+      "outcome": "killed by host restart before reporting",
+      "role": "vault, filesystem, lifecycle",
+      "mitigation": "parent performed the verification directly; a dedicated new-issue sweep of the vault internals is not claimed"
+    },
+    {
+      "lane": "security",
+      "outcome": "killed by host restart before reporting",
+      "role": "MCP boundary, JSON repair, configuration",
+      "mitigation": "parent performed the verification directly; a dedicated new-issue sweep of the JSON-repair and configuration modules is not claimed"
+    }
+  ],
+  "checks_not_run": [
+    "Real ONNX inference and model download (out of scope); the 2 gated tests remain skipped",
+    "Live OpenAI HTTP calls and paid API usage",
+    "Browser, HTTP hosting, and production contact",
+    "Dependency audit, CVE scan, and Git history review",
+    "Benchmarks, load tests, and fuzzing",
+    "Prior-package comparison (single-commit repository)",
+    "macOS and Windows platform behavior"
+  ],
+  "assumptions_and_limits": [
+    "The original supplied specification referenced by README is unavailable, so conformance to it cannot be certified",
+    "Effort estimates exclude dependency setup, platform enablement and review, and may vary by roughly 2x",
+    "The observed order-dependent failure mode of S2-08 in Effect 4.0.5 was not root-caused; both observed outcomes are recorded"
+  ],
+  "final_state": {
+    "review_status": "completed and cross-validated",
+    "remediation_status": "pending and unapproved",
+    "confirmed_defects": 24,
+    "optional_improvements": 1,
+    "open_questions": 1,
+    "total_findings": 25,
+    "priority_counts": {
+      "critical": 0,
+      "high": 2,
+      "medium": 10,
+      "low": 13
+    },
+    "action_items_pending": 27,
+    "worktree": "clean at ed94d404",
+    "source_modified": false
+  },
+  "cross_validation": {
+    "performed_at": "2026-10-19T20:30:00Z",
+    "model": "openai/gpt-6-astra#xhigh",
+    "provider": "openai (not openrouter; the standing openrouter restriction does not exclude it)",
+    "lanes": [
+      {
+        "scope": "S2-01, S2-05, S2-06, S2-07, S2-10, S2-11, S2-12 plus a new-issue sweep of the SQLite/search/embeddings area",
+        "execution": "source inspection only; the role prohibited runtime execution"
+      },
+      {
+        "scope": "S2-02, S2-03, S2-04, S2-08, S2-09, S2-13 to S2-21, Q-01 plus the new-issue sweep the second review did not claim",
+        "execution": "source inspection only; the role prohibited runtime execution"
+      }
+    ],
+    "parent_reproduced_at_runtime": [
+      {
+        "id": "X-01",
+        "subject": "S2-10 refutation",
+        "result": {
+          "effectiveFingerprintIsHashed": true,
+          "replaceSyncWithEffective_visibleToDefaultSearch": true,
+          "insertRowVisibleToEffectiveFingerprintSearch": true,
+          "defaultSearchSawBoth": [
+            "d1",
+            "d2"
+          ]
+        },
+        "conclusion": "REFUTES the recorded 'mutually invisible' claim; S2-10 downgraded to a Low documentation item"
+      },
+      {
+        "id": "X-02",
+        "subject": "M-02 ownership wildcard",
+        "result": {
+          "database_with_only_sqliteXnotes": "NOT refused; cache tables object_meta, object_fts, embeddings, cache_state, sync_issues created alongside it",
+          "user_rows_survived": true
+        },
+        "conclusion": "CONFIRMS the claim; recorded as S2-23"
+      },
+      {
+        "id": "X-03",
+        "subject": "M-03 generated expression",
+        "result": {
+          "migrator_actions": [],
+          "error": null,
+          "changed_formula_accepted": true
+        },
+        "conclusion": "CONFIRMS the claim; recorded as S2-24"
+      },
+      {
+        "id": "X-04",
+        "subject": "M-01 revision collation",
+        "result": {
+          "source_lookup_by_alternate_spelling_found_row": true,
+          "revision_seen_by_alternate_spelling": 0,
+          "revision_after_concurrent_write_exact": 1,
+          "revision_after_concurrent_write_alternate_spelling": 0
+        },
+        "conclusion": "CONFIRMS the claim; recorded as S2-22"
+      },
+      {
+        "id": "X-05",
+        "subject": "S2-08 discriminating matrix",
+        "result": {
+          "case_A_complete_schema_nonfinite": {
+            "create_accepted": true,
+            "stored_priority_is_NaN": true,
+            "frontmatter": "priority: NaN",
+            "resync": "succeeded, 1 object indexed",
+            "restart": "succeeded"
+          },
+          "case_B_minimal_schema_finite": {
+            "create_accepted": true,
+            "stored_priority_is_NaN": false,
+            "resync": "threw INTERNAL SQLite bindings must be finite numbers...",
+            "restart": "threw INTERNAL"
+          }
+        },
+        "conclusion": "The earlier S2-08 cause was wrong: a FINITE value with an incomplete schema fails identically, while a NON-FINITE value with a complete schema indexes successfully. The real defect is a schema missing a required BaseObject field; the non-finite behavior is retained separately as S2-25."
+      },
+      {
+        "id": "X-06",
+        "subject": "S2-08 root cause and blast radius",
+        "result": {
+          "decoded_object_keys_without_name_field": [
+            "id",
+            "title",
+            "metadata",
+            "priority"
+          ],
+          "registry_accepted_registration_without_base_fields": true,
+          "resync_failed_for_all_types": true,
+          "unrelated_type_listable_but_not_indexed": true
+        },
+        "conclusion": "document.object.name is undefined and reaches the bound metadata column; the registry performs no runtime check that a schema provides the BaseObject fields"
+      },
+      {
+        "id": "X-07",
+        "subject": "Q-01 reopen",
+        "result": {
+          "yaml_error_echoed_source_lines": true,
+          "sentinel_value_in_error_message": true,
+          "message": "Tabs are not allowed as indentation at line 11, column 1:\n\n  secret_value: SYNTHETIC-Q01-VALUE-4b91de\n\tbad_tab: 1\n^\n",
+          "reached_framework_error_details": true,
+          "reached_mcp_client_visible_response": true,
+          "duplicate_key_error_echoed_value": false
+        },
+        "conclusion": "CONFIRMS the reopened disclosure path; Q-01 remains outside the finding counts because it needs a redaction policy decision"
+      }
+    ],
+    "corrections_applied": [
+      "S2-10 downgraded from a Medium defect to a Low documentation item after the refutation was reproduced",
+      "S2-08 cause corrected and replaced by the real defect; the non-finite behavior retained as S2-25",
+      "S2-13 renamed: the CLI does have automated smoke coverage; the gap is the uncovered contracts and the script's exclusion from the ordinary gate",
+      "S2-16 requalified as a policy decision rather than a confirmed defect",
+      "S2-19 requalified: the input violates the documented BaseObject contract",
+      "S2-20 count corrected to six assertions across four test cases",
+      "S2-21 narrowed to the single imprecise vault label; the assertion delta is arithmetically correct",
+      "S2-11 scope corrected: FTSResult.rank is the raw BM25 score and is not itself corrupted",
+      "Q-01 reopened and confirmed",
+      "Five coverage and documentation findings requalified downward to Low (S2-13, S2-14, S2-15, S2-16, S2-17) after the cross-validation established that the enforcement exists and the impact is prospective rather than observed; S2-07 confirmed as optional hardening"
+    ],
+    "limits": [
+      "Both cross-validators were restricted to source inspection, so every new claim they made required parent runtime verification before adoption",
+      "Neither validator executed a test, probe, build or scanner",
+      "The cross-validation could not independently reproduce the 240-pass result, the historical counts, ONNX behavior, or the baseline fingerprint"
+    ]
+  }
+}

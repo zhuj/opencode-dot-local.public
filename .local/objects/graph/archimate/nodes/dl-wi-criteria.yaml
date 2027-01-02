@@ -1,0 +1,13 @@
+id: dl-wi-criteria
+type: archimate4:dataObject
+label: Identified criteria
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/verification.ts#withAcceptanceItems
+  description: Acceptance items have stable identities and text revisions. Legacy acceptance strings
+    alone cannot anchor scoped evidence.
+  embeddedIn: work_item
+  fields:
+    - acceptance
+    - acceptanceItems

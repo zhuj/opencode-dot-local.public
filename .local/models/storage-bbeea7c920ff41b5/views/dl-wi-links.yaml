@@ -1,0 +1,261 @@
+id: dl-wi-links
+name: "02.5.4 | Work item: parent, prerequisites and task links"
+viewTypeId: archimate4:application
+parentViewId: dl-wi-center
+nodes:
+  n1-dl-wi-relations:
+    x: 527
+    y: 185
+    width: 214
+    height: 136
+    id: n1-dl-wi-relations
+    entityId: dl-wi-relations
+  n2-progress-work-item:
+    x: 887
+    y: 200
+    width: 202
+    height: 106
+    id: n2-progress-work-item
+    entityId: progress-work-item
+  n3-dl-task-contract:
+    x: 1235
+    y: 185
+    width: 214
+    height: 136
+    id: n3-dl-task-contract
+    entityId: dl-task-contract
+  n4-progress-work-item:
+    x: 25
+    y: 35
+    width: 214
+    height: 70
+    id: n4-progress-work-item
+    entityId: progress-work-item
+  n5-progress-work-item:
+    x: 25
+    y: 157
+    width: 214
+    height: 70
+    id: n5-progress-work-item
+    entityId: progress-work-item
+  n6-dl-planning_milestone:
+    x: 25
+    y: 279
+    width: 214
+    height: 70
+    id: n6-dl-planning_milestone
+    entityId: dl-planning_milestone
+  n7-dl-planning_sync_point:
+    x: 25
+    y: 401
+    width: 214
+    height: 70
+    id: n7-dl-planning_sync_point
+    entityId: dl-planning_sync_point
+  n8-dl-task_queue:
+    x: 1737
+    y: 35
+    width: 214
+    height: 70
+    id: n8-dl-task_queue
+    entityId: dl-task_queue
+  n9-dl-wi-stages:
+    x: 1737
+    y: 157
+    width: 214
+    height: 70
+    id: n9-dl-wi-stages
+    entityId: dl-wi-stages
+  n10-progress-work-item:
+    x: 1737
+    y: 279
+    width: 214
+    height: 70
+    id: n10-progress-work-item
+    entityId: progress-work-item
+  n11-progress-work-item:
+    x: 1737
+    y: 401
+    width: 214
+    height: 70
+    id: n11-progress-work-item
+    entityId: progress-work-item
+edges:
+  e1-dl-wi-ref-part-relations:
+    routing: polyline
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e1-dl-wi-ref-part-relations
+    relationshipId: dl-wi-ref-part-relations
+    sourceOccurrenceId: n2-progress-work-item
+    targetOccurrenceId: n1-dl-wi-relations
+  e2-progress-work-item-to-dl-task-contract:
+    routing: polyline
+    labelPlacement:
+      segment: 0
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e2-progress-work-item-to-dl-task-contract
+    relationshipId: progress-work-item-to-dl-task-contract
+    sourceOccurrenceId: n2-progress-work-item
+    targetOccurrenceId: n3-dl-task-contract
+  e3-dl-wi-ref-parent:
+    routingPoints:
+      - x: 503
+        y: 196
+      - x: 405
+        y: 70
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e3-dl-wi-ref-parent
+    relationshipId: dl-wi-ref-parent
+    sourceOccurrenceId: n1-dl-wi-relations
+    targetOccurrenceId: n4-progress-work-item
+  e4-dl-wi-ref-work-dep:
+    routingPoints:
+      - x: 503
+        y: 234
+      - x: 405
+        y: 192
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e4-dl-wi-ref-work-dep
+    relationshipId: dl-wi-ref-work-dep
+    sourceOccurrenceId: n1-dl-wi-relations
+    targetOccurrenceId: n5-progress-work-item
+  e5-dl-wi-ref-milestone:
+    routingPoints:
+      - x: 503
+        y: 272
+      - x: 405
+        y: 314
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e5-dl-wi-ref-milestone
+    relationshipId: dl-wi-ref-milestone
+    sourceOccurrenceId: n1-dl-wi-relations
+    targetOccurrenceId: n6-dl-planning_milestone
+  e6-dl-wi-ref-sync:
+    routingPoints:
+      - x: 503
+        y: 310
+      - x: 405
+        y: 436
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: 14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e6-dl-wi-ref-sync
+    relationshipId: dl-wi-ref-sync
+    sourceOccurrenceId: n1-dl-wi-relations
+    targetOccurrenceId: n7-dl-planning_sync_point
+  e7-dl-wi-ref-queue:
+    routingPoints:
+      - x: 1473
+        y: 196
+      - x: 1571
+        y: 70
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e7-dl-wi-ref-queue
+    relationshipId: dl-wi-ref-queue
+    sourceOccurrenceId: n3-dl-task-contract
+    targetOccurrenceId: n8-dl-task_queue
+  e8-dl-wi-ref-task-stages:
+    routingPoints:
+      - x: 1473
+        y: 234
+      - x: 1571
+        y: 192
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e8-dl-wi-ref-task-stages
+    relationshipId: dl-wi-ref-task-stages
+    sourceOccurrenceId: n3-dl-task-contract
+    targetOccurrenceId: n9-dl-wi-stages
+  e9-dl-wi-ref-finish:
+    routingPoints:
+      - x: 1473
+        y: 272
+      - x: 1571
+        y: 314
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e9-dl-wi-ref-finish
+    relationshipId: dl-wi-ref-finish
+    sourceOccurrenceId: n3-dl-task-contract
+    targetOccurrenceId: n10-progress-work-item
+  e10-dl-wi-ref-related:
+    routingPoints:
+      - x: 1473
+        y: 310
+      - x: 1571
+        y: 436
+    routing: polyline
+    routeMode: manual
+    labelPlacement:
+      segment: 2
+      ratio: 0.5
+      offset: -14
+    labelAppearance:
+      alignment: horizontal
+      background: none
+    id: e10-dl-wi-ref-related
+    relationshipId: dl-wi-ref-related
+    sourceOccurrenceId: n3-dl-task-contract
+    targetOccurrenceId: n11-progress-work-item

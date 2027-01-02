@@ -1,0 +1,9 @@
+id: dl-p-wi-evidence
+type: archimate4:process
+label: Append an observation
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/workflows/verification.ts#appendVerificationObservation
+  description: Check scoped criteria, revisions and provenance. An identical observation is a replay,
+    not another history entry. Conflicting reuse of an ID fails.

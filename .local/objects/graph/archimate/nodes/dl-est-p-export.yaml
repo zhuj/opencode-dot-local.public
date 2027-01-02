@@ -1,0 +1,9 @@
+id: dl-est-p-export
+type: archimate4:process
+label: Serialize a scoped snapshot
+properties: {}
+metadata:
+  revision: a484d413e675df5544106d35b1a5f8ca9a6103c2
+  source: src/subsystems/estimation/model.ts#buildEstimationExport
+  description: Return a complete JSON or YAML response with graph identities, policy and rollups.
+    Oversized responses fail rather than truncate. No source write.

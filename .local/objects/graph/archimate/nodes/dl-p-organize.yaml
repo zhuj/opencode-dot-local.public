@@ -1,0 +1,10 @@
+id: dl-p-organize
+type: archimate4:process
+label: Organize related concepts
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceSchema
+  description: Structure topics or reference related objects across notations with explicit
+    integration relationships.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  basis: Authoring use inferred from the mounted type definitions, not an observed execution.

@@ -1,0 +1,20 @@
+id: dl-types-planning
+type: archimate4:dataObject
+label: Planning (4 nodes, 3 edges)
+properties: {}
+metadata:
+  source: src/diagrams/dot-local/domain-sources.ts#domainSourceDefinitions
+  description: Planning graph schema family. Counts describe qualified types, not instances. Diagram
+    notation is distinct from native planning_* records.
+  revision: 19597d054c6c97a4e6afadb2d4072e3f059354ca
+  family: planning
+  version: 1.0.0
+  nodeTypes:
+    - node:planning:scope
+    - node:planning:phase
+    - node:planning:milestone
+    - node:planning:syncpoint
+  edgeTypes:
+    - edge:planning:contains
+    - edge:planning:schedules
+    - edge:planning:relates
